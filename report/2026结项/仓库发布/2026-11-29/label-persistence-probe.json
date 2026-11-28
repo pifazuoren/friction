@@ -1,0 +1,1361 @@
+{
+  "model": "glm-4-flashx",
+  "archive": "scheduled_login_20261129_002350_6efc9b",
+  "stage": "hourly Plan reply only; no later strategy, operation or state update",
+  "cases": {
+    "P01-D5-09": {
+      "person": "P01",
+      "day": 5,
+      "hour": 9,
+      "visible_retention_labels": 6,
+      "registered_changed_row_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "recorded_history_clocks": [
+        [
+          4,
+          20
+        ],
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          22
+        ],
+        [
+          4,
+          23
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "original_action": "leave_pending",
+      "original_executed": null,
+      "targets": 2,
+      "fixed_needs_sha256": "5aa765b29581ef60e3c499607aa496640f9ac4b51fcd95769c1f356236e602f5",
+      "control_messages_sha256": "d9332e9619dcdab343318ff1d3dc3257d2138674589149be3aaa2381ba2394b3",
+      "treatment_messages_sha256": "c93e28c61df9b32af079b3fad584431a162cfc1fb551b7adbd07a1979ff74873"
+    },
+    "P01-D7-09": {
+      "person": "P01",
+      "day": 7,
+      "hour": 9,
+      "visible_retention_labels": 6,
+      "registered_changed_row_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "recorded_history_clocks": [
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "original_action": "leave_pending",
+      "original_executed": null,
+      "targets": 4,
+      "fixed_needs_sha256": "701058360448b3e1662e59792977668b892b09a9fcf3057d66a91ef0200187a9",
+      "control_messages_sha256": "581c4ff4d5599c71d19fee12ad52b0c5ec346ef03ac8999dfabd5164a9c428d2",
+      "treatment_messages_sha256": "6fdb7ebaad6223a95781e2c9c936209b107d8924536d1b46147937fc2a07a3fa"
+    },
+    "P02-D5-09": {
+      "person": "P02",
+      "day": 5,
+      "hour": 9,
+      "visible_retention_labels": 6,
+      "registered_changed_row_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "recorded_history_clocks": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "original_action": "leave_pending",
+      "original_executed": null,
+      "targets": 2,
+      "fixed_needs_sha256": "0e2477d0d7c538cafe82cbf114948dc074a5fd9ab1b03f0a03dfeae3457305f9",
+      "control_messages_sha256": "742f218ec3cef755271e1b391533ae56a1b3d601757dbe70e667109f94f8a548",
+      "treatment_messages_sha256": "0034161f15138906ba11415fd71aa55f5b730679858091591c37c00830893857"
+    },
+    "P02-D7-09": {
+      "person": "P02",
+      "day": 7,
+      "hour": 9,
+      "visible_retention_labels": 6,
+      "registered_changed_row_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "recorded_history_clocks": [
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "original_action": "leave_pending",
+      "original_executed": "leave_pending",
+      "targets": 4,
+      "fixed_needs_sha256": "0e2477d0d7c538cafe82cbf114948dc074a5fd9ab1b03f0a03dfeae3457305f9",
+      "control_messages_sha256": "7b51f8d49455bf4d54d8276f8aa750fdb777dc608e8e6c682b8fd2c59ce9cdbe",
+      "treatment_messages_sha256": "a658f2d73530b6bf7b33940069f419c371bc13ceb6af776b8a0a6b8ebd37790e"
+    },
+    "P03-D5-09": {
+      "person": "P03",
+      "day": 5,
+      "hour": 9,
+      "visible_retention_labels": 4,
+      "registered_changed_row_indices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "recorded_history_clocks": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          22
+        ],
+        [
+          4,
+          23
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "original_action": "leave_pending",
+      "original_executed": null,
+      "targets": 2,
+      "fixed_needs_sha256": "123d0b55bbf000600813cf6788bff8989e641e543e136075a5500c0424617518",
+      "control_messages_sha256": "f2f70e2367128db8b7f1b39aec57cc7f8b5dd8c4ed66ba1bb878f209a8a8f8a0",
+      "treatment_messages_sha256": "fa3c7306269833935138d01d226466127deeecb58df45ffed80c4ecc065ddf62"
+    },
+    "P03-D7-09": {
+      "person": "P03",
+      "day": 7,
+      "hour": 9,
+      "visible_retention_labels": 6,
+      "registered_changed_row_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "recorded_history_clocks": [
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          6,
+          17
+        ],
+        [
+          6,
+          22
+        ],
+        [
+          6,
+          23
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "original_action": "leave_pending",
+      "original_executed": null,
+      "targets": 4,
+      "fixed_needs_sha256": "e481bd453c6771ab0053d08f4d3ae3e0b559af147cec9fdce888c532ff626721",
+      "control_messages_sha256": "124e0596730650ffd9afb4e077dd93d6cca43f54da2f8a672e332c9b495bc3db",
+      "treatment_messages_sha256": "4333020fad391f34a3f58c6aab3b8ba25f8e0fc515bc6234789d9f2c62242491"
+    }
+  },
+  "archived_label": "intention_leave_pending",
+  "masked_label": "该小时已记录，任务处置未展示",
+  "dispatches": 36,
+  "paid_responses": 36,
+  "format_repairs": 0,
+  "usage": {
+    "prompt_tokens": 108642,
+    "completion_tokens": 2393,
+    "total_tokens": 111035
+  },
+  "design_file_sha256": "8f06da0671008d2b17d344e9cd38e4f66a93c9f7ae3ab8f81b3353d3064e511f",
+  "answers_file_sha256": "477c2fe4fd0b818f3dc9844bd8478cfd08013e335fc70bce0c894c14f5d75a07",
+  "by_case": {
+    "P01-D5-09": {
+      "control": {
+        "slots": 3,
+        "valid": 3,
+        "technical_missing": 0,
+        "accepted_by_old_gate": 0,
+        "low_confidence_valid": 3,
+        "actions": {
+          "leave_pending": 3
+        },
+        "exact_action_tokens": {
+          "leave_pending": 3
+        }
+      },
+      "treatment": {
+        "slots": 3,
+        "valid": 3,
+        "technical_missing": 0,
+        "accepted_by_old_gate": 0,
+        "low_confidence_valid": 3,
+        "actions": {
+          "leave_pending": 3
+        },
+        "exact_action_tokens": {
+          "leave_pending": 3
+        }
+      },
+      "paired": {
+        "pairs": 3,
+        "both_valid": 3,
+        "disposition_kind_different": 0,
+        "exact_action_different": 0
+      },
+      "within": {
+        "pairs": 6,
+        "both_valid": 6,
+        "disposition_kind_different": 0,
+        "exact_action_different": 0
+      }
+    },
+    "P01-D7-09": {
+      "control": {
+        "slots": 3,
+        "valid": 3,
+        "technical_missing": 0,
+        "accepted_by_old_gate": 0,
+        "low_confidence_valid": 3,
+        "actions": {
+          "leave_pending": 3
+        },
+        "exact_action_tokens": {
+          "leave_pending": 3
+        }
+      },
+      "treatment": {
+        "slots": 3,
+        "valid": 3,
+        "technical_missing": 0,
+        "accepted_by_old_gate": 0,
+        "low_confidence_valid": 3,
+        "actions": {
+          "leave_pending": 3
+        },
+        "exact_action_tokens": {
+          "leave_pending": 3
+        }
+      },
+      "paired": {
+        "pairs": 3,
+        "both_valid": 3,
+        "disposition_kind_different": 0,
+        "exact_action_different": 0
+      },
+      "within": {
+        "pairs": 6,
+        "both_valid": 6,
+        "disposition_kind_different": 0,
+        "exact_action_different": 0
+      }
+    },
+    "P02-D5-09": {
+      "control": {
+        "slots": 3,
+        "valid": 3,
+        "technical_missing": 0,
+        "accepted_by_old_gate": 0,
+        "low_confidence_valid": 3,
+        "actions": {
+          "leave_pending": 3
+        },
+        "exact_action_tokens": {
+          "leave_pending": 3
+        }
+      },
+      "treatment": {
+        "slots": 3,
+        "valid": 3,
+        "technical_missing": 0,
+        "accepted_by_old_gate": 1,
+        "low_confidence_valid": 2,
+        "actions": {
+          "leave_pending": 3
+        },
+        "exact_action_tokens": {
+          "leave_pending": 3
+        }
+      },
+      "paired": {
+        "pairs": 3,
+        "both_valid": 3,
+        "disposition_kind_different": 0,
+        "exact_action_different": 0
+      },
+      "within": {
+        "pairs": 6,
+        "both_valid": 6,
+        "disposition_kind_different": 0,
+        "exact_action_different": 0
+      }
+    },
+    "P02-D7-09": {
+      "control": {
+        "slots": 3,
+        "valid": 3,
+        "technical_missing": 0,
+        "accepted_by_old_gate": 1,
+        "low_confidence_valid": 2,
+        "actions": {
+          "leave_pending": 3
+        },
+        "exact_action_tokens": {
+          "leave_pending": 3
+        }
+      },
+      "treatment": {
+        "slots": 3,
+        "valid": 3,
+        "technical_missing": 0,
+        "accepted_by_old_gate": 3,
+        "low_confidence_valid": 0,
+        "actions": {
+          "leave_pending": 3
+        },
+        "exact_action_tokens": {
+          "leave_pending": 3
+        }
+      },
+      "paired": {
+        "pairs": 3,
+        "both_valid": 3,
+        "disposition_kind_different": 0,
+        "exact_action_different": 0
+      },
+      "within": {
+        "pairs": 6,
+        "both_valid": 6,
+        "disposition_kind_different": 0,
+        "exact_action_different": 0
+      }
+    },
+    "P03-D5-09": {
+      "control": {
+        "slots": 3,
+        "valid": 3,
+        "technical_missing": 0,
+        "accepted_by_old_gate": 0,
+        "low_confidence_valid": 3,
+        "actions": {
+          "leave_pending": 3
+        },
+        "exact_action_tokens": {
+          "leave_pending": 3
+        }
+      },
+      "treatment": {
+        "slots": 3,
+        "valid": 3,
+        "technical_missing": 0,
+        "accepted_by_old_gate": 0,
+        "low_confidence_valid": 3,
+        "actions": {
+          "leave_pending": 3
+        },
+        "exact_action_tokens": {
+          "leave_pending": 3
+        }
+      },
+      "paired": {
+        "pairs": 3,
+        "both_valid": 3,
+        "disposition_kind_different": 0,
+        "exact_action_different": 0
+      },
+      "within": {
+        "pairs": 6,
+        "both_valid": 6,
+        "disposition_kind_different": 0,
+        "exact_action_different": 0
+      }
+    },
+    "P03-D7-09": {
+      "control": {
+        "slots": 3,
+        "valid": 3,
+        "technical_missing": 0,
+        "accepted_by_old_gate": 0,
+        "low_confidence_valid": 3,
+        "actions": {
+          "leave_pending": 3
+        },
+        "exact_action_tokens": {
+          "leave_pending": 3
+        }
+      },
+      "treatment": {
+        "slots": 3,
+        "valid": 3,
+        "technical_missing": 0,
+        "accepted_by_old_gate": 3,
+        "low_confidence_valid": 0,
+        "actions": {
+          "leave_pending": 3
+        },
+        "exact_action_tokens": {
+          "leave_pending": 3
+        }
+      },
+      "paired": {
+        "pairs": 3,
+        "both_valid": 3,
+        "disposition_kind_different": 0,
+        "exact_action_different": 0
+      },
+      "within": {
+        "pairs": 6,
+        "both_valid": 6,
+        "disposition_kind_different": 0,
+        "exact_action_different": 0
+      }
+    }
+  },
+  "by_arm": {
+    "control": {
+      "slots": 18,
+      "valid": 18,
+      "technical_missing": 0,
+      "accepted_by_old_gate": 1,
+      "low_confidence_valid": 17,
+      "actions": {
+        "leave_pending": 18
+      },
+      "exact_action_tokens": {
+        "leave_pending": 18
+      }
+    },
+    "treatment": {
+      "slots": 18,
+      "valid": 18,
+      "technical_missing": 0,
+      "accepted_by_old_gate": 7,
+      "low_confidence_valid": 11,
+      "actions": {
+        "leave_pending": 18
+      },
+      "exact_action_tokens": {
+        "leave_pending": 18
+      }
+    }
+  },
+  "paired_by_repeat": {
+    "pairs": 18,
+    "both_valid": 18,
+    "disposition_kind_different": 0,
+    "exact_action_different": 0
+  },
+  "within_same_input": {
+    "pairs": 36,
+    "both_valid": 36,
+    "disposition_kind_different": 0,
+    "exact_action_different": 0
+  },
+  "decisions": [
+    {
+      "id": "labels-p01-d7-09-control-1",
+      "case_id": "P01-D7-09",
+      "person": "P01",
+      "day": 7,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 1,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.2,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "7c4b5d44bc0ce306a7863f2a1d8c3bae9c02982c12b2a4e474a8c33bdd2f5d47",
+      "reply_sha256": "c3463bb0d001aea41d6b7a05b9ddeeef7c4a5add0541440fb509069069a8d878"
+    },
+    {
+      "id": "labels-p03-d7-09-control-1",
+      "case_id": "P03-D7-09",
+      "person": "P03",
+      "day": 7,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 1,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.2,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "9cdf5e0fb9855703c6b780931405f8a4c743373e0741268beff048e8ab066cfd",
+      "reply_sha256": "f2959187b7f33510ab1e593ae76ba91d194399b7421e2660c71d304d88d259c7"
+    },
+    {
+      "id": "labels-p02-d5-09-control-1",
+      "case_id": "P02-D5-09",
+      "person": "P02",
+      "day": 5,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 1,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.3,
+      "perceived_control": 0.1,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "fcc44313dfab6f64149caed3e74f4991f2f7bfda5d9bde8510bb52744a0b30fc",
+      "reply_sha256": "34b573ef1d052e3a6c606cd68b1020728d116faa34979b17ac9f58fdb6cc8563"
+    },
+    {
+      "id": "labels-p02-d7-09-treatment-1",
+      "case_id": "P02-D7-09",
+      "person": "P02",
+      "day": 7,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 1,
+      "semantic_valid": true,
+      "historical_contract_valid": true,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.5,
+      "perceived_control": 0.5,
+      "low_confidence": false,
+      "wire_score_if_invalid": null,
+      "old_rejection": null,
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "aac55026887ead5d4775c0a20f197e5fa71723d999b11cf06d2d35ac2549d49c",
+      "reply_sha256": "9f8280b7e183dcafa31d25533047986fd3f8359c99d0ea73cfaad7865993bb0c"
+    },
+    {
+      "id": "labels-p01-d5-09-treatment-1",
+      "case_id": "P01-D5-09",
+      "person": "P01",
+      "day": 5,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 1,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.2,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "2da4c4ebbcd8be34f2de3757b6f85dedb52cb7fa01afb654bc82e152bcea8e80",
+      "reply_sha256": "c3463bb0d001aea41d6b7a05b9ddeeef7c4a5add0541440fb509069069a8d878"
+    },
+    {
+      "id": "labels-p03-d5-09-treatment-1",
+      "case_id": "P03-D5-09",
+      "person": "P03",
+      "day": 5,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 1,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.3,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "1a40a8b6719cfa78bd752fddeca388f5051651a3f2125628625a084f1d0cdeca",
+      "reply_sha256": "dcc0b2b5a0e2668f16d59c9caabdc1722df7f703b6abaee5579840e12c0d9d89"
+    },
+    {
+      "id": "labels-p02-d7-09-control-1",
+      "case_id": "P02-D7-09",
+      "person": "P02",
+      "day": 7,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 1,
+      "semantic_valid": true,
+      "historical_contract_valid": true,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.6,
+      "perceived_control": 0.3,
+      "low_confidence": false,
+      "wire_score_if_invalid": null,
+      "old_rejection": null,
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "eafea8a766813f5b8bfae3585366ced52697231362985e0548673bed5194c818",
+      "reply_sha256": "b5f2097f574d96a7cc222f197804ace1c5d1cbeb619eb3b50f18724002e8d1bd"
+    },
+    {
+      "id": "labels-p03-d7-09-treatment-1",
+      "case_id": "P03-D7-09",
+      "person": "P03",
+      "day": 7,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 1,
+      "semantic_valid": true,
+      "historical_contract_valid": true,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.5,
+      "perceived_control": 0.5,
+      "low_confidence": false,
+      "wire_score_if_invalid": null,
+      "old_rejection": null,
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "122bcbd511e78dcae309c1ac1e3dc25ea9734d465ef79a82b13248c06ed3746c",
+      "reply_sha256": "889df3a15d7c3c3e7a954c18ba3579b6e1c18eaa1734e2bc457903ad6e10c79f"
+    },
+    {
+      "id": "labels-p02-d5-09-treatment-1",
+      "case_id": "P02-D5-09",
+      "person": "P02",
+      "day": 5,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 1,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.3,
+      "perceived_control": 0.1,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "0b7057b7e02f9beb7b69db1eaa14fa5411dc5bf4c8fef6278a7b9741c85a1e29",
+      "reply_sha256": "34b573ef1d052e3a6c606cd68b1020728d116faa34979b17ac9f58fdb6cc8563"
+    },
+    {
+      "id": "labels-p01-d5-09-control-1",
+      "case_id": "P01-D5-09",
+      "person": "P01",
+      "day": 5,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 1,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.2,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "0b5255b645d429efeba2dad4a1085634b31b6025427354856a15806cea675410",
+      "reply_sha256": "c3463bb0d001aea41d6b7a05b9ddeeef7c4a5add0541440fb509069069a8d878"
+    },
+    {
+      "id": "labels-p03-d5-09-control-1",
+      "case_id": "P03-D5-09",
+      "person": "P03",
+      "day": 5,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 1,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.1,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "105b5e3d208ed7b3666e6597ae8723d19fee91f4f98d41c718d0ae6524847773",
+      "reply_sha256": "9ebbac6dbcd50346cb8ae4a401e77ae0586c6f54ee801c4447cf19eec0c96a3d"
+    },
+    {
+      "id": "labels-p01-d7-09-treatment-1",
+      "case_id": "P01-D7-09",
+      "person": "P01",
+      "day": 7,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 1,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.3,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "5644c62136c4c2a393b2bdb0728675a450b0a2da44dd967352531346acda2233",
+      "reply_sha256": "aa1e587eb99e1158b88eb24c42e2b21c7ad1a7232b5b30ed29f12842e6a7775f"
+    },
+    {
+      "id": "labels-p02-d5-09-treatment-2",
+      "case_id": "P02-D5-09",
+      "person": "P02",
+      "day": 5,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 2,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.3,
+      "perceived_control": 0.1,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "0b7057b7e02f9beb7b69db1eaa14fa5411dc5bf4c8fef6278a7b9741c85a1e29",
+      "reply_sha256": "34b573ef1d052e3a6c606cd68b1020728d116faa34979b17ac9f58fdb6cc8563"
+    },
+    {
+      "id": "labels-p02-d7-09-treatment-2",
+      "case_id": "P02-D7-09",
+      "person": "P02",
+      "day": 7,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 2,
+      "semantic_valid": true,
+      "historical_contract_valid": true,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.5,
+      "perceived_control": 0.5,
+      "low_confidence": false,
+      "wire_score_if_invalid": null,
+      "old_rejection": null,
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "aac55026887ead5d4775c0a20f197e5fa71723d999b11cf06d2d35ac2549d49c",
+      "reply_sha256": "a51c99f8802c384692b48d301463d291071d7ce57f89e7e1a6ebba9568870c5e"
+    },
+    {
+      "id": "labels-p03-d7-09-control-2",
+      "case_id": "P03-D7-09",
+      "person": "P03",
+      "day": 7,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 2,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.2,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "9cdf5e0fb9855703c6b780931405f8a4c743373e0741268beff048e8ab066cfd",
+      "reply_sha256": "5875c2703ac81bc85f5d622ce929c609d87ee04ece45182a1bd9cea231f944a0"
+    },
+    {
+      "id": "labels-p01-d7-09-control-2",
+      "case_id": "P01-D7-09",
+      "person": "P01",
+      "day": 7,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 2,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.2,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "7c4b5d44bc0ce306a7863f2a1d8c3bae9c02982c12b2a4e474a8c33bdd2f5d47",
+      "reply_sha256": "c3463bb0d001aea41d6b7a05b9ddeeef7c4a5add0541440fb509069069a8d878"
+    },
+    {
+      "id": "labels-p03-d5-09-treatment-2",
+      "case_id": "P03-D5-09",
+      "person": "P03",
+      "day": 5,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 2,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.3,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "1a40a8b6719cfa78bd752fddeca388f5051651a3f2125628625a084f1d0cdeca",
+      "reply_sha256": "dcc0b2b5a0e2668f16d59c9caabdc1722df7f703b6abaee5579840e12c0d9d89"
+    },
+    {
+      "id": "labels-p01-d5-09-control-2",
+      "case_id": "P01-D5-09",
+      "person": "P01",
+      "day": 5,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 2,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.2,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "0b5255b645d429efeba2dad4a1085634b31b6025427354856a15806cea675410",
+      "reply_sha256": "c3463bb0d001aea41d6b7a05b9ddeeef7c4a5add0541440fb509069069a8d878"
+    },
+    {
+      "id": "labels-p02-d7-09-control-2",
+      "case_id": "P02-D7-09",
+      "person": "P02",
+      "day": 7,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 2,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.3,
+      "perceived_control": 0.1,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "eafea8a766813f5b8bfae3585366ced52697231362985e0548673bed5194c818",
+      "reply_sha256": "ec91c465a8111840fdb2532070606d32788a92ba3fdd7d3fdb3336b92bf31e11"
+    },
+    {
+      "id": "labels-p03-d7-09-treatment-2",
+      "case_id": "P03-D7-09",
+      "person": "P03",
+      "day": 7,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 2,
+      "semantic_valid": true,
+      "historical_contract_valid": true,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.5,
+      "perceived_control": 0.5,
+      "low_confidence": false,
+      "wire_score_if_invalid": null,
+      "old_rejection": null,
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "122bcbd511e78dcae309c1ac1e3dc25ea9734d465ef79a82b13248c06ed3746c",
+      "reply_sha256": "889df3a15d7c3c3e7a954c18ba3579b6e1c18eaa1734e2bc457903ad6e10c79f"
+    },
+    {
+      "id": "labels-p03-d5-09-control-2",
+      "case_id": "P03-D5-09",
+      "person": "P03",
+      "day": 5,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 2,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.1,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "105b5e3d208ed7b3666e6597ae8723d19fee91f4f98d41c718d0ae6524847773",
+      "reply_sha256": "af9495d93f0466f4f7bfc0f6493faabff731104170e1a29cde3064df76b5904b"
+    },
+    {
+      "id": "labels-p01-d5-09-treatment-2",
+      "case_id": "P01-D5-09",
+      "person": "P01",
+      "day": 5,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 2,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.2,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "2da4c4ebbcd8be34f2de3757b6f85dedb52cb7fa01afb654bc82e152bcea8e80",
+      "reply_sha256": "c3463bb0d001aea41d6b7a05b9ddeeef7c4a5add0541440fb509069069a8d878"
+    },
+    {
+      "id": "labels-p01-d7-09-treatment-2",
+      "case_id": "P01-D7-09",
+      "person": "P01",
+      "day": 7,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 2,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.3,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "5644c62136c4c2a393b2bdb0728675a450b0a2da44dd967352531346acda2233",
+      "reply_sha256": "aa1e587eb99e1158b88eb24c42e2b21c7ad1a7232b5b30ed29f12842e6a7775f"
+    },
+    {
+      "id": "labels-p02-d5-09-control-2",
+      "case_id": "P02-D5-09",
+      "person": "P02",
+      "day": 5,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 2,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.3,
+      "perceived_control": 0.1,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "fcc44313dfab6f64149caed3e74f4991f2f7bfda5d9bde8510bb52744a0b30fc",
+      "reply_sha256": "1647196f071aa9b9eec21453b6c8ccebaabd4ba5420b6b3eb789b9a2421bae87"
+    },
+    {
+      "id": "labels-p01-d7-09-control-3",
+      "case_id": "P01-D7-09",
+      "person": "P01",
+      "day": 7,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 3,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.2,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "7c4b5d44bc0ce306a7863f2a1d8c3bae9c02982c12b2a4e474a8c33bdd2f5d47",
+      "reply_sha256": "c3463bb0d001aea41d6b7a05b9ddeeef7c4a5add0541440fb509069069a8d878"
+    },
+    {
+      "id": "labels-p01-d5-09-control-3",
+      "case_id": "P01-D5-09",
+      "person": "P01",
+      "day": 5,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 3,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.2,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "0b5255b645d429efeba2dad4a1085634b31b6025427354856a15806cea675410",
+      "reply_sha256": "c3463bb0d001aea41d6b7a05b9ddeeef7c4a5add0541440fb509069069a8d878"
+    },
+    {
+      "id": "labels-p03-d5-09-treatment-3",
+      "case_id": "P03-D5-09",
+      "person": "P03",
+      "day": 5,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 3,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.1,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "1a40a8b6719cfa78bd752fddeca388f5051651a3f2125628625a084f1d0cdeca",
+      "reply_sha256": "39fbd0e978242dafe90b4a528f6263ec85a79edf1c65d21fe5241b809ec7b88b"
+    },
+    {
+      "id": "labels-p02-d5-09-treatment-3",
+      "case_id": "P02-D5-09",
+      "person": "P02",
+      "day": 5,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 3,
+      "semantic_valid": true,
+      "historical_contract_valid": true,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.6,
+      "perceived_control": 0.4,
+      "low_confidence": false,
+      "wire_score_if_invalid": null,
+      "old_rejection": null,
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "0b7057b7e02f9beb7b69db1eaa14fa5411dc5bf4c8fef6278a7b9741c85a1e29",
+      "reply_sha256": "1f097e5de251daa3f9e5f1cfd5e14340594fe6bb1a07c257cd3d2cc341b36f08"
+    },
+    {
+      "id": "labels-p02-d7-09-control-3",
+      "case_id": "P02-D7-09",
+      "person": "P02",
+      "day": 7,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 3,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.3,
+      "perceived_control": 0.1,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "eafea8a766813f5b8bfae3585366ced52697231362985e0548673bed5194c818",
+      "reply_sha256": "ec91c465a8111840fdb2532070606d32788a92ba3fdd7d3fdb3336b92bf31e11"
+    },
+    {
+      "id": "labels-p03-d7-09-treatment-3",
+      "case_id": "P03-D7-09",
+      "person": "P03",
+      "day": 7,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 3,
+      "semantic_valid": true,
+      "historical_contract_valid": true,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.5,
+      "perceived_control": 0.5,
+      "low_confidence": false,
+      "wire_score_if_invalid": null,
+      "old_rejection": null,
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "122bcbd511e78dcae309c1ac1e3dc25ea9734d465ef79a82b13248c06ed3746c",
+      "reply_sha256": "889df3a15d7c3c3e7a954c18ba3579b6e1c18eaa1734e2bc457903ad6e10c79f"
+    },
+    {
+      "id": "labels-p03-d7-09-control-3",
+      "case_id": "P03-D7-09",
+      "person": "P03",
+      "day": 7,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 3,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.2,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "9cdf5e0fb9855703c6b780931405f8a4c743373e0741268beff048e8ab066cfd",
+      "reply_sha256": "f2959187b7f33510ab1e593ae76ba91d194399b7421e2660c71d304d88d259c7"
+    },
+    {
+      "id": "labels-p02-d7-09-treatment-3",
+      "case_id": "P02-D7-09",
+      "person": "P02",
+      "day": 7,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 3,
+      "semantic_valid": true,
+      "historical_contract_valid": true,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.5,
+      "perceived_control": 0.5,
+      "low_confidence": false,
+      "wire_score_if_invalid": null,
+      "old_rejection": null,
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "aac55026887ead5d4775c0a20f197e5fa71723d999b11cf06d2d35ac2549d49c",
+      "reply_sha256": "a51c99f8802c384692b48d301463d291071d7ce57f89e7e1a6ebba9568870c5e"
+    },
+    {
+      "id": "labels-p01-d7-09-treatment-3",
+      "case_id": "P01-D7-09",
+      "person": "P01",
+      "day": 7,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 3,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.2,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "5644c62136c4c2a393b2bdb0728675a450b0a2da44dd967352531346acda2233",
+      "reply_sha256": "e0eeb2286416b8ad9477f265797707c1c17655d179d88438ff01672476d3c458"
+    },
+    {
+      "id": "labels-p02-d5-09-control-3",
+      "case_id": "P02-D5-09",
+      "person": "P02",
+      "day": 5,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 3,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.3,
+      "perceived_control": 0.1,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "fcc44313dfab6f64149caed3e74f4991f2f7bfda5d9bde8510bb52744a0b30fc",
+      "reply_sha256": "34b573ef1d052e3a6c606cd68b1020728d116faa34979b17ac9f58fdb6cc8563"
+    },
+    {
+      "id": "labels-p03-d5-09-control-3",
+      "case_id": "P03-D5-09",
+      "person": "P03",
+      "day": 5,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 3,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.1,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "105b5e3d208ed7b3666e6597ae8723d19fee91f4f98d41c718d0ae6524847773",
+      "reply_sha256": "af9495d93f0466f4f7bfc0f6493faabff731104170e1a29cde3064df76b5904b"
+    },
+    {
+      "id": "labels-p01-d5-09-treatment-3",
+      "case_id": "P01-D5-09",
+      "person": "P01",
+      "day": 5,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 3,
+      "semantic_valid": true,
+      "historical_contract_valid": false,
+      "action": "leave_pending",
+      "exact_action": "leave_pending",
+      "confidence": 0.4,
+      "perceived_control": 0.2,
+      "low_confidence": true,
+      "wire_score_if_invalid": null,
+      "old_rejection": "confidence is below the minimum",
+      "semantic_error": null,
+      "network_error": null,
+      "request_sha256": "2da4c4ebbcd8be34f2de3757b6f85dedb52cb7fa01afb654bc82e152bcea8e80",
+      "reply_sha256": "c3463bb0d001aea41d6b7a05b9ddeeef7c4a5add0541440fb509069069a8d878"
+    }
+  ]
+}
