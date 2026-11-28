@@ -584,6 +584,8 @@ def load_runtime_config() -> RuntimeConfig:
     goal_continuity = os.getenv("PROTO_GOAL_CONTINUITY", "single").strip()
     if retry_review_version == PERSISTENT_RETRY_REVIEW_VERSION and goal_continuity != "persistent":
         raise ValueError("The persistent review requires persistent goals")
+    if goal_continuity == "persistent" and retry_review_version not in {RETRY_REVIEW_VERSION, PERSISTENT_RETRY_REVIEW_VERSION}:
+        raise ValueError("Persistent goals include their own review choices; a different optional reminder cannot also apply")
     if goal_continuity not in {"single", "persistent"}:
         raise ValueError("Unknown PROTO_GOAL_CONTINUITY")
     if goal_continuity == "persistent" and (
