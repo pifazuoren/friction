@@ -1,5 +1,7 @@
 # Digital Friction Simulation
 
+[去公告栏往返 15 分钟或 45 分钟，三位模拟人物怎样选？](report/2026结项/仓库发布/2026-11-29/login-walking-cost-30.md)
+
 [为什么三个模拟人物连续四天都把登录留到以后？](report/2026结项/仓库发布/2026-11-29/why-tasks-stay-pending.md)
 
 [11 月 29 日实验 · 低信心选择、任务用途与菜单对照](report/2026结项/仓库发布/2026-11-29/README.md)

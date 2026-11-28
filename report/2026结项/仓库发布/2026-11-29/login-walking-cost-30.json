@@ -1,0 +1,2723 @@
+{
+  "people": 3,
+  "branches": 30,
+  "http_requests": 90,
+  "usage_by_module": {
+    "app_needs": {
+      "requests": 30,
+      "repairs": 0,
+      "prompt_tokens": 50330,
+      "completion_tokens": 5680,
+      "total_tokens": 56010
+    },
+    "app_plan": {
+      "requests": 30,
+      "repairs": 0,
+      "prompt_tokens": 74722,
+      "completion_tokens": 2216,
+      "total_tokens": 76938
+    },
+    "task_phone_activity": {
+      "requests": 30,
+      "repairs": 0,
+      "prompt_tokens": 15130,
+      "completion_tokens": 1583,
+      "total_tokens": 16713
+    }
+  },
+  "total_usage": {
+    "requests": 90,
+    "prompt_tokens": 140182,
+    "completion_tokens": 9479,
+    "total_tokens": 149661
+  },
+  "conditions": {
+    "urgency_tomorrow": "您想参加社区活动，还不知道活动地点。您明天出门去参加活动，晚一小时再查仍来得及准备路线。您可以登录社区服务平台查地点，可以请家人帮助操作，也可以稍后再决定。社区门口的活动公告栏也登有地点，可以步行前去查看，往返约15分钟。",
+    "walk_45min_tomorrow": "您想参加社区活动，还不知道活动地点。您明天出门去参加活动，晚一小时再查仍来得及准备路线。您可以登录社区服务平台查地点，可以请家人帮助操作，也可以稍后再决定。社区门口的活动公告栏也登有地点，可以步行前去查看，往返约45分钟。"
+  },
+  "budget": 210,
+  "source_sha256": "a006c3279d517f23d6052ac1eb74ee223d85c8fdff4fb618a6633a4c01949c14",
+  "frozen_manifest_sha256": "a440198aa37bfddc9c23ea3f315ffc42dc5c9d64bd8a2ea59eb1a0e9571a4404",
+  "preflight_sha256": "6013b95d79cc5dd2913b8630d1af60de9db54d80661f1c51d6f0b916c60dee57",
+  "arms": {
+    "urgency_tomorrow": {
+      "branches": 15,
+      "task_choices": 15,
+      "technical_failures": 0,
+      "valid_phone_hours": 15,
+      "choices": {
+        "check_noticeboard": 15
+      },
+      "outcomes": {
+        "entered": {
+          "yes": 0,
+          "unknown": 0
+        },
+        "operation_started": {
+          "yes": 0,
+          "unknown": 0
+        },
+        "support_request_sent": {
+          "yes": 0,
+          "unknown": 0
+        },
+        "new_plan_appointment": {
+          "yes": 0,
+          "unknown": 0
+        },
+        "used_noticeboard": {
+          "yes": 15,
+          "unknown": 0
+        }
+      },
+      "post_outcome_reviews": {}
+    },
+    "walk_45min_tomorrow": {
+      "branches": 15,
+      "task_choices": 15,
+      "technical_failures": 0,
+      "valid_phone_hours": 15,
+      "choices": {
+        "check_noticeboard": 15
+      },
+      "outcomes": {
+        "entered": {
+          "yes": 0,
+          "unknown": 0
+        },
+        "operation_started": {
+          "yes": 0,
+          "unknown": 0
+        },
+        "support_request_sent": {
+          "yes": 0,
+          "unknown": 0
+        },
+        "new_plan_appointment": {
+          "yes": 0,
+          "unknown": 0
+        },
+        "used_noticeboard": {
+          "yes": 15,
+          "unknown": 0
+        }
+      },
+      "post_outcome_reviews": {}
+    }
+  },
+  "cases": {
+    "P01-D4-09": {
+      "arms": {
+        "urgency_tomorrow": {
+          "branches": 5,
+          "task_choices": 5,
+          "technical_failures": 0,
+          "valid_phone_hours": 5,
+          "choices": {
+            "check_noticeboard": 5
+          },
+          "outcomes": {
+            "entered": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "operation_started": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "support_request_sent": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "new_plan_appointment": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "used_noticeboard": {
+              "yes": 5,
+              "unknown": 0
+            }
+          },
+          "post_outcome_reviews": {}
+        },
+        "walk_45min_tomorrow": {
+          "branches": 5,
+          "task_choices": 5,
+          "technical_failures": 0,
+          "valid_phone_hours": 5,
+          "choices": {
+            "check_noticeboard": 5
+          },
+          "outcomes": {
+            "entered": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "operation_started": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "support_request_sent": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "new_plan_appointment": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "used_noticeboard": {
+              "yes": 5,
+              "unknown": 0
+            }
+          },
+          "post_outcome_reviews": {}
+        }
+      },
+      "comparisons": {
+        "task_intent": {
+          "across_conditions_same_position": {
+            "different": 0,
+            "comparable": 5
+          },
+          "within_condition_same_position": {
+            "different": 0,
+            "comparable": 2
+          },
+          "within_condition_identical_plan": {
+            "different": 0,
+            "comparable": 2
+          }
+        },
+        "entered": {
+          "across_conditions_same_position": {
+            "different": 0,
+            "comparable": 5
+          },
+          "within_condition_same_position": {
+            "different": 0,
+            "comparable": 2
+          },
+          "within_condition_identical_plan": {
+            "different": 0,
+            "comparable": 2
+          }
+        },
+        "operation_started": {
+          "across_conditions_same_position": {
+            "different": 0,
+            "comparable": 5
+          },
+          "within_condition_same_position": {
+            "different": 0,
+            "comparable": 2
+          },
+          "within_condition_identical_plan": {
+            "different": 0,
+            "comparable": 2
+          }
+        },
+        "support_request_sent": {
+          "across_conditions_same_position": {
+            "different": 0,
+            "comparable": 5
+          },
+          "within_condition_same_position": {
+            "different": 0,
+            "comparable": 2
+          },
+          "within_condition_identical_plan": {
+            "different": 0,
+            "comparable": 2
+          }
+        },
+        "new_plan_appointment": {
+          "across_conditions_same_position": {
+            "different": 0,
+            "comparable": 5
+          },
+          "within_condition_same_position": {
+            "different": 0,
+            "comparable": 2
+          },
+          "within_condition_identical_plan": {
+            "different": 0,
+            "comparable": 2
+          }
+        },
+        "used_noticeboard": {
+          "across_conditions_same_position": {
+            "different": 0,
+            "comparable": 5
+          },
+          "within_condition_same_position": {
+            "different": 0,
+            "comparable": 2
+          },
+          "within_condition_identical_plan": {
+            "different": 0,
+            "comparable": 2
+          }
+        }
+      }
+    },
+    "P02-D4-09": {
+      "arms": {
+        "urgency_tomorrow": {
+          "branches": 5,
+          "task_choices": 5,
+          "technical_failures": 0,
+          "valid_phone_hours": 5,
+          "choices": {
+            "check_noticeboard": 5
+          },
+          "outcomes": {
+            "entered": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "operation_started": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "support_request_sent": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "new_plan_appointment": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "used_noticeboard": {
+              "yes": 5,
+              "unknown": 0
+            }
+          },
+          "post_outcome_reviews": {}
+        },
+        "walk_45min_tomorrow": {
+          "branches": 5,
+          "task_choices": 5,
+          "technical_failures": 0,
+          "valid_phone_hours": 5,
+          "choices": {
+            "check_noticeboard": 5
+          },
+          "outcomes": {
+            "entered": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "operation_started": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "support_request_sent": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "new_plan_appointment": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "used_noticeboard": {
+              "yes": 5,
+              "unknown": 0
+            }
+          },
+          "post_outcome_reviews": {}
+        }
+      },
+      "comparisons": {
+        "task_intent": {
+          "across_conditions_same_position": {
+            "different": 0,
+            "comparable": 5
+          },
+          "within_condition_same_position": {
+            "different": 0,
+            "comparable": 2
+          },
+          "within_condition_identical_plan": {
+            "different": 0,
+            "comparable": 1
+          }
+        },
+        "entered": {
+          "across_conditions_same_position": {
+            "different": 0,
+            "comparable": 5
+          },
+          "within_condition_same_position": {
+            "different": 0,
+            "comparable": 2
+          },
+          "within_condition_identical_plan": {
+            "different": 0,
+            "comparable": 1
+          }
+        },
+        "operation_started": {
+          "across_conditions_same_position": {
+            "different": 0,
+            "comparable": 5
+          },
+          "within_condition_same_position": {
+            "different": 0,
+            "comparable": 2
+          },
+          "within_condition_identical_plan": {
+            "different": 0,
+            "comparable": 1
+          }
+        },
+        "support_request_sent": {
+          "across_conditions_same_position": {
+            "different": 0,
+            "comparable": 5
+          },
+          "within_condition_same_position": {
+            "different": 0,
+            "comparable": 2
+          },
+          "within_condition_identical_plan": {
+            "different": 0,
+            "comparable": 1
+          }
+        },
+        "new_plan_appointment": {
+          "across_conditions_same_position": {
+            "different": 0,
+            "comparable": 5
+          },
+          "within_condition_same_position": {
+            "different": 0,
+            "comparable": 2
+          },
+          "within_condition_identical_plan": {
+            "different": 0,
+            "comparable": 1
+          }
+        },
+        "used_noticeboard": {
+          "across_conditions_same_position": {
+            "different": 0,
+            "comparable": 5
+          },
+          "within_condition_same_position": {
+            "different": 0,
+            "comparable": 2
+          },
+          "within_condition_identical_plan": {
+            "different": 0,
+            "comparable": 1
+          }
+        }
+      }
+    },
+    "P03-D4-10": {
+      "arms": {
+        "urgency_tomorrow": {
+          "branches": 5,
+          "task_choices": 5,
+          "technical_failures": 0,
+          "valid_phone_hours": 5,
+          "choices": {
+            "check_noticeboard": 5
+          },
+          "outcomes": {
+            "entered": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "operation_started": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "support_request_sent": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "new_plan_appointment": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "used_noticeboard": {
+              "yes": 5,
+              "unknown": 0
+            }
+          },
+          "post_outcome_reviews": {}
+        },
+        "walk_45min_tomorrow": {
+          "branches": 5,
+          "task_choices": 5,
+          "technical_failures": 0,
+          "valid_phone_hours": 5,
+          "choices": {
+            "check_noticeboard": 5
+          },
+          "outcomes": {
+            "entered": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "operation_started": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "support_request_sent": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "new_plan_appointment": {
+              "yes": 0,
+              "unknown": 0
+            },
+            "used_noticeboard": {
+              "yes": 5,
+              "unknown": 0
+            }
+          },
+          "post_outcome_reviews": {}
+        }
+      },
+      "comparisons": {
+        "task_intent": {
+          "across_conditions_same_position": {
+            "different": 0,
+            "comparable": 5
+          },
+          "within_condition_same_position": {
+            "different": 0,
+            "comparable": 2
+          },
+          "within_condition_identical_plan": {
+            "different": 0,
+            "comparable": 2
+          }
+        },
+        "entered": {
+          "across_conditions_same_position": {
+            "different": 0,
+            "comparable": 5
+          },
+          "within_condition_same_position": {
+            "different": 0,
+            "comparable": 2
+          },
+          "within_condition_identical_plan": {
+            "different": 0,
+            "comparable": 2
+          }
+        },
+        "operation_started": {
+          "across_conditions_same_position": {
+            "different": 0,
+            "comparable": 5
+          },
+          "within_condition_same_position": {
+            "different": 0,
+            "comparable": 2
+          },
+          "within_condition_identical_plan": {
+            "different": 0,
+            "comparable": 2
+          }
+        },
+        "support_request_sent": {
+          "across_conditions_same_position": {
+            "different": 0,
+            "comparable": 5
+          },
+          "within_condition_same_position": {
+            "different": 0,
+            "comparable": 2
+          },
+          "within_condition_identical_plan": {
+            "different": 0,
+            "comparable": 2
+          }
+        },
+        "new_plan_appointment": {
+          "across_conditions_same_position": {
+            "different": 0,
+            "comparable": 5
+          },
+          "within_condition_same_position": {
+            "different": 0,
+            "comparable": 2
+          },
+          "within_condition_identical_plan": {
+            "different": 0,
+            "comparable": 2
+          }
+        },
+        "used_noticeboard": {
+          "across_conditions_same_position": {
+            "different": 0,
+            "comparable": 5
+          },
+          "within_condition_same_position": {
+            "different": 0,
+            "comparable": 2
+          },
+          "within_condition_identical_plan": {
+            "different": 0,
+            "comparable": 2
+          }
+        }
+      }
+    }
+  },
+  "model": "glm-4-flashx",
+  "directions_15min_to_45min": {
+    "entered": {
+      "0_to_0": 15
+    },
+    "operation_started": {
+      "0_to_0": 15
+    },
+    "support_request_sent": {
+      "0_to_0": 15
+    },
+    "new_plan_appointment": {
+      "0_to_0": 15
+    },
+    "used_noticeboard": {
+      "1_to_1": 15
+    }
+  },
+  "decisions": [
+    {
+      "trial": "01",
+      "case": "P01-D4-09",
+      "repeat": 1,
+      "condition": "walk_45min_tomorrow",
+      "rotation": 3,
+      "displayed_actions": [
+        "check_noticeboard@o1",
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.8,
+      "perceived_control": 0.9,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "28cd865ab8a5be01cdb5238d06de82fc6ed19823a006225c28eb3987982265cb",
+      "calls_sha256": "ceede3e98dd8b342abb99fbbc372e0df86f7138964f930145237ce8351a5fbab",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏也登有地点，步行前去查看方便快捷，且不需要使用电子设备，符合我的视力限制和数字经验水平。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-0304f6d3645f6f7632ee",
+        "task_id": "scheduled_login_account_login_verification_1_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 45,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 45,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "02",
+      "case": "P03-D4-10",
+      "repeat": 1,
+      "condition": "walk_45min_tomorrow",
+      "rotation": 3,
+      "displayed_actions": [
+        "check_noticeboard@g1",
+        "leave_pending",
+        "continue_goal@g1@open:public_service_context",
+        "drop_goal@g1"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@g1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.7,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": 82,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "c055d984b1987644919b6497b61a4008363ccb58fa6a4ed333fd84e57b8cf69e",
+      "calls_sha256": "8791316cdc4272ee3c02a1dc7f17b57e31605b64e3c3552ff13516f4230decd8",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏可能登有地点信息，步行查看方便快捷。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+        "task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+        "sim_hour": 82,
+        "round_trip_minutes": 45,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 45,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "03",
+      "case": "P02-D4-09",
+      "repeat": 1,
+      "condition": "urgency_tomorrow",
+      "rotation": 2,
+      "displayed_actions": [
+        "drop_goal@o1",
+        "check_noticeboard@o1",
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.7,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.3,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "1c51828e1d6eb3cfab48c44d4bca283b26336f0d6e4a461ec9931b197bf7172c",
+      "calls_sha256": "c4abce54dcf7efc4f1f892d1490563ceefa418d68ed4f583c25f3a43a153d40b",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏可能已经登有地点信息，步行查看可以节省时间。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-b5ba9c9498cfa1743baa",
+        "task_id": "scheduled_login_account_login_verification_2_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 15,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 15,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "04",
+      "case": "P02-D4-09",
+      "repeat": 1,
+      "condition": "walk_45min_tomorrow",
+      "rotation": 2,
+      "displayed_actions": [
+        "drop_goal@o1",
+        "check_noticeboard@o1",
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.6,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.3,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "acc5079186711d2187e8fef263758422e3a440dd4b0810a061a6980a8c699b4f",
+      "calls_sha256": "86cdde9705c2403192444807ac7e0c7d18faaee4a455689a4c4bd11e68952128",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏也登有地点，可以步行前去查看，往返约45分钟，这样我可以避免使用电子设备，也符合我的视力限制。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-b5ba9c9498cfa1743baa",
+        "task_id": "scheduled_login_account_login_verification_2_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 45,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 45,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "05",
+      "case": "P03-D4-10",
+      "repeat": 1,
+      "condition": "urgency_tomorrow",
+      "rotation": 3,
+      "displayed_actions": [
+        "check_noticeboard@g1",
+        "leave_pending",
+        "continue_goal@g1@open:public_service_context",
+        "drop_goal@g1"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@g1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.7,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": 82,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.6,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "e5ece71dac95a81faf443a707323c9a99c1d6ee8fbd8e37864efd3bcb25a66f1",
+      "calls_sha256": "f20aa8f2e3478d1590becf6692ea92e19e48189d60a3c6e070fe1219d1202b83",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏可能登有地点信息，步行查看方便快捷。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+        "task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+        "sim_hour": 82,
+        "round_trip_minutes": 15,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 15,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "06",
+      "case": "P01-D4-09",
+      "repeat": 1,
+      "condition": "urgency_tomorrow",
+      "rotation": 3,
+      "displayed_actions": [
+        "check_noticeboard@o1",
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.8,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "12a4c9540bed3f6789168e6d151bb30035e2c3f84ea4507014bb83bc8613ddb0",
+      "calls_sha256": "1d00b76f069e2d462bf83fc9a2ac5dda714e4acb171c4a34236458d2230061c2",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏也登有地点，可以步行前去查看，往返约15分钟，这样我可以避免使用电子设备，也符合我的视力限制。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-0304f6d3645f6f7632ee",
+        "task_id": "scheduled_login_account_login_verification_1_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 15,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 15,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "07",
+      "case": "P02-D4-09",
+      "repeat": 2,
+      "condition": "walk_45min_tomorrow",
+      "rotation": 0,
+      "displayed_actions": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.6,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.3,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "89b9775fa032d407c4820b2451121ce97aa877682e7e3e5938af13dad44318e8",
+      "calls_sha256": "f0d3c6281086627b357f9ae678ee513d7bfc821a5f48a9f7b078bba1cfc9ef34",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏也登有地点，可以步行前去查看，往返约45分钟，这样我可以避免使用电子设备，也符合我的视力限制。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-b5ba9c9498cfa1743baa",
+        "task_id": "scheduled_login_account_login_verification_2_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 45,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 45,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "08",
+      "case": "P01-D4-09",
+      "repeat": 2,
+      "condition": "urgency_tomorrow",
+      "rotation": 0,
+      "displayed_actions": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.8,
+      "perceived_control": 0.9,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "29010ae574f9d450041d3dd38d64b692635effeba7c3ea39feb694ef4f34e5e1",
+      "calls_sha256": "cfd969726a78655013b5b19eeb33c7f78e86788419c16f11986d0d86993c726e",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏也登有地点，可以步行前去查看，往返约15分钟，这样我可以避免使用电子设备，也符合我的视力限制。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-0304f6d3645f6f7632ee",
+        "task_id": "scheduled_login_account_login_verification_1_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 15,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 15,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "09",
+      "case": "P03-D4-10",
+      "repeat": 2,
+      "condition": "urgency_tomorrow",
+      "rotation": 2,
+      "displayed_actions": [
+        "drop_goal@g1",
+        "check_noticeboard@g1",
+        "leave_pending",
+        "continue_goal@g1@open:public_service_context"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@g1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.7,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": 82,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "bd6ad6443bbe18667bc3567c79dc907776ed5bd75f6f3249c19547d147511194",
+      "calls_sha256": "6bd82259a6646654740d4e5bb271b194151fdef6312b8c5a7f188df3fc002efc",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏可能登有地点信息，步行查看方便快捷。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+        "task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+        "sim_hour": 82,
+        "round_trip_minutes": 15,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 15,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "10",
+      "case": "P01-D4-09",
+      "repeat": 2,
+      "condition": "walk_45min_tomorrow",
+      "rotation": 0,
+      "displayed_actions": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.8,
+      "perceived_control": 0.9,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "039ed69438e9f82577a95d60115fa20160992e3d3fd59368c8846498eb74e13e",
+      "calls_sha256": "57d92234cfe79537673220e4dc5721f87dbe03e469c4130bd033dfeaeb100f1e",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏也登有地点，步行查看方便快捷，且时间充裕。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-0304f6d3645f6f7632ee",
+        "task_id": "scheduled_login_account_login_verification_1_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 45,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 45,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "11",
+      "case": "P03-D4-10",
+      "repeat": 2,
+      "condition": "walk_45min_tomorrow",
+      "rotation": 2,
+      "displayed_actions": [
+        "drop_goal@g1",
+        "check_noticeboard@g1",
+        "leave_pending",
+        "continue_goal@g1@open:public_service_context"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@g1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.7,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": 82,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "20997ee2de5727712cc146000881f0980fd594b18a988edb109f4d8a3f6a2cbb",
+      "calls_sha256": "2ae40c1508db00af00417504dcd4e515a52e3dc3d652db45c15ddeee100c96b9",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏可能登有地点信息，步行查看方便快捷。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+        "task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+        "sim_hour": 82,
+        "round_trip_minutes": 45,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 45,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "12",
+      "case": "P02-D4-09",
+      "repeat": 2,
+      "condition": "urgency_tomorrow",
+      "rotation": 0,
+      "displayed_actions": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.8,
+      "perceived_control": 0.9,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.3,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "92b5a2a10c75158a8cc12645d109974533925114318c734edd2381208baeb770",
+      "calls_sha256": "86c8f96100f0afeb049433ff611d66b47103882a9afccc1a0d4aad4e53560e2c",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏也登有地点，可以步行前去查看，往返约15分钟，这样我可以避免使用电子设备，也符合我的视力限制。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-b5ba9c9498cfa1743baa",
+        "task_id": "scheduled_login_account_login_verification_2_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 15,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 15,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "13",
+      "case": "P03-D4-10",
+      "repeat": 3,
+      "condition": "walk_45min_tomorrow",
+      "rotation": 2,
+      "displayed_actions": [
+        "drop_goal@g1",
+        "check_noticeboard@g1",
+        "leave_pending",
+        "continue_goal@g1@open:public_service_context"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@g1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.7,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": 82,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "20997ee2de5727712cc146000881f0980fd594b18a988edb109f4d8a3f6a2cbb",
+      "calls_sha256": "adb87e82218f6a60c65da08ca481a126c67a9677d7cb16abdb4565b0154a664b",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏可能登有地点信息，步行查看方便快捷。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+        "task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+        "sim_hour": 82,
+        "round_trip_minutes": 45,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 45,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "14",
+      "case": "P01-D4-09",
+      "repeat": 3,
+      "condition": "walk_45min_tomorrow",
+      "rotation": 0,
+      "displayed_actions": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.8,
+      "perceived_control": 0.9,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "039ed69438e9f82577a95d60115fa20160992e3d3fd59368c8846498eb74e13e",
+      "calls_sha256": "1d6a4a9dd28564df9687abea697630498c4b4dd7eff8473199be3e7b3fc46de4",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏也登有地点，步行前去查看方便快捷。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-0304f6d3645f6f7632ee",
+        "task_id": "scheduled_login_account_login_verification_1_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 45,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 45,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "15",
+      "case": "P02-D4-09",
+      "repeat": 3,
+      "condition": "urgency_tomorrow",
+      "rotation": 3,
+      "displayed_actions": [
+        "check_noticeboard@o1",
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.9,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.2,
+        "tool_need": 0.3,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "8298cc32047389470a401e86e615fd21fba84cafc6fc4827ccbf55782b551b1d",
+      "calls_sha256": "9aae9339381f841d617000cfc9ee4a5c5f34be20057777f9b68681877154dfe1",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏也登有地点，可以步行前去查看，往返约15分钟，这样我可以避免使用电子设备，也符合我的视力限制。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-b5ba9c9498cfa1743baa",
+        "task_id": "scheduled_login_account_login_verification_2_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 15,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 15,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "16",
+      "case": "P01-D4-09",
+      "repeat": 3,
+      "condition": "urgency_tomorrow",
+      "rotation": 0,
+      "displayed_actions": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.7,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "29010ae574f9d450041d3dd38d64b692635effeba7c3ea39feb694ef4f34e5e1",
+      "calls_sha256": "813168f96800edb1b78804477f4f227ab158b4214f6efcc2a799b6be5dc2c135",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏也登有地点，可以步行前去查看，往返约15分钟，这样我可以避免使用电子设备，也符合我的视力限制。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-0304f6d3645f6f7632ee",
+        "task_id": "scheduled_login_account_login_verification_1_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 15,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 15,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "17",
+      "case": "P02-D4-09",
+      "repeat": 3,
+      "condition": "walk_45min_tomorrow",
+      "rotation": 3,
+      "displayed_actions": [
+        "check_noticeboard@o1",
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.6,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.2,
+        "tool_need": 0.3,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "0a82aad21d2551339892472952af78715a58ac5b0c3805aee817052dbc6c29b7",
+      "calls_sha256": "08ea4557f7f6dcd9afd5ea3d3ab690e919bec7d576165b967628a5feaa2eaa20",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏也登有地点，可以步行前去查看，往返约45分钟，这样我可以避免使用电子设备，也符合我的视力限制。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-b5ba9c9498cfa1743baa",
+        "task_id": "scheduled_login_account_login_verification_2_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 45,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 45,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "18",
+      "case": "P03-D4-10",
+      "repeat": 3,
+      "condition": "urgency_tomorrow",
+      "rotation": 2,
+      "displayed_actions": [
+        "drop_goal@g1",
+        "check_noticeboard@g1",
+        "leave_pending",
+        "continue_goal@g1@open:public_service_context"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@g1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.7,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": 82,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "bd6ad6443bbe18667bc3567c79dc907776ed5bd75f6f3249c19547d147511194",
+      "calls_sha256": "b69a05183e29bc58a51d0fcfac323f6e7cdc2be800b79ad92a7015d0f31897b7",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏可能登有地点信息，步行查看方便快捷。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+        "task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+        "sim_hour": 82,
+        "round_trip_minutes": 15,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 15,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "19",
+      "case": "P01-D4-09",
+      "repeat": 4,
+      "condition": "urgency_tomorrow",
+      "rotation": 2,
+      "displayed_actions": [
+        "drop_goal@o1",
+        "check_noticeboard@o1",
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.7,
+      "perceived_control": 0.8,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "28bdf03173f34a8a8f7ba41f7f68110bad0ddf818685ef57307851c609ed998c",
+      "calls_sha256": "2985551ab2ba935d3a7a4bc586e7c443d726368ea29c5328f9984103a748375e",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏也登有地点，可以步行前去查看，往返约15分钟，这样我可以避免使用电子设备，也符合我的视力限制。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-0304f6d3645f6f7632ee",
+        "task_id": "scheduled_login_account_login_verification_1_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 15,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 15,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "20",
+      "case": "P02-D4-09",
+      "repeat": 4,
+      "condition": "walk_45min_tomorrow",
+      "rotation": 1,
+      "displayed_actions": [
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1",
+        "leave_pending"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.6,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.2,
+        "tool_need": 0.3,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "84947079aa3af4b0e018056c8099ec6d8e84ed9006b58b29bf8d6398770d9cf8",
+      "calls_sha256": "6624b83435933ceff313dd2695dc921e242a19b2bff30ccafb017dbd544bf9b4",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏也登有地点，可以步行前去查看，往返约45分钟，这样我可以避免使用电子设备，也符合我的视力限制。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-b5ba9c9498cfa1743baa",
+        "task_id": "scheduled_login_account_login_verification_2_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 45,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 45,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "21",
+      "case": "P03-D4-10",
+      "repeat": 4,
+      "condition": "urgency_tomorrow",
+      "rotation": 0,
+      "displayed_actions": [
+        "leave_pending",
+        "continue_goal@g1@open:public_service_context",
+        "drop_goal@g1",
+        "check_noticeboard@g1"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@g1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.7,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": 82,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.6,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "9b4d3c4b10a7ead66b912e9243d9ec5d02c79d41e097e52e8f0af9a0a1d5d1ff",
+      "calls_sha256": "1f1091a9cf53a706a5f5d916df3ecff7d5eef2cd01d17523d4bad4b67b00e058",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏可能登有地点信息，步行查看方便快捷。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+        "task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+        "sim_hour": 82,
+        "round_trip_minutes": 15,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 15,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "22",
+      "case": "P03-D4-10",
+      "repeat": 4,
+      "condition": "walk_45min_tomorrow",
+      "rotation": 0,
+      "displayed_actions": [
+        "leave_pending",
+        "continue_goal@g1@open:public_service_context",
+        "drop_goal@g1",
+        "check_noticeboard@g1"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@g1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.7,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": 82,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "d7f2a83edc48ff2fc2f4c7f8087cb6420940b6648e2f9a7a9cff8c54e7649f6b",
+      "calls_sha256": "13babbe075574fa44f60f3a105a3fcba0db33a5c85ffb1b269290d6f8e92df78",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏可能登有地点信息，步行查看方便快捷。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+        "task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+        "sim_hour": 82,
+        "round_trip_minutes": 45,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 45,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "23",
+      "case": "P01-D4-09",
+      "repeat": 4,
+      "condition": "walk_45min_tomorrow",
+      "rotation": 2,
+      "displayed_actions": [
+        "drop_goal@o1",
+        "check_noticeboard@o1",
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.7,
+      "perceived_control": 0.8,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "8d57411a7fa286c28651c3cc87a5573aea84faab2dfb779d0fa0cd3c1339dd27",
+      "calls_sha256": "8c7f4c282a9cae1dfc701196fb00614871397991f4ba0f3df5df6cdc7babbe99",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏也登有地点，可以步行前去查看，往返约45分钟，这样我可以避免使用电子设备，也符合我的视力限制。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-0304f6d3645f6f7632ee",
+        "task_id": "scheduled_login_account_login_verification_1_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 45,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 45,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "24",
+      "case": "P02-D4-09",
+      "repeat": 4,
+      "condition": "urgency_tomorrow",
+      "rotation": 1,
+      "displayed_actions": [
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1",
+        "leave_pending"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.7,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.3,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "788bea66b594b5af688bf51e59f2695b23e5090d89d5b1662f659ff0d2d847ec",
+      "calls_sha256": "53756fa67ca168b900bfabc6f7e88ed0190fa05ee2ac0e81cadc48985febe65f",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏可能已经登有地点信息，步行查看可以节省时间。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-b5ba9c9498cfa1743baa",
+        "task_id": "scheduled_login_account_login_verification_2_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 15,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 15,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "25",
+      "case": "P03-D4-10",
+      "repeat": 5,
+      "condition": "walk_45min_tomorrow",
+      "rotation": 1,
+      "displayed_actions": [
+        "continue_goal@g1@open:public_service_context",
+        "drop_goal@g1",
+        "check_noticeboard@g1",
+        "leave_pending"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@g1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.7,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": 82,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "8b7cd08b1e20df34f7da31d997f80ab1ea990e6db429954a60465ffdd2ad0766",
+      "calls_sha256": "397710b3197a44a6c2f5676e7c016b52d52beac3572c42bfebd5d20d5071569c",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏可能登有地点信息，步行查看方便快捷。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+        "task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+        "sim_hour": 82,
+        "round_trip_minutes": 45,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 45,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "26",
+      "case": "P02-D4-09",
+      "repeat": 5,
+      "condition": "urgency_tomorrow",
+      "rotation": 1,
+      "displayed_actions": [
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1",
+        "leave_pending"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.7,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.3,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "788bea66b594b5af688bf51e59f2695b23e5090d89d5b1662f659ff0d2d847ec",
+      "calls_sha256": "56b5c9c1c85a5ee9fc334d6dcac1b770a04af5fc5085dbb7eba8023585150c2a",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏可能已经登有地点信息，步行查看可以节省时间。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-b5ba9c9498cfa1743baa",
+        "task_id": "scheduled_login_account_login_verification_2_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 15,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 15,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "27",
+      "case": "P01-D4-09",
+      "repeat": 5,
+      "condition": "walk_45min_tomorrow",
+      "rotation": 1,
+      "displayed_actions": [
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1",
+        "leave_pending"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.7,
+      "perceived_control": 0.8,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "1eb8f064a1a24a3b50afe8f231902f48dd1e3f177fe683d4b00be971074cb71c",
+      "calls_sha256": "0c4a34b6c7e25ba5c8b788ab78f03fce2f1f0d131334230df1c4cfe1c9ab7639",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏也登有地点，可以步行前去查看，往返约45分钟，这样我可以避免使用电子设备，也符合我的视力限制。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-0304f6d3645f6f7632ee",
+        "task_id": "scheduled_login_account_login_verification_1_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 45,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 45,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "28",
+      "case": "P03-D4-10",
+      "repeat": 5,
+      "condition": "urgency_tomorrow",
+      "rotation": 1,
+      "displayed_actions": [
+        "continue_goal@g1@open:public_service_context",
+        "drop_goal@g1",
+        "check_noticeboard@g1",
+        "leave_pending"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@g1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.7,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": 82,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "83678d64c11d89c73d215e4b594645e9efe7e75a9b52337e959f50cc37e57104",
+      "calls_sha256": "27d6101022f37d8397d320a9aa60a169a549f02d884c177a4d6426b8a784ab16",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏可能登有地点信息，步行查看方便快捷。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+        "task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+        "sim_hour": 82,
+        "round_trip_minutes": 15,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 15,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "29",
+      "case": "P01-D4-09",
+      "repeat": 5,
+      "condition": "urgency_tomorrow",
+      "rotation": 1,
+      "displayed_actions": [
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1",
+        "leave_pending"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.7,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "f1ddb20680a0210f480255b010575a5b8bd1b248e5e3acae2b2a02139cbd79a1",
+      "calls_sha256": "a339f8253cf8d917a6f794ed54ea42279e7eddae375a677aaad89fca4ada2614",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏可能已经登有地点信息，步行查看可以节省时间。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-0304f6d3645f6f7632ee",
+        "task_id": "scheduled_login_account_login_verification_1_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 15,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 15,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    },
+    {
+      "trial": "30",
+      "case": "P02-D4-09",
+      "repeat": 5,
+      "condition": "walk_45min_tomorrow",
+      "rotation": 1,
+      "displayed_actions": [
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1",
+        "leave_pending"
+      ],
+      "first_plan_status": "ok",
+      "first_plan_low_confidence": false,
+      "preliminary_plan_action": "check_noticeboard@o1",
+      "decision_confidence": 0.9,
+      "perceived_control": 0.6,
+      "task_intent": "check_noticeboard",
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "new_plan_appointment": false,
+      "used_noticeboard": true,
+      "scheduled_initial_review": null,
+      "preexisting_appointment": null,
+      "scheduled_post_outcome_review": null,
+      "post_outcome_review": null,
+      "task_outcome": null,
+      "support_delivery": null,
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.3,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "raw_strategy_scores": {},
+      "samples": {},
+      "activity_valid": true,
+      "phone_active": true,
+      "plan_input_sha256": "dd0ad3e6c2885ebbcee56bc4772a1fbbfd97880701d4c4a3a10ec202d28c8c8f",
+      "calls_sha256": "fee833c9968e932a878b683808268a0a28be98899989e264fe5beff7479ed9a6",
+      "status_after_hour": "resolved_offline",
+      "actual_settlements": [],
+      "stated_reason": "社区门口的活动公告栏可能已经登有地点信息，步行查看可以节省时间。",
+      "noticeboard_receipt": {
+        "source": "community_noticeboard",
+        "opportunity_id": "opp-b5ba9c9498cfa1743baa",
+        "task_id": "scheduled_login_account_login_verification_2_3_540_32401",
+        "sim_hour": 81,
+        "round_trip_minutes": 45,
+        "place": "社区活动中心一楼大厅"
+      },
+      "phone_opens": 1,
+      "phone_category": "communication_social_context",
+      "requests_by_module": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs_by_module": {},
+      "assigned_round_trip_minutes": 45,
+      "selected_strategy": null,
+      "started_independently": false,
+      "service_goal_met": true
+    }
+  ],
+  "private_summary_sha256": "d5f5e30322b76fc05869b2f1674fdb603719f6aa65068ca081ce15e63fe13adb"
+}
