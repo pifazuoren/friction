@@ -1,0 +1,35 @@
+{
+  "group": "scheduled_login_20261129_002350_6efc9b",
+  "http_sends": 802,
+  "http_answered": 802,
+  "http_success": 802,
+  "http_statuses": {
+    "200": 802
+  },
+  "sdk_retries": 0,
+  "without_response": 0,
+  "prompt_tokens": 1434662,
+  "completion_tokens": 81502,
+  "total_tokens": 1516164,
+  "usage_source": "per-response provider receipts",
+  "native_database": {
+    "prompt_tokens": 1429086,
+    "completion_tokens": 81399,
+    "total_tokens": 1510485
+  },
+  "native_matches_provider": false,
+  "provider_minus_native": {
+    "prompt_tokens": 5576,
+    "completion_tokens": 103
+  },
+  "wall_minutes": 9.76,
+  "native_transport": {
+    "mode": "match",
+    "records_sha256": "fceefa715310a3bd362bf9ca9cf3aceb80cbed2a76e23e7d9bb183a58b21292a",
+    "baseline_records": 761,
+    "reused": 137,
+    "live": 802,
+    "errors": 0,
+    "branch_exchanges_sha256": "c72881da9c77514f9adf06d55b8ac0a0283b99500725f3510bcf5d9ec8111768"
+  }
+}

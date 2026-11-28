@@ -1,0 +1,357 @@
+{
+  "control": "scheduled_login_20261128_210152_5a8a01",
+  "candidate": "scheduled_login_20261129_002350_6efc9b",
+  "checkpoint_sha256": "f08719e92c9907402f3bd930c59e35443f91b63aac53fb8397f7c052c00b6b64",
+  "inherited_prefix_settlements": 15,
+  "prospective_settlements": 0,
+  "source_sha256": "3a5e8fba49c474ee989fbdfa0ff62fc3cd85cf8f96c5394c802d169b66ea40f8",
+  "prospective_sqlite_table": "as_60591a0c_1d6f_461d_896b_0ea24a89a876_proto_attempt_rows",
+  "observed_request_schemas": {
+    "app_needs/digital_needs_phone_use_v5": 27,
+    "app_plan/hourly_plan_compact_v9": 27,
+    "app_needs/inputs_only": 261,
+    "app_plan/hourly_task_disposition_v1": 261,
+    "task_phone_activity/ordinary_activity_after_task_v1": 114
+  },
+  "valid_hour_request_schemas": {
+    "app_needs/digital_needs_phone_use_v5": 27,
+    "app_plan/hourly_plan_compact_v9": 27,
+    "app_needs/inputs_only": 129,
+    "app_plan/hourly_task_disposition_v1": 129,
+    "task_phone_activity/ordinary_activity_after_task_v1": 114
+  },
+  "people": {
+    "P01": {
+      "invalid_hours": 33,
+      "day3_state": {
+        "helplessness_score": 46.0,
+        "trust_in_apps": 62.0,
+        "avoidance_tendency": 45.0
+      },
+      "day3_login_efficacy": 30.119999999999997,
+      "days": [
+        {
+          "day": 4,
+          "valid_hours": 18,
+          "valid_without_settlement": 18,
+          "settlements": 0,
+          "plan_hours_with_verified_memories": 0,
+          "valid_hours_with_verified_memories": 0,
+          "first_valid_opportunity_with_memory": null,
+          "state_start": {
+            "helplessness_score": 46.0,
+            "trust_in_apps": 62.0,
+            "avoidance_tendency": 45.0
+          },
+          "state_end": {
+            "helplessness_score": 46.0,
+            "trust_in_apps": 62.0,
+            "avoidance_tendency": 45.0
+          },
+          "login_efficacy_after_settlements": 30.119999999999997
+        },
+        {
+          "day": 5,
+          "valid_hours": 10,
+          "valid_without_settlement": 10,
+          "settlements": 0,
+          "plan_hours_with_verified_memories": 0,
+          "valid_hours_with_verified_memories": 0,
+          "first_valid_opportunity_with_memory": null,
+          "state_start": {
+            "helplessness_score": 46.0,
+            "trust_in_apps": 62.0,
+            "avoidance_tendency": 45.0
+          },
+          "state_end": {
+            "helplessness_score": 46.0,
+            "trust_in_apps": 62.0,
+            "avoidance_tendency": 45.0
+          },
+          "login_efficacy_after_settlements": 30.119999999999997
+        },
+        {
+          "day": 6,
+          "valid_hours": 12,
+          "valid_without_settlement": 12,
+          "settlements": 0,
+          "plan_hours_with_verified_memories": 0,
+          "valid_hours_with_verified_memories": 0,
+          "first_valid_opportunity_with_memory": null,
+          "state_start": {
+            "helplessness_score": 46.0,
+            "trust_in_apps": 62.0,
+            "avoidance_tendency": 45.0
+          },
+          "state_end": {
+            "helplessness_score": 46.0,
+            "trust_in_apps": 62.0,
+            "avoidance_tendency": 45.0
+          },
+          "login_efficacy_after_settlements": 30.119999999999997
+        },
+        {
+          "day": 7,
+          "valid_hours": 23,
+          "valid_without_settlement": 23,
+          "settlements": 0,
+          "plan_hours_with_verified_memories": 0,
+          "valid_hours_with_verified_memories": 0,
+          "first_valid_opportunity_with_memory": null,
+          "state_start": {
+            "helplessness_score": 46.0,
+            "trust_in_apps": 62.0,
+            "avoidance_tendency": 45.0
+          },
+          "state_end": {
+            "helplessness_score": 46.0,
+            "trust_in_apps": 62.0,
+            "avoidance_tendency": 45.0
+          },
+          "login_efficacy_after_settlements": 30.119999999999997
+        }
+      ]
+    },
+    "P02": {
+      "invalid_hours": 29,
+      "day3_state": {
+        "helplessness_score": 36.5,
+        "trust_in_apps": 71.5,
+        "avoidance_tendency": 36.5
+      },
+      "day3_login_efficacy": 44.72,
+      "days": [
+        {
+          "day": 4,
+          "valid_hours": 19,
+          "valid_without_settlement": 19,
+          "settlements": 0,
+          "plan_hours_with_verified_memories": 0,
+          "valid_hours_with_verified_memories": 0,
+          "first_valid_opportunity_with_memory": null,
+          "state_start": {
+            "helplessness_score": 36.5,
+            "trust_in_apps": 71.5,
+            "avoidance_tendency": 36.5
+          },
+          "state_end": {
+            "helplessness_score": 36.5,
+            "trust_in_apps": 71.5,
+            "avoidance_tendency": 36.5
+          },
+          "login_efficacy_after_settlements": 44.72
+        },
+        {
+          "day": 5,
+          "valid_hours": 20,
+          "valid_without_settlement": 20,
+          "settlements": 0,
+          "plan_hours_with_verified_memories": 0,
+          "valid_hours_with_verified_memories": 0,
+          "first_valid_opportunity_with_memory": null,
+          "state_start": {
+            "helplessness_score": 36.5,
+            "trust_in_apps": 71.5,
+            "avoidance_tendency": 36.5
+          },
+          "state_end": {
+            "helplessness_score": 36.5,
+            "trust_in_apps": 71.5,
+            "avoidance_tendency": 36.5
+          },
+          "login_efficacy_after_settlements": 44.72
+        },
+        {
+          "day": 6,
+          "valid_hours": 10,
+          "valid_without_settlement": 10,
+          "settlements": 0,
+          "plan_hours_with_verified_memories": 0,
+          "valid_hours_with_verified_memories": 0,
+          "first_valid_opportunity_with_memory": null,
+          "state_start": {
+            "helplessness_score": 36.5,
+            "trust_in_apps": 71.5,
+            "avoidance_tendency": 36.5
+          },
+          "state_end": {
+            "helplessness_score": 36.5,
+            "trust_in_apps": 71.5,
+            "avoidance_tendency": 36.5
+          },
+          "login_efficacy_after_settlements": 44.72
+        },
+        {
+          "day": 7,
+          "valid_hours": 18,
+          "valid_without_settlement": 18,
+          "settlements": 0,
+          "plan_hours_with_verified_memories": 0,
+          "valid_hours_with_verified_memories": 0,
+          "first_valid_opportunity_with_memory": null,
+          "state_start": {
+            "helplessness_score": 36.5,
+            "trust_in_apps": 71.5,
+            "avoidance_tendency": 36.5
+          },
+          "state_end": {
+            "helplessness_score": 36.5,
+            "trust_in_apps": 71.5,
+            "avoidance_tendency": 36.5
+          },
+          "login_efficacy_after_settlements": 44.72
+        }
+      ]
+    },
+    "P03": {
+      "invalid_hours": 70,
+      "day3_state": {
+        "helplessness_score": 72.25417586328044,
+        "trust_in_apps": 21.0,
+        "avoidance_tendency": 100.0
+      },
+      "day3_login_efficacy": 3.7695285536089305,
+      "days": [
+        {
+          "day": 4,
+          "valid_hours": 12,
+          "valid_without_settlement": 12,
+          "settlements": 0,
+          "plan_hours_with_verified_memories": 24,
+          "valid_hours_with_verified_memories": 12,
+          "first_valid_opportunity_with_memory": {
+            "hour": 21,
+            "call_id": "12b9764fe5d54f32a90a1ee9bcd64667",
+            "episode_ids": [
+              "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+              "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+              "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+              "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+              "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+              "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+              "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0"
+            ],
+            "action": "leave_pending",
+            "stated_reason": "目前感到疲倦，需要休息，待办可以稍后处理。"
+          },
+          "state_start": {
+            "helplessness_score": 72.25417586328044,
+            "trust_in_apps": 21.0,
+            "avoidance_tendency": 100.0
+          },
+          "state_end": {
+            "helplessness_score": 72.25417586328044,
+            "trust_in_apps": 21.0,
+            "avoidance_tendency": 100.0
+          },
+          "login_efficacy_after_settlements": 3.7695285536089305
+        },
+        {
+          "day": 5,
+          "valid_hours": 6,
+          "valid_without_settlement": 6,
+          "settlements": 0,
+          "plan_hours_with_verified_memories": 24,
+          "valid_hours_with_verified_memories": 6,
+          "first_valid_opportunity_with_memory": {
+            "hour": 1,
+            "call_id": "298f716cbb1746318d72bc43a3f4044d",
+            "episode_ids": [
+              "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+              "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+              "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+              "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+              "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+              "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+              "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0"
+            ],
+            "action": "leave_pending",
+            "stated_reason": "我现在感觉有点疲惫，需要休息一下。"
+          },
+          "state_start": {
+            "helplessness_score": 72.25417586328044,
+            "trust_in_apps": 21.0,
+            "avoidance_tendency": 100.0
+          },
+          "state_end": {
+            "helplessness_score": 72.25417586328044,
+            "trust_in_apps": 21.0,
+            "avoidance_tendency": 100.0
+          },
+          "login_efficacy_after_settlements": 3.7695285536089305
+        },
+        {
+          "day": 6,
+          "valid_hours": 5,
+          "valid_without_settlement": 5,
+          "settlements": 0,
+          "plan_hours_with_verified_memories": 24,
+          "valid_hours_with_verified_memories": 5,
+          "first_valid_opportunity_with_memory": {
+            "hour": 9,
+            "call_id": "815298cfe0504adfb6b2765c6ba04e46",
+            "episode_ids": [
+              "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+              "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+              "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+              "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+              "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+              "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+              "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0"
+            ],
+            "action": "leave_pending",
+            "stated_reason": "我目前感到有些困惑，需要更多时间来决定如何处理这些待办事项。"
+          },
+          "state_start": {
+            "helplessness_score": 72.25417586328044,
+            "trust_in_apps": 21.0,
+            "avoidance_tendency": 100.0
+          },
+          "state_end": {
+            "helplessness_score": 72.25417586328044,
+            "trust_in_apps": 21.0,
+            "avoidance_tendency": 100.0
+          },
+          "login_efficacy_after_settlements": 3.7695285536089305
+        },
+        {
+          "day": 7,
+          "valid_hours": 3,
+          "valid_without_settlement": 3,
+          "settlements": 0,
+          "plan_hours_with_verified_memories": 24,
+          "valid_hours_with_verified_memories": 3,
+          "first_valid_opportunity_with_memory": {
+            "hour": 0,
+            "call_id": "591140c53142412796b32842babe89c2",
+            "episode_ids": [
+              "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+              "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+              "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+              "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+              "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+              "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+              "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0"
+            ],
+            "action": "leave_pending",
+            "stated_reason": "我目前感到有些疲劳，需要休息一下。"
+          },
+          "state_start": {
+            "helplessness_score": 72.25417586328044,
+            "trust_in_apps": 21.0,
+            "avoidance_tendency": 100.0
+          },
+          "state_end": {
+            "helplessness_score": 72.25417586328044,
+            "trust_in_apps": 21.0,
+            "avoidance_tendency": 100.0
+          },
+          "login_efficacy_after_settlements": 3.7695285536089305
+        }
+      ]
+    }
+  },
+  "prospective_events": [],
+  "additional_online_requests": 0,
+  "additional_provider_tokens": 0
+}

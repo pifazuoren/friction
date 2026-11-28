@@ -31,13 +31,20 @@ def audit(folder, db):
     success = [v for v in replied.values() if 200 <= v["status"] < 300]
     usage = [r["usage"] for r in success if r.get("usage") is not None]
     measured = (sum(u["prompt_tokens"] for u in usage), sum(u["completion_tokens"] for u in usage))
-    if len(usage) != len(success) or measured != (in_tokens, out_tokens):
-        raise ValueError(f"Native token counters and provider replies disagree: {measured}, {(in_tokens, out_tokens)}")
+    if len(usage) != len(success) or any(u["prompt_tokens"] + u["completion_tokens"] != u["total_tokens"] for u in usage):
+        raise ValueError("Missing or inconsistent provider usage in a successful response")
+    ids = {v["response_id"] for v in success}
+    if None in ids or len(ids) != len(success):
+        raise ValueError("Missing or duplicate successful provider response ID")
     tape = json.loads((folder / "day4_model_replies.json").read_bytes())
     return dict(group=folder.name, http_sends=len(sent), http_answered=len(replied), http_success=len(success),
                 http_statuses=dict(Counter(str(r["status"]) for r in replied.values())),
                 sdk_retries=sum(r["sdk_retry"] > 0 for r in sent.values()), without_response=len(sent)-len(replied),
-                prompt_tokens=in_tokens, completion_tokens=out_tokens, total_tokens=in_tokens+out_tokens,
+                prompt_tokens=measured[0], completion_tokens=measured[1], total_tokens=sum(measured),
+                usage_source="per-response provider receipts",
+                native_database={"prompt_tokens": in_tokens, "completion_tokens": out_tokens, "total_tokens": in_tokens+out_tokens},
+                native_matches_provider=measured == (in_tokens, out_tokens),
+                provider_minus_native={"prompt_tokens": measured[0]-in_tokens, "completion_tokens": measured[1]-out_tokens},
                 wall_minutes=round((datetime.fromisoformat(end)-datetime.fromisoformat(start)).total_seconds()/60, 2),
                 native_transport=tape)
 

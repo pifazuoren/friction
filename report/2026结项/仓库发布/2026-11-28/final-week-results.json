@@ -1,0 +1,2459 @@
+{
+  "control": "scheduled_login_20261128_210152_5a8a01",
+  "candidate": "scheduled_login_20261129_002350_6efc9b",
+  "split": {
+    "sha256": "b9ca238495ee0dec9b5baee8504b89bff85002ad0b16888ce839a75f9920bb7f",
+    "rule": "D4-6 development, D7 internal evaluation. Prior work used cohort aggregates.",
+    "counts": {
+      "development": 216,
+      "internal_evaluation": 72
+    }
+  },
+  "strict_history_replay": {
+    "replay_group": "scheduled_login_20261129_002313_8e5377",
+    "checkpoint_before": "1787f73e441b927fa33e682540270a653e32467209ece89bbd3e5af39a8d4735",
+    "checkpoint_after": "f08719e92c9907402f3bd930c59e35443f91b63aac53fb8397f7c052c00b6b64",
+    "parent_source_sha256": "fbf4bbacbb35a499b8a52afc18c15ba4fa53c0346ae5c2b6b685e7933d4a5ae6",
+    "source_sha256": "3a5e8fba49c474ee989fbdfa0ff62fc3cd85cf8f96c5394c802d169b66ea40f8",
+    "matched_hours": 288,
+    "matched_daily_statuses": 15,
+    "model_exchanges": 761,
+    "fresh_requests": 0
+  },
+  "cohort_inputs": {
+    "heldout.csv": "3fefe64fd82192fdfd43c490ae82ae4a0fcbde2760b9cc294c3724ef58ce7f31",
+    "replay.csv": "de012e766b9bac526bd12a9d73bb00c6d36f6e46235e275108fd229eb45747c4",
+    "devices.csv": "13cb32d3751ad02ae7d7fd1b39356e6ac01f052545f68f8e40aaeb30222457b5",
+    "profiles.json": "aafd7e0fbf87b642b570f1758a4a77a0d2f0d57fa524381de82963aec78b9ba5"
+  },
+  "acceptance": {
+    "valid_decision_rate": 0.5416666666666666,
+    "valid_decisions": 156,
+    "expected_hours": 288,
+    "minimum_valid_rate": 0.95,
+    "eligible_by_technical_stability": false,
+    "blockers": [
+      "valid decision rate below the 95% project threshold",
+      "at least one resident failed the individual technical stability checks"
+    ],
+    "remaining_expansion_checks": [
+      "paired behavioral effect vs repeat noise",
+      "cost and latency budget"
+    ]
+  },
+  "native_completed": true,
+  "acceptance_ok": true,
+  "issues": [],
+  "common_valid": {
+    "all": {
+      "D4-7": {
+        "expected": 288,
+        "common": 154,
+        "old_valid": 285,
+        "new_valid": 156,
+        "old": {
+          "hours": 154,
+          "status": {
+            "valid": 154
+          },
+          "scored": 154,
+          "all_reference_active_hours": 120,
+          "simulated": {
+            "correct_active": 112,
+            "correct_idle": 4,
+            "observed_active": 120,
+            "observed_idle": 34,
+            "predicted_active": 142,
+            "predicted_idle": 12,
+            "active_recall": 0.9333333333333333,
+            "idle_recall": 0.11764705882352941,
+            "balanced_accuracy": 0.5254901960784314,
+            "exposure_count_mae": 10.792207792207792,
+            "correct_primary_context": 58
+          },
+          "habit": {
+            "correct_active": 111,
+            "correct_idle": 12,
+            "observed_active": 120,
+            "observed_idle": 34,
+            "predicted_active": 133,
+            "predicted_idle": 21,
+            "active_recall": 0.925,
+            "idle_recall": 0.35294117647058826,
+            "balanced_accuracy": 0.6389705882352942,
+            "exposure_count_mae": 10.642857142857142,
+            "correct_primary_context": 80
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 136,
+            "public_service_context": 8
+          },
+          "hour_actions": {
+            "no_app": 12,
+            "habitual_app": 136,
+            "continue_goal": 6
+          },
+          "valid_non_processing_hours": 148,
+          "active_non_processing_hours": 136,
+          "phone_resolution_sources": {
+            "habit_plus_llm": 36
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {
+            "completed": 6
+          }
+        },
+        "new": {
+          "hours": 154,
+          "status": {
+            "valid": 154
+          },
+          "scored": 154,
+          "all_reference_active_hours": 120,
+          "simulated": {
+            "correct_active": 108,
+            "correct_idle": 12,
+            "observed_active": 120,
+            "observed_idle": 34,
+            "predicted_active": 130,
+            "predicted_idle": 24,
+            "active_recall": 0.9,
+            "idle_recall": 0.35294117647058826,
+            "balanced_accuracy": 0.6264705882352941,
+            "exposure_count_mae": 10.779220779220779,
+            "correct_primary_context": 64
+          },
+          "habit": {
+            "correct_active": 111,
+            "correct_idle": 12,
+            "observed_active": 120,
+            "observed_idle": 34,
+            "predicted_active": 133,
+            "predicted_idle": 21,
+            "active_recall": 0.925,
+            "idle_recall": 0.35294117647058826,
+            "balanced_accuracy": 0.6389705882352942,
+            "exposure_count_mae": 10.642857142857142,
+            "correct_primary_context": 80
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 130
+          },
+          "hour_actions": {
+            "no_app": 10,
+            "habitual_app": 17,
+            "leave_pending": 127
+          },
+          "valid_non_processing_hours": 154,
+          "active_non_processing_hours": 130,
+          "phone_resolution_sources": {
+            "habit_plus_llm": 27,
+            "same_hour_majority": 127
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {},
+          "first_stage_task_choices": {
+            "leave_pending": 127
+          },
+          "first_stage_missing_choices": 0,
+          "after_task_activity_status": {
+            "ordinary_active": 113,
+            "ordinary_idle": 14
+          }
+        },
+        "activity_changed": 14
+      },
+      "D4-6": {
+        "expected": 216,
+        "common": 110,
+        "old_valid": 214,
+        "new_valid": 112,
+        "old": {
+          "hours": 110,
+          "status": {
+            "valid": 110
+          },
+          "scored": 110,
+          "all_reference_active_hours": 88,
+          "simulated": {
+            "correct_active": 80,
+            "correct_idle": 4,
+            "observed_active": 88,
+            "observed_idle": 22,
+            "predicted_active": 98,
+            "predicted_idle": 12,
+            "active_recall": 0.9090909090909091,
+            "idle_recall": 0.18181818181818182,
+            "balanced_accuracy": 0.5454545454545454,
+            "exposure_count_mae": 13.472727272727273,
+            "correct_primary_context": 43
+          },
+          "habit": {
+            "correct_active": 79,
+            "correct_idle": 8,
+            "observed_active": 88,
+            "observed_idle": 22,
+            "predicted_active": 93,
+            "predicted_idle": 17,
+            "active_recall": 0.8977272727272727,
+            "idle_recall": 0.36363636363636365,
+            "balanced_accuracy": 0.6306818181818181,
+            "exposure_count_mae": 11.663636363636364,
+            "correct_primary_context": 60
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 94,
+            "public_service_context": 6
+          },
+          "hour_actions": {
+            "no_app": 12,
+            "habitual_app": 94,
+            "continue_goal": 4
+          },
+          "valid_non_processing_hours": 106,
+          "active_non_processing_hours": 94,
+          "phone_resolution_sources": {
+            "habit_plus_llm": 35
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {
+            "completed": 4
+          }
+        },
+        "new": {
+          "hours": 110,
+          "status": {
+            "valid": 110
+          },
+          "scored": 110,
+          "all_reference_active_hours": 88,
+          "simulated": {
+            "correct_active": 76,
+            "correct_idle": 8,
+            "observed_active": 88,
+            "observed_idle": 22,
+            "predicted_active": 90,
+            "predicted_idle": 20,
+            "active_recall": 0.8636363636363636,
+            "idle_recall": 0.36363636363636365,
+            "balanced_accuracy": 0.6136363636363636,
+            "exposure_count_mae": 13.49090909090909,
+            "correct_primary_context": 45
+          },
+          "habit": {
+            "correct_active": 79,
+            "correct_idle": 8,
+            "observed_active": 88,
+            "observed_idle": 22,
+            "predicted_active": 93,
+            "predicted_idle": 17,
+            "active_recall": 0.8977272727272727,
+            "idle_recall": 0.36363636363636365,
+            "balanced_accuracy": 0.6306818181818181,
+            "exposure_count_mae": 11.663636363636364,
+            "correct_primary_context": 60
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 90
+          },
+          "hour_actions": {
+            "no_app": 10,
+            "habitual_app": 17,
+            "leave_pending": 83
+          },
+          "valid_non_processing_hours": 110,
+          "active_non_processing_hours": 90,
+          "phone_resolution_sources": {
+            "habit_plus_llm": 27,
+            "same_hour_majority": 83
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {},
+          "first_stage_task_choices": {
+            "leave_pending": 83
+          },
+          "first_stage_missing_choices": 0,
+          "after_task_activity_status": {
+            "ordinary_active": 73,
+            "ordinary_idle": 10
+          }
+        },
+        "activity_changed": 10
+      },
+      "D7": {
+        "expected": 72,
+        "common": 44,
+        "old_valid": 71,
+        "new_valid": 44,
+        "old": {
+          "hours": 44,
+          "status": {
+            "valid": 44
+          },
+          "scored": 44,
+          "all_reference_active_hours": 32,
+          "simulated": {
+            "correct_active": 32,
+            "correct_idle": 0,
+            "observed_active": 32,
+            "observed_idle": 12,
+            "predicted_active": 44,
+            "predicted_idle": 0,
+            "active_recall": 1.0,
+            "idle_recall": 0.0,
+            "balanced_accuracy": 0.5,
+            "exposure_count_mae": 4.090909090909091,
+            "correct_primary_context": 15
+          },
+          "habit": {
+            "correct_active": 32,
+            "correct_idle": 4,
+            "observed_active": 32,
+            "observed_idle": 12,
+            "predicted_active": 40,
+            "predicted_idle": 4,
+            "active_recall": 1.0,
+            "idle_recall": 0.3333333333333333,
+            "balanced_accuracy": 0.6666666666666666,
+            "exposure_count_mae": 8.090909090909092,
+            "correct_primary_context": 20
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 42,
+            "public_service_context": 2
+          },
+          "hour_actions": {
+            "habitual_app": 42,
+            "continue_goal": 2
+          },
+          "valid_non_processing_hours": 42,
+          "active_non_processing_hours": 42,
+          "phone_resolution_sources": {
+            "habit_plus_llm": 1
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {
+            "completed": 2
+          }
+        },
+        "new": {
+          "hours": 44,
+          "status": {
+            "valid": 44
+          },
+          "scored": 44,
+          "all_reference_active_hours": 32,
+          "simulated": {
+            "correct_active": 32,
+            "correct_idle": 4,
+            "observed_active": 32,
+            "observed_idle": 12,
+            "predicted_active": 40,
+            "predicted_idle": 4,
+            "active_recall": 1.0,
+            "idle_recall": 0.3333333333333333,
+            "balanced_accuracy": 0.6666666666666666,
+            "exposure_count_mae": 4.0,
+            "correct_primary_context": 19
+          },
+          "habit": {
+            "correct_active": 32,
+            "correct_idle": 4,
+            "observed_active": 32,
+            "observed_idle": 12,
+            "predicted_active": 40,
+            "predicted_idle": 4,
+            "active_recall": 1.0,
+            "idle_recall": 0.3333333333333333,
+            "balanced_accuracy": 0.6666666666666666,
+            "exposure_count_mae": 8.090909090909092,
+            "correct_primary_context": 20
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 40
+          },
+          "hour_actions": {
+            "leave_pending": 44
+          },
+          "valid_non_processing_hours": 44,
+          "active_non_processing_hours": 40,
+          "phone_resolution_sources": {
+            "same_hour_majority": 44
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {},
+          "first_stage_task_choices": {
+            "leave_pending": 44
+          },
+          "first_stage_missing_choices": 0,
+          "after_task_activity_status": {
+            "ordinary_active": 40,
+            "ordinary_idle": 4
+          }
+        },
+        "activity_changed": 4
+      }
+    },
+    "P01": {
+      "D4-7": {
+        "expected": 96,
+        "common": 63,
+        "old_valid": 96,
+        "new_valid": 63,
+        "old": {
+          "hours": 63,
+          "status": {
+            "valid": 63
+          },
+          "scored": 63,
+          "all_reference_active_hours": 55,
+          "simulated": {
+            "correct_active": 54,
+            "correct_idle": 0,
+            "observed_active": 55,
+            "observed_idle": 8,
+            "predicted_active": 62,
+            "predicted_idle": 1,
+            "active_recall": 0.9818181818181818,
+            "idle_recall": 0.0,
+            "balanced_accuracy": 0.4909090909090909,
+            "exposure_count_mae": 2.619047619047619,
+            "correct_primary_context": 51
+          },
+          "habit": {
+            "correct_active": 53,
+            "correct_idle": 2,
+            "observed_active": 55,
+            "observed_idle": 8,
+            "predicted_active": 59,
+            "predicted_idle": 4,
+            "active_recall": 0.9636363636363636,
+            "idle_recall": 0.25,
+            "balanced_accuracy": 0.6068181818181818,
+            "exposure_count_mae": 1.4603174603174602,
+            "correct_primary_context": 52
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 62
+          },
+          "hour_actions": {
+            "no_app": 1,
+            "habitual_app": 62
+          },
+          "valid_non_processing_hours": 63,
+          "active_non_processing_hours": 62,
+          "phone_resolution_sources": {
+            "habit_plus_llm": 9
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {}
+        },
+        "new": {
+          "hours": 63,
+          "status": {
+            "valid": 63
+          },
+          "scored": 63,
+          "all_reference_active_hours": 55,
+          "simulated": {
+            "correct_active": 52,
+            "correct_idle": 2,
+            "observed_active": 55,
+            "observed_idle": 8,
+            "predicted_active": 58,
+            "predicted_idle": 5,
+            "active_recall": 0.9454545454545454,
+            "idle_recall": 0.25,
+            "balanced_accuracy": 0.5977272727272727,
+            "exposure_count_mae": 2.619047619047619,
+            "correct_primary_context": 51
+          },
+          "habit": {
+            "correct_active": 53,
+            "correct_idle": 2,
+            "observed_active": 55,
+            "observed_idle": 8,
+            "predicted_active": 59,
+            "predicted_idle": 4,
+            "active_recall": 0.9636363636363636,
+            "idle_recall": 0.25,
+            "balanced_accuracy": 0.6068181818181818,
+            "exposure_count_mae": 1.4603174603174602,
+            "correct_primary_context": 52
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 58
+          },
+          "hour_actions": {
+            "no_app": 1,
+            "habitual_app": 8,
+            "leave_pending": 54
+          },
+          "valid_non_processing_hours": 63,
+          "active_non_processing_hours": 58,
+          "phone_resolution_sources": {
+            "habit_plus_llm": 9,
+            "same_hour_majority": 54
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {},
+          "first_stage_task_choices": {
+            "leave_pending": 54
+          },
+          "first_stage_missing_choices": 0,
+          "after_task_activity_status": {
+            "ordinary_active": 50,
+            "ordinary_idle": 4
+          }
+        },
+        "activity_changed": 4
+      },
+      "D4-6": {
+        "expected": 72,
+        "common": 40,
+        "old_valid": 72,
+        "new_valid": 40,
+        "old": {
+          "hours": 40,
+          "status": {
+            "valid": 40
+          },
+          "scored": 40,
+          "all_reference_active_hours": 37,
+          "simulated": {
+            "correct_active": 36,
+            "correct_idle": 0,
+            "observed_active": 37,
+            "observed_idle": 3,
+            "predicted_active": 39,
+            "predicted_idle": 1,
+            "active_recall": 0.972972972972973,
+            "idle_recall": 0.0,
+            "balanced_accuracy": 0.4864864864864865,
+            "exposure_count_mae": 3.05,
+            "correct_primary_context": 36
+          },
+          "habit": {
+            "correct_active": 35,
+            "correct_idle": 1,
+            "observed_active": 37,
+            "observed_idle": 3,
+            "predicted_active": 37,
+            "predicted_idle": 3,
+            "active_recall": 0.9459459459459459,
+            "idle_recall": 0.3333333333333333,
+            "balanced_accuracy": 0.6396396396396397,
+            "exposure_count_mae": 1.55,
+            "correct_primary_context": 36
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 39
+          },
+          "hour_actions": {
+            "no_app": 1,
+            "habitual_app": 39
+          },
+          "valid_non_processing_hours": 40,
+          "active_non_processing_hours": 39,
+          "phone_resolution_sources": {
+            "habit_plus_llm": 9
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {}
+        },
+        "new": {
+          "hours": 40,
+          "status": {
+            "valid": 40
+          },
+          "scored": 40,
+          "all_reference_active_hours": 37,
+          "simulated": {
+            "correct_active": 34,
+            "correct_idle": 1,
+            "observed_active": 37,
+            "observed_idle": 3,
+            "predicted_active": 36,
+            "predicted_idle": 4,
+            "active_recall": 0.918918918918919,
+            "idle_recall": 0.3333333333333333,
+            "balanced_accuracy": 0.6261261261261262,
+            "exposure_count_mae": 3.075,
+            "correct_primary_context": 35
+          },
+          "habit": {
+            "correct_active": 35,
+            "correct_idle": 1,
+            "observed_active": 37,
+            "observed_idle": 3,
+            "predicted_active": 37,
+            "predicted_idle": 3,
+            "active_recall": 0.9459459459459459,
+            "idle_recall": 0.3333333333333333,
+            "balanced_accuracy": 0.6396396396396397,
+            "exposure_count_mae": 1.55,
+            "correct_primary_context": 36
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 36
+          },
+          "hour_actions": {
+            "no_app": 1,
+            "habitual_app": 8,
+            "leave_pending": 31
+          },
+          "valid_non_processing_hours": 40,
+          "active_non_processing_hours": 36,
+          "phone_resolution_sources": {
+            "habit_plus_llm": 9,
+            "same_hour_majority": 31
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {},
+          "first_stage_task_choices": {
+            "leave_pending": 31
+          },
+          "first_stage_missing_choices": 0,
+          "after_task_activity_status": {
+            "ordinary_active": 28,
+            "ordinary_idle": 3
+          }
+        },
+        "activity_changed": 3
+      },
+      "D7": {
+        "expected": 24,
+        "common": 23,
+        "old_valid": 24,
+        "new_valid": 23,
+        "old": {
+          "hours": 23,
+          "status": {
+            "valid": 23
+          },
+          "scored": 23,
+          "all_reference_active_hours": 18,
+          "simulated": {
+            "correct_active": 18,
+            "correct_idle": 0,
+            "observed_active": 18,
+            "observed_idle": 5,
+            "predicted_active": 23,
+            "predicted_idle": 0,
+            "active_recall": 1.0,
+            "idle_recall": 0.0,
+            "balanced_accuracy": 0.5,
+            "exposure_count_mae": 1.8695652173913044,
+            "correct_primary_context": 15
+          },
+          "habit": {
+            "correct_active": 18,
+            "correct_idle": 1,
+            "observed_active": 18,
+            "observed_idle": 5,
+            "predicted_active": 22,
+            "predicted_idle": 1,
+            "active_recall": 1.0,
+            "idle_recall": 0.2,
+            "balanced_accuracy": 0.6,
+            "exposure_count_mae": 1.3043478260869565,
+            "correct_primary_context": 16
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 23
+          },
+          "hour_actions": {
+            "habitual_app": 23
+          },
+          "valid_non_processing_hours": 23,
+          "active_non_processing_hours": 23,
+          "phone_resolution_sources": {},
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {}
+        },
+        "new": {
+          "hours": 23,
+          "status": {
+            "valid": 23
+          },
+          "scored": 23,
+          "all_reference_active_hours": 18,
+          "simulated": {
+            "correct_active": 18,
+            "correct_idle": 1,
+            "observed_active": 18,
+            "observed_idle": 5,
+            "predicted_active": 22,
+            "predicted_idle": 1,
+            "active_recall": 1.0,
+            "idle_recall": 0.2,
+            "balanced_accuracy": 0.6,
+            "exposure_count_mae": 1.826086956521739,
+            "correct_primary_context": 16
+          },
+          "habit": {
+            "correct_active": 18,
+            "correct_idle": 1,
+            "observed_active": 18,
+            "observed_idle": 5,
+            "predicted_active": 22,
+            "predicted_idle": 1,
+            "active_recall": 1.0,
+            "idle_recall": 0.2,
+            "balanced_accuracy": 0.6,
+            "exposure_count_mae": 1.3043478260869565,
+            "correct_primary_context": 16
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 22
+          },
+          "hour_actions": {
+            "leave_pending": 23
+          },
+          "valid_non_processing_hours": 23,
+          "active_non_processing_hours": 22,
+          "phone_resolution_sources": {
+            "same_hour_majority": 23
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {},
+          "first_stage_task_choices": {
+            "leave_pending": 23
+          },
+          "first_stage_missing_choices": 0,
+          "after_task_activity_status": {
+            "ordinary_active": 22,
+            "ordinary_idle": 1
+          }
+        },
+        "activity_changed": 1
+      }
+    },
+    "P02": {
+      "D4-7": {
+        "expected": 96,
+        "common": 67,
+        "old_valid": 96,
+        "new_valid": 67,
+        "old": {
+          "hours": 67,
+          "status": {
+            "valid": 67
+          },
+          "scored": 67,
+          "all_reference_active_hours": 47,
+          "simulated": {
+            "correct_active": 44,
+            "correct_idle": 2,
+            "observed_active": 47,
+            "observed_idle": 20,
+            "predicted_active": 62,
+            "predicted_idle": 5,
+            "active_recall": 0.9361702127659575,
+            "idle_recall": 0.1,
+            "balanced_accuracy": 0.5180851063829788,
+            "exposure_count_mae": 11.447761194029852,
+            "correct_primary_context": 5
+          },
+          "habit": {
+            "correct_active": 42,
+            "correct_idle": 6,
+            "observed_active": 47,
+            "observed_idle": 20,
+            "predicted_active": 56,
+            "predicted_idle": 11,
+            "active_recall": 0.8936170212765957,
+            "idle_recall": 0.3,
+            "balanced_accuracy": 0.5968085106382979,
+            "exposure_count_mae": 16.970149253731343,
+            "correct_primary_context": 15
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 62
+          },
+          "hour_actions": {
+            "habitual_app": 62,
+            "no_app": 5
+          },
+          "valid_non_processing_hours": 67,
+          "active_non_processing_hours": 62,
+          "phone_resolution_sources": {
+            "habit_plus_llm": 9
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {}
+        },
+        "new": {
+          "hours": 67,
+          "status": {
+            "valid": 67
+          },
+          "scored": 67,
+          "all_reference_active_hours": 47,
+          "simulated": {
+            "correct_active": 41,
+            "correct_idle": 6,
+            "observed_active": 47,
+            "observed_idle": 20,
+            "predicted_active": 55,
+            "predicted_idle": 12,
+            "active_recall": 0.8723404255319149,
+            "idle_recall": 0.3,
+            "balanced_accuracy": 0.5861702127659575,
+            "exposure_count_mae": 11.432835820895523,
+            "correct_primary_context": 9
+          },
+          "habit": {
+            "correct_active": 42,
+            "correct_idle": 6,
+            "observed_active": 47,
+            "observed_idle": 20,
+            "predicted_active": 56,
+            "predicted_idle": 11,
+            "active_recall": 0.8936170212765957,
+            "idle_recall": 0.3,
+            "balanced_accuracy": 0.5968085106382979,
+            "exposure_count_mae": 16.970149253731343,
+            "correct_primary_context": 15
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 55
+          },
+          "hour_actions": {
+            "habitual_app": 4,
+            "no_app": 5,
+            "leave_pending": 58
+          },
+          "valid_non_processing_hours": 67,
+          "active_non_processing_hours": 55,
+          "phone_resolution_sources": {
+            "habit_plus_llm": 9,
+            "same_hour_majority": 58
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {},
+          "first_stage_task_choices": {
+            "leave_pending": 58
+          },
+          "first_stage_missing_choices": 0,
+          "after_task_activity_status": {
+            "ordinary_active": 51,
+            "ordinary_idle": 7
+          }
+        },
+        "activity_changed": 7
+      },
+      "D4-6": {
+        "expected": 72,
+        "common": 49,
+        "old_valid": 72,
+        "new_valid": 49,
+        "old": {
+          "hours": 49,
+          "status": {
+            "valid": 49
+          },
+          "scored": 49,
+          "all_reference_active_hours": 36,
+          "simulated": {
+            "correct_active": 33,
+            "correct_idle": 2,
+            "observed_active": 36,
+            "observed_idle": 13,
+            "predicted_active": 44,
+            "predicted_idle": 5,
+            "active_recall": 0.9166666666666666,
+            "idle_recall": 0.15384615384615385,
+            "balanced_accuracy": 0.5352564102564102,
+            "exposure_count_mae": 14.877551020408163,
+            "correct_primary_context": 5
+          },
+          "habit": {
+            "correct_active": 31,
+            "correct_idle": 3,
+            "observed_active": 36,
+            "observed_idle": 13,
+            "predicted_active": 41,
+            "predicted_idle": 8,
+            "active_recall": 0.8611111111111112,
+            "idle_recall": 0.23076923076923078,
+            "balanced_accuracy": 0.545940170940171,
+            "exposure_count_mae": 17.387755102040817,
+            "correct_primary_context": 12
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 44
+          },
+          "hour_actions": {
+            "habitual_app": 44,
+            "no_app": 5
+          },
+          "valid_non_processing_hours": 49,
+          "active_non_processing_hours": 44,
+          "phone_resolution_sources": {
+            "habit_plus_llm": 9
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {}
+        },
+        "new": {
+          "hours": 49,
+          "status": {
+            "valid": 49
+          },
+          "scored": 49,
+          "all_reference_active_hours": 36,
+          "simulated": {
+            "correct_active": 30,
+            "correct_idle": 3,
+            "observed_active": 36,
+            "observed_idle": 13,
+            "predicted_active": 40,
+            "predicted_idle": 9,
+            "active_recall": 0.8333333333333334,
+            "idle_recall": 0.23076923076923078,
+            "balanced_accuracy": 0.532051282051282,
+            "exposure_count_mae": 14.918367346938776,
+            "correct_primary_context": 6
+          },
+          "habit": {
+            "correct_active": 31,
+            "correct_idle": 3,
+            "observed_active": 36,
+            "observed_idle": 13,
+            "predicted_active": 41,
+            "predicted_idle": 8,
+            "active_recall": 0.8611111111111112,
+            "idle_recall": 0.23076923076923078,
+            "balanced_accuracy": 0.545940170940171,
+            "exposure_count_mae": 17.387755102040817,
+            "correct_primary_context": 12
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 40
+          },
+          "hour_actions": {
+            "habitual_app": 4,
+            "no_app": 5,
+            "leave_pending": 40
+          },
+          "valid_non_processing_hours": 49,
+          "active_non_processing_hours": 40,
+          "phone_resolution_sources": {
+            "habit_plus_llm": 9,
+            "same_hour_majority": 40
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {},
+          "first_stage_task_choices": {
+            "leave_pending": 40
+          },
+          "first_stage_missing_choices": 0,
+          "after_task_activity_status": {
+            "ordinary_active": 36,
+            "ordinary_idle": 4
+          }
+        },
+        "activity_changed": 4
+      },
+      "D7": {
+        "expected": 24,
+        "common": 18,
+        "old_valid": 24,
+        "new_valid": 18,
+        "old": {
+          "hours": 18,
+          "status": {
+            "valid": 18
+          },
+          "scored": 18,
+          "all_reference_active_hours": 11,
+          "simulated": {
+            "correct_active": 11,
+            "correct_idle": 0,
+            "observed_active": 11,
+            "observed_idle": 7,
+            "predicted_active": 18,
+            "predicted_idle": 0,
+            "active_recall": 1.0,
+            "idle_recall": 0.0,
+            "balanced_accuracy": 0.5,
+            "exposure_count_mae": 2.111111111111111,
+            "correct_primary_context": 0
+          },
+          "habit": {
+            "correct_active": 11,
+            "correct_idle": 3,
+            "observed_active": 11,
+            "observed_idle": 7,
+            "predicted_active": 15,
+            "predicted_idle": 3,
+            "active_recall": 1.0,
+            "idle_recall": 0.42857142857142855,
+            "balanced_accuracy": 0.7142857142857143,
+            "exposure_count_mae": 15.833333333333334,
+            "correct_primary_context": 3
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 18
+          },
+          "hour_actions": {
+            "habitual_app": 18
+          },
+          "valid_non_processing_hours": 18,
+          "active_non_processing_hours": 18,
+          "phone_resolution_sources": {},
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {}
+        },
+        "new": {
+          "hours": 18,
+          "status": {
+            "valid": 18
+          },
+          "scored": 18,
+          "all_reference_active_hours": 11,
+          "simulated": {
+            "correct_active": 11,
+            "correct_idle": 3,
+            "observed_active": 11,
+            "observed_idle": 7,
+            "predicted_active": 15,
+            "predicted_idle": 3,
+            "active_recall": 1.0,
+            "idle_recall": 0.42857142857142855,
+            "balanced_accuracy": 0.7142857142857143,
+            "exposure_count_mae": 1.9444444444444444,
+            "correct_primary_context": 3
+          },
+          "habit": {
+            "correct_active": 11,
+            "correct_idle": 3,
+            "observed_active": 11,
+            "observed_idle": 7,
+            "predicted_active": 15,
+            "predicted_idle": 3,
+            "active_recall": 1.0,
+            "idle_recall": 0.42857142857142855,
+            "balanced_accuracy": 0.7142857142857143,
+            "exposure_count_mae": 15.833333333333334,
+            "correct_primary_context": 3
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 15
+          },
+          "hour_actions": {
+            "leave_pending": 18
+          },
+          "valid_non_processing_hours": 18,
+          "active_non_processing_hours": 15,
+          "phone_resolution_sources": {
+            "same_hour_majority": 18
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {},
+          "first_stage_task_choices": {
+            "leave_pending": 18
+          },
+          "first_stage_missing_choices": 0,
+          "after_task_activity_status": {
+            "ordinary_active": 15,
+            "ordinary_idle": 3
+          }
+        },
+        "activity_changed": 3
+      }
+    },
+    "P03": {
+      "D4-7": {
+        "expected": 96,
+        "common": 24,
+        "old_valid": 93,
+        "new_valid": 26,
+        "old": {
+          "hours": 24,
+          "status": {
+            "valid": 24
+          },
+          "scored": 24,
+          "all_reference_active_hours": 18,
+          "simulated": {
+            "correct_active": 14,
+            "correct_idle": 2,
+            "observed_active": 18,
+            "observed_idle": 6,
+            "predicted_active": 18,
+            "predicted_idle": 6,
+            "active_recall": 0.7777777777777778,
+            "idle_recall": 0.3333333333333333,
+            "balanced_accuracy": 0.5555555555555556,
+            "exposure_count_mae": 30.416666666666668,
+            "correct_primary_context": 2
+          },
+          "habit": {
+            "correct_active": 16,
+            "correct_idle": 4,
+            "observed_active": 18,
+            "observed_idle": 6,
+            "predicted_active": 18,
+            "predicted_idle": 6,
+            "active_recall": 0.8888888888888888,
+            "idle_recall": 0.6666666666666666,
+            "balanced_accuracy": 0.7777777777777777,
+            "exposure_count_mae": 17.083333333333332,
+            "correct_primary_context": 13
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 12,
+            "public_service_context": 8
+          },
+          "hour_actions": {
+            "no_app": 6,
+            "habitual_app": 12,
+            "continue_goal": 6
+          },
+          "valid_non_processing_hours": 18,
+          "active_non_processing_hours": 12,
+          "phone_resolution_sources": {
+            "habit_plus_llm": 18
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {
+            "completed": 6
+          }
+        },
+        "new": {
+          "hours": 24,
+          "status": {
+            "valid": 24
+          },
+          "scored": 24,
+          "all_reference_active_hours": 18,
+          "simulated": {
+            "correct_active": 15,
+            "correct_idle": 4,
+            "observed_active": 18,
+            "observed_idle": 6,
+            "predicted_active": 17,
+            "predicted_idle": 7,
+            "active_recall": 0.8333333333333334,
+            "idle_recall": 0.6666666666666666,
+            "balanced_accuracy": 0.75,
+            "exposure_count_mae": 30.375,
+            "correct_primary_context": 4
+          },
+          "habit": {
+            "correct_active": 16,
+            "correct_idle": 4,
+            "observed_active": 18,
+            "observed_idle": 6,
+            "predicted_active": 18,
+            "predicted_idle": 6,
+            "active_recall": 0.8888888888888888,
+            "idle_recall": 0.6666666666666666,
+            "balanced_accuracy": 0.7777777777777777,
+            "exposure_count_mae": 17.083333333333332,
+            "correct_primary_context": 13
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 17
+          },
+          "hour_actions": {
+            "no_app": 4,
+            "habitual_app": 5,
+            "leave_pending": 15
+          },
+          "valid_non_processing_hours": 24,
+          "active_non_processing_hours": 17,
+          "phone_resolution_sources": {
+            "habit_plus_llm": 9,
+            "same_hour_majority": 15
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {},
+          "first_stage_task_choices": {
+            "leave_pending": 15
+          },
+          "first_stage_missing_choices": 0,
+          "after_task_activity_status": {
+            "ordinary_active": 12,
+            "ordinary_idle": 3
+          }
+        },
+        "activity_changed": 3
+      },
+      "D4-6": {
+        "expected": 72,
+        "common": 21,
+        "old_valid": 70,
+        "new_valid": 23,
+        "old": {
+          "hours": 21,
+          "status": {
+            "valid": 21
+          },
+          "scored": 21,
+          "all_reference_active_hours": 15,
+          "simulated": {
+            "correct_active": 11,
+            "correct_idle": 2,
+            "observed_active": 15,
+            "observed_idle": 6,
+            "predicted_active": 15,
+            "predicted_idle": 6,
+            "active_recall": 0.7333333333333333,
+            "idle_recall": 0.3333333333333333,
+            "balanced_accuracy": 0.5333333333333333,
+            "exposure_count_mae": 30.047619047619047,
+            "correct_primary_context": 2
+          },
+          "habit": {
+            "correct_active": 13,
+            "correct_idle": 4,
+            "observed_active": 15,
+            "observed_idle": 6,
+            "predicted_active": 15,
+            "predicted_idle": 6,
+            "active_recall": 0.8666666666666667,
+            "idle_recall": 0.6666666666666666,
+            "balanced_accuracy": 0.7666666666666666,
+            "exposure_count_mae": 17.571428571428573,
+            "correct_primary_context": 12
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 11,
+            "public_service_context": 6
+          },
+          "hour_actions": {
+            "no_app": 6,
+            "habitual_app": 11,
+            "continue_goal": 4
+          },
+          "valid_non_processing_hours": 17,
+          "active_non_processing_hours": 11,
+          "phone_resolution_sources": {
+            "habit_plus_llm": 17
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {
+            "completed": 4
+          }
+        },
+        "new": {
+          "hours": 21,
+          "status": {
+            "valid": 21
+          },
+          "scored": 21,
+          "all_reference_active_hours": 15,
+          "simulated": {
+            "correct_active": 12,
+            "correct_idle": 4,
+            "observed_active": 15,
+            "observed_idle": 6,
+            "predicted_active": 14,
+            "predicted_idle": 7,
+            "active_recall": 0.8,
+            "idle_recall": 0.6666666666666666,
+            "balanced_accuracy": 0.7333333333333334,
+            "exposure_count_mae": 30.0,
+            "correct_primary_context": 4
+          },
+          "habit": {
+            "correct_active": 13,
+            "correct_idle": 4,
+            "observed_active": 15,
+            "observed_idle": 6,
+            "predicted_active": 15,
+            "predicted_idle": 6,
+            "active_recall": 0.8666666666666667,
+            "idle_recall": 0.6666666666666666,
+            "balanced_accuracy": 0.7666666666666666,
+            "exposure_count_mae": 17.571428571428573,
+            "correct_primary_context": 12
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 14
+          },
+          "hour_actions": {
+            "no_app": 4,
+            "habitual_app": 5,
+            "leave_pending": 12
+          },
+          "valid_non_processing_hours": 21,
+          "active_non_processing_hours": 14,
+          "phone_resolution_sources": {
+            "habit_plus_llm": 9,
+            "same_hour_majority": 12
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {},
+          "first_stage_task_choices": {
+            "leave_pending": 12
+          },
+          "first_stage_missing_choices": 0,
+          "after_task_activity_status": {
+            "ordinary_active": 9,
+            "ordinary_idle": 3
+          }
+        },
+        "activity_changed": 3
+      },
+      "D7": {
+        "expected": 24,
+        "common": 3,
+        "old_valid": 23,
+        "new_valid": 3,
+        "old": {
+          "hours": 3,
+          "status": {
+            "valid": 3
+          },
+          "scored": 3,
+          "all_reference_active_hours": 3,
+          "simulated": {
+            "correct_active": 3,
+            "correct_idle": 0,
+            "observed_active": 3,
+            "observed_idle": 0,
+            "predicted_active": 3,
+            "predicted_idle": 0,
+            "active_recall": 1.0,
+            "idle_recall": null,
+            "balanced_accuracy": null,
+            "exposure_count_mae": 33.0,
+            "correct_primary_context": 0
+          },
+          "habit": {
+            "correct_active": 3,
+            "correct_idle": 0,
+            "observed_active": 3,
+            "observed_idle": 0,
+            "predicted_active": 3,
+            "predicted_idle": 0,
+            "active_recall": 1.0,
+            "idle_recall": null,
+            "balanced_accuracy": null,
+            "exposure_count_mae": 13.666666666666666,
+            "correct_primary_context": 1
+          },
+          "simulated_categories_and_exposures": {
+            "public_service_context": 2,
+            "communication_social_context": 1
+          },
+          "hour_actions": {
+            "continue_goal": 2,
+            "habitual_app": 1
+          },
+          "valid_non_processing_hours": 1,
+          "active_non_processing_hours": 1,
+          "phone_resolution_sources": {
+            "habit_plus_llm": 1
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {
+            "completed": 2
+          }
+        },
+        "new": {
+          "hours": 3,
+          "status": {
+            "valid": 3
+          },
+          "scored": 3,
+          "all_reference_active_hours": 3,
+          "simulated": {
+            "correct_active": 3,
+            "correct_idle": 0,
+            "observed_active": 3,
+            "observed_idle": 0,
+            "predicted_active": 3,
+            "predicted_idle": 0,
+            "active_recall": 1.0,
+            "idle_recall": null,
+            "balanced_accuracy": null,
+            "exposure_count_mae": 33.0,
+            "correct_primary_context": 0
+          },
+          "habit": {
+            "correct_active": 3,
+            "correct_idle": 0,
+            "observed_active": 3,
+            "observed_idle": 0,
+            "predicted_active": 3,
+            "predicted_idle": 0,
+            "active_recall": 1.0,
+            "idle_recall": null,
+            "balanced_accuracy": null,
+            "exposure_count_mae": 13.666666666666666,
+            "correct_primary_context": 1
+          },
+          "simulated_categories_and_exposures": {
+            "communication_social_context": 3
+          },
+          "hour_actions": {
+            "leave_pending": 3
+          },
+          "valid_non_processing_hours": 3,
+          "active_non_processing_hours": 3,
+          "phone_resolution_sources": {
+            "same_hour_majority": 3
+          },
+          "accepted_vs_executed_disagreements": 0,
+          "task_decision_status": {},
+          "first_stage_task_choices": {
+            "leave_pending": 3
+          },
+          "first_stage_missing_choices": 0,
+          "after_task_activity_status": {
+            "ordinary_active": 3
+          }
+        },
+        "activity_changed": 0
+      }
+    }
+  },
+  "baseline_tasks": {
+    "P01": {
+      "counts": {},
+      "distinct_entered_settled_goals": 0,
+      "same_goal_repeat_actual_operations": 0,
+      "max_settled_decisions_same_goal": 0,
+      "max_consecutive_hours_same_goal_without_operation": 0,
+      "waits_in_hours": {},
+      "hour_choices": {
+        "no_app": 1,
+        "habitual_app": 95
+      },
+      "first_stage": {},
+      "menu": {
+        "free": 9,
+        "actionable": 87
+      },
+      "recall_cues": {},
+      "invalid_hour_by_stage": {},
+      "downstream_task_failure": {},
+      "requested_and_delivered_styles": {},
+      "rejected_wire_action_confidence_floor": {},
+      "rejected_initial_action": {},
+      "invalid_examples": [],
+      "goals": {}
+    },
+    "P02": {
+      "counts": {},
+      "distinct_entered_settled_goals": 0,
+      "same_goal_repeat_actual_operations": 0,
+      "max_settled_decisions_same_goal": 0,
+      "max_consecutive_hours_same_goal_without_operation": 0,
+      "waits_in_hours": {},
+      "hour_choices": {
+        "habitual_app": 91,
+        "no_app": 5
+      },
+      "first_stage": {},
+      "menu": {
+        "free": 9,
+        "actionable": 87
+      },
+      "recall_cues": {},
+      "invalid_hour_by_stage": {},
+      "downstream_task_failure": {},
+      "requested_and_delivered_styles": {},
+      "rejected_wire_action_confidence_floor": {},
+      "rejected_initial_action": {},
+      "invalid_examples": [],
+      "goals": {}
+    },
+    "P03": {
+      "counts": {
+        "entered": 21,
+        "settled": 21,
+        "operations": 1,
+        "avoided_without_operation": 20,
+        "help_requested": 1,
+        "help_delivered": 1,
+        "retry_scheduled": 21,
+        "plan_defer": 1
+      },
+      "distinct_entered_settled_goals": 1,
+      "same_goal_repeat_actual_operations": 0,
+      "max_settled_decisions_same_goal": 21,
+      "max_consecutive_hours_same_goal_without_operation": 3,
+      "waits_in_hours": {
+        "1": 10,
+        "2": 4,
+        "3": 3,
+        "24": 1,
+        "11": 1,
+        "4": 1,
+        "14": 1
+      },
+      "hour_choices": {
+        "no_app": 16,
+        "habitual_app": 55,
+        "engage_goal": 1,
+        "continue_goal": 20,
+        "defer_goal": 1
+      },
+      "first_stage": {},
+      "menu": {
+        "free": 71,
+        "actionable": 25
+      },
+      "recall_cues": {},
+      "invalid_hour_by_stage": {
+        "plan/invalid_intent": 3
+      },
+      "downstream_task_failure": {},
+      "requested_and_delivered_styles": {
+        "proxy/enabling": 1
+      },
+      "rejected_wire_action_confidence_floor": {
+        "defer_goal@g1@22/0.7/0.5": 1,
+        "defer_goal@g1@23/0.7/0.5": 1,
+        "defer_goal@g1@188/0.5/0.5": 1
+      },
+      "rejected_initial_action": {
+        "defer_goal": 3
+      },
+      "invalid_examples": [
+        {
+          "day": 6,
+          "hour": 22,
+          "phase": "plan",
+          "parse_status": "invalid_intent",
+          "reason": "DigitalAppEntryPlanBlock JSON output failed after bounded attempts: invalid_intent; last_validation_error=defer_goal hour or target is outside the available options; json_attempts_used=1; actual_requests=2; repair_requests=1; last_raw_response_hash=5cf3b6e190a5403f; last_repair_response_hash=5cf3b6e190a5403f"
+        },
+        {
+          "day": 6,
+          "hour": 23,
+          "phase": "plan",
+          "parse_status": "invalid_intent",
+          "reason": "DigitalAppEntryPlanBlock JSON output failed after bounded attempts: invalid_intent; last_validation_error=defer_goal hour or target is outside the available options; json_attempts_used=1; actual_requests=2; repair_requests=1; last_raw_response_hash=72beacd0e9c9b6fb; last_repair_response_hash=72beacd0e9c9b6fb"
+        },
+        {
+          "day": 7,
+          "hour": 19,
+          "phase": "plan",
+          "parse_status": "invalid_intent",
+          "reason": "DigitalAppEntryPlanBlock JSON output failed after bounded attempts: invalid_intent; last_validation_error=defer_goal hour or target is outside the available options; json_attempts_used=1; actual_requests=2; repair_requests=1; last_raw_response_hash=b56414271173c715; last_repair_response_hash=b56414271173c715"
+        }
+      ],
+      "goals": {
+        "goal-opp-2d71fdbb9ab6517f7866": [
+          {
+            "clock": 81,
+            "day": 4,
+            "hour": 9,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+          },
+          {
+            "clock": 82,
+            "day": 4,
+            "hour": 10,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0"
+          },
+          {
+            "clock": 84,
+            "day": 4,
+            "hour": 12,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0"
+          },
+          {
+            "clock": 87,
+            "day": 4,
+            "hour": 15,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0"
+          },
+          {
+            "clock": 90,
+            "day": 4,
+            "hour": 18,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0"
+          },
+          {
+            "clock": 91,
+            "day": 4,
+            "hour": 19,
+            "started": true,
+            "status": "abandon_midway",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+          },
+          {
+            "clock": 115,
+            "day": 5,
+            "hour": 19,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@4/68401.0"
+          },
+          {
+            "clock": 117,
+            "day": 5,
+            "hour": 21,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@4/75601.0"
+          },
+          {
+            "clock": 118,
+            "day": 5,
+            "hour": 22,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@4/79201.0"
+          },
+          {
+            "clock": 119,
+            "day": 5,
+            "hour": 23,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@4/82801.0"
+          },
+          {
+            "clock": 130,
+            "day": 6,
+            "hour": 10,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@5/36001.0"
+          },
+          {
+            "clock": 134,
+            "day": 6,
+            "hour": 14,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@5/50401.0"
+          },
+          {
+            "clock": 135,
+            "day": 6,
+            "hour": 15,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@5/54001.0"
+          },
+          {
+            "clock": 138,
+            "day": 6,
+            "hour": 18,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@5/64801.0"
+          },
+          {
+            "clock": 139,
+            "day": 6,
+            "hour": 19,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@5/68401.0"
+          },
+          {
+            "clock": 141,
+            "day": 6,
+            "hour": 21,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@5/75601.0"
+          },
+          {
+            "clock": 144,
+            "day": 7,
+            "hour": 0,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@6/1.0"
+          },
+          {
+            "clock": 158,
+            "day": 7,
+            "hour": 14,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@6/50401.0"
+          },
+          {
+            "clock": 159,
+            "day": 7,
+            "hour": 15,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@6/54001.0"
+          },
+          {
+            "clock": 160,
+            "day": 7,
+            "hour": 16,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@6/57601.0"
+          },
+          {
+            "clock": 162,
+            "day": 7,
+            "hour": 18,
+            "started": false,
+            "status": "avoid_without_attempt",
+            "episode": "scheduled_login_account_login_verification_3_3_540_32401@6/64801.0"
+          }
+        ]
+      }
+    }
+  },
+  "candidate_tasks": {
+    "P01": {
+      "counts": {},
+      "distinct_entered_settled_goals": 0,
+      "same_goal_repeat_actual_operations": 0,
+      "max_settled_decisions_same_goal": 0,
+      "max_consecutive_hours_same_goal_without_operation": 0,
+      "waits_in_hours": {},
+      "hour_choices": {
+        "no_app": 1,
+        "habitual_app": 8,
+        "leave_pending": 54
+      },
+      "first_stage": {
+        "leave_pending": 54
+      },
+      "menu": {
+        "free": 9,
+        "actionable": 87
+      },
+      "recall_cues": {},
+      "invalid_hour_by_stage": {
+        "plan/low_confidence": 33
+      },
+      "downstream_task_failure": {},
+      "requested_and_delivered_styles": {},
+      "rejected_wire_action_confidence_floor": {
+        "leave_pending/0.4/0.5": 32,
+        "leave_pending/0.2/0.5": 1
+      },
+      "rejected_initial_action": {
+        "leave_pending": 33
+      },
+      "invalid_examples": [
+        {
+          "day": 4,
+          "hour": 9,
+          "phase": "plan",
+          "parse_status": "low_confidence",
+          "reason": "DigitalAppEntryPlanBlock JSON output failed after bounded attempts: low_confidence; last_validation_error=confidence is below the minimum; json_attempts_used=1; actual_requests=2; repair_requests=1; last_raw_response_hash=ececc141d08b4477; last_repair_response_hash=038ab28b35dfd994"
+        },
+        {
+          "day": 4,
+          "hour": 10,
+          "phase": "plan",
+          "parse_status": "low_confidence",
+          "reason": "DigitalAppEntryPlanBlock JSON output failed after bounded attempts: low_confidence; last_validation_error=confidence is below the minimum; json_attempts_used=1; actual_requests=2; repair_requests=1; last_raw_response_hash=ececc141d08b4477; last_repair_response_hash=038ab28b35dfd994"
+        },
+        {
+          "day": 4,
+          "hour": 11,
+          "phase": "plan",
+          "parse_status": "low_confidence",
+          "reason": "DigitalAppEntryPlanBlock JSON output failed after bounded attempts: low_confidence; last_validation_error=confidence is below the minimum; json_attempts_used=1; actual_requests=2; repair_requests=1; last_raw_response_hash=ececc141d08b4477; last_repair_response_hash=038ab28b35dfd994"
+        }
+      ],
+      "goals": {}
+    },
+    "P02": {
+      "counts": {},
+      "distinct_entered_settled_goals": 0,
+      "same_goal_repeat_actual_operations": 0,
+      "max_settled_decisions_same_goal": 0,
+      "max_consecutive_hours_same_goal_without_operation": 0,
+      "waits_in_hours": {},
+      "hour_choices": {
+        "habitual_app": 4,
+        "no_app": 5,
+        "leave_pending": 58
+      },
+      "first_stage": {
+        "leave_pending": 58
+      },
+      "menu": {
+        "free": 9,
+        "actionable": 87
+      },
+      "recall_cues": {},
+      "invalid_hour_by_stage": {
+        "plan/low_confidence": 28,
+        "plan/parse_failed": 1
+      },
+      "downstream_task_failure": {},
+      "requested_and_delivered_styles": {},
+      "rejected_wire_action_confidence_floor": {
+        "leave_pending/0.4/0.5": 18,
+        "leave_pending/0.2/0.5": 4,
+        "leave_pending/0.3/0.5": 7
+      },
+      "rejected_initial_action": {
+        "leave_pending": 29
+      },
+      "invalid_examples": [
+        {
+          "day": 4,
+          "hour": 11,
+          "phase": "plan",
+          "parse_status": "low_confidence",
+          "reason": "DigitalAppEntryPlanBlock JSON output failed after bounded attempts: low_confidence; last_validation_error=confidence is below the minimum; json_attempts_used=1; actual_requests=2; repair_requests=1; last_raw_response_hash=02c200a25be73d92; last_repair_response_hash=65e1198c14079c33"
+        },
+        {
+          "day": 4,
+          "hour": 12,
+          "phase": "plan",
+          "parse_status": "low_confidence",
+          "reason": "DigitalAppEntryPlanBlock JSON output failed after bounded attempts: low_confidence; last_validation_error=confidence is below the minimum; json_attempts_used=1; actual_requests=2; repair_requests=1; last_raw_response_hash=02c200a25be73d92; last_repair_response_hash=65e1198c14079c33"
+        },
+        {
+          "day": 4,
+          "hour": 14,
+          "phase": "plan",
+          "parse_status": "low_confidence",
+          "reason": "DigitalAppEntryPlanBlock JSON output failed after bounded attempts: low_confidence; last_validation_error=confidence is below the minimum; json_attempts_used=1; actual_requests=2; repair_requests=1; last_raw_response_hash=02c200a25be73d92; last_repair_response_hash=65e1198c14079c33"
+        }
+      ],
+      "goals": {}
+    },
+    "P03": {
+      "counts": {},
+      "distinct_entered_settled_goals": 0,
+      "same_goal_repeat_actual_operations": 0,
+      "max_settled_decisions_same_goal": 0,
+      "max_consecutive_hours_same_goal_without_operation": 0,
+      "waits_in_hours": {},
+      "hour_choices": {
+        "no_app": 4,
+        "habitual_app": 5,
+        "leave_pending": 17
+      },
+      "first_stage": {
+        "leave_pending": 17
+      },
+      "menu": {
+        "free": 9,
+        "actionable": 87
+      },
+      "recall_cues": {},
+      "invalid_hour_by_stage": {
+        "plan/low_confidence": 70
+      },
+      "downstream_task_failure": {},
+      "requested_and_delivered_styles": {},
+      "rejected_wire_action_confidence_floor": {
+        "leave_pending/0.4/0.5": 67,
+        "leave_pending/0.2/0.5": 3
+      },
+      "rejected_initial_action": {
+        "leave_pending": 70
+      },
+      "invalid_examples": [
+        {
+          "day": 4,
+          "hour": 9,
+          "phase": "plan",
+          "parse_status": "low_confidence",
+          "reason": "DigitalAppEntryPlanBlock JSON output failed after bounded attempts: low_confidence; last_validation_error=confidence is below the minimum; json_attempts_used=1; actual_requests=2; repair_requests=1; last_raw_response_hash=0a003e6a859a7788; last_repair_response_hash=b65b058beadf3677"
+        },
+        {
+          "day": 4,
+          "hour": 10,
+          "phase": "plan",
+          "parse_status": "low_confidence",
+          "reason": "DigitalAppEntryPlanBlock JSON output failed after bounded attempts: low_confidence; last_validation_error=confidence is below the minimum; json_attempts_used=1; actual_requests=2; repair_requests=1; last_raw_response_hash=e4a87974a05eb842; last_repair_response_hash=8e40cf33da68fc3d"
+        },
+        {
+          "day": 4,
+          "hour": 11,
+          "phase": "plan",
+          "parse_status": "low_confidence",
+          "reason": "DigitalAppEntryPlanBlock JSON output failed after bounded attempts: low_confidence; last_validation_error=confidence is below the minimum; json_attempts_used=1; actual_requests=2; repair_requests=1; last_raw_response_hash=2216ff0009f77c08; last_repair_response_hash=a8469ca9d8f8d0a4"
+        }
+      ],
+      "goals": {}
+    }
+  },
+  "baseline_availability": {
+    "all": {
+      "hours": 288,
+      "status": {
+        "valid": 285,
+        "technical_failure": 3
+      },
+      "scored": 285,
+      "all_reference_active_hours": 232,
+      "simulated": {
+        "correct_active": 213,
+        "correct_idle": 6,
+        "observed_active": 230,
+        "observed_idle": 55,
+        "predicted_active": 262,
+        "predicted_idle": 23,
+        "active_recall": 0.9260869565217391,
+        "idle_recall": 0.10909090909090909,
+        "balanced_accuracy": 0.5175889328063241,
+        "exposure_count_mae": 13.701754385964913,
+        "correct_primary_context": 94
+      },
+      "habit": {
+        "correct_active": 217,
+        "correct_idle": 22,
+        "observed_active": 230,
+        "observed_idle": 55,
+        "predicted_active": 250,
+        "predicted_idle": 35,
+        "active_recall": 0.9434782608695652,
+        "idle_recall": 0.4,
+        "balanced_accuracy": 0.6717391304347826,
+        "exposure_count_mae": 11.550877192982457,
+        "correct_primary_context": 156
+      },
+      "simulated_categories_and_exposures": {
+        "communication_social_context": 241,
+        "public_service_context": 27
+      },
+      "hour_actions": {
+        "no_app": 22,
+        "habitual_app": 241,
+        "engage_goal": 1,
+        "continue_goal": 20,
+        "defer_goal": 1
+      },
+      "valid_non_processing_hours": 264,
+      "active_non_processing_hours": 241,
+      "phone_resolution_sources": {
+        "habit_plus_llm": 89
+      },
+      "accepted_vs_executed_disagreements": 0,
+      "task_decision_status": {
+        "completed": 21
+      }
+    },
+    "actionable": {
+      "hours": 199,
+      "status": {
+        "valid": 196,
+        "technical_failure": 3
+      },
+      "scored": 196,
+      "all_reference_active_hours": 161,
+      "simulated": {
+        "correct_active": 158,
+        "correct_idle": 0,
+        "observed_active": 159,
+        "observed_idle": 37,
+        "predicted_active": 195,
+        "predicted_idle": 1,
+        "active_recall": 0.9937106918238994,
+        "idle_recall": 0.0,
+        "balanced_accuracy": 0.4968553459119497,
+        "exposure_count_mae": 7.035714285714286,
+        "correct_primary_context": 79
+      },
+      "habit": {
+        "correct_active": 153,
+        "correct_idle": 11,
+        "observed_active": 159,
+        "observed_idle": 37,
+        "predicted_active": 179,
+        "predicted_idle": 17,
+        "active_recall": 0.9622641509433962,
+        "idle_recall": 0.2972972972972973,
+        "balanced_accuracy": 0.6297807241203468,
+        "exposure_count_mae": 8.938775510204081,
+        "correct_primary_context": 107
+      },
+      "simulated_categories_and_exposures": {
+        "communication_social_context": 174,
+        "public_service_context": 27
+      },
+      "hour_actions": {
+        "habitual_app": 174,
+        "engage_goal": 1,
+        "continue_goal": 20,
+        "defer_goal": 1
+      },
+      "valid_non_processing_hours": 175,
+      "active_non_processing_hours": 174,
+      "phone_resolution_sources": {},
+      "accepted_vs_executed_disagreements": 0,
+      "task_decision_status": {
+        "completed": 21
+      }
+    },
+    "free": {
+      "hours": 89,
+      "status": {
+        "valid": 89
+      },
+      "scored": 89,
+      "all_reference_active_hours": 71,
+      "simulated": {
+        "correct_active": 55,
+        "correct_idle": 6,
+        "observed_active": 71,
+        "observed_idle": 18,
+        "predicted_active": 67,
+        "predicted_idle": 22,
+        "active_recall": 0.7746478873239436,
+        "idle_recall": 0.3333333333333333,
+        "balanced_accuracy": 0.5539906103286385,
+        "exposure_count_mae": 28.382022471910112,
+        "correct_primary_context": 15
+      },
+      "habit": {
+        "correct_active": 64,
+        "correct_idle": 11,
+        "observed_active": 71,
+        "observed_idle": 18,
+        "predicted_active": 71,
+        "predicted_idle": 18,
+        "active_recall": 0.9014084507042254,
+        "idle_recall": 0.6111111111111112,
+        "balanced_accuracy": 0.7562597809076683,
+        "exposure_count_mae": 17.303370786516854,
+        "correct_primary_context": 49
+      },
+      "simulated_categories_and_exposures": {
+        "communication_social_context": 67
+      },
+      "hour_actions": {
+        "no_app": 22,
+        "habitual_app": 67
+      },
+      "valid_non_processing_hours": 89,
+      "active_non_processing_hours": 67,
+      "phone_resolution_sources": {
+        "habit_plus_llm": 89
+      },
+      "accepted_vs_executed_disagreements": 0,
+      "task_decision_status": {}
+    },
+    "unobserved": {
+      "hours": 0,
+      "status": {},
+      "scored": 0,
+      "all_reference_active_hours": 0,
+      "simulated": {
+        "correct_active": 0,
+        "correct_idle": 0,
+        "observed_active": 0,
+        "observed_idle": 0,
+        "predicted_active": 0,
+        "predicted_idle": 0,
+        "active_recall": null,
+        "idle_recall": null,
+        "balanced_accuracy": null,
+        "exposure_count_mae": null,
+        "correct_primary_context": 0
+      },
+      "habit": {
+        "correct_active": 0,
+        "correct_idle": 0,
+        "observed_active": 0,
+        "observed_idle": 0,
+        "predicted_active": 0,
+        "predicted_idle": 0,
+        "active_recall": null,
+        "idle_recall": null,
+        "balanced_accuracy": null,
+        "exposure_count_mae": null,
+        "correct_primary_context": 0
+      },
+      "simulated_categories_and_exposures": {},
+      "hour_actions": {},
+      "valid_non_processing_hours": 0,
+      "active_non_processing_hours": 0,
+      "phone_resolution_sources": {},
+      "accepted_vs_executed_disagreements": 0,
+      "task_decision_status": {}
+    }
+  },
+  "candidate_availability": {
+    "all": {
+      "hours": 288,
+      "status": {
+        "valid": 156,
+        "technical_failure": 132
+      },
+      "scored": 156,
+      "all_reference_active_hours": 232,
+      "simulated": {
+        "correct_active": 108,
+        "correct_idle": 12,
+        "observed_active": 121,
+        "observed_idle": 35,
+        "predicted_active": 131,
+        "predicted_idle": 25,
+        "active_recall": 0.8925619834710744,
+        "idle_recall": 0.34285714285714286,
+        "balanced_accuracy": 0.6177095631641086,
+        "exposure_count_mae": 10.871794871794872,
+        "correct_primary_context": 64
+      },
+      "habit": {
+        "correct_active": 111,
+        "correct_idle": 12,
+        "observed_active": 121,
+        "observed_idle": 35,
+        "predicted_active": 134,
+        "predicted_idle": 22,
+        "active_recall": 0.9173553719008265,
+        "idle_recall": 0.34285714285714286,
+        "balanced_accuracy": 0.6301062573789846,
+        "exposure_count_mae": 10.903846153846153,
+        "correct_primary_context": 80
+      },
+      "simulated_categories_and_exposures": {
+        "communication_social_context": 131
+      },
+      "hour_actions": {
+        "no_app": 10,
+        "habitual_app": 17,
+        "leave_pending": 129
+      },
+      "valid_non_processing_hours": 156,
+      "active_non_processing_hours": 131,
+      "phone_resolution_sources": {
+        "habit_plus_llm": 27,
+        "same_hour_majority": 129
+      },
+      "accepted_vs_executed_disagreements": 0,
+      "task_decision_status": {},
+      "first_stage_task_choices": {
+        "leave_pending": 129
+      },
+      "first_stage_missing_choices": 132,
+      "after_task_activity_status": {
+        "ordinary_active": 114,
+        "ordinary_idle": 15
+      }
+    },
+    "actionable": {
+      "hours": 261,
+      "status": {
+        "technical_failure": 132,
+        "valid": 129
+      },
+      "scored": 129,
+      "all_reference_active_hours": 210,
+      "simulated": {
+        "correct_active": 92,
+        "correct_idle": 8,
+        "observed_active": 99,
+        "observed_idle": 30,
+        "predicted_active": 114,
+        "predicted_idle": 15,
+        "active_recall": 0.9292929292929293,
+        "idle_recall": 0.26666666666666666,
+        "balanced_accuracy": 0.597979797979798,
+        "exposure_count_mae": 7.596899224806202,
+        "correct_primary_context": 51
+      },
+      "habit": {
+        "correct_active": 92,
+        "correct_idle": 8,
+        "observed_active": 99,
+        "observed_idle": 30,
+        "predicted_active": 114,
+        "predicted_idle": 15,
+        "active_recall": 0.9292929292929293,
+        "idle_recall": 0.26666666666666666,
+        "balanced_accuracy": 0.597979797979798,
+        "exposure_count_mae": 9.806201550387597,
+        "correct_primary_context": 63
+      },
+      "simulated_categories_and_exposures": {
+        "communication_social_context": 114
+      },
+      "hour_actions": {
+        "leave_pending": 129
+      },
+      "valid_non_processing_hours": 129,
+      "active_non_processing_hours": 114,
+      "phone_resolution_sources": {
+        "same_hour_majority": 129
+      },
+      "accepted_vs_executed_disagreements": 0,
+      "task_decision_status": {},
+      "first_stage_task_choices": {
+        "leave_pending": 129
+      },
+      "first_stage_missing_choices": 132,
+      "after_task_activity_status": {
+        "ordinary_active": 114,
+        "ordinary_idle": 15
+      }
+    },
+    "free": {
+      "hours": 27,
+      "status": {
+        "valid": 27
+      },
+      "scored": 27,
+      "all_reference_active_hours": 22,
+      "simulated": {
+        "correct_active": 16,
+        "correct_idle": 4,
+        "observed_active": 22,
+        "observed_idle": 5,
+        "predicted_active": 17,
+        "predicted_idle": 10,
+        "active_recall": 0.7272727272727273,
+        "idle_recall": 0.8,
+        "balanced_accuracy": 0.7636363636363637,
+        "exposure_count_mae": 26.51851851851852,
+        "correct_primary_context": 13
+      },
+      "habit": {
+        "correct_active": 19,
+        "correct_idle": 4,
+        "observed_active": 22,
+        "observed_idle": 5,
+        "predicted_active": 20,
+        "predicted_idle": 7,
+        "active_recall": 0.8636363636363636,
+        "idle_recall": 0.8,
+        "balanced_accuracy": 0.8318181818181818,
+        "exposure_count_mae": 16.14814814814815,
+        "correct_primary_context": 17
+      },
+      "simulated_categories_and_exposures": {
+        "communication_social_context": 17
+      },
+      "hour_actions": {
+        "no_app": 10,
+        "habitual_app": 17
+      },
+      "valid_non_processing_hours": 27,
+      "active_non_processing_hours": 17,
+      "phone_resolution_sources": {
+        "habit_plus_llm": 27
+      },
+      "accepted_vs_executed_disagreements": 0,
+      "task_decision_status": {}
+    },
+    "unobserved": {
+      "hours": 0,
+      "status": {},
+      "scored": 0,
+      "all_reference_active_hours": 0,
+      "simulated": {
+        "correct_active": 0,
+        "correct_idle": 0,
+        "observed_active": 0,
+        "observed_idle": 0,
+        "predicted_active": 0,
+        "predicted_idle": 0,
+        "active_recall": null,
+        "idle_recall": null,
+        "balanced_accuracy": null,
+        "exposure_count_mae": null,
+        "correct_primary_context": 0
+      },
+      "habit": {
+        "correct_active": 0,
+        "correct_idle": 0,
+        "observed_active": 0,
+        "observed_idle": 0,
+        "predicted_active": 0,
+        "predicted_idle": 0,
+        "active_recall": null,
+        "idle_recall": null,
+        "balanced_accuracy": null,
+        "exposure_count_mae": null,
+        "correct_primary_context": 0
+      },
+      "simulated_categories_and_exposures": {},
+      "hour_actions": {},
+      "valid_non_processing_hours": 0,
+      "active_non_processing_hours": 0,
+      "phone_resolution_sources": {},
+      "accepted_vs_executed_disagreements": 0,
+      "task_decision_status": {}
+    }
+  },
+  "candidate_crossday_examples": [],
+  "inherited_memory": {
+    "day_convention": "simulation_day starts at 0; talkingdata_day starts at 1",
+    "source_episode_count": 15,
+    "matched_read_count": {
+      "P03/D4": 66,
+      "P03/D5": 42,
+      "P03/D6": 35,
+      "P03/D7": 21
+    },
+    "example_by_person": {
+      "P03": {
+        "source": {
+          "episode_id": "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+          "hour": 21,
+          "task_id": "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601",
+          "task_family": "payment_risk_confirmation",
+          "strategy_type": "seek_help_then_attempt",
+          "outcome_type": "abandon_midway",
+          "help_used": true,
+          "support_delivery_status": "delivered",
+          "simulation_day": 2,
+          "talkingdata_day": 3
+        },
+        "first_valid_read_each_day": [
+          {
+            "talkingdata_day": 4,
+            "simulation_day": 3,
+            "hour": 0,
+            "choice": "no_app",
+            "task_started": false,
+            "messages_sha256": "d9c72e82fc321f676cf1cb7be5d1c9d37e3d71cf6ae21a8168a4626024a8bfe8"
+          },
+          {
+            "talkingdata_day": 5,
+            "simulation_day": 4,
+            "hour": 1,
+            "choice": "leave_pending",
+            "task_started": false,
+            "messages_sha256": "9ead326dd1a66e6df92c636372deb3bf3b9dc93c63696a67d11272da3d451a9a"
+          },
+          {
+            "talkingdata_day": 6,
+            "simulation_day": 5,
+            "hour": 9,
+            "choice": "leave_pending",
+            "task_started": false,
+            "messages_sha256": "80fe04977fea8502b322aee32b85400fbe2731f28363b7addf3ee6e3ed05c278"
+          },
+          {
+            "talkingdata_day": 7,
+            "simulation_day": 6,
+            "hour": 0,
+            "choice": "leave_pending",
+            "task_started": false,
+            "messages_sha256": "766f463a3037b330da5304764e5955810278651d6c57e5620a83a3974d0aee43"
+          }
+        ]
+      }
+    }
+  },
+  "model_accounting": {
+    "group": "scheduled_login_20261129_002350_6efc9b",
+    "http_sends": 802,
+    "http_answered": 802,
+    "http_success": 802,
+    "http_statuses": {
+      "200": 802
+    },
+    "sdk_retries": 0,
+    "without_response": 0,
+    "prompt_tokens": 1434662,
+    "completion_tokens": 81502,
+    "total_tokens": 1516164,
+    "usage_source": "per-response provider receipts",
+    "native_database": {
+      "prompt_tokens": 1429086,
+      "completion_tokens": 81399,
+      "total_tokens": 1510485
+    },
+    "native_matches_provider": false,
+    "provider_minus_native": {
+      "prompt_tokens": 5576,
+      "completion_tokens": 103
+    },
+    "wall_minutes": 9.76,
+    "native_transport": {
+      "mode": "match",
+      "records_sha256": "fceefa715310a3bd362bf9ca9cf3aceb80cbed2a76e23e7d9bb183a58b21292a",
+      "baseline_records": 761,
+      "reused": 137,
+      "live": 802,
+      "errors": 0,
+      "branch_exchanges_sha256": "c72881da9c77514f9adf06d55b8ac0a0283b99500725f3510bcf5d9ec8111768"
+    }
+  },
+  "candidate_daily": {
+    "4": {
+      "valid_hours": 49,
+      "failed_hours": 23,
+      "operations": 0,
+      "recorded_decisions": 0,
+      "task_technical_failures": 0,
+      "help_choices": 0,
+      "dispatched_help": 0,
+      "expected_hours": 72,
+      "missing_hours": 0,
+      "choices": {
+        "no_app": 10,
+        "habitual_app": 17,
+        "leave_pending": 22
+      },
+      "outcomes": {},
+      "delivery": {},
+      "outcomes_with_delivered_help": {}
+    },
+    "5": {
+      "valid_hours": 36,
+      "failed_hours": 36,
+      "operations": 0,
+      "recorded_decisions": 0,
+      "task_technical_failures": 0,
+      "help_choices": 0,
+      "dispatched_help": 0,
+      "expected_hours": 72,
+      "missing_hours": 0,
+      "choices": {
+        "leave_pending": 36
+      },
+      "outcomes": {},
+      "delivery": {},
+      "outcomes_with_delivered_help": {}
+    },
+    "6": {
+      "valid_hours": 27,
+      "failed_hours": 45,
+      "operations": 0,
+      "recorded_decisions": 0,
+      "task_technical_failures": 0,
+      "help_choices": 0,
+      "dispatched_help": 0,
+      "expected_hours": 72,
+      "missing_hours": 0,
+      "choices": {
+        "leave_pending": 27
+      },
+      "outcomes": {},
+      "delivery": {},
+      "outcomes_with_delivered_help": {}
+    },
+    "7": {
+      "valid_hours": 44,
+      "failed_hours": 28,
+      "operations": 0,
+      "recorded_decisions": 0,
+      "task_technical_failures": 0,
+      "help_choices": 0,
+      "dispatched_help": 0,
+      "expected_hours": 72,
+      "missing_hours": 0,
+      "choices": {
+        "leave_pending": 44
+      },
+      "outcomes": {},
+      "delivery": {},
+      "outcomes_with_delivered_help": {}
+    }
+  }
+}

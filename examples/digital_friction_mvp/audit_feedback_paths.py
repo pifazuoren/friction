@@ -42,6 +42,7 @@ def grouped_trace(folder):
     modules = {
         "app_plan",
         "app_needs",
+        "task_phone_activity",
         "task_appraisal",
         "strategy",
         "task",
@@ -368,7 +369,7 @@ def audit_settlement(row, data, traces, state, scores, cfg):
     }
 
 
-def audit_run(folder, db):
+def audit_run(folder, db, *, shared_prefix=None):
     cfg = read(folder / "resolved_config.json")
     require(
         cfg["source_sha256"] == _file_digest(folder / "experiment_source.zip"),
@@ -376,6 +377,16 @@ def audit_run(folder, db):
     )
     runtime = SimpleNamespace(**cfg["runtime"])
     native = grouped_trace(folder)
+    if shared_prefix is not None:
+        require(
+            all(day >= 3 for _, day, _ in native),
+            "Branch unexpectedly contains pre-boundary decisions",
+        )
+        require(
+            all(day < 3 for _, day, _ in shared_prefix),
+            "Shared prefix contains prospective decisions",
+        )
+        native.update(shared_prefix)
     (meta,) = folder.glob("run_meta_*.json")
     table = attempt_rows_table_name(read(meta)["exp_id"])
     db_rows = {}
