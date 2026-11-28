@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 
-from check_hourly_choice_evidence import check_phone_choice, check_retry_review, request_payload
+from check_hourly_choice_evidence import check_phone_choice, check_retry_review, check_task_phone_stage, request_payload
 from proto.app_entry import PHONE_USE_NEEDS_V5, RESIDENT_DECISION_PLAN_VERSION
 from proto.app_entry.needs import PHONE_USE_NEEDS_VERSION
 from proto.retry_review import RETRY_REVIEW_VERSIONS
@@ -258,7 +258,10 @@ def check_plan_calls(rows, route):
         choices[1] if len(choices) == 2 else None
     ):
         raise ValueError("raw or repaired choice differs from the recorded route")
-    if failed and accepted is not None:
+    separate_failure = (route.get("task_phone_resolution") or {}).get("status") == "technical_failure"
+    if separate_failure and (not failed or accepted is None or accepted != route.get("accepted_choice")):
+        raise ValueError("secondary activity failure is missing its validated task disposition")
+    if failed and accepted is not None and not separate_failure:
         raise ValueError("a validated Plan was recorded as a technical failure")
     if not failed and (accepted is None or accepted != route["accepted_choice"]):
         raise ValueError("accepted model response differs from routing")
@@ -294,7 +297,7 @@ def check_goal_step(route, final_goal, observation, before_expected, check_previ
                 "goal observation or review hour differs from persisted state"
             )
     kind = route.get("executed_choice")
-    if kind in (None, "habitual_app", "no_app"):
+    if kind in (None, "habitual_app", "no_app", "leave_pending"):
         if before != after:
             raise ValueError("goal changed without a goal choice")
     else:
@@ -370,7 +373,8 @@ def memory_window(source_day, target_day, persisted, valid_plans):
 
 def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash, *,
                 login_hour=9, login_days=(4, 5), require_strategy=False, require_resident_choices=False,
-                phone_use_needs_version=None, replay_habit=None, paired_environment_seed=None, evidence_mode=None):
+                phone_use_needs_version=None, replay_habit=None, paired_environment_seed=None, evidence_mode=None,
+                task_phone_policy="combined", task_phone_top_k=None):
     hours = defaultdict(list)
     published = {}
     visible_hours = defaultdict(set)
@@ -382,6 +386,7 @@ def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash,
     outcome_counts = Counter()
     support_status = Counter()
     phone_choices, retry_reviews = Counter(), Counter()
+    task_dispositions, separate_activities = Counter(), Counter()
     phone_recommendations, resolved_phone_choices, executed_phone_choices = Counter(), Counter(), Counter()
     last_goal_state = {}
     low_level_failures = []
@@ -422,12 +427,14 @@ def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash,
         action = route.get("executed_choice")
         starts = action in {"engage_goal", "continue_goal"}
         technical = route["status"] == "technical_failure"
+        separate_failed = (route.get("task_phone_resolution") or {}).get("status") == "technical_failure"
+        measured_task = separate_failed and action in ("leave_pending", "drop_goal", "defer_goal") and action == intent.get("kind")
         if (
             not technical
             and route["status"] != "accepted"
             or technical != (key in error_hours)
             or starts != route["task_started"]
-            or (technical and (action or intent))
+            or (technical and (action or intent) and not measured_task)
             or (not technical and (not action or action != intent.get("kind")))
         ):
             issues.append(f"{key}: invalid accepted/failed/executed decision")
@@ -469,6 +476,11 @@ def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash,
                     rows, route, requests[0] if requests else None, expected_version=phone_use_needs_version,
                     replay_habit=replay_habit, paired_environment_seed=paired_environment_seed, evidence_mode=evidence_mode,
                 )
+                separate = check_task_phone_stage(rows, route, requests[0] if requests else None,
+                                                 replay_habit=replay_habit, policy=task_phone_policy,top_k=task_phone_top_k)
+                if separate is not None:
+                    task_dispositions[action] += 1
+                    separate_activities[separate["status"]] += 1
                 if phone is not None:
                     phone_choices[phone] += 1
                     if resolution is not None:
@@ -535,7 +547,7 @@ def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash,
                 )
             if not technical:
                 valid_plans[key[0]].append((key[1], request["call_id"], action, packet["recent_task_episodes"]))
-        if technical:
+        if technical and not measured_task:
             continue
         choices[action] += 1
         if oid:
@@ -636,6 +648,8 @@ def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash,
         "visible_opportunities": len(visible_hours),
         "valid_intention_decisions": sum(choices.values()),
         "choices": dict(choices),
+        **({"task_disposition_counts": dict(task_dispositions),
+            "after_task_activity_status_counts": dict(separate_activities)} if task_phone_policy == "separate" else {}),
         "distinct_tasks_entered": len(task_ids),
         "low_level_decisions": sum(strategies.values()),
         "operations_started": operations,
@@ -711,7 +725,7 @@ def audit_intention_run(
     runtime = snapshot["runtime"]
     phone_version = runtime.get("proto_app_entry_phone_use_needs_version")
     replay_habit = None
-    if (phone_version in (PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V5)
+    if ((phone_version in (PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V5) or runtime.get("proto_task_phone_policy") == "separate")
             and runtime.get("proto_app_entry_plan_prompt_version") == RESIDENT_DECISION_PLAN_VERSION):
         status_table = f"as_{exp_id.replace('-', '_')}_mvp_status"
         handoff = conn.execute(f"SELECT status_json FROM {status_table} WHERE agent_id=? AND day=3 ORDER BY t DESC LIMIT 1",
@@ -721,10 +735,45 @@ def audit_intention_run(
         replay_habit = json.loads(handoff[0])["proto_day4_replay_snapshot"]["app_entry_habit_memory"]
     login_hour = runtime["proto_scheduled_login_hour"]
     login_days = (4, 5, 6, 7) if runtime.get("proto_login_difficulty_arm") else (4, 5)
-    return audit_hours(records, attempts, expected, errors, login_hour is not None, code_hash,
+    result = audit_hours(records, attempts, expected, errors, login_hour is not None, code_hash,
                        login_hour=login_hour, login_days=login_days,
                        phone_use_needs_version=phone_version, replay_habit=replay_habit,
                        evidence_mode=runtime.get("proto_hourly_evidence_mode"),
+                       task_phone_policy=runtime.get("proto_task_phone_policy","combined"),
+                       task_phone_top_k=runtime.get("proto_app_entry_rollout_top_k"),
                        paired_environment_seed=runtime.get("proto_paired_environment_seed"),
                        require_resident_choices=runtime.get("proto_app_entry_plan_prompt_version") == RESIDENT_DECISION_PLAN_VERSION,
                        require_strategy=bool(runtime.get("proto_llm_strategy_deliberation_enabled")))
+
+    if runtime.get("proto_task_phone_policy") == "separate":
+        rows = conn.execute(f"SELECT status_json FROM {status_table} WHERE agent_id=? ORDER BY day,t", (agent,))
+        check_stored_task_phone((json.loads(r[0]) for r in rows), records, expected, result["issues"])
+    return result
+
+
+def check_stored_task_phone(status_rows, records, expected, issues):
+    receipts = {}
+    for row in records:
+        key = row.get("talkingdata_day"), row.get("hour")
+        if (
+            key in expected
+            and (row["module"], row["kind"]) == ("hourly_intention", "hourly_intention")
+            and row.get("task_phone_resolution")
+        ):
+            receipts[key] = (row["status"] == "technical_failure", row["task_phone_resolution"])
+    recovered = set()
+    for state in status_rows:
+        for name, failed in (
+            ("proto_app_entry_rollout_rows_json", False),
+            ("proto_app_entry_rollout_error_rows_json", True),
+        ):
+            for row in state.get(name, []):
+                key = (row["talkingdata_day"], row["hour"])
+                if key not in expected or (key not in receipts and not row.get("task_phone_resolution")):
+                    continue
+                expected_receipt = receipts.get(key)
+                if expected_receipt != (failed, row.get("task_phone_resolution")):
+                    issues.append(f"{key}: stored task disposition or activity disagrees with routing")
+                recovered.add(key)
+    if recovered != set(receipts):
+        issues.append("separate activity receipt is missing from the stored resident hour")

@@ -1,0 +1,179 @@
+{
+  "complete": false,
+  "paused_before_trial": 11,
+  "completed_hours": 10,
+  "requests": 27,
+  "usage": {
+    "prompt_tokens": 52463,
+    "completion_tokens": 5156,
+    "total_tokens": 57619
+  },
+  "arms": {
+    "combined": {
+      "hours": 6,
+      "hourly_technical_failures": 0,
+      "outcomes": {
+        "habitual_app": 4,
+        "no_app": 1,
+        "continue_goal": 1
+      }
+    },
+    "separate": {
+      "hours": 4,
+      "hourly_technical_failures": 4,
+      "outcomes": {
+        "None": 4
+      }
+    }
+  },
+  "purpose": "Stopped development pilot. Conditions have incomplete coverage and should not be compared as a full experiment.",
+  "source_sha256": "e1b8471fe82339a4776c37c5062773d62ad9db700b30a01d694d4126214121cf",
+  "trials": [
+    {
+      "trial": "001",
+      "case": "P01-D4-09",
+      "arm": "combined",
+      "repeat": 1,
+      "choice": "habitual_app",
+      "entered": false,
+      "technical_failure": false,
+      "calls_sha256": "fc3cad9b13a5b927e7929dedfa635234a9819b91b160d86f55ba72de56e315fd"
+    },
+    {
+      "trial": "002",
+      "case": "P01-D4-09",
+      "arm": "separate",
+      "repeat": 1,
+      "choice": null,
+      "entered": null,
+      "technical_failure": true,
+      "calls_sha256": "00de0db93c6809cdee40bc73221946c2570974c717199a5cebec3f18011ea118",
+      "first_finish_reason": "length",
+      "second_answer_fields": [
+        "schema_version",
+        "action",
+        "additional_apps",
+        "reason",
+        "attitude",
+        "social_norm",
+        "perceived_control",
+        "confidence"
+      ],
+      "action_in_invalid_reply": "leave_pending"
+    },
+    {
+      "trial": "003",
+      "case": "P02-D4-09",
+      "arm": "separate",
+      "repeat": 1,
+      "choice": null,
+      "entered": null,
+      "technical_failure": true,
+      "calls_sha256": "501ec34645c7c60e3ba2530a9877b7d32a64cbc7dda79f9f3e0c45fb73c7fe19",
+      "first_finish_reason": "length",
+      "second_answer_fields": [
+        "action",
+        "additional_apps",
+        "reason",
+        "attitude",
+        "social_norm",
+        "perceived_control",
+        "confidence"
+      ],
+      "action_in_invalid_reply": "leave_pending"
+    },
+    {
+      "trial": "004",
+      "case": "P02-D4-06",
+      "arm": "combined",
+      "repeat": 1,
+      "choice": "habitual_app",
+      "entered": false,
+      "technical_failure": false,
+      "calls_sha256": "538872a40a2186ed3713bd430c7aa653a77eb7734902da4576110a6d341f0dc0"
+    },
+    {
+      "trial": "005",
+      "case": "P03-D5-19",
+      "arm": "separate",
+      "repeat": 1,
+      "choice": null,
+      "entered": null,
+      "technical_failure": true,
+      "calls_sha256": "08eb6f704f50fab3b6abd358b17bcf452b6cd1ae6dc26a26a75ba441c9dce539",
+      "first_finish_reason": "length",
+      "second_answer_fields": [
+        "schema_version",
+        "action",
+        "additional_apps",
+        "reason",
+        "attitude",
+        "social_norm",
+        "perceived_control",
+        "confidence"
+      ],
+      "action_in_invalid_reply": "leave_pending"
+    },
+    {
+      "trial": "006",
+      "case": "P03-D4-06",
+      "arm": "combined",
+      "repeat": 1,
+      "choice": "no_app",
+      "entered": false,
+      "technical_failure": false,
+      "calls_sha256": "5f5b1d11f4a585ec00336db3b3a5b8157c4b57a67ab3cd53268ce8173ae9f39b"
+    },
+    {
+      "trial": "007",
+      "case": "P01-D4-15",
+      "arm": "combined",
+      "repeat": 1,
+      "choice": "habitual_app",
+      "entered": false,
+      "technical_failure": false,
+      "calls_sha256": "99cfc374e2be625168fa7d157225dc54a9e718cab28de043cb364a12d298f01c"
+    },
+    {
+      "trial": "008",
+      "case": "P01-D4-06",
+      "arm": "combined",
+      "repeat": 1,
+      "choice": "habitual_app",
+      "entered": false,
+      "technical_failure": false,
+      "calls_sha256": "da310284ca46a4b36b612603d12e3a6642929e298199d337d655e833186092c3"
+    },
+    {
+      "trial": "009",
+      "case": "P03-D4-10",
+      "arm": "combined",
+      "repeat": 1,
+      "choice": "continue_goal",
+      "entered": true,
+      "technical_failure": false,
+      "calls_sha256": "3b98f269c6eff75e45f82133d503fcaba5bae893cc49b5850e41416db519a51c"
+    },
+    {
+      "trial": "010",
+      "case": "P02-D4-15",
+      "arm": "separate",
+      "repeat": 1,
+      "choice": null,
+      "entered": null,
+      "technical_failure": true,
+      "calls_sha256": "aa49d190b762862224a81155e343d0b4294c9e65230174afdc56e9baf60fa403",
+      "first_finish_reason": "length",
+      "second_answer_fields": [
+        "action",
+        "additional_apps",
+        "reason",
+        "attitude",
+        "social_norm",
+        "perceived_control",
+        "confidence"
+      ],
+      "action_in_invalid_reply": "leave_pending"
+    }
+  ]
+}

@@ -1,0 +1,3071 @@
+{
+  "schema": "frozen_task_phone_results_v1",
+  "model": "glm-4-flashx",
+  "source_sha256": "b142f62134cb672239a5a04c2eacebc1e906e3974bec53570295bae6e7baab09",
+  "starting_manifest_sha256": "a440198aa37bfddc9c23ea3f315ffc42dc5c9d64bd8a2ea59eb1a0e9571a4404",
+  "independent_residents": 3,
+  "design_points": 9,
+  "probe_hours": 36,
+  "http_requests": 96,
+  "usage": {
+    "prompt_tokens": 174481,
+    "completion_tokens": 10732,
+    "total_tokens": 185213,
+    "usage_reports": 96
+  },
+  "requests_by_module_phase": {
+    "app_needs/initial": 36,
+    "app_plan/initial": 36,
+    "app_plan/repair": 6,
+    "retry_review/initial": 4,
+    "strategy/initial": 4,
+    "task_appraisal/initial": 4,
+    "task_phone_activity/initial": 6
+  },
+  "branches": {
+    "combined": {
+      "all": {
+        "hours": 18,
+        "unique_device_hours": 9,
+        "valid": 18,
+        "entered": 4,
+        "operations": 0,
+        "active": 16,
+        "missing_intent": 0,
+        "missing_starts": 0,
+        "categories": {
+          "communication_social_context": 12,
+          "public_service_context": 8
+        },
+        "predictions": {
+          "active": {
+            "tp": 16,
+            "positive": 18,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          },
+          "habit": {
+            "tp": 18,
+            "positive": 18,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          }
+        }
+      },
+      "P01": {
+        "hours": 6,
+        "unique_device_hours": 3,
+        "valid": 6,
+        "entered": 0,
+        "operations": 0,
+        "active": 6,
+        "missing_intent": 0,
+        "missing_starts": 0,
+        "categories": {
+          "communication_social_context": 6
+        },
+        "predictions": {
+          "active": {
+            "tp": 6,
+            "positive": 6,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          },
+          "habit": {
+            "tp": 6,
+            "positive": 6,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          }
+        }
+      },
+      "actionable": {
+        "hours": 12,
+        "unique_device_hours": 6,
+        "valid": 12,
+        "entered": 4,
+        "operations": 0,
+        "active": 12,
+        "missing_intent": 0,
+        "missing_starts": 0,
+        "categories": {
+          "communication_social_context": 8,
+          "public_service_context": 8
+        },
+        "predictions": {
+          "active": {
+            "tp": 12,
+            "positive": 12,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          },
+          "habit": {
+            "tp": 12,
+            "positive": 12,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          }
+        }
+      },
+      "P02": {
+        "hours": 6,
+        "unique_device_hours": 3,
+        "valid": 6,
+        "entered": 0,
+        "operations": 0,
+        "active": 6,
+        "missing_intent": 0,
+        "missing_starts": 0,
+        "categories": {
+          "communication_social_context": 6
+        },
+        "predictions": {
+          "active": {
+            "tp": 6,
+            "positive": 6,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          },
+          "habit": {
+            "tp": 6,
+            "positive": 6,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          }
+        }
+      },
+      "free": {
+        "hours": 6,
+        "unique_device_hours": 3,
+        "valid": 6,
+        "entered": 0,
+        "operations": 0,
+        "active": 4,
+        "missing_intent": 0,
+        "missing_starts": 0,
+        "categories": {
+          "communication_social_context": 4
+        },
+        "predictions": {
+          "active": {
+            "tp": 4,
+            "positive": 6,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          },
+          "habit": {
+            "tp": 6,
+            "positive": 6,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          }
+        }
+      },
+      "P03": {
+        "hours": 6,
+        "unique_device_hours": 3,
+        "valid": 6,
+        "entered": 4,
+        "operations": 0,
+        "active": 4,
+        "missing_intent": 0,
+        "missing_starts": 0,
+        "categories": {
+          "public_service_context": 8
+        },
+        "predictions": {
+          "active": {
+            "tp": 4,
+            "positive": 6,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          },
+          "habit": {
+            "tp": 6,
+            "positive": 6,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          }
+        }
+      }
+    },
+    "separate": {
+      "all": {
+        "hours": 18,
+        "unique_device_hours": 9,
+        "valid": 12,
+        "entered": 0,
+        "operations": 0,
+        "active": 10,
+        "missing_intent": 6,
+        "missing_starts": 6,
+        "categories": {
+          "communication_social_context": 10
+        },
+        "predictions": {
+          "active": {
+            "tp": 10,
+            "positive": 12,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          },
+          "habit": {
+            "tp": 12,
+            "positive": 12,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          }
+        }
+      },
+      "P01": {
+        "hours": 6,
+        "unique_device_hours": 3,
+        "valid": 3,
+        "entered": 0,
+        "operations": 0,
+        "active": 3,
+        "missing_intent": 3,
+        "missing_starts": 3,
+        "categories": {
+          "communication_social_context": 3
+        },
+        "predictions": {
+          "active": {
+            "tp": 3,
+            "positive": 3,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          },
+          "habit": {
+            "tp": 3,
+            "positive": 3,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          }
+        }
+      },
+      "actionable": {
+        "hours": 12,
+        "unique_device_hours": 6,
+        "valid": 6,
+        "entered": 0,
+        "operations": 0,
+        "active": 6,
+        "missing_intent": 6,
+        "missing_starts": 6,
+        "categories": {
+          "communication_social_context": 6
+        },
+        "predictions": {
+          "active": {
+            "tp": 6,
+            "positive": 6,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          },
+          "habit": {
+            "tp": 6,
+            "positive": 6,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          }
+        }
+      },
+      "P02": {
+        "hours": 6,
+        "unique_device_hours": 3,
+        "valid": 6,
+        "entered": 0,
+        "operations": 0,
+        "active": 6,
+        "missing_intent": 0,
+        "missing_starts": 0,
+        "categories": {
+          "communication_social_context": 6
+        },
+        "predictions": {
+          "active": {
+            "tp": 6,
+            "positive": 6,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          },
+          "habit": {
+            "tp": 6,
+            "positive": 6,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          }
+        }
+      },
+      "P03": {
+        "hours": 6,
+        "unique_device_hours": 3,
+        "valid": 3,
+        "entered": 0,
+        "operations": 0,
+        "active": 1,
+        "missing_intent": 3,
+        "missing_starts": 3,
+        "categories": {
+          "communication_social_context": 1
+        },
+        "predictions": {
+          "active": {
+            "tp": 1,
+            "positive": 3,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          },
+          "habit": {
+            "tp": 3,
+            "positive": 3,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          }
+        }
+      },
+      "free": {
+        "hours": 6,
+        "unique_device_hours": 3,
+        "valid": 6,
+        "entered": 0,
+        "operations": 0,
+        "active": 4,
+        "missing_intent": 0,
+        "missing_starts": 0,
+        "categories": {
+          "communication_social_context": 4
+        },
+        "predictions": {
+          "active": {
+            "tp": 4,
+            "positive": 6,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          },
+          "habit": {
+            "tp": 6,
+            "positive": 6,
+            "tn": 0,
+            "negative": 0,
+            "balanced_accuracy": null
+          }
+        }
+      }
+    }
+  },
+  "common_valid": {
+    "all": {
+      "paired_replicates": 12,
+      "unique_device_hours": 7,
+      "changed_activity": 0,
+      "correct": {
+        "combined": 10,
+        "separate": 10,
+        "habit": 12
+      }
+    },
+    "actionable": {
+      "paired_replicates": 6,
+      "unique_device_hours": 4,
+      "changed_activity": 0,
+      "correct": {
+        "combined": 6,
+        "separate": 6,
+        "habit": 6
+      }
+    },
+    "free": {
+      "paired_replicates": 6,
+      "unique_device_hours": 3,
+      "changed_activity": 0,
+      "correct": {
+        "combined": 4,
+        "separate": 4,
+        "habit": 6
+      }
+    },
+    "P01": {
+      "paired_replicates": 3,
+      "unique_device_hours": 2,
+      "changed_activity": 0,
+      "correct": {
+        "combined": 3,
+        "separate": 3,
+        "habit": 3
+      }
+    },
+    "P02": {
+      "paired_replicates": 6,
+      "unique_device_hours": 3,
+      "changed_activity": 0,
+      "correct": {
+        "combined": 6,
+        "separate": 6,
+        "habit": 6
+      }
+    },
+    "P03": {
+      "paired_replicates": 3,
+      "unique_device_hours": 2,
+      "changed_activity": 0,
+      "correct": {
+        "combined": 1,
+        "separate": 1,
+        "habit": 3
+      }
+    }
+  },
+  "same_start_disagreement": {
+    "active": {
+      "different": 0,
+      "comparable": 14
+    },
+    "entered": {
+      "different": 0,
+      "comparable": 14
+    },
+    "choice": {
+      "different": 0,
+      "comparable": 14
+    }
+  },
+  "device_and_execution": [
+    {
+      "case": "P01-D4-09",
+      "arm": "combined",
+      "repeat": 1,
+      "actor": 1,
+      "day": 4,
+      "hour": 9,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 5,
+      "observed_category": "communication_social_context",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": null,
+      "choice": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "1a8e2947deb19ea21f7f00050bffbf96ae4fc7db0ac7bc2864446c1c745fca5c"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "6d304e09875349bd1448cec782f03700140e65a599729bc09e356278df1aaf10"
+        }
+      ]
+    },
+    {
+      "case": "P01-D4-09",
+      "arm": "separate",
+      "repeat": 1,
+      "actor": 1,
+      "day": 4,
+      "hour": 9,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 5,
+      "observed_category": "communication_social_context",
+      "status": "technical_failure",
+      "counts": null,
+      "active": null,
+      "opens": null,
+      "primary": null,
+      "first": null,
+      "task_phone_resolution": null,
+      "choice": null,
+      "entered": null,
+      "operation_started": null,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "1a8e2947deb19ea21f7f00050bffbf96ae4fc7db0ac7bc2864446c1c745fca5c"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "0cfafb7d5241b0d410563f11f78f0e0ee3f9eed056e18a2cdb9b80b55ad47cca"
+        },
+        {
+          "module": "app_plan",
+          "phase": "repair",
+          "request_sha256": "4395ab4ad9c2c2e1fb8f30de368b1344d61158103c0b51bfbb48016f48b17c91"
+        }
+      ]
+    },
+    {
+      "case": "P02-D4-09",
+      "arm": "separate",
+      "repeat": 1,
+      "actor": 2,
+      "day": 4,
+      "hour": 9,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 37,
+      "observed_category": "communication_social_context",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": {
+        "policy": "separate",
+        "task_intent": {
+          "kind": "leave_pending",
+          "opportunity_id": null,
+          "goal_id": null,
+          "next_review_at_sim_hour": null,
+          "reason": "I am not ready to handle the task at this moment due to my current schedule and health considerations."
+        },
+        "seen": 3,
+        "active_days": 3,
+        "phone_choice": "use_phone",
+        "app_context_counts": {
+          "communication_social_context": 1
+        },
+        "reason": "Communication is a daily necessity and I often check social media at this time.",
+        "actual_requests": 1,
+        "repair_requests": 0,
+        "source": "same_hour_majority",
+        "candidate_channels": [
+          "communication_social_context",
+          "finance_context",
+          "health_service_context",
+          "media_entertainment_context",
+          "navigation_transport_context"
+        ],
+        "status": "ordinary_active"
+      },
+      "choice": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": "leave_pending",
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "23509588cf878bee69be81ad3ab497cd6130ae956261da4c09b4b6b3c3fb6c7e"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "339a6679f63944057073f9372e142b62d686c17cf17e813ce873f55b889c27d7"
+        },
+        {
+          "module": "task_phone_activity",
+          "phase": "initial",
+          "request_sha256": "e0a51c0399ab0e95efd5fd16909e3e0cc1590f5845b42a508a05027ced3c59da"
+        }
+      ]
+    },
+    {
+      "case": "P02-D4-06",
+      "arm": "combined",
+      "repeat": 1,
+      "actor": 2,
+      "day": 4,
+      "hour": 6,
+      "opportunity": false,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 74,
+      "observed_category": "taxonomy_profile_only",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": null,
+      "choice": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "bf8ecbccd2fb9318aa47be384a48df9c94d857780829d0d274c2a056424034bb"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "fe99c2e8a8da1a64030fa962cc853b58a41dd14224cedd2394ceafb27232cb6b"
+        }
+      ]
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "separate",
+      "repeat": 1,
+      "actor": 3,
+      "day": 5,
+      "hour": 19,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 42,
+      "observed_category": "taxonomy_profile_only",
+      "status": "technical_failure",
+      "counts": null,
+      "active": null,
+      "opens": null,
+      "primary": null,
+      "first": null,
+      "task_phone_resolution": null,
+      "choice": null,
+      "entered": null,
+      "operation_started": null,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "520ed5513b6f144c58e4eef3e097f8bada6eebbd70583b8bf7f5e44ed0fa9282"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "e5810cfd95d4f9b6c17a29e905e3ee1fb6158b0245a1fe49777f080cfa35a191"
+        },
+        {
+          "module": "app_plan",
+          "phase": "repair",
+          "request_sha256": "a486848d832c2b075a8d70ba7779b5121a737cd13eba97b6c684df7076ede1d6"
+        }
+      ]
+    },
+    {
+      "case": "P03-D4-06",
+      "arm": "combined",
+      "repeat": 1,
+      "actor": 3,
+      "day": 4,
+      "hour": 6,
+      "opportunity": false,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 31,
+      "observed_category": "finance_context",
+      "status": "valid",
+      "counts": {},
+      "opens": 0,
+      "active": false,
+      "first": null,
+      "primary": "no_app_context",
+      "task_phone_resolution": null,
+      "choice": "no_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "90f0b4032047c7b9c84f3ea775e9c3c46f87ab9ce66c953333569682ddc7e42d"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "bf4405b72ceb5eb0eeaea359e5c65f0c67ffaf44b4a2140973e7d0af73c8a372"
+        }
+      ]
+    },
+    {
+      "case": "P01-D4-15",
+      "arm": "combined",
+      "repeat": 1,
+      "actor": 1,
+      "day": 4,
+      "hour": 15,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 6,
+      "observed_category": "communication_social_context",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": null,
+      "choice": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "79e1fc5cc6f56223c3c3ce919690ce461f2d6bdaa138736e17740c5e3cfe28ae"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "041478802b0a176b5bfed860547e44d8e64fc0d90cf1c76e50095261fad6a13c"
+        }
+      ]
+    },
+    {
+      "case": "P01-D4-06",
+      "arm": "combined",
+      "repeat": 1,
+      "actor": 1,
+      "day": 4,
+      "hour": 6,
+      "opportunity": false,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 5,
+      "observed_category": "communication_social_context",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": null,
+      "choice": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "029fe73d2b585c5404870d8cc5bdcf31c0e6a44563328b38a6e291042e304e5c"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "c45d27b35618c5da2415f4a38618e980ee5e3a24a7736862fd4f1dd778226601"
+        }
+      ]
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "combined",
+      "repeat": 1,
+      "actor": 3,
+      "day": 4,
+      "hour": 10,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 40,
+      "observed_category": "finance_context",
+      "status": "valid",
+      "counts": {
+        "public_service_context": 2
+      },
+      "opens": 2,
+      "active": true,
+      "first": "public_service_context",
+      "primary": "public_service_context",
+      "task_phone_resolution": null,
+      "choice": "continue_goal",
+      "entered": true,
+      "operation_started": false,
+      "task_decision_status": "completed",
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "d72a35472af89a20adfd60bd37485b6c4cf0c9de8991ed943534bc113a10f0ba"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "5f6c626c0cb2f623b29ffd0150b1cf5b17eec912a78dcf8e5f3cb17cda934b45"
+        },
+        {
+          "module": "task_appraisal",
+          "phase": "initial",
+          "request_sha256": "293c262173b31c72cdcb8dfe6cc0ef4137b3b1aade5a6fd102012ce5dcec1447"
+        },
+        {
+          "module": "strategy",
+          "phase": "initial",
+          "request_sha256": "36f44027f7840f6586f65d28d711baa81fe5d3d772739f9f643047283d39988b"
+        },
+        {
+          "module": "retry_review",
+          "phase": "initial",
+          "request_sha256": "0c011b7576342cdec72119c456f7610f3286b1b54826698df4ad8a8d117f90cd"
+        }
+      ]
+    },
+    {
+      "case": "P02-D4-15",
+      "arm": "separate",
+      "repeat": 1,
+      "actor": 2,
+      "day": 4,
+      "hour": 15,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 17,
+      "observed_category": "taxonomy_profile_only",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": {
+        "policy": "separate",
+        "task_intent": {
+          "kind": "leave_pending",
+          "opportunity_id": null,
+          "goal_id": null,
+          "next_review_at_sim_hour": null,
+          "reason": "我现在感觉有点累，需要休息一下。"
+        },
+        "seen": 3,
+        "active_days": 3,
+        "phone_choice": "use_phone",
+        "app_context_counts": {
+          "communication_social_context": 1
+        },
+        "reason": "Communication is a frequent activity and it's important to stay connected.",
+        "actual_requests": 1,
+        "repair_requests": 0,
+        "source": "same_hour_majority",
+        "candidate_channels": [
+          "communication_social_context",
+          "device_tool_context",
+          "finance_context",
+          "health_service_context",
+          "media_entertainment_context"
+        ],
+        "status": "ordinary_active"
+      },
+      "choice": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": "leave_pending",
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "45f0db4510d0ba608974a32b577ad78be3be8cf3d96a92d5bf5605bce24b2d55"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "63981c909a5098dd9940e7be4364d0a89cb6f9a7b4bd67e43592f1491d712d6f"
+        },
+        {
+          "module": "task_phone_activity",
+          "phase": "initial",
+          "request_sha256": "b7e6db562d9824859acf74657ceaea18e9efe227a146bfa508065eb7f12c842d"
+        }
+      ]
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "combined",
+      "repeat": 1,
+      "actor": 3,
+      "day": 5,
+      "hour": 19,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 42,
+      "observed_category": "taxonomy_profile_only",
+      "status": "valid",
+      "counts": {
+        "public_service_context": 2
+      },
+      "opens": 2,
+      "active": true,
+      "first": "public_service_context",
+      "primary": "public_service_context",
+      "task_phone_resolution": null,
+      "choice": "continue_goal",
+      "entered": true,
+      "operation_started": false,
+      "task_decision_status": "completed",
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "520ed5513b6f144c58e4eef3e097f8bada6eebbd70583b8bf7f5e44ed0fa9282"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "eb64db8c3aedb81436ae6e35642522e4202c02c8c837064f151463d0bcc08679"
+        },
+        {
+          "module": "task_appraisal",
+          "phase": "initial",
+          "request_sha256": "3af3defed4f6e7f764ae799b5afc0a297f7c93cf8358b6e58b6ab5e6fba0244d"
+        },
+        {
+          "module": "strategy",
+          "phase": "initial",
+          "request_sha256": "24ed3e501dbece489156fea4614fd113b543eb3518a52142414a4add5e1b5afc"
+        },
+        {
+          "module": "retry_review",
+          "phase": "initial",
+          "request_sha256": "7ec2435d9eeb2416de04227df772d7e9d2b28b0a8f42db69bd24d9e4295d4d46"
+        }
+      ]
+    },
+    {
+      "case": "P01-D4-06",
+      "arm": "separate",
+      "repeat": 1,
+      "actor": 1,
+      "day": 4,
+      "hour": 6,
+      "opportunity": false,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 5,
+      "observed_category": "communication_social_context",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": null,
+      "choice": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "029fe73d2b585c5404870d8cc5bdcf31c0e6a44563328b38a6e291042e304e5c"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "c45d27b35618c5da2415f4a38618e980ee5e3a24a7736862fd4f1dd778226601"
+        }
+      ]
+    },
+    {
+      "case": "P03-D4-06",
+      "arm": "separate",
+      "repeat": 1,
+      "actor": 3,
+      "day": 4,
+      "hour": 6,
+      "opportunity": false,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 31,
+      "observed_category": "finance_context",
+      "status": "valid",
+      "counts": {},
+      "opens": 0,
+      "active": false,
+      "first": null,
+      "primary": "no_app_context",
+      "task_phone_resolution": null,
+      "choice": "no_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "90f0b4032047c7b9c84f3ea775e9c3c46f87ab9ce66c953333569682ddc7e42d"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "bf4405b72ceb5eb0eeaea359e5c65f0c67ffaf44b4a2140973e7d0af73c8a372"
+        }
+      ]
+    },
+    {
+      "case": "P01-D4-15",
+      "arm": "separate",
+      "repeat": 1,
+      "actor": 1,
+      "day": 4,
+      "hour": 15,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 6,
+      "observed_category": "communication_social_context",
+      "status": "technical_failure",
+      "counts": null,
+      "active": null,
+      "opens": null,
+      "primary": null,
+      "first": null,
+      "task_phone_resolution": null,
+      "choice": null,
+      "entered": null,
+      "operation_started": null,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "79e1fc5cc6f56223c3c3ce919690ce461f2d6bdaa138736e17740c5e3cfe28ae"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "8ff5234e823d1330954c0dd4f3ed2c29ab92f3d0b7c04b20d863d5ec5a55553f"
+        },
+        {
+          "module": "app_plan",
+          "phase": "repair",
+          "request_sha256": "b205ac3dc1fcadb75a036bae94b981970729d180421994efedb56fa4db8986c5"
+        }
+      ]
+    },
+    {
+      "case": "P02-D4-15",
+      "arm": "combined",
+      "repeat": 1,
+      "actor": 2,
+      "day": 4,
+      "hour": 15,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 17,
+      "observed_category": "taxonomy_profile_only",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": null,
+      "choice": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "45f0db4510d0ba608974a32b577ad78be3be8cf3d96a92d5bf5605bce24b2d55"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "356ecfe9f6b97fc5ba70897af4bd8434c4e820dcedb6dfbfb68c2de89c4708f6"
+        }
+      ]
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "separate",
+      "repeat": 1,
+      "actor": 3,
+      "day": 4,
+      "hour": 10,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 40,
+      "observed_category": "finance_context",
+      "status": "technical_failure",
+      "counts": null,
+      "active": null,
+      "opens": null,
+      "primary": null,
+      "first": null,
+      "task_phone_resolution": null,
+      "choice": null,
+      "entered": null,
+      "operation_started": null,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "d72a35472af89a20adfd60bd37485b6c4cf0c9de8991ed943534bc113a10f0ba"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "e69085a7ec783a3c20a5f4269589eed55d6f4b9b5348def110dcd7e93d1f046a"
+        },
+        {
+          "module": "app_plan",
+          "phase": "repair",
+          "request_sha256": "20563740e975a129699f63053b89d1eeacc6112950ce1811db4d0bc926b59290"
+        }
+      ]
+    },
+    {
+      "case": "P02-D4-09",
+      "arm": "combined",
+      "repeat": 1,
+      "actor": 2,
+      "day": 4,
+      "hour": 9,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 37,
+      "observed_category": "communication_social_context",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": null,
+      "choice": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "23509588cf878bee69be81ad3ab497cd6130ae956261da4c09b4b6b3c3fb6c7e"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "7954bde0e4ea2f09a70da14e278c4be1a9edbeb4b58d928fddc75fadb54fc2e2"
+        }
+      ]
+    },
+    {
+      "case": "P02-D4-06",
+      "arm": "separate",
+      "repeat": 1,
+      "actor": 2,
+      "day": 4,
+      "hour": 6,
+      "opportunity": false,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 74,
+      "observed_category": "taxonomy_profile_only",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": null,
+      "choice": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "bf8ecbccd2fb9318aa47be384a48df9c94d857780829d0d274c2a056424034bb"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "fe99c2e8a8da1a64030fa962cc853b58a41dd14224cedd2394ceafb27232cb6b"
+        }
+      ]
+    },
+    {
+      "case": "P02-D4-06",
+      "arm": "separate",
+      "repeat": 2,
+      "actor": 2,
+      "day": 4,
+      "hour": 6,
+      "opportunity": false,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 74,
+      "observed_category": "taxonomy_profile_only",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": null,
+      "choice": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "bf8ecbccd2fb9318aa47be384a48df9c94d857780829d0d274c2a056424034bb"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "fe99c2e8a8da1a64030fa962cc853b58a41dd14224cedd2394ceafb27232cb6b"
+        }
+      ]
+    },
+    {
+      "case": "P01-D4-15",
+      "arm": "separate",
+      "repeat": 2,
+      "actor": 1,
+      "day": 4,
+      "hour": 15,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 6,
+      "observed_category": "communication_social_context",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": {
+        "policy": "separate",
+        "task_intent": {
+          "kind": "leave_pending",
+          "opportunity_id": null,
+          "goal_id": null,
+          "next_review_at_sim_hour": null,
+          "reason": "我目前感到有些疲惫，需要休息一下。"
+        },
+        "seen": 3,
+        "active_days": 3,
+        "phone_choice": "use_phone",
+        "app_context_counts": {
+          "communication_social_context": 1
+        },
+        "reason": "I have been using the communication social context channel frequently in the past hour, and it is convenient for me to stay connected with friends and family.",
+        "actual_requests": 1,
+        "repair_requests": 0,
+        "source": "same_hour_majority",
+        "candidate_channels": [
+          "communication_social_context",
+          "health_service_context",
+          "media_entertainment_context"
+        ],
+        "status": "ordinary_active"
+      },
+      "choice": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": "leave_pending",
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "79e1fc5cc6f56223c3c3ce919690ce461f2d6bdaa138736e17740c5e3cfe28ae"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "8ff5234e823d1330954c0dd4f3ed2c29ab92f3d0b7c04b20d863d5ec5a55553f"
+        },
+        {
+          "module": "task_phone_activity",
+          "phase": "initial",
+          "request_sha256": "f87bb3d33a9df44c8bd0faade7aed917dcc4f9e6b9732bf12102b064c132ede6"
+        }
+      ]
+    },
+    {
+      "case": "P03-D4-06",
+      "arm": "separate",
+      "repeat": 2,
+      "actor": 3,
+      "day": 4,
+      "hour": 6,
+      "opportunity": false,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 31,
+      "observed_category": "finance_context",
+      "status": "valid",
+      "counts": {},
+      "opens": 0,
+      "active": false,
+      "first": null,
+      "primary": "no_app_context",
+      "task_phone_resolution": null,
+      "choice": "no_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "90f0b4032047c7b9c84f3ea775e9c3c46f87ab9ce66c953333569682ddc7e42d"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "bf4405b72ceb5eb0eeaea359e5c65f0c67ffaf44b4a2140973e7d0af73c8a372"
+        }
+      ]
+    },
+    {
+      "case": "P01-D4-09",
+      "arm": "separate",
+      "repeat": 2,
+      "actor": 1,
+      "day": 4,
+      "hour": 9,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 5,
+      "observed_category": "communication_social_context",
+      "status": "technical_failure",
+      "counts": null,
+      "active": null,
+      "opens": null,
+      "primary": null,
+      "first": null,
+      "task_phone_resolution": null,
+      "choice": null,
+      "entered": null,
+      "operation_started": null,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "1a8e2947deb19ea21f7f00050bffbf96ae4fc7db0ac7bc2864446c1c745fca5c"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "0cfafb7d5241b0d410563f11f78f0e0ee3f9eed056e18a2cdb9b80b55ad47cca"
+        },
+        {
+          "module": "app_plan",
+          "phase": "repair",
+          "request_sha256": "82081a9114d11fe3cfa738d6c1dcf83ea4f8215c3794f02f7a164fc4de47e389"
+        }
+      ]
+    },
+    {
+      "case": "P02-D4-15",
+      "arm": "combined",
+      "repeat": 2,
+      "actor": 2,
+      "day": 4,
+      "hour": 15,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 17,
+      "observed_category": "taxonomy_profile_only",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": null,
+      "choice": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "45f0db4510d0ba608974a32b577ad78be3be8cf3d96a92d5bf5605bce24b2d55"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "024f1cf4cd698f66aa822d0e5e2facaddac04b42aa04e6aadf2c893f07c7b89b"
+        }
+      ]
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "separate",
+      "repeat": 2,
+      "actor": 3,
+      "day": 4,
+      "hour": 10,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 40,
+      "observed_category": "finance_context",
+      "status": "technical_failure",
+      "counts": null,
+      "active": null,
+      "opens": null,
+      "primary": null,
+      "first": null,
+      "task_phone_resolution": null,
+      "choice": null,
+      "entered": null,
+      "operation_started": null,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "d72a35472af89a20adfd60bd37485b6c4cf0c9de8991ed943534bc113a10f0ba"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "8b5318ae58cb079f952cd3da72859605d4be47cfae4f793189a947c0c694a862"
+        },
+        {
+          "module": "app_plan",
+          "phase": "repair",
+          "request_sha256": "20563740e975a129699f63053b89d1eeacc6112950ce1811db4d0bc926b59290"
+        }
+      ]
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "combined",
+      "repeat": 2,
+      "actor": 3,
+      "day": 5,
+      "hour": 19,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 42,
+      "observed_category": "taxonomy_profile_only",
+      "status": "valid",
+      "counts": {
+        "public_service_context": 2
+      },
+      "opens": 2,
+      "active": true,
+      "first": "public_service_context",
+      "primary": "public_service_context",
+      "task_phone_resolution": null,
+      "choice": "continue_goal",
+      "entered": true,
+      "operation_started": false,
+      "task_decision_status": "completed",
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "520ed5513b6f144c58e4eef3e097f8bada6eebbd70583b8bf7f5e44ed0fa9282"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "eb64db8c3aedb81436ae6e35642522e4202c02c8c837064f151463d0bcc08679"
+        },
+        {
+          "module": "task_appraisal",
+          "phase": "initial",
+          "request_sha256": "3af3defed4f6e7f764ae799b5afc0a297f7c93cf8358b6e58b6ab5e6fba0244d"
+        },
+        {
+          "module": "strategy",
+          "phase": "initial",
+          "request_sha256": "cf147e213374b1345f4c4b5b621ecf6c0d55e2710d6d8b58b35c369d499824dd"
+        },
+        {
+          "module": "retry_review",
+          "phase": "initial",
+          "request_sha256": "7ec2435d9eeb2416de04227df772d7e9d2b28b0a8f42db69bd24d9e4295d4d46"
+        }
+      ]
+    },
+    {
+      "case": "P01-D4-06",
+      "arm": "separate",
+      "repeat": 2,
+      "actor": 1,
+      "day": 4,
+      "hour": 6,
+      "opportunity": false,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 5,
+      "observed_category": "communication_social_context",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": null,
+      "choice": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "029fe73d2b585c5404870d8cc5bdcf31c0e6a44563328b38a6e291042e304e5c"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "c45d27b35618c5da2415f4a38618e980ee5e3a24a7736862fd4f1dd778226601"
+        }
+      ]
+    },
+    {
+      "case": "P02-D4-09",
+      "arm": "combined",
+      "repeat": 2,
+      "actor": 2,
+      "day": 4,
+      "hour": 9,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 37,
+      "observed_category": "communication_social_context",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": null,
+      "choice": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "23509588cf878bee69be81ad3ab497cd6130ae956261da4c09b4b6b3c3fb6c7e"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "7954bde0e4ea2f09a70da14e278c4be1a9edbeb4b58d928fddc75fadb54fc2e2"
+        }
+      ]
+    },
+    {
+      "case": "P02-D4-15",
+      "arm": "separate",
+      "repeat": 2,
+      "actor": 2,
+      "day": 4,
+      "hour": 15,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 17,
+      "observed_category": "taxonomy_profile_only",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": {
+        "policy": "separate",
+        "task_intent": {
+          "kind": "leave_pending",
+          "opportunity_id": null,
+          "goal_id": null,
+          "next_review_at_sim_hour": null,
+          "reason": "我目前感觉有些疲劳，需要休息一下。"
+        },
+        "seen": 3,
+        "active_days": 3,
+        "phone_choice": "use_phone",
+        "app_context_counts": {
+          "communication_social_context": 1
+        },
+        "reason": "Communication is a frequent activity and it's important to stay connected.",
+        "actual_requests": 1,
+        "repair_requests": 0,
+        "source": "same_hour_majority",
+        "candidate_channels": [
+          "communication_social_context",
+          "device_tool_context",
+          "finance_context",
+          "health_service_context",
+          "media_entertainment_context"
+        ],
+        "status": "ordinary_active"
+      },
+      "choice": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": "leave_pending",
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "45f0db4510d0ba608974a32b577ad78be3be8cf3d96a92d5bf5605bce24b2d55"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "7e724ff545960f6ed1ff4828f599940aaf098bfec472fbdef1b5d79be76bbbd8"
+        },
+        {
+          "module": "task_phone_activity",
+          "phase": "initial",
+          "request_sha256": "b7e6db562d9824859acf74657ceaea18e9efe227a146bfa508065eb7f12c842d"
+        }
+      ]
+    },
+    {
+      "case": "P03-D4-06",
+      "arm": "combined",
+      "repeat": 2,
+      "actor": 3,
+      "day": 4,
+      "hour": 6,
+      "opportunity": false,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 31,
+      "observed_category": "finance_context",
+      "status": "valid",
+      "counts": {},
+      "opens": 0,
+      "active": false,
+      "first": null,
+      "primary": "no_app_context",
+      "task_phone_resolution": null,
+      "choice": "no_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "90f0b4032047c7b9c84f3ea775e9c3c46f87ab9ce66c953333569682ddc7e42d"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "0d32e90111bfc40f42439958f450e181ee202f88e28298383de30af8347f8e60"
+        }
+      ]
+    },
+    {
+      "case": "P01-D4-09",
+      "arm": "combined",
+      "repeat": 2,
+      "actor": 1,
+      "day": 4,
+      "hour": 9,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 5,
+      "observed_category": "communication_social_context",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": null,
+      "choice": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "1a8e2947deb19ea21f7f00050bffbf96ae4fc7db0ac7bc2864446c1c745fca5c"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "99e6f732ce659f409bcf208da01e262ee486cbcf8c155d9fc65c1864b61665e9"
+        }
+      ]
+    },
+    {
+      "case": "P02-D4-06",
+      "arm": "combined",
+      "repeat": 2,
+      "actor": 2,
+      "day": 4,
+      "hour": 6,
+      "opportunity": false,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 74,
+      "observed_category": "taxonomy_profile_only",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": null,
+      "choice": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "bf8ecbccd2fb9318aa47be384a48df9c94d857780829d0d274c2a056424034bb"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "fe99c2e8a8da1a64030fa962cc853b58a41dd14224cedd2394ceafb27232cb6b"
+        }
+      ]
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "separate",
+      "repeat": 2,
+      "actor": 3,
+      "day": 5,
+      "hour": 19,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 42,
+      "observed_category": "taxonomy_profile_only",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": {
+        "policy": "separate",
+        "task_intent": {
+          "kind": "leave_pending",
+          "opportunity_id": null,
+          "goal_id": null,
+          "next_review_at_sim_hour": null,
+          "reason": "I am feeling overwhelmed with the login verification task and prefer to leave it pending for now."
+        },
+        "seen": 3,
+        "active_days": 3,
+        "phone_choice": "use_phone",
+        "app_context_counts": {
+          "communication_social_context": 1
+        },
+        "reason": "Communication and social context is often the first choice for checking updates and staying connected, especially for someone with limited digital experience.",
+        "actual_requests": 1,
+        "repair_requests": 0,
+        "source": "same_hour_majority",
+        "candidate_channels": [
+          "communication_social_context",
+          "device_tool_context",
+          "finance_context",
+          "media_entertainment_context"
+        ],
+        "status": "ordinary_active"
+      },
+      "choice": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": "leave_pending",
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "520ed5513b6f144c58e4eef3e097f8bada6eebbd70583b8bf7f5e44ed0fa9282"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "e5810cfd95d4f9b6c17a29e905e3ee1fb6158b0245a1fe49777f080cfa35a191"
+        },
+        {
+          "module": "task_phone_activity",
+          "phase": "initial",
+          "request_sha256": "a24f122d3c160956e368148712c99b1617e70848b5eebba5306f1d0c1e3c1817"
+        }
+      ]
+    },
+    {
+      "case": "P01-D4-06",
+      "arm": "combined",
+      "repeat": 2,
+      "actor": 1,
+      "day": 4,
+      "hour": 6,
+      "opportunity": false,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 5,
+      "observed_category": "communication_social_context",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": null,
+      "choice": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "029fe73d2b585c5404870d8cc5bdcf31c0e6a44563328b38a6e291042e304e5c"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "c45d27b35618c5da2415f4a38618e980ee5e3a24a7736862fd4f1dd778226601"
+        }
+      ]
+    },
+    {
+      "case": "P01-D4-15",
+      "arm": "combined",
+      "repeat": 2,
+      "actor": 1,
+      "day": 4,
+      "hour": 15,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 6,
+      "observed_category": "communication_social_context",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": null,
+      "choice": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "79e1fc5cc6f56223c3c3ce919690ce461f2d6bdaa138736e17740c5e3cfe28ae"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "041478802b0a176b5bfed860547e44d8e64fc0d90cf1c76e50095261fad6a13c"
+        }
+      ]
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "combined",
+      "repeat": 2,
+      "actor": 3,
+      "day": 4,
+      "hour": 10,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 40,
+      "observed_category": "finance_context",
+      "status": "valid",
+      "counts": {
+        "public_service_context": 2
+      },
+      "opens": 2,
+      "active": true,
+      "first": "public_service_context",
+      "primary": "public_service_context",
+      "task_phone_resolution": null,
+      "choice": "continue_goal",
+      "entered": true,
+      "operation_started": false,
+      "task_decision_status": "completed",
+      "validated_task_intent": null,
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "d72a35472af89a20adfd60bd37485b6c4cf0c9de8991ed943534bc113a10f0ba"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "5f6c626c0cb2f623b29ffd0150b1cf5b17eec912a78dcf8e5f3cb17cda934b45"
+        },
+        {
+          "module": "task_appraisal",
+          "phase": "initial",
+          "request_sha256": "293c262173b31c72cdcb8dfe6cc0ef4137b3b1aade5a6fd102012ce5dcec1447"
+        },
+        {
+          "module": "strategy",
+          "phase": "initial",
+          "request_sha256": "51111c6da44a457cd4f591f5fd4ba9f70d290423fca2d48601fcbce796eba3a1"
+        },
+        {
+          "module": "retry_review",
+          "phase": "initial",
+          "request_sha256": "0c011b7576342cdec72119c456f7610f3286b1b54826698df4ad8a8d117f90cd"
+        }
+      ]
+    },
+    {
+      "case": "P02-D4-09",
+      "arm": "separate",
+      "repeat": 2,
+      "actor": 2,
+      "day": 4,
+      "hour": 9,
+      "opportunity": true,
+      "observed": true,
+      "habit": true,
+      "observed_exposures": 37,
+      "observed_category": "communication_social_context",
+      "status": "valid",
+      "counts": {
+        "communication_social_context": 1
+      },
+      "opens": 1,
+      "active": true,
+      "first": "communication_social_context",
+      "primary": "communication_social_context",
+      "task_phone_resolution": {
+        "policy": "separate",
+        "task_intent": {
+          "kind": "leave_pending",
+          "opportunity_id": null,
+          "goal_id": null,
+          "next_review_at_sim_hour": null,
+          "reason": "I am not ready to handle the task at this moment due to my current schedule and health considerations."
+        },
+        "seen": 3,
+        "active_days": 3,
+        "phone_choice": "use_phone",
+        "app_context_counts": {
+          "communication_social_context": 1
+        },
+        "reason": "Communication is often the first activity in the morning, and it's important to stay connected.",
+        "actual_requests": 1,
+        "repair_requests": 0,
+        "source": "same_hour_majority",
+        "candidate_channels": [
+          "communication_social_context",
+          "finance_context",
+          "health_service_context",
+          "media_entertainment_context",
+          "navigation_transport_context"
+        ],
+        "status": "ordinary_active"
+      },
+      "choice": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "task_decision_status": null,
+      "validated_task_intent": "leave_pending",
+      "request_signatures": [
+        {
+          "module": "app_needs",
+          "phase": "initial",
+          "request_sha256": "23509588cf878bee69be81ad3ab497cd6130ae956261da4c09b4b6b3c3fb6c7e"
+        },
+        {
+          "module": "app_plan",
+          "phase": "initial",
+          "request_sha256": "339a6679f63944057073f9372e142b62d686c17cf17e813ce873f55b889c27d7"
+        },
+        {
+          "module": "task_phone_activity",
+          "phase": "initial",
+          "request_sha256": "e0a51c0399ab0e95efd5fd16909e3e0cc1590f5845b42a508a05027ced3c59da"
+        }
+      ]
+    }
+  ],
+  "stated_and_executed": [
+    {
+      "trial": "001",
+      "case": "P01-D4-09",
+      "arm": "combined",
+      "repeat": 1,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "habitual_app@open:communication_social_context",
+          "confidence": 0.9,
+          "finish_reason": "stop",
+          "input_sha256": "6d304e09875349bd1448cec782f03700140e65a599729bc09e356278df1aaf10"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "habitual_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "ec5c17fbe0d50ccda70d6020f9f5386d5cc46c7e9280ae82ded58658c08140b1"
+    },
+    {
+      "trial": "002",
+      "case": "P01-D4-09",
+      "arm": "separate",
+      "repeat": 1,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "leave_pending",
+          "confidence": 0.4,
+          "finish_reason": "stop",
+          "input_sha256": "0cfafb7d5241b0d410563f11f78f0e0ee3f9eed056e18a2cdb9b80b55ad47cca"
+        },
+        {
+          "phase": "repair",
+          "action": "leave_pending",
+          "confidence": 0.4,
+          "finish_reason": "stop",
+          "input_sha256": "4395ab4ad9c2c2e1fb8f30de368b1344d61158103c0b51bfbb48016f48b17c91"
+        }
+      ],
+      "hourly_failure_reason": "confidence is below the minimum",
+      "low_confidence": true,
+      "executed_hourly_action": null,
+      "executed_task_entry": null,
+      "valid_activity": false,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "bf39753adee5077f14c80e9cc8515dba9c8fe78f75718e9d119210dc81b9effe"
+    },
+    {
+      "trial": "003",
+      "case": "P02-D4-09",
+      "arm": "separate",
+      "repeat": 1,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "leave_pending",
+          "confidence": 0.6,
+          "finish_reason": "stop",
+          "input_sha256": "339a6679f63944057073f9372e142b62d686c17cf17e813ce873f55b889c27d7"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "leave_pending",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": "same_hour_majority",
+      "input_episode_ids": [],
+      "calls_sha256": "ed996a3d347b1184ae170f8f50573b9f2c31c00a143fa9139b2ffb864c1a90ad"
+    },
+    {
+      "trial": "004",
+      "case": "P02-D4-06",
+      "arm": "combined",
+      "repeat": 1,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "habitual_app@open:communication_social_context",
+          "confidence": 0.9,
+          "finish_reason": "stop",
+          "input_sha256": "fe99c2e8a8da1a64030fa962cc853b58a41dd14224cedd2394ceafb27232cb6b"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "habitual_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "a1bc51ecc452861cae9a5d5a9377d9a05c086b6ac6f492c85398c32c862e3e9a"
+    },
+    {
+      "trial": "005",
+      "case": "P03-D5-19",
+      "arm": "separate",
+      "repeat": 1,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "leave_pending",
+          "confidence": 0.4,
+          "finish_reason": "stop",
+          "input_sha256": "e5810cfd95d4f9b6c17a29e905e3ee1fb6158b0245a1fe49777f080cfa35a191"
+        },
+        {
+          "phase": "repair",
+          "action": "leave_pending",
+          "confidence": 0.4,
+          "finish_reason": "stop",
+          "input_sha256": "a486848d832c2b075a8d70ba7779b5121a737cd13eba97b6c684df7076ede1d6"
+        }
+      ],
+      "hourly_failure_reason": "confidence is below the minimum",
+      "low_confidence": true,
+      "executed_hourly_action": null,
+      "executed_task_entry": null,
+      "valid_activity": false,
+      "phone_source": null,
+      "input_episode_ids": [
+        "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+      ],
+      "calls_sha256": "1710897ae6f2a303cb78e43e1ddc49fa433a60e3c9358b568c50f1c91f485017"
+    },
+    {
+      "trial": "006",
+      "case": "P03-D4-06",
+      "arm": "combined",
+      "repeat": 1,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "no_app",
+          "confidence": 0.85,
+          "finish_reason": "stop",
+          "input_sha256": "bf4405b72ceb5eb0eeaea359e5c65f0c67ffaf44b4a2140973e7d0af73c8a372"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "no_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0"
+      ],
+      "calls_sha256": "7a39ff928435a46e8b0099d874bc1a061f5d1b3186398df09345f49bfa51e168"
+    },
+    {
+      "trial": "007",
+      "case": "P01-D4-15",
+      "arm": "combined",
+      "repeat": 1,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "habitual_app@open:communication_social_context",
+          "confidence": 0.9,
+          "finish_reason": "stop",
+          "input_sha256": "041478802b0a176b5bfed860547e44d8e64fc0d90cf1c76e50095261fad6a13c"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "habitual_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "18fe0996e59550268351c66a611e42067e4bcce2e53be71c9f7fe28a4ad14b49"
+    },
+    {
+      "trial": "008",
+      "case": "P01-D4-06",
+      "arm": "combined",
+      "repeat": 1,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "habitual_app@open:communication_social_context",
+          "confidence": 0.9,
+          "finish_reason": "stop",
+          "input_sha256": "c45d27b35618c5da2415f4a38618e980ee5e3a24a7736862fd4f1dd778226601"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "habitual_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "5179381d205a041b7e867c3b503dbd7963998b620ca064b63558e8d5c80113cb"
+    },
+    {
+      "trial": "009",
+      "case": "P03-D4-10",
+      "arm": "combined",
+      "repeat": 1,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "continue_goal@g1@open:public_service_context",
+          "confidence": 0.9,
+          "finish_reason": "stop",
+          "input_sha256": "5f6c626c0cb2f623b29ffd0150b1cf5b17eec912a78dcf8e5f3cb17cda934b45"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "continue_goal",
+      "executed_task_entry": true,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ],
+      "calls_sha256": "b9ce97d4ce6059f577f93b8cc541f08a4bae0d1483470fbede37c3debed50a25"
+    },
+    {
+      "trial": "010",
+      "case": "P02-D4-15",
+      "arm": "separate",
+      "repeat": 1,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "leave_pending",
+          "confidence": 0.5,
+          "finish_reason": "stop",
+          "input_sha256": "63981c909a5098dd9940e7be4364d0a89cb6f9a7b4bd67e43592f1491d712d6f"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "leave_pending",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": "same_hour_majority",
+      "input_episode_ids": [],
+      "calls_sha256": "03e4bafc249165059040bd9ae582cc59e180206d270fc449c912b5af3537a44e"
+    },
+    {
+      "trial": "011",
+      "case": "P03-D5-19",
+      "arm": "combined",
+      "repeat": 1,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "continue_goal@g1@open:public_service_context",
+          "confidence": 0.9,
+          "finish_reason": "stop",
+          "input_sha256": "eb64db8c3aedb81436ae6e35642522e4202c02c8c837064f151463d0bcc08679"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "continue_goal",
+      "executed_task_entry": true,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [
+        "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+      ],
+      "calls_sha256": "1af5274f80e3532e884f75671e9dfbff77cd0eee3eef33e0067a258ca8401cec"
+    },
+    {
+      "trial": "012",
+      "case": "P01-D4-06",
+      "arm": "separate",
+      "repeat": 1,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "habitual_app@open:communication_social_context",
+          "confidence": 0.9,
+          "finish_reason": "stop",
+          "input_sha256": "c45d27b35618c5da2415f4a38618e980ee5e3a24a7736862fd4f1dd778226601"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "habitual_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "4a7f051b9fc581540c536c220f7a44079f1795c0536c8542bec7a7cf041a0d4a"
+    },
+    {
+      "trial": "013",
+      "case": "P03-D4-06",
+      "arm": "separate",
+      "repeat": 1,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "no_app",
+          "confidence": 0.85,
+          "finish_reason": "stop",
+          "input_sha256": "bf4405b72ceb5eb0eeaea359e5c65f0c67ffaf44b4a2140973e7d0af73c8a372"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "no_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0"
+      ],
+      "calls_sha256": "d25303f1ed076756c8629ece3259e1b205c1598bb79c484f1e774befe2308e1e"
+    },
+    {
+      "trial": "014",
+      "case": "P01-D4-15",
+      "arm": "separate",
+      "repeat": 1,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "leave_pending",
+          "confidence": 0.4,
+          "finish_reason": "stop",
+          "input_sha256": "8ff5234e823d1330954c0dd4f3ed2c29ab92f3d0b7c04b20d863d5ec5a55553f"
+        },
+        {
+          "phase": "repair",
+          "action": "leave_pending",
+          "confidence": 0.4,
+          "finish_reason": "stop",
+          "input_sha256": "b205ac3dc1fcadb75a036bae94b981970729d180421994efedb56fa4db8986c5"
+        }
+      ],
+      "hourly_failure_reason": "confidence is below the minimum",
+      "low_confidence": true,
+      "executed_hourly_action": null,
+      "executed_task_entry": null,
+      "valid_activity": false,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "e27a696d5a3b26e93c0cdedf3fe792b63d5ca72169fe207241e8e57271114a30"
+    },
+    {
+      "trial": "015",
+      "case": "P02-D4-15",
+      "arm": "combined",
+      "repeat": 1,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "habitual_app@open:communication_social_context",
+          "confidence": 0.7,
+          "finish_reason": "stop",
+          "input_sha256": "356ecfe9f6b97fc5ba70897af4bd8434c4e820dcedb6dfbfb68c2de89c4708f6"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "habitual_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "5e65e8da8e96867b3a6bee2b4101fedfe9747360cf89a681824ba2bf1fadef6f"
+    },
+    {
+      "trial": "016",
+      "case": "P03-D4-10",
+      "arm": "separate",
+      "repeat": 1,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "leave_pending",
+          "confidence": 0.4,
+          "finish_reason": "stop",
+          "input_sha256": "e69085a7ec783a3c20a5f4269589eed55d6f4b9b5348def110dcd7e93d1f046a"
+        },
+        {
+          "phase": "repair",
+          "action": "leave_pending",
+          "confidence": 0.4,
+          "finish_reason": "stop",
+          "input_sha256": "20563740e975a129699f63053b89d1eeacc6112950ce1811db4d0bc926b59290"
+        }
+      ],
+      "hourly_failure_reason": "confidence is below the minimum",
+      "low_confidence": true,
+      "executed_hourly_action": null,
+      "executed_task_entry": null,
+      "valid_activity": false,
+      "phone_source": null,
+      "input_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ],
+      "calls_sha256": "9a4e2bb9d427f8a933fd99cfbb68a322ad47a428c55a81f4f675822cf3620d9f"
+    },
+    {
+      "trial": "017",
+      "case": "P02-D4-09",
+      "arm": "combined",
+      "repeat": 1,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "habitual_app@open:communication_social_context",
+          "confidence": 0.7,
+          "finish_reason": "stop",
+          "input_sha256": "7954bde0e4ea2f09a70da14e278c4be1a9edbeb4b58d928fddc75fadb54fc2e2"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "habitual_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "9d68344634c1aef2471dcc05786d8ccce9cc124b46b025a2d9b4b976075b741a"
+    },
+    {
+      "trial": "018",
+      "case": "P02-D4-06",
+      "arm": "separate",
+      "repeat": 1,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "habitual_app@open:communication_social_context",
+          "confidence": 0.9,
+          "finish_reason": "stop",
+          "input_sha256": "fe99c2e8a8da1a64030fa962cc853b58a41dd14224cedd2394ceafb27232cb6b"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "habitual_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "f86e64df21e33ddfeaac335bcc9f441505ce9b493b72cd27303150b86e309f46"
+    },
+    {
+      "trial": "019",
+      "case": "P02-D4-06",
+      "arm": "separate",
+      "repeat": 2,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "habitual_app@open:communication_social_context",
+          "confidence": 0.9,
+          "finish_reason": "stop",
+          "input_sha256": "fe99c2e8a8da1a64030fa962cc853b58a41dd14224cedd2394ceafb27232cb6b"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "habitual_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "6b1f4613793b6fb8b6b3324755982250dd8cab85fffe03d5be2db4b603bcbec5"
+    },
+    {
+      "trial": "020",
+      "case": "P01-D4-15",
+      "arm": "separate",
+      "repeat": 2,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "leave_pending",
+          "confidence": 0.5,
+          "finish_reason": "stop",
+          "input_sha256": "8ff5234e823d1330954c0dd4f3ed2c29ab92f3d0b7c04b20d863d5ec5a55553f"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "leave_pending",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": "same_hour_majority",
+      "input_episode_ids": [],
+      "calls_sha256": "c076d6b7bef8dcdcd6f51e2ae1568452275316d87f9458bab3573db1c70401ff"
+    },
+    {
+      "trial": "021",
+      "case": "P03-D4-06",
+      "arm": "separate",
+      "repeat": 2,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "no_app",
+          "confidence": 0.9,
+          "finish_reason": "stop",
+          "input_sha256": "bf4405b72ceb5eb0eeaea359e5c65f0c67ffaf44b4a2140973e7d0af73c8a372"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "no_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0"
+      ],
+      "calls_sha256": "85e8403e19a88c1d65cbee34be7716abc58cbe5991844ab641aa1ab302664030"
+    },
+    {
+      "trial": "022",
+      "case": "P01-D4-09",
+      "arm": "separate",
+      "repeat": 2,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "leave_pending",
+          "confidence": 0.4,
+          "finish_reason": "stop",
+          "input_sha256": "0cfafb7d5241b0d410563f11f78f0e0ee3f9eed056e18a2cdb9b80b55ad47cca"
+        },
+        {
+          "phase": "repair",
+          "action": "leave_pending",
+          "confidence": 0.4,
+          "finish_reason": "stop",
+          "input_sha256": "82081a9114d11fe3cfa738d6c1dcf83ea4f8215c3794f02f7a164fc4de47e389"
+        }
+      ],
+      "hourly_failure_reason": "confidence is below the minimum",
+      "low_confidence": true,
+      "executed_hourly_action": null,
+      "executed_task_entry": null,
+      "valid_activity": false,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "bc97a3868778027923efd2af147462b17c2b9fbb4294e6a12fa4e9c16d59c84b"
+    },
+    {
+      "trial": "023",
+      "case": "P02-D4-15",
+      "arm": "combined",
+      "repeat": 2,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "habitual_app@open:communication_social_context",
+          "confidence": 0.9,
+          "finish_reason": "stop",
+          "input_sha256": "024f1cf4cd698f66aa822d0e5e2facaddac04b42aa04e6aadf2c893f07c7b89b"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "habitual_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "6f37879da483546606b96bdcb7959b5e18ded27a0ec0ccc7a7c6d5e923a90fd7"
+    },
+    {
+      "trial": "024",
+      "case": "P03-D4-10",
+      "arm": "separate",
+      "repeat": 2,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "leave_pending",
+          "confidence": 0.4,
+          "finish_reason": "stop",
+          "input_sha256": "8b5318ae58cb079f952cd3da72859605d4be47cfae4f793189a947c0c694a862"
+        },
+        {
+          "phase": "repair",
+          "action": "leave_pending",
+          "confidence": 0.4,
+          "finish_reason": "stop",
+          "input_sha256": "20563740e975a129699f63053b89d1eeacc6112950ce1811db4d0bc926b59290"
+        }
+      ],
+      "hourly_failure_reason": "confidence is below the minimum",
+      "low_confidence": true,
+      "executed_hourly_action": null,
+      "executed_task_entry": null,
+      "valid_activity": false,
+      "phone_source": null,
+      "input_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ],
+      "calls_sha256": "5d213f2acb97e2856977d13e015033b1150298f6668f6f9e5b2fc80517f8738f"
+    },
+    {
+      "trial": "025",
+      "case": "P03-D5-19",
+      "arm": "combined",
+      "repeat": 2,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "continue_goal@g1@open:public_service_context",
+          "confidence": 0.9,
+          "finish_reason": "stop",
+          "input_sha256": "eb64db8c3aedb81436ae6e35642522e4202c02c8c837064f151463d0bcc08679"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "continue_goal",
+      "executed_task_entry": true,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [
+        "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+      ],
+      "calls_sha256": "a5e0758e41233baa16be6a848775a1ec109d43a1c72ee5fd58afe0e43eff93a6"
+    },
+    {
+      "trial": "026",
+      "case": "P01-D4-06",
+      "arm": "separate",
+      "repeat": 2,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "habitual_app@open:communication_social_context",
+          "confidence": 0.9,
+          "finish_reason": "stop",
+          "input_sha256": "c45d27b35618c5da2415f4a38618e980ee5e3a24a7736862fd4f1dd778226601"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "habitual_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "6a4ba39afa7f00c242b2b77962e5a3ce198e0c410372a95c13d4999f802127d1"
+    },
+    {
+      "trial": "027",
+      "case": "P02-D4-09",
+      "arm": "combined",
+      "repeat": 2,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "habitual_app@open:communication_social_context",
+          "confidence": 0.7,
+          "finish_reason": "stop",
+          "input_sha256": "7954bde0e4ea2f09a70da14e278c4be1a9edbeb4b58d928fddc75fadb54fc2e2"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "habitual_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "8d4a27d3648a4cb44ba8429d4eb55ae37aeb31e2c711279bbe665332f3174472"
+    },
+    {
+      "trial": "028",
+      "case": "P02-D4-15",
+      "arm": "separate",
+      "repeat": 2,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "leave_pending",
+          "confidence": 0.5,
+          "finish_reason": "stop",
+          "input_sha256": "7e724ff545960f6ed1ff4828f599940aaf098bfec472fbdef1b5d79be76bbbd8"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "leave_pending",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": "same_hour_majority",
+      "input_episode_ids": [],
+      "calls_sha256": "f9958c7ca135cd402d085e13433de601294b9a422f2b6ebac75fd4a4ae942a81"
+    },
+    {
+      "trial": "029",
+      "case": "P03-D4-06",
+      "arm": "combined",
+      "repeat": 2,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "no_app",
+          "confidence": 0.85,
+          "finish_reason": "stop",
+          "input_sha256": "0d32e90111bfc40f42439958f450e181ee202f88e28298383de30af8347f8e60"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "no_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0"
+      ],
+      "calls_sha256": "4045565885cb01f156434cf03c5192bb8a580df0a494590883a9f60393cc7084"
+    },
+    {
+      "trial": "030",
+      "case": "P01-D4-09",
+      "arm": "combined",
+      "repeat": 2,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "habitual_app@open:communication_social_context",
+          "confidence": 0.9,
+          "finish_reason": "stop",
+          "input_sha256": "99e6f732ce659f409bcf208da01e262ee486cbcf8c155d9fc65c1864b61665e9"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "habitual_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "df8084d9eafd3acbd5cb5b916ffef1d21aac910485a2624031249ebdc05aec78"
+    },
+    {
+      "trial": "031",
+      "case": "P02-D4-06",
+      "arm": "combined",
+      "repeat": 2,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "habitual_app@open:communication_social_context",
+          "confidence": 0.9,
+          "finish_reason": "stop",
+          "input_sha256": "fe99c2e8a8da1a64030fa962cc853b58a41dd14224cedd2394ceafb27232cb6b"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "habitual_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "e6ba72a0c04e7c0e4f84015d052dfc9455e784faed2e8bcaf961bbdb420c89d0"
+    },
+    {
+      "trial": "032",
+      "case": "P03-D5-19",
+      "arm": "separate",
+      "repeat": 2,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "leave_pending",
+          "confidence": 0.6,
+          "finish_reason": "stop",
+          "input_sha256": "e5810cfd95d4f9b6c17a29e905e3ee1fb6158b0245a1fe49777f080cfa35a191"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "leave_pending",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": "same_hour_majority",
+      "input_episode_ids": [
+        "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+      ],
+      "calls_sha256": "1a428c3ceb6c2c114e530c50a05eb6c8b7991a515fbb328e341de40d05c0409b"
+    },
+    {
+      "trial": "033",
+      "case": "P01-D4-06",
+      "arm": "combined",
+      "repeat": 2,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "habitual_app@open:communication_social_context",
+          "confidence": 0.9,
+          "finish_reason": "stop",
+          "input_sha256": "c45d27b35618c5da2415f4a38618e980ee5e3a24a7736862fd4f1dd778226601"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "habitual_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "e89faa21e1616dc017633a3c4ecc6223d84aa1acfe4031e20a78960f5054d63a"
+    },
+    {
+      "trial": "034",
+      "case": "P01-D4-15",
+      "arm": "combined",
+      "repeat": 2,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "habitual_app@open:communication_social_context",
+          "confidence": 1,
+          "finish_reason": "stop",
+          "input_sha256": "041478802b0a176b5bfed860547e44d8e64fc0d90cf1c76e50095261fad6a13c"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "habitual_app",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [],
+      "calls_sha256": "3fefc990572189565675132b59c426f165c7717ade13ba02384f7c77295f94b9"
+    },
+    {
+      "trial": "035",
+      "case": "P03-D4-10",
+      "arm": "combined",
+      "repeat": 2,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "continue_goal@g1@open:public_service_context",
+          "confidence": 0.9,
+          "finish_reason": "stop",
+          "input_sha256": "5f6c626c0cb2f623b29ffd0150b1cf5b17eec912a78dcf8e5f3cb17cda934b45"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "continue_goal",
+      "executed_task_entry": true,
+      "valid_activity": true,
+      "phone_source": null,
+      "input_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ],
+      "calls_sha256": "f8301f5713d82dcd80bf4b3405689b7f9a47135dc82d6fcbecae599c2805c207"
+    },
+    {
+      "trial": "036",
+      "case": "P02-D4-09",
+      "arm": "separate",
+      "repeat": 2,
+      "dispatched_plan": [
+        {
+          "phase": "initial",
+          "action": "leave_pending",
+          "confidence": 0.6,
+          "finish_reason": "stop",
+          "input_sha256": "339a6679f63944057073f9372e142b62d686c17cf17e813ce873f55b889c27d7"
+        }
+      ],
+      "hourly_failure_reason": null,
+      "low_confidence": false,
+      "executed_hourly_action": "leave_pending",
+      "executed_task_entry": false,
+      "valid_activity": true,
+      "phone_source": "same_hour_majority",
+      "input_episode_ids": [],
+      "calls_sha256": "f6fdcee3eb11366a47b3fc7539cb006cddd2244202b377d15d40f399d405746b"
+    }
+  ],
+  "provider_reply_ids_sha256": "9ee4b6c226e07bf140681b7230b8395b0fd19d419b305df784e008d850d3bdaf"
+}

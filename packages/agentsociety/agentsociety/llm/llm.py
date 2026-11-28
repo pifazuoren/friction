@@ -18,6 +18,7 @@ from openai.types.chat import (
 from pydantic import BaseModel, Field, field_serializer, model_validator
 
 from ..logger import get_logger
+from .http_meter import usage_hooks
 
 os.environ["GRPC_VERBOSITY"] = "ERROR"
 
@@ -93,6 +94,7 @@ class LLMActor:
 
     def __init__(self):
         self._http_client = httpx.AsyncClient(
+            event_hooks=usage_hooks(os.getenv("AGENTSOCIETY_LLM_HTTP_METER_DIR")),
             timeout=httpx.Timeout(
                 connect=min(30.0, MAX_TIMEOUT / 4),  # 连接超时时间
                 read=MAX_TIMEOUT,  # 读取超时时间

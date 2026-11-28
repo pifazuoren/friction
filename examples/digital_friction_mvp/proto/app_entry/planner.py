@@ -17,6 +17,7 @@ from .intention_contract import (
     COMPACT_PLAN_V3,
     COMPACT_PLAN_V8,
     COMPACT_PLAN_V9,
+    TASK_DISPOSITION_VERSION,
     ACTIONABLE_CHANNEL_VERSIONS,
     DAILY_OPENING_VERSIONS,
     COMPACT_PLAN_VERSIONS,
@@ -33,6 +34,7 @@ from .intention_contract import (
     parse_compact_reply,
     read_compact_statement,
     stated_open_channel,
+    task_disposition_fields,
     validate_intent,
 )
 from .needs import DigitalNeedsResult
@@ -452,6 +454,8 @@ def decode_compact_plan(raw: dict, request_body: dict) -> dict:
         "additional_apps" if has_opening_tokens else "apps"
     )
     required = {"action", field, "reason", *COMPACT_SCORES}
+    if version == TASK_DISPOSITION_VERSION and isinstance(raw, dict):
+        raw = task_disposition_fields(raw)
     if version == COMPACT_PLAN_V2:
         required.add("review")
     if not isinstance(raw, dict) or set(raw) != required:
@@ -459,6 +463,8 @@ def decode_compact_plan(raw: dict, request_body: dict) -> dict:
 
     intent = compact_intent(raw, request_body)
     apps = raw[field]
+    if version == TASK_DISPOSITION_VERSION and apps != []:
+        raise ValueError("additional_apps must be empty during the task decision")
     cap = request_body["exposures_if_active" if calibrated else "exposure_cap"]
     if calibrated:
         if not isinstance(apps, dict):
@@ -490,7 +496,8 @@ def decode_compact_plan(raw: dict, request_body: dict) -> dict:
     )
     if plan["confidence"] < request_body["minimum_confidence"]:
         raise ValueError("confidence is below the minimum")
-    plan["intent"] = validate_intent(intent, plan, request_body["inputs"])
+    plan["intent"] = validate_intent(intent, plan, request_body["inputs"],
+                                     allow_leave_pending=version == TASK_DISPOSITION_VERSION)
     return plan
 
 
@@ -538,6 +545,17 @@ def _compact_plan_prompt(
     keys = {"action", "weights" if calibrated else "additional_apps", "reason", *COMPACT_SCORES}
     system = _compact_system_prompt(calibrated, version, category_guidance=historical_category_guidance(observation),
                                     waiting_actions=waiting_actions)
+    if version == TASK_DISPOSITION_VERSION:
+        system = (
+            "你扮演这位老人。这一步只决定眼前的待办怎样处理。结合待办的实际用途、自己的处境和经历决定。"
+            "从 actions 选一个行动，或在 defer_options 给出的时刻预约稍后再处理。"
+            "engage_goal 和 continue_goal 表示现在打开指定频道处理这件事。drop_goal 表示放弃指定事项。"
+            "leave_pending 表示本小时先把待办留着，保留已有安排。日常手机活动会另外决定。"
+            "回答只包含下面七个字段。用选定的完整行动代号替换尖括号中的占位符，用本人理由和数值填好其他位置。"
+            '{"action":"<行动代号>","additional_apps":[],"reason":"<一句本人的原因>",'
+            '"attitude":<态度>,"subjective_norm":<社会期待>,"perceived_control":<把握>,"confidence":<判断信心>}。'
+            "最后四项各填一个 0 至 1 的数值。输入的人物资料和选项只用于作决定。"
+        )
     if decision is not None:
         source = "你刚刚决定"
         if needs.phone_use_resolution is not None:

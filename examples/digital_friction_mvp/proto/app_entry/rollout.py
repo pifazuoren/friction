@@ -13,7 +13,7 @@ from .candidate import build_rollout_app_context_candidates
 from .evidence import hourly_evidence_view
 from .evaluator import evaluate_selected_app_context_bundle_for_agent
 from .habit_memory import build_calibrated_intensity_profile, build_rollout_intensity_profile
-from .intention_contract import has_actionable_target, intention_observation, with_actionable_task_facts
+from .intention_contract import TASK_DISPOSITION_VERSION, has_actionable_target, intention_observation, with_actionable_task_facts
 from .needs import (
     DIGITAL_NEED_TO_APP_CONTEXTS,
     PHONE_USE_NEEDS_V3,
@@ -23,6 +23,7 @@ from .needs import (
 )
 from .phone_policy import replay_activity_counts, resolve_phone_use
 from .planner import CALIBRATED_PLAN_VERSION, AppEntryPlanResult, DigitalAppEntryPlanBlock, HourlyIntentionPlanError
+from .task_phone import resolve_after_task
 from .types import MobileEntryDecision, _stable_hash
 
 
@@ -368,6 +369,7 @@ async def run_app_entry_rollout_hour(
     existing_task_pending: bool = False,
     hourly_intention_mode: str = "legacy",
     phone_use_needs_version: str = DEFAULT_PHONE_USE_NEEDS_VERSION,
+    task_phone_policy: str = "combined",
     needs_sees_actionable_tasks: bool = False,
     hourly_evidence_mode: str = "archived",
     paired_environment_seed: int | None = None,
@@ -378,6 +380,12 @@ async def run_app_entry_rollout_hour(
     plan_event_log: list | None = None,
     plan_episode_history: dict | None = None,
 ) -> AppEntryRolloutResult:
+    if task_phone_policy not in {"combined", "separate"}:
+        raise ValueError("unknown task phone policy")
+    if task_phone_policy == "separate" and (
+        hourly_intention_mode != "opportunity_v1" or plan_prompt_version != RESIDENT_DECISION_PLAN_VERSION
+    ):
+        raise ValueError("separate task and ordinary activity decisions require the resident intention Plan")
     if llm is None:
         raise ValueError("Day 4-7 app-entry rollout requires an LLM client")
     if not isinstance(day4_snapshot, dict) or not day4_snapshot:
@@ -418,6 +426,7 @@ async def run_app_entry_rollout_hour(
     )
     free_hour = (hourly_intention_mode == "opportunity_v1" and plan_prompt_version == RESIDENT_DECISION_PLAN_VERSION
                  and not has_actionable_target(input_packet))
+    separate = task_phone_policy == "separate" and not free_hour
     if free_hour:
         needs_packet = phone_use_observation(needs_packet, input_packet, version=phone_use_needs_version)
         needs_prompt_version = phone_use_needs_version
@@ -471,7 +480,7 @@ async def run_app_entry_rollout_hour(
         plan = await DigitalAppEntryPlanBlock().forward(
             llm=llm,
             needs=needs,
-            candidate_contexts=candidate_contexts,
+            candidate_contexts={} if separate else candidate_contexts,
             input_payload=input_packet,
             intensity_profile=intensity_profile,
             prompt_version=str(plan_prompt_version),
@@ -479,6 +488,7 @@ async def run_app_entry_rollout_hour(
             timeout=int(timeout),
             retries=int(retries),
             json_attempts=int(json_attempts),
+            **({"compact_schema_version": TASK_DISPOSITION_VERSION} if separate else {}),
         )
     except HourlyIntentionPlanError:
         raise
@@ -488,6 +498,13 @@ async def run_app_entry_rollout_hour(
             f"{failure_identity}"
             f"talkingdata_day={talkingdata_day}, hour={hour}: {exc}"
         ) from exc
+    resolution = None
+    if separate:
+        resolution = await resolve_after_task(
+            plan=plan, packet=input_packet, habit_memory=habit_memory, top_k=top_k,
+            exposure_cap=int(intensity_profile["active_exposure_cap"]), llm=llm, timeout=timeout, retries=retries,
+        )
+        plan.audit["task_phone_resolution"] = resolution
     bundle = plan.to_bundle(
         device_id=str(device_id),
         day=talkingdata_day,
@@ -495,6 +512,7 @@ async def run_app_entry_rollout_hour(
         source=ROLLOUT_SOURCE,
     )
     rollout_audit = {
+        **({"task_phone_resolution": resolution} if resolution is not None else {}),
         **({"hourly_evidence_mode": hourly_evidence_mode} if hourly_evidence_mode != "archived" else {}),
         **({"needs_sees_actionable_tasks": True} if needs_sees_actionable_tasks else {}),
         "rollout_audit_schema_version": ROLLOUT_AUDIT_SCHEMA_VERSION,

@@ -187,6 +187,7 @@ class RuntimeConfig:
     proto_bayesian_policy_lite_min_llm_confidence: float
     proto_task_entry_mode: str
     proto_needs_sees_actionable_tasks: bool
+    proto_task_phone_policy: str
     proto_hourly_intention_mode: str
     proto_hourly_intention_max_defer_hours: int
     proto_retry_review_version: str
@@ -579,6 +580,13 @@ def load_runtime_config() -> RuntimeConfig:
         "PROTO_APP_ENTRY_PLAN_PROMPT_VERSION",
         RESIDENT_DECISION_PLAN_VERSION if hourly_intention_mode == "opportunity_v1" else "app_entry_plan_v3",
     ).strip()
+    task_phone_policy = os.getenv("PROTO_TASK_PHONE_POLICY", "combined").strip()
+    if task_phone_policy not in {"combined", "separate"}:
+        raise ValueError("Unknown PROTO_TASK_PHONE_POLICY")
+    if task_phone_policy == "separate" and (
+        hourly_intention_mode != "opportunity_v1" or proto_app_entry_plan_prompt_version != RESIDENT_DECISION_PLAN_VERSION
+    ):
+        raise ValueError("Separate task and phone decisions require the resident opportunity plan")
     compact_needs = (
         hourly_intention_mode == "opportunity_v1"
         and proto_app_entry_plan_prompt_version != "app_entry_plan_v4_calibrated"
@@ -1003,6 +1011,7 @@ def load_runtime_config() -> RuntimeConfig:
         ),
         proto_task_entry_mode=proto_task_entry_mode,
         proto_needs_sees_actionable_tasks=_parse_bool_env("PROTO_NEEDS_SEES_ACTIONABLE_TASKS"),
+        proto_task_phone_policy=task_phone_policy,
         proto_hourly_intention_mode=hourly_intention_mode,
         proto_hourly_intention_max_defer_hours=max_defer_hours,
         proto_retry_review_version=retry_review_version,

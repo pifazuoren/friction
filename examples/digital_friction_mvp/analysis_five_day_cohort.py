@@ -86,6 +86,7 @@ def day_summary(records, attempts, *, agent_id):
     routes = [r for r in records if r["kind"] == "hourly_intention" and r["module"] == "hourly_intention"]
     route_hours = Counter(r["hour"] for r in routes)
     accepted = [r for r in routes if r["status"] == "accepted"]
+    separate = [r for r in routes if r.get("task_phone_resolution")]
     offered = [r for r in records if r["kind"] == "opportunity_published"]
     helper_calls = defaultdict(set)
     helper_prompt_styles = defaultdict(set)
@@ -197,6 +198,9 @@ def day_summary(records, attempts, *, agent_id):
         "valid_hours": len(accepted), "failed_hours": sum(r["status"] == "technical_failure" for r in routes),
         "missing_hours": sorted(set(range(24)) - set(route_hours)),
         "choices": dict(Counter(r["executed_choice"] for r in accepted)),
+        **({"task_disposition_choices": dict(Counter(r["executed_choice"] for r in separate)),
+            "ordinary_activity_after_task": dict(Counter(r["task_phone_resolution"]["status"] for r in separate))}
+           if separate else {}),
         "task_entries": sum(bool(r.get("task_started")) for r in accepted),
         "recorded_decisions": len(attempts), "distinct_decided_tasks": len({a["task"]["task_id"] for a in attempts}),
         "operations": operations["recorded_starts"] + operations["inferred_starts"], "operation_evidence": dict(operations),

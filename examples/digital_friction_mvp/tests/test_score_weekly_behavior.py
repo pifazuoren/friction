@@ -36,3 +36,19 @@ def test_comparison_uses_same_valid_clock_and_keeps_opportunity_changes_visible(
     with pytest.raises(ValueError, match="matched device hour"):
         compare(base, new)
     assert [split(day) for day in range(4, 8)] == ["development"] * 3 + ["internal_evaluation"]
+
+
+def test_count_pending_activity_and_preserve_deferral_if_ordinary_activity_failed():
+    active = {**sample(0, 1, 1), "choice": "leave_pending", "task_disposition": "leave_pending",
+              "after_task_activity_status": "ordinary_active", "phone_resolution": "same_hour_majority"}
+    failed = {**sample(1, 0, None, status="technical_failure"), "choice": "defer_goal",
+              "task_disposition": "defer_goal", "after_task_activity_status": "technical_failure"}
+    invalid = {**sample(2, 0, None, status="technical_failure"), "choice": None,
+               "task_disposition": None, "after_task_activity_status": None}
+    report = scores([active, failed, invalid])
+    assert report["scored"] == report["valid_non_processing_hours"] == report["active_non_processing_hours"] == 1
+    assert report["simulated"]["predicted_idle"] == 0
+    assert report["phone_resolution_sources"] == {"same_hour_majority": 1}
+    assert report["first_stage_task_choices"] == {"leave_pending": 1, "defer_goal": 1}
+    assert report["first_stage_missing_choices"] == 1
+    assert report["after_task_activity_status"] == {"ordinary_active": 1, "technical_failure": 1}

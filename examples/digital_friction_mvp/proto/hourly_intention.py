@@ -210,9 +210,9 @@ class IntentionLedger:
     ) -> DigitalTask | None:
         kind = intent["kind"]
         oid, gid = intent.get("opportunity_id"), intent.get("goal_id")
-        if kind in {"habitual_app", "no_app"}:
-            if oid or gid:
-                raise ValueError("An untargeted activity cannot name a goal")
+        if kind in {"habitual_app", "no_app", "leave_pending"}:
+            if oid or gid or intent.get("next_review_at_sim_hour") is not None:
+                raise ValueError("An untargeted activity cannot name a goal or set a reminder")
             return None
         goal = self.goal
         if goal:

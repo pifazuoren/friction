@@ -457,3 +457,30 @@ def test_common_randomness_skips_reference_days_and_uses_actual_strategy_and_out
                 agent.id, streams["opportunity_id"], 1, sample["module"]
             ).random()
         )
+
+
+def test_ordinary_activity_failure_keeps_chosen_task_deferral(resident, monkeypatch, tmp_path):
+    from proto import agent as agent_module
+    from proto.app_entry.planner import HourlyIntentionPlanError
+
+    step, data, llm, helper = resident
+    monkeypatch.setenv("PROTO_APP_ENTRY_PLAN_PROMPT_VERSION", "app_entry_plan_v4")
+    monkeypatch.setenv("PROTO_TASK_PHONE_POLICY", "separate")
+
+    async def fail_after_deferral(**args):
+        offer, = args["available_opportunities"]
+        intent = dict(kind="defer_goal", opportunity_id=offer["opportunity_id"], goal_id=None,
+                      next_review_at_sim_hour=101, reason="I will return tomorrow.")
+        raise HourlyIntentionPlanError("Unusable ordinary activity", dict(
+            validated_task_intent=intent, task_phone_resolution={"status": "technical_failure"}))
+
+    monkeypatch.setattr(agent_module, "run_app_entry_rollout_hour", fail_after_deferral)
+    step(3, 9, "defer_goal")
+    goal = data["proto_goal_state_json"]["goal"]
+    assert goal["status"] == "deferred" and goal["next_review_at_sim_hour"] == 101
+    assert not data.get("proto_app_entry_rollout_rows_json") and not helper.requests
+    assert data["proto_app_entry_rollout_error_rows_json"][-1]["task_phone_resolution"]["status"] == "technical_failure"
+    entries = [json.loads(line) for p in tmp_path.glob("*.jsonl") for line in p.read_text().splitlines()]
+    route, = [r for r in entries if r["kind"] == "hourly_intention"]
+    assert route["status"] == "technical_failure" and route["executed_choice"] == "defer_goal"
+    assert not route["task_started"]

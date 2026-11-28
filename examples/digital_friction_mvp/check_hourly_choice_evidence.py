@@ -4,7 +4,7 @@ import json
 
 from proto.app_entry.wire import parse_compact_reply
 from proto.app_entry import PHONE_USE_NEEDS_V5
-from proto.app_entry.intention_contract import COMPACT_PLAN_V9
+from proto.app_entry.intention_contract import COMPACT_PLAN_V9, TASK_DISPOSITION_VERSION
 from proto.app_entry.phone_policy import replay_activity_counts, resolve_phone_use
 from proto.app_entry.needs import (
     DIGITAL_NEED_LABELS, HABIT_KEY, OBSERVED_HABIT_KEY, PHONE_RECOMMENDATIONS, PHONE_USE_OPTIONS,
@@ -77,7 +77,7 @@ def check_phone_choice(rows, route, plan, *, expected_version=None, replay_habit
         if any(obs.get("evidence_sources") != marks[0]["sources"]
                or obs.get("latest_reflection") != marks[0]["reflection"] for obs in observations):
             raise ValueError("actual hourly message differs from the recorded evidence sources")
-    if body and body.get("schema_version") != COMPACT_PLAN_V9:
+    if body and body.get("schema_version") not in (COMPACT_PLAN_V9, TASK_DISPOSITION_VERSION):
         raise ValueError("unexpected wire version in fourth-policy Plan")
     if not free:
         if body and any(body["digital_needs"].get(k) is not None for k in ("phone_use_decision", "phone_use_resolution")):
@@ -299,3 +299,175 @@ def check_retry_review(rows, route, goal_outcomes, attempts, observation):
             or after["next_review_at_sim_hour"] != choice or after["goal_id"] != before["goal_id"]):
         raise ValueError("saved goal or retry review differs from the resident decision")
     return status
+
+
+def check_task_phone_stage(rows, route, plan, *, replay_habit, policy, top_k=None):
+    """Verify a task disposition independently from its subsequent ordinary phone activity."""
+    first = request_payload(plan) if plan is not None else {}
+    separate = first.get("schema_version") == TASK_DISPOSITION_VERSION
+    markers = [r for r in rows if (r["module"], r["kind"]) == ("task_phone", "resolution")]
+    activity_calls = exchanges(rows, "task_phone_activity", route)
+    resolution = route.get("task_phone_resolution")
+    if not separate:
+        if markers or activity_calls or resolution is not None:
+            raise ValueError("ordinary activity evaluated without its first-stage task menu")
+        if policy == "separate" and plan is not None:
+            before = route.get("goal_state_before") or {}
+            now = (route["talkingdata_day"] - 1) * 24 + route["hour"]
+            waiting = before and before["status"] == "deferred" and now < before["next_review_at_sim_hour"]
+            if (before or route["opportunity_ids"]) and not waiting:
+                raise ValueError("actionable task bypassed the separate task decision")
+        return None
+    if policy != "separate":
+        raise ValueError("run configuration does not authorize the separate task decision")
+    permitted = first["actions"]
+    if not permitted or any(a == "no_app" or a.startswith("habitual_app") for a in permitted):
+        raise ValueError("task decision offered ordinary App actions")
+    intent = route.get("accepted_choice")
+    if intent is None:
+        if resolution is not None or activity_calls or markers or route["status"] != "technical_failure":
+            raise ValueError("secondary phone activity without a valid task disposition")
+        return None
+    if len(markers) != 1 or not isinstance(resolution, dict) or markers[0].get("resolution") != resolution:
+        raise ValueError("missing or inconsistent separate ordinary activity receipt")
+    marker = markers[0]
+    parsed_plan = [
+        r
+        for r in rows
+        if (r["module"], r["kind"]) == ("app_plan", "parse") and r.get("status") in ("ok", "ok_repaired")
+    ]
+    if (
+        len(parsed_plan) != 1
+        or rows.index(parsed_plan[0]) >= rows.index(marker)
+        or rows.index(marker) >= rows.index(route)
+        or any(marker.get(k) != route.get(k) for k in ("agent_id", "tick_id", "hour", "talkingdata_day"))
+    ):
+        raise ValueError("secondary activity receipt is not linked to the resident task decision")
+    action = intent["kind"]
+    if resolution.get("task_intent") != intent or resolution.get("policy") != "separate":
+        raise ValueError("secondary phone activity changed the task disposition")
+    if (
+        len(activity_calls) != resolution["actual_requests"]
+        or sum(c["phase"] == "repair" for c, _, _ in activity_calls) != resolution["repair_requests"]
+    ):
+        raise ValueError("secondary activity request count disagrees with wire events")
+    if action in ("engage_goal", "continue_goal"):
+        if (
+            activity_calls
+            or resolution["status"] != "task_handled"
+            or resolution["source"] != "task_action"
+            or resolution.get("app_context_counts") != parsed_plan[0]["parsed"].get("app_context_counts")
+            or resolution.get("phone_choice") != "use_phone"
+            or route["status"] != "accepted"
+        ):
+            raise ValueError("ordinary phone policy ran during task handling")
+        return resolution
+    if action not in ("leave_pending", "drop_goal", "defer_goal"):
+        raise ValueError("Unexpected independent task disposition")
+    history = first["inputs"]["day1_3_habit"].get("same_hour_active")
+    if replay_habit is not None and history != replay_habit["active_by_hour"].get(str(route["hour"]), {}):
+        raise ValueError("secondary activity used a different device habit")
+    counts = replay_activity_counts(history)
+    expected_counts = counts or (None, None)
+    if (resolution.get("seen"), resolution.get("active_days")) != expected_counts:
+        raise ValueError("secondary activity count differs from observed first-three-day activity")
+    has_majority = counts is not None and 2 * counts[1] != counts[0]
+    if resolution["source"] != ("same_hour_majority" if has_majority else "llm_without_majority"):
+        raise ValueError("ordinary phone policy used an unexplained activity source")
+    majority_idle = has_majority and 2 * counts[1] < counts[0]
+    if majority_idle:
+        if (
+            activity_calls
+            or resolution["phone_choice"] != "leave_phone"
+            or resolution["status"] != "ordinary_idle"
+            or resolution["app_context_counts"] != {}
+        ):
+            raise ValueError("ordinary activity differs from the known idle majority")
+        return resolution
+    from proto.app_entry.candidate import build_rollout_app_context_candidates
+
+    channels = resolution.get("candidate_channels")
+    if not isinstance(channels, list):
+        raise ValueError("secondary decision omitted the available App categories")
+    if top_k is not None and replay_habit is not None:
+        expected = sorted(
+            build_rollout_app_context_candidates(
+                habit_memory=replay_habit,
+                hour=route["hour"],
+                top_k=top_k,
+                allow_empty=True,
+                actionable_only=True,
+            )
+        )
+        if channels != expected:
+            raise ValueError("secondary candidate channels differ from device history")
+    return check_secondary_reply(
+        rows, route, resolution, activity_calls, parsed_plan[0], marker, has_majority
+    )
+
+
+def check_secondary_reply(rows, route, receipt, calls, parsed_plan, marker, has_majority):
+    from proto.app_entry.task_phone import _phone_observation, decode_ordinary_activity
+
+    allowed_channels = receipt["candidate_channels"]
+    expected_actions = ["open:" + c for c in allowed_channels]
+    if not has_majority:
+        expected_actions.append("leave_phone")
+        if not allowed_channels:
+            expected_actions.append("use_phone")
+    if len(calls) != int(bool(expected_actions)):
+        raise ValueError("wrong number of phone decisions after the same disposition")
+    channels = None
+    if calls:
+        call, response, parsed = calls[0]
+        if call["phase"] != "initial" or not (
+            rows.index(parsed_plan) < rows.index(call) < rows.index(parsed or response) < rows.index(marker)
+        ):
+            raise ValueError("secondary phone decision happened outside its stage")
+        body = request_payload(call)
+        (source_needs,) = [
+            r for r in rows if (r["module"], r["kind"], r.get("phase")) == ("app_needs", "request", "initial")
+        ]
+        needs_obs = request_payload(source_needs)["inputs"]
+        expected_observation = _phone_observation(needs_obs, allowed_channels)
+        if (
+            body.get("schema_version") != "ordinary_activity_after_task_v1"
+            or body["channels"] != allowed_channels
+            or body["actions"] != expected_actions
+            or body["observation"] != expected_observation
+            or body["exposure_cap"] != needs_obs["day1_3_habit"]["intensity_profile"]["active_exposure_cap"]
+        ):
+            raise ValueError(
+                "ordinary activity menu or observation disagrees with the device habit and current hour"
+            )
+        if parsed is not None:
+            try:
+                channels = decode_ordinary_activity(parse_compact_reply(response["raw"]), body)
+            except (ValueError, TypeError, KeyError):
+                channels = None
+            accepted = parsed["status"] in ("ok", "ok_repaired")
+            if (
+                accepted != (channels is not None)
+                or accepted
+                and parsed.get("parsed") != parse_compact_reply(response["raw"])
+            ):
+                raise ValueError("secondary activity parser contradicts raw wire response")
+    if receipt["status"] == "technical_failure":
+        if (
+            channels is not None
+            or receipt.get("app_context_counts") != {}
+            or route["status"] != "technical_failure"
+            or receipt.get("phone_choice") != ("use_phone" if has_majority else None)
+        ):
+            raise ValueError("valid secondary activity recorded as failed")
+        return receipt
+    if channels is None or receipt["app_context_counts"] != channels:
+        raise ValueError("ordinary App counts do not match the secondary model reply")
+    leave = not channels
+    if (
+        receipt["status"] != ("ordinary_idle" if leave else "ordinary_active")
+        or receipt["phone_choice"] != ("leave_phone" if leave else "use_phone")
+        or route["status"] != "accepted"
+    ):
+        raise ValueError("ordinary App outcome or route status disagrees with independent phone decision")
+    return receipt

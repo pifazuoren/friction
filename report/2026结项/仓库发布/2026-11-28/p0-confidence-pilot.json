@@ -1,0 +1,47 @@
+{
+  "http_requests": 5,
+  "technical_failed_hours": 1,
+  "usage": {
+    "prompt_tokens": 7085,
+    "completion_tokens": 581,
+    "total_tokens": 7666,
+    "usage_reports": 5
+  },
+  "completed_hours": 2,
+  "complete": false,
+  "design_sha256": "b142f62134cb672239a5a04c2eacebc1e906e3974bec53570295bae6e7baab09",
+  "decisions": [
+    {
+      "case": "P01-D4-09",
+      "arm": "combined",
+      "trial": "001",
+      "technical_failure": false,
+      "choice": "habitual_app",
+      "entered": false,
+      "calls_sha256": "ec5c17fbe0d50ccda70d6020f9f5386d5cc46c7e9280ae82ded58658c08140b1"
+    },
+    {
+      "case": "P01-D4-09",
+      "arm": "separate",
+      "trial": "002",
+      "technical_failure": true,
+      "choice": null,
+      "entered": null,
+      "calls_sha256": "bf39753adee5077f14c80e9cc8515dba9c8fe78f75718e9d119210dc81b9effe",
+      "explicit_low_confidence_replies": [
+        {
+          "action": "leave_pending",
+          "confidence": 0.4,
+          "perceived_control": 0.2
+        },
+        {
+          "action": "leave_pending",
+          "confidence": 0.4,
+          "perceived_control": 0.2
+        }
+      ]
+    }
+  ],
+  "interim_check": "Both native hours finished. The post-format treatment returned an action with confidence below the unchanged 0.5 threshold.",
+  "role": "First two hours of the revised protocol, included once in the planned 36. Low confidence was kept as an unavailable execution."
+}

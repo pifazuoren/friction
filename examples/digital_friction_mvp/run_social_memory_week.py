@@ -110,6 +110,8 @@ def use_shuffled_reference(settings, directory, seed):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Verify local resources without making model requests")
+    parser.add_argument("--meter-http", action="store_true",
+                        help="Record private HTTP request messages, retry counts and provider token usage")
     parser.add_argument("--scheduled-login", action="store_true",
                         help="Offer a login daily from 09:00 on day four through the final day")
     parser.add_argument("--scheduled-login-scenario", choices=SCHEDULED_LOGIN_SCENARIOS, default="original",
@@ -123,6 +125,8 @@ def main():
     parser.add_argument("--hourly-intention-mode", choices=("legacy", "opportunity_v1"), default="legacy",
                         help="Select the legacy policy or give the hourly plan control of visible opportunities")
     parser.add_argument("--max-defer-hours", type=int, default=24, help="Maximum future review interval")
+    parser.add_argument("--task-phone-policy", choices=("combined", "separate"), default="combined",
+                        help="Choose the hourly joint menu or decide ordinary phone use after task disposition")
     changes = parser.add_mutually_exclusive_group()
     changes.add_argument("--needs-sees-actionable-tasks", action="store_true",
                          help="Show available task facts to Needs as well as Plan")
@@ -151,7 +155,8 @@ def main():
     args = parser.parse_args()
     if args.scheduled_login_scenario != "original" and not args.scheduled_login:
         parser.error("--scheduled-login-scenario requires --scheduled-login")
-    treatment = args.needs_sees_actionable_tasks or args.optional_retry_reminder or args.optional_retry_reminder_v4
+    treatment = (args.needs_sees_actionable_tasks or args.optional_retry_reminder or args.optional_retry_reminder_v4
+                 or args.task_phone_policy == "separate")
     if args.verify_replay_source and (treatment or not args.resume_day3 or not args.replay_branch_replies
                                       or not args.verify_replay_source.is_file()):
         parser.error("Source verification requires an unchanged offline replay from a checkpoint and the old source archive")
@@ -212,6 +217,8 @@ def main():
         settings["PROTO_HOURLY_EVIDENCE_MODE"] = args.hourly_evidence
     if args.needs_sees_actionable_tasks:
         settings["PROTO_NEEDS_SEES_ACTIONABLE_TASKS"] = "true"
+    if args.task_phone_policy == "separate":
+        settings["PROTO_TASK_PHONE_POLICY"] = args.task_phone_policy
     if args.optional_retry_reminder:
         settings["PROTO_RETRY_REVIEW_VERSION"] = "retry_review_v3_optional"
     if args.optional_retry_reminder_v4:
@@ -240,6 +247,8 @@ def main():
     label = "scheduled_login" if args.scheduled_login else "social_memory"
     group = label + "_" + datetime.now().strftime("%Y%m%d_%H%M%S") + "_" + uuid4().hex[:6]
     folder = DATA / "runs" / ("scheduled_login" if args.scheduled_login else "social_memory_7d") / group
+    if args.meter_http:
+        os.environ["AGENTSOCIETY_LLM_HTTP_METER_DIR"] = str(folder / "provider-http")
     os.environ["PARALLEL_GROUP_NAME"] = group
     os.environ["PROTO_LLM_TRACE_DIR"] = str(folder / "trace")
     config = load_runtime_config()
@@ -316,6 +325,7 @@ def main():
         )
     ]
     sources.extend((EXAMPLE / "proto").rglob("*.py"))
+    sources.extend(ROOT / "packages/agentsociety/agentsociety/llm" / name for name in ("llm.py", "http_meter.py"))
     if args.scheduled_login:
         sources.append(EXAMPLE / "check_scheduled_login.py")
     if cohort is not None:

@@ -14,7 +14,7 @@ from config_runtime import RuntimeConfig, load_runtime_config
 
 from .attempt_strategy import choose_attempt_strategy, compute_rule_strategy_weights
 from .attribution_inference import infer_event_attribution
-from .llm_trace import TraceWriteError, bind_trace_context, trace_record, traced_agent_tick
+from .llm_trace import LLMRunInterrupted, TraceWriteError, bind_trace_context, trace_record, traced_agent_tick
 from .bayesian_control import update_bayesian_control_memory
 from .bayesian_controllability_lite import (
     apply_controllability_gated_modulation,
@@ -884,6 +884,8 @@ class DigitalHelplessnessAgent(SocietyAgent):
         if "accepted_opened_channel" in rollout_result.plan.audit:
             # The most frequent App can differ from the one the resident chose to open first.
             row["opened_channel"] = rollout_result.plan.audit["accepted_opened_channel"]
+        if "task_phone_resolution" in audit:
+            row["task_phone_resolution"] = audit["task_phone_resolution"]
         raw_rows = await self.memory.status.get(
             "proto_app_entry_rollout_rows_json", []
         )
@@ -923,6 +925,8 @@ class DigitalHelplessnessAgent(SocietyAgent):
             "error_hash": str(audit.get("error_hash", "")),
             "uses_validation_data": False,
         }
+        if "task_phone_resolution" in audit:
+            row["task_phone_resolution"] = audit["task_phone_resolution"]
         raw_rows = await self.memory.status.get(
             "proto_app_entry_rollout_error_rows_json", []
         )
@@ -2314,6 +2318,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
                         runtime_config.proto_task_occurrence_gate_multiplier
                     ),
                     existing_task_pending=task is not None,
+                    task_phone_policy=getattr(runtime_config, "proto_task_phone_policy", "combined"),
                     **intention_args,
                 )
                 if ledger is not None:
@@ -2332,7 +2337,9 @@ class DigitalHelplessnessAgent(SocietyAgent):
                     ledger = routed_ledger
                     intention_audit.update(accepted_choice=plan.intent, executed_choice=plan.intent["kind"],
                                            task_started=task is not None)
-            except TraceWriteError:
+                    if "task_phone_resolution" in rollout_result.decision.audit:
+                        intention_audit["task_phone_resolution"] = rollout_result.decision.audit["task_phone_resolution"]
+            except (LLMRunInterrupted, TraceWriteError):
                 raise
             except Exception as exc:
                 if ledger is not None:
@@ -2347,6 +2354,14 @@ class DigitalHelplessnessAgent(SocietyAgent):
                         repair_count=failed_audit.get("repair_requests", intention_audit["repair_count"]),
                         parse_status=failed_audit.get("parse_status", "technical_failure"),
                     )
+                    # A failed ordinary activity still leaves an independently accepted task disposition in force.
+                    disposition = failed_audit.get("validated_task_intent")
+                    if disposition is not None:
+                        if disposition["kind"] not in {"leave_pending", "defer_goal", "drop_goal"}:
+                            raise ValueError("Unexpected task disposition on ordinary phone failure") from exc
+                        ledger.apply(disposition, sim_hour=sim_hour, max_defer_hours=max_defer_hours)
+                        intention_audit.update(accepted_choice=disposition, executed_choice=disposition["kind"],
+                                               task_phone_resolution=failed_audit["task_phone_resolution"])
                 entry_decision = failed_rollout_entry_decision(
                     agent_id=int(self.id),
                     device_id=replay_device_id,
@@ -2356,6 +2371,8 @@ class DigitalHelplessnessAgent(SocietyAgent):
                     entry_mode=runtime_config.proto_task_entry_mode,
                     error=exc,
                 )
+                if ledger is not None and "task_phone_resolution" in intention_audit:
+                    entry_decision.audit["task_phone_resolution"] = intention_audit["task_phone_resolution"]
                 task_updates = {}
             else:
                 entry_decision = rollout_result.decision

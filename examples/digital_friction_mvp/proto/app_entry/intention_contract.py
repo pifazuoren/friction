@@ -194,11 +194,11 @@ def changed_by_repair(original: dict | None, repaired: dict | None) -> bool:
     )
 
 
-def validate_intent(value: Any, plan: dict, observation: dict) -> dict:
+def validate_intent(value: Any, plan: dict, observation: dict, *, allow_leave_pending: bool = False) -> dict:
     if not isinstance(value, dict) or set(value) != set(INTENT_SCHEMA["required"]):
         raise ValueError("intent fields do not match the schema")
     kind = value["kind"]
-    if kind not in KINDS:
+    if kind not in KINDS and not (allow_leave_pending and kind == "leave_pending"):
         raise ValueError("unknown intent kind")
     if (
         not isinstance(value["reason"], str)
@@ -215,6 +215,10 @@ def validate_intent(value: Any, plan: dict, observation: dict) -> dict:
             raise ValueError("intent IDs must be nonempty strings or null")
     if kind != "defer_goal" and review is not None:
         raise ValueError("only defer_goal may set next_review_at_sim_hour")
+    if kind == "leave_pending":
+        if opp_id is not None or goal_id is not None or plan["active"] or not has_actionable_target(observation):
+            raise ValueError("leaving tasks pending requires a visible task and no opening at the task step")
+        return dict(value)
     if kind in {"no_app", "habitual_app"}:
         if (
             opp_id is not None
@@ -273,8 +277,9 @@ COMPACT_PLAN_V6 = "hourly_plan_compact_v6"
 COMPACT_PLAN_V7 = "hourly_plan_compact_v7"
 COMPACT_PLAN_V8 = "hourly_plan_compact_v8"
 COMPACT_PLAN_V9 = "hourly_plan_compact_v9"
+TASK_DISPOSITION_VERSION = "hourly_task_disposition_v1"
 COMPACT_PLAN_VERSION = COMPACT_PLAN_V8
-UNIQUE_NEED_VERSIONS = frozenset({COMPACT_PLAN_V7, COMPACT_PLAN_V8, COMPACT_PLAN_V9})
+UNIQUE_NEED_VERSIONS = frozenset({COMPACT_PLAN_V7, COMPACT_PLAN_V8, COMPACT_PLAN_V9, TASK_DISPOSITION_VERSION})
 ACTIONABLE_CHANNEL_VERSIONS = UNIQUE_NEED_VERSIONS | {COMPACT_PLAN_V6}
 DAILY_OPENING_VERSIONS = ACTIONABLE_CHANNEL_VERSIONS | {COMPACT_PLAN_V5}
 OPENING_TOKEN_VERSIONS = DAILY_OPENING_VERSIONS | {COMPACT_PLAN_V4}
@@ -402,6 +407,10 @@ def compact_menu(
     windows = {}
     current = observation.get("current_intention")
     eligible = _actionable_targets(observation)
+    if schema_version == TASK_DISPOSITION_VERSION:
+        if not eligible or phone_use_decision is not None:
+            raise ValueError("the task decision requires an actionable task and no prior phone choice")
+        actions = ["leave_pending"]
     if schema_version == COMPACT_PLAN_V9:
         if eligible and phone_use_decision is not None:
             raise ValueError("a task opportunity cannot be restricted by a prior phone-use decision")
@@ -465,7 +474,7 @@ def _v3_action_fields(token: Any, body: dict) -> dict | None:
     if not isinstance(token, str):
         return None
     kind, *parts = token.split("@")
-    if kind not in KINDS:
+    if kind not in KINDS and not (body["schema_version"] == TASK_DISPOSITION_VERSION and kind == "leave_pending"):
         return None
     fields = {
         "kind": kind,
@@ -588,6 +597,22 @@ def _known_volumes(value: Any) -> dict | None:
     return None
 
 
+def task_disposition_fields(raw: dict) -> dict:
+    """Normalize equivalent wire labels while preserving every explicit model choice and score."""
+    fields = dict(raw)
+    if "schema_version" in fields and fields.pop("schema_version") != TASK_DISPOSITION_VERSION:
+        raise ValueError("unexpected task disposition schema_version")
+    if "social_norm" in fields:
+        score = fields.pop("social_norm")
+        if "subjective_norm" in fields and (
+            type(score) not in (float, int) or type(fields["subjective_norm"]) not in (float, int)
+            or fields["subjective_norm"] != score
+        ):
+            raise ValueError("conflicting subjective_norm and social_norm")
+        fields["subjective_norm"] = score
+    return fields
+
+
 def read_compact_statement(raw_text: str, request_body: dict) -> dict:
     """Recover exact stated choices and volumes without mistaking an input echo for an action."""
     fields, partial, ambiguous = _response_fields(raw_text)
@@ -595,6 +620,11 @@ def read_compact_statement(raw_text: str, request_body: dict) -> dict:
     version = request_body["schema_version"]
     if version not in COMPACT_PLAN_VERSIONS:
         raise ValueError("unsupported compact Plan schema version")
+    if version == TASK_DISPOSITION_VERSION:
+        try:
+            fields = task_disposition_fields(fields)
+        except ValueError:
+            ambiguous = True
     has_opening_tokens = version in OPENING_TOKEN_VERSIONS
     v3 = version != COMPACT_PLAN_V2
     choice = _v3_action_fields(action, request_body) if v3 else _action_fields(action)

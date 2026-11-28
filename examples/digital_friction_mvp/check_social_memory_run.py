@@ -164,13 +164,53 @@ def total_app_activity(metrics):
     return dict(totals)
 
 
+def verify_separate_export(rows, route, receipt, exported, slots, expected, counts, issues):
+    """Link an independent activity receipt to the normal export and next hour's observations."""
+    day, hour = route["talkingdata_day"], route["hour"]
+    channels = receipt["app_context_counts"]
+    opening = None
+    module = "app_plan" if receipt["status"] == "task_handled" else "task_phone_activity"
+    accepted = [r for r in rows if (r["module"], r["kind"]) == (module, "parse") and r["status"] in ("ok", "ok_repaired")]
+    if channels:
+        if len(accepted) != 1:
+            issues.append(f"day {day} hour {hour}: active secondary disposition has no channel response")
+            return
+        if module == "app_plan":
+            _, opening = daily_opening_evidence(rows, accepted[0])
+        else:
+            opening = accepted[0]["parsed"]["action"].removeprefix("open:")
+    if (len(exported) != 1 or exported[0].get("entry_status") != "intention_" + route["executed_choice"]
+            or exported[0].get("active") != str(int(bool(channels)))
+            or exported[0].get("active_event_app_exposures") != str(sum(channels.values()))
+            or json.loads(exported[0].get("app_context_counts_json") or "null") != channels
+            or exported[0].get("opened_channel","") != (opening or "")
+            or (not channels and exported[0].get("primary_context") != "no_app_context")):
+        issues.append(f"day {day} hour {hour}: task disposition and ordinary activity differ from export")
+        return
+    counts["separate_activity_exports_verified"] += 1
+    next_slot = day + (hour+1)//24, (hour+1)%24
+    if next_slot not in expected:
+        return
+    for call in slots[next_slot]:
+        if call["kind"] != "request" or call["module"] not in {"app_needs", "app_plan"} or call.get("phase") != "initial":
+            continue
+        bundles = request_packet(call)["inputs"]["recent_simulated_bundles"]
+        prior = [b for b in bundles if (b.get("talkingdata_day"), b.get("hour")) == (day, hour)]
+        if (len(prior)!=1 or prior[0].get("active") is not bool(channels)
+                or prior[0].get("active_event_app_exposures") != sum(channels.values())
+                or prior[0].get("app_context_counts") != channels or (prior[0].get("opened_channel") or None) != opening):
+            issues.append(f"day {day} hour {hour}: ordinary activity differs in next {call['module']} observation")
+        else:
+            counts["separate_activity_next_inputs_verified"] += 1
+
+
 def app_activity_flow(records, rollout, expected):
     """Check explicit inactivity exports and follow habitual App use into subsequent observations."""
     slots, exports = defaultdict(list), defaultdict(list)
     for row in rollout:
         exports[int(row["talkingdata_day"]), int(row["hour"])].append(row)
     for row in records:
-        if row.get("module") in {"app_needs", "app_plan", "hourly_intention"}:
+        if row.get("module") in {"app_needs", "app_plan", "hourly_intention", "task_phone_activity"}:
             slots[row["talkingdata_day"], row["hour"]].append(row)
     days = defaultdict(Counter)
     issues = []
@@ -184,6 +224,13 @@ def app_activity_flow(records, rollout, expected):
             counts["route_missing_or_duplicate"] += 1
             continue
         route = routes[0]
+        separate = route.get("task_phone_resolution")
+        if separate is not None:
+            count_stage_calls(rows, "task_phone_activity", "ordinary_activity", counts)
+            if separate["status"] == "technical_failure" and exports[day, hour]:
+                issues.append(f"day {day} hour {hour}: failed ordinary activity was exported as observed")
+            if separate["status"] != "technical_failure":
+                verify_separate_export(rows, route, separate, exports[day, hour], slots, expected, counts, issues)
         if route["status"] == "technical_failure":
             counts["technical_failure_hours"] += 1
             checks = [r for r in rows if r["kind"] == "intent_validation" and r["module"] == "app_plan"]

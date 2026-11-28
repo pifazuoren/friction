@@ -12,7 +12,7 @@ from uuid import UUID
 from analysis_entry_calibration_comparison import build_history, load_model, load_observations
 from analysis_five_day_cohort import heldout_activity
 from check_social_memory_run import load_rows, request_packet
-from proto.app_entry.intention_contract import has_actionable_target
+from proto.app_entry.intention_contract import TASK_DISPOSITION_VERSION, has_actionable_target
 
 
 DAYS = range(4, 8)
@@ -53,12 +53,21 @@ def scores(rows):
         }
     out["simulated_categories_and_exposures"] = dict(sum((Counter(r["counts"]) for r in eligible), Counter()))
     out["hour_actions"] = dict(Counter(r["choice"] for r in eligible))
-    routine = [r for r in eligible if r["choice"] in {"habitual_app", "no_app", "defer_goal", "drop_goal"}]
+    routine = [r for r in eligible if r["choice"] in {"habitual_app", "no_app", "defer_goal", "drop_goal", "leave_pending"}]
     out["valid_non_processing_hours"] = len(routine)
     out["active_non_processing_hours"] = sum(r["simulated"] > 0 for r in routine)
     out["phone_resolution_sources"] = dict(Counter(r["phone_resolution"] for r in eligible if r["phone_resolution"]))
     out["accepted_vs_executed_disagreements"] = sum(r["route_changed"] for r in eligible)
     out["task_decision_status"] = dict(Counter(r["task_decision_status"] for r in rows if r["task_decision_status"]))
+    task_hours = [r for r in rows if "task_disposition" in r]
+    if task_hours:
+        # A valid disposition survives a failed secondary phone query. Device metrics
+        # above still require an independently observed activity for this hour.
+        out["first_stage_task_choices"] = dict(Counter(r["task_disposition"] for r in task_hours
+                                                       if r["task_disposition"] is not None))
+        out["first_stage_missing_choices"] = sum(r["task_disposition"] is None for r in task_hours)
+        out["after_task_activity_status"] = dict(Counter(r["after_task_activity_status"] for r in task_hours
+                                                         if r["after_task_activity_status"] is not None))
     return out
 
 
@@ -109,6 +118,14 @@ def route_details(events):
                    route_changed=bool(accepted and accepted.get("kind") != choice),
                    phone_resolution=choices[-1].get("source") if choices else None,
                    task_decision_status=tasks[-1]["status"] if tasks else None)
+    if packet and packet.get("schema_version") == TASK_DISPOSITION_VERSION:
+        receipt = route.get("task_phone_resolution") or {}
+        details["task_disposition"] = accepted.get("kind")
+        details["after_task_activity_status"] = receipt.get("status")
+        if receipt:
+            if receipt["task_intent"] != accepted or (receipt["status"] == "technical_failure") != route["technical_failure"]:
+                raise ValueError("Task disposition and phone-stage receipt disagree")
+            details["phone_resolution"] = receipt["source"]
     return route, packet, plans, details
 
 

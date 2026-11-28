@@ -118,3 +118,13 @@ def test_boundary_equality_fresh_world_and_corrupt_archive(tmp_path, monkeypatch
         with pytest.raises(ValueError, match="changed"):
             await world.restore_world(fake_engine(1), file, restored_rng, group_db, "resume")
     asyncio.run(exercise())
+
+
+def test_separate_phone_can_branch_from_historical_joint_menu():
+    field = "proto_task_phone_policy"
+    original = {"runtime": {}, "source_sha256": "same"}
+    assert world.checkpoint_runtime({field: "combined"}) == original["runtime"]
+    treatment = {**original, "runtime": {field: "separate"}}
+    assert world.continuation_changes(original, treatment) == {field: {"control": "combined", "treatment": "separate"}}
+    with pytest.raises(ValueError):
+        world.continuation_changes(original, {**treatment, "runtime": {field: "separate", "unrelated": True}})

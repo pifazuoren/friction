@@ -35,6 +35,8 @@ def checkpoint_runtime(settings):
     runtime.pop("parallel_group_name", None)
     if runtime.get("proto_scheduled_login_scenario") == "original":
         runtime.pop("proto_scheduled_login_scenario")
+    if runtime.get("proto_task_phone_policy") == "combined":
+        runtime.pop("proto_task_phone_policy")
     for key in list(runtime):
         if key.endswith("_path") and runtime[key] and Path(runtime[key]).is_file():
             runtime[key] = _file_digest(runtime[key])
@@ -87,6 +89,10 @@ def continuation_changes(saved, current):
             adjusted["runtime"][key] = before
             changes[key] = {"control": before, "treatment": after}
     scenario = "proto_scheduled_login_scenario"
+    phone = "proto_task_phone_policy"
+    if phone not in saved["runtime"] and current["runtime"].get(phone) == "separate":
+        adjusted["runtime"].pop(phone)
+        changes[phone] = {"control": "combined", "treatment": "separate"}
     before = saved.get("runtime", {}).get(scenario, "original")
     after = current.get("runtime", {}).get(scenario, "original")
     if before != after and before in SCHEDULED_LOGIN_SCENARIOS and after in SCHEDULED_LOGIN_SCENARIOS:
