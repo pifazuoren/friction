@@ -1,0 +1,1016 @@
+{
+  "schema_version": 1,
+  "new_http_requests": 0,
+  "new_model_tokens": 0,
+  "historical_token_usage": null,
+  "scope": "one synthetic resident, D5 09:00; two scenes; 10 contrast and 2 repeat pairs per run",
+  "shared_manifest_sha256": "85462b331dc2c26b5169ca1bee9cf6c3e5afd52a75a7676e4f4ca8fa17800992",
+  "shared_reference_hash": "de012e766b9bac52",
+  "shared_plan_schema": "hourly_plan_compact_v4",
+  "actual_plan_input_difference_paths": {
+    "frozen_S0_success_vs_failure": [
+      "inputs.recent_task_episodes[].negative_feedback",
+      "inputs.recent_task_episodes[].outcome_type"
+    ],
+    "updated_S0_success_vs_failure": [
+      "inputs.pre_hour_psychology.avoidance_tendency",
+      "inputs.pre_hour_psychology.helplessness",
+      "inputs.pre_hour_psychology.trust_in_apps",
+      "inputs.recent_task_episodes[].helplessness_delta",
+      "inputs.recent_task_episodes[].negative_feedback",
+      "inputs.recent_task_episodes[].outcome_type"
+    ],
+    "S0_success_frozen_vs_updated": [
+      "inputs.pre_hour_psychology.avoidance_tendency",
+      "inputs.pre_hour_psychology.helplessness",
+      "inputs.pre_hour_psychology.trust_in_apps",
+      "inputs.recent_task_episodes[].avoid_reason",
+      "inputs.recent_task_episodes[].episode_id",
+      "inputs.recent_task_episodes[].event_level_uncontrollability",
+      "inputs.recent_task_episodes[].help_source",
+      "inputs.recent_task_episodes[].helplessness_delta",
+      "inputs.recent_task_episodes[].hour",
+      "inputs.recent_task_episodes[].support_mode",
+      "inputs.recent_task_episodes[].task_id",
+      "inputs.related_task_episode_ids[]"
+    ],
+    "S0_failure_frozen_vs_updated": [
+      "inputs.pre_hour_psychology.avoidance_tendency",
+      "inputs.pre_hour_psychology.helplessness",
+      "inputs.pre_hour_psychology.trust_in_apps",
+      "inputs.recent_task_episodes[].avoid_reason",
+      "inputs.recent_task_episodes[].episode_id",
+      "inputs.recent_task_episodes[].event_level_uncontrollability",
+      "inputs.recent_task_episodes[].help_source",
+      "inputs.recent_task_episodes[].helplessness_delta",
+      "inputs.recent_task_episodes[].hour",
+      "inputs.recent_task_episodes[].support_mode",
+      "inputs.recent_task_episodes[].task_id",
+      "inputs.related_task_episode_ids[]"
+    ],
+    "frozen_S1_success_vs_failure": [
+      "inputs.recent_task_episodes[].negative_feedback",
+      "inputs.recent_task_episodes[].outcome_type"
+    ],
+    "updated_S1_success_vs_failure": [
+      "inputs.pre_hour_psychology.avoidance_tendency",
+      "inputs.pre_hour_psychology.helplessness",
+      "inputs.pre_hour_psychology.trust_in_apps",
+      "inputs.recent_task_episodes[].helplessness_delta",
+      "inputs.recent_task_episodes[].negative_feedback",
+      "inputs.recent_task_episodes[].outcome_type"
+    ],
+    "S1_success_frozen_vs_updated": [
+      "inputs.pre_hour_psychology.avoidance_tendency",
+      "inputs.pre_hour_psychology.helplessness",
+      "inputs.pre_hour_psychology.trust_in_apps",
+      "inputs.recent_task_episodes[].avoid_reason",
+      "inputs.recent_task_episodes[].episode_id",
+      "inputs.recent_task_episodes[].event_level_uncontrollability",
+      "inputs.recent_task_episodes[].help_source",
+      "inputs.recent_task_episodes[].helplessness_delta",
+      "inputs.recent_task_episodes[].hour",
+      "inputs.recent_task_episodes[].support_mode",
+      "inputs.recent_task_episodes[].task_id",
+      "inputs.related_task_episode_ids[]"
+    ],
+    "S1_failure_frozen_vs_updated": [
+      "inputs.pre_hour_psychology.avoidance_tendency",
+      "inputs.pre_hour_psychology.helplessness",
+      "inputs.pre_hour_psychology.trust_in_apps",
+      "inputs.recent_task_episodes[].avoid_reason",
+      "inputs.recent_task_episodes[].episode_id",
+      "inputs.recent_task_episodes[].event_level_uncontrollability",
+      "inputs.recent_task_episodes[].help_source",
+      "inputs.recent_task_episodes[].helplessness_delta",
+      "inputs.recent_task_episodes[].hour",
+      "inputs.recent_task_episodes[].support_mode",
+      "inputs.recent_task_episodes[].task_id",
+      "inputs.related_task_episode_ids[]"
+    ]
+  },
+  "runs": {
+    "frozen": {
+      "run": "hourly_strategy_20261127_220105_b81644",
+      "trace_sha256": "101c78afeeef331273b858b9125d9aedb06a14d659b1332e28eb8bdaa093aa56",
+      "decisions_sha256": "5809c105a9f9f82c1e65f447fcf77f6ecd9abacfd9e8845006fad90db8e80d40",
+      "source_sha256": "ecb8117552ae5a981506e267e2ad2c20f84a3349b3c80c57d4f5ac36fa1e1372",
+      "core_source_sha256": {
+        "proto/attempt_strategy.py": "139281648e54bf18e3ba1477a72708830a1325129d3589fb1bdfb62465843aa7",
+        "proto/llm_psychology.py": "a87144d77ad30f705255937071efab6b5d169847e4a563015bf865fd55bb723f",
+        "probe_hourly_strategy.py": "bc01790b6965e40b23d6112630149fc74937b619047eee50cdd80fb7fbb48245",
+        "proto/experience_memory.py": "f688c358995475d0b5f30dc5a63dd0b2835a4d6aafd2f7416894ce9494559bec"
+      },
+      "historical_requests": {
+        "app_plan": 24,
+        "task_appraisal": 24,
+        "strategy": 24
+      },
+      "decisions": 24,
+      "technical_failures": 0,
+      "help_receipts": 8,
+      "state_seen_at_appraisal": {
+        "failure": {
+          "self_efficacy": 30.12,
+          "appraisal_status": {
+            "helplessness_now_0_100": 50.0,
+            "task_self_efficacy_0_100": 30.12
+          },
+          "emotion": {
+            "anxiety": 5.3,
+            "frustration": 3.0,
+            "relief": 2.0,
+            "confidence": 4.1
+          },
+          "recent": {
+            "recent_negative_feedback_ratio": 0.0,
+            "recent_avoid_ratio": 0.0,
+            "recent_help_seek_ratio": 0.0,
+            "recent_same_task_failure_count": 0,
+            "recent_failure_pressure": 0.0
+          }
+        },
+        "success": {
+          "self_efficacy": 30.12,
+          "appraisal_status": {
+            "helplessness_now_0_100": 50.0,
+            "task_self_efficacy_0_100": 30.12
+          },
+          "emotion": {
+            "anxiety": 5.3,
+            "frustration": 3.0,
+            "relief": 2.0,
+            "confidence": 4.1
+          },
+          "recent": {
+            "recent_negative_feedback_ratio": 0.0,
+            "recent_avoid_ratio": 0.0,
+            "recent_help_seek_ratio": 0.0,
+            "recent_same_task_failure_count": 0,
+            "recent_failure_pressure": 0.0
+          }
+        }
+      },
+      "main_decisions": {
+        "S0_success": {
+          "attempt_self": 4,
+          "seek_help_then_attempt": 1
+        },
+        "S0_failure": {
+          "attempt_self": 4,
+          "seek_help_then_attempt": 1
+        },
+        "S1_success": {
+          "attempt_self": 4,
+          "seek_help_then_attempt": 1
+        },
+        "S1_failure": {
+          "attempt_self": 4,
+          "seek_help_then_attempt": 1
+        }
+      },
+      "contrast": {
+        "by_scene": {
+          "S0": {
+            "pairs": 5,
+            "admission_changes": 0,
+            "both_admitted": 5,
+            "sampled_action_changes": 0,
+            "strategy_difference": {
+              "raw_scores": {
+                "attempt_self": -0.019999999999999997,
+                "seek_help_then_attempt": 0.0,
+                "avoid": 0.02
+              },
+              "rule_weights": {
+                "attempt_self": 0.0,
+                "seek_help_then_attempt": 0.0,
+                "avoid": 0.0
+              },
+              "blended_weights": {
+                "attempt_self": -0.014000000000000002,
+                "seek_help_then_attempt": 0.0,
+                "avoid": 0.013999999999999995
+              }
+            }
+          },
+          "S1": {
+            "pairs": 5,
+            "admission_changes": 0,
+            "both_admitted": 5,
+            "sampled_action_changes": 0,
+            "strategy_difference": {
+              "raw_scores": {
+                "attempt_self": 0.0,
+                "seek_help_then_attempt": -0.09999999999999998,
+                "avoid": -0.16
+              },
+              "rule_weights": {
+                "attempt_self": 0.0,
+                "seek_help_then_attempt": 0.0,
+                "avoid": 0.0
+              },
+              "blended_weights": {
+                "attempt_self": 0.06846153846153843,
+                "seek_help_then_attempt": -0.0009615384615384803,
+                "avoid": -0.06749999999999998
+              }
+            }
+          }
+        },
+        "both_admitted": 10,
+        "appraisal_difference": {
+          "perceived_task_difficulty": 0.0,
+          "perceived_task_risk": 0.0,
+          "felt_control": 0.0,
+          "expected_help_effectiveness": 0.0,
+          "task_value": -8.0
+        }
+      },
+      "repeat": {
+        "by_scene": {
+          "S0": {
+            "pairs": 1,
+            "admission_changes": 0,
+            "both_admitted": 1,
+            "sampled_action_changes": 0,
+            "strategy_difference": {
+              "raw_scores": {
+                "attempt_self": 0.0,
+                "seek_help_then_attempt": 0.0,
+                "avoid": 0.0
+              },
+              "rule_weights": {
+                "attempt_self": 0.0,
+                "seek_help_then_attempt": 0.0,
+                "avoid": 0.0
+              },
+              "blended_weights": {
+                "attempt_self": 0.0,
+                "seek_help_then_attempt": 0.0,
+                "avoid": 0.0
+              }
+            },
+            "identical_request_for_both": {
+              "app_plan": true,
+              "task_appraisal": true,
+              "strategy": true
+            }
+          },
+          "S1": {
+            "pairs": 1,
+            "admission_changes": 0,
+            "both_admitted": 1,
+            "sampled_action_changes": 0,
+            "strategy_difference": {
+              "raw_scores": {
+                "attempt_self": 0.0,
+                "seek_help_then_attempt": 0.09999999999999998,
+                "avoid": 0.1
+              },
+              "rule_weights": {
+                "attempt_self": 0.0,
+                "seek_help_then_attempt": 0.0,
+                "avoid": 0.0
+              },
+              "blended_weights": {
+                "attempt_self": 0.050000000000000044,
+                "seek_help_then_attempt": 0.012500000000000011,
+                "avoid": 0.03749999999999998
+              }
+            },
+            "identical_request_for_both": {
+              "app_plan": true,
+              "task_appraisal": true,
+              "strategy": false
+            }
+          }
+        },
+        "both_admitted": 2,
+        "appraisal_difference": {
+          "perceived_task_difficulty": 0.0,
+          "perceived_task_risk": 0.0,
+          "felt_control": 0.0,
+          "expected_help_effectiveness": 0.0,
+          "task_value": 0.0
+        }
+      },
+      "identical_request_groups": {
+        "app_plan": [
+          {
+            "request_sha256": "07b50169364c38a9f7535cd1c1ab7cef131fd39b6a6a105486c65f23af636bee",
+            "n": 5,
+            "scenes": [
+              "S0"
+            ],
+            "conditions": [
+              "failure"
+            ],
+            "policy_counts": {
+              "engage_goal": 5
+            }
+          },
+          {
+            "request_sha256": "0d82559a1e081234be4180f25b43248c226f018b462172ee82d62029cee1f33b",
+            "n": 7,
+            "scenes": [
+              "S1"
+            ],
+            "conditions": [
+              "failure"
+            ],
+            "policy_counts": {
+              "engage_goal": 7
+            }
+          },
+          {
+            "request_sha256": "2712f1858d75c154db9972f9927bdd9f343daf7d8fe5aaed6e47c08f100b0977",
+            "n": 7,
+            "scenes": [
+              "S0"
+            ],
+            "conditions": [
+              "success"
+            ],
+            "policy_counts": {
+              "engage_goal": 7
+            }
+          },
+          {
+            "request_sha256": "8f987207a28fc5186b3eb54116ff86ed89eee90e42db6d90af7410b8cbf993dd",
+            "n": 5,
+            "scenes": [
+              "S1"
+            ],
+            "conditions": [
+              "success"
+            ],
+            "policy_counts": {
+              "engage_goal": 5
+            }
+          }
+        ],
+        "task_appraisal": [
+          {
+            "request_sha256": "1a24077d521d1263797790347cb4e3bfa4d1bc4f94d19ad09ef78ed8db20c258",
+            "n": 5,
+            "scenes": [
+              "S0"
+            ],
+            "conditions": [
+              "failure"
+            ],
+            "max_minus_min": {
+              "perceived_task_difficulty": 0.0,
+              "perceived_task_risk": 0.0,
+              "felt_control": 0.0,
+              "expected_help_effectiveness": 0.0,
+              "task_value": 0.0
+            }
+          },
+          {
+            "request_sha256": "3fc5f06fcc7ca43c0052d1ee6fcabf3d517339a4a4040ebb11534901c158b5d6",
+            "n": 7,
+            "scenes": [
+              "S1"
+            ],
+            "conditions": [
+              "failure"
+            ],
+            "max_minus_min": {
+              "perceived_task_difficulty": 0.0,
+              "perceived_task_risk": 0.0,
+              "felt_control": 0.0,
+              "expected_help_effectiveness": 0.0,
+              "task_value": 0.0
+            }
+          },
+          {
+            "request_sha256": "494d27fcc9142a61edb899a7a88488d56edfe5794c880972baa4e7d8ce2bdd98",
+            "n": 5,
+            "scenes": [
+              "S1"
+            ],
+            "conditions": [
+              "success"
+            ],
+            "max_minus_min": {
+              "perceived_task_difficulty": 0.0,
+              "perceived_task_risk": 0.0,
+              "felt_control": 0.0,
+              "expected_help_effectiveness": 0.0,
+              "task_value": 20.0
+            }
+          },
+          {
+            "request_sha256": "da323b4502a123ecbc7174c9e97cf4fcc5f53aee555f77705439a2525567cfe1",
+            "n": 7,
+            "scenes": [
+              "S0"
+            ],
+            "conditions": [
+              "success"
+            ],
+            "max_minus_min": {
+              "perceived_task_difficulty": 0.0,
+              "perceived_task_risk": 0.0,
+              "felt_control": 0.0,
+              "expected_help_effectiveness": 0.0,
+              "task_value": 0.0
+            }
+          }
+        ],
+        "strategy": [
+          {
+            "request_sha256": "0f6e56b9075c07dce20ce0434ad2001d980d5643f101e172de08f59402c09678",
+            "n": 2,
+            "scenes": [
+              "S1"
+            ],
+            "conditions": [
+              "failure"
+            ],
+            "max_minus_min": {
+              "attempt_self": 0.0,
+              "seek_help_then_attempt": 0.0,
+              "avoid": 0.0
+            }
+          },
+          {
+            "request_sha256": "794f6b2680c7786d4147c381667420e88aa9d57bb0fc2db2d9d4109c6afcdb50",
+            "n": 3,
+            "scenes": [
+              "S1"
+            ],
+            "conditions": [
+              "success"
+            ],
+            "max_minus_min": {
+              "attempt_self": 0.0,
+              "seek_help_then_attempt": 0.0,
+              "avoid": 0.0
+            }
+          },
+          {
+            "request_sha256": "9bf782b1f07f0125180f091a97ac55bbe023892108240fa74430df9af598743f",
+            "n": 4,
+            "scenes": [
+              "S1"
+            ],
+            "conditions": [
+              "failure"
+            ],
+            "max_minus_min": {
+              "attempt_self": 0.0,
+              "seek_help_then_attempt": 0.0,
+              "avoid": 0.1
+            }
+          },
+          {
+            "request_sha256": "b3de6fe5cfb98e46bb22aaf0aba42abaf7cd2bd7c09fd438c3d442a3fe8e2203",
+            "n": 5,
+            "scenes": [
+              "S0"
+            ],
+            "conditions": [
+              "success"
+            ],
+            "max_minus_min": {
+              "attempt_self": 0.09999999999999998,
+              "seek_help_then_attempt": 0.10000000000000003,
+              "avoid": 0.2
+            }
+          },
+          {
+            "request_sha256": "d8b414cb5aedefe283176ef55bb4267e1f1ca6254d3d392326a4d0e159313ede",
+            "n": 5,
+            "scenes": [
+              "S0"
+            ],
+            "conditions": [
+              "failure"
+            ],
+            "max_minus_min": {
+              "attempt_self": 0.0,
+              "seek_help_then_attempt": 0.10000000000000003,
+              "avoid": 0.1
+            }
+          }
+        ]
+      },
+      "S0_contrast_02": [
+        {
+          "member": "B",
+          "condition": "failure",
+          "sample_u": 0.3274779506266947,
+          "action": "attempt_self",
+          "raw_scores": {
+            "attempt_self": 0.5,
+            "seek_help_then_attempt": 0.3,
+            "avoid": 0.2
+          },
+          "rule_weights": {
+            "attempt_self": 0.4444444444444445,
+            "seek_help_then_attempt": 0.2777777777777778,
+            "avoid": 0.2777777777777778
+          },
+          "blended_weights": {
+            "attempt_self": 0.48333333333333334,
+            "seek_help_then_attempt": 0.29333333333333333,
+            "avoid": 0.22333333333333333
+          }
+        },
+        {
+          "member": "A",
+          "condition": "success",
+          "sample_u": 0.3274779506266947,
+          "action": "attempt_self",
+          "raw_scores": {
+            "attempt_self": 0.5,
+            "seek_help_then_attempt": 0.4,
+            "avoid": 0.1
+          },
+          "rule_weights": {
+            "attempt_self": 0.4444444444444445,
+            "seek_help_then_attempt": 0.2777777777777778,
+            "avoid": 0.2777777777777778
+          },
+          "blended_weights": {
+            "attempt_self": 0.48333333333333334,
+            "seek_help_then_attempt": 0.3633333333333333,
+            "avoid": 0.15333333333333332
+          }
+        }
+      ]
+    },
+    "updated": {
+      "run": "hourly_strategy_20261127_231631_bc6d17",
+      "trace_sha256": "6c921d52b4980814a43c12102dcdcdb93aa8e47e7d9fdcf153189fe5165d52bb",
+      "decisions_sha256": "ba0d043113c45e9f79545921cabef5d6e3ee1f0d24307b539c045ab9586a04a5",
+      "source_sha256": "9dc180e063c857a83fd4a6c1f145d61ea946d5a6557fc40c318b4ae1d612a805",
+      "core_source_sha256": {
+        "proto/attempt_strategy.py": "139281648e54bf18e3ba1477a72708830a1325129d3589fb1bdfb62465843aa7",
+        "proto/llm_psychology.py": "a87144d77ad30f705255937071efab6b5d169847e4a563015bf865fd55bb723f",
+        "probe_hourly_strategy.py": "a777a263742226474023ff2d16e522402b9184f6fb02e5214e4e88fb41fcdc11",
+        "proto/experience_memory.py": "f688c358995475d0b5f30dc5a63dd0b2835a4d6aafd2f7416894ce9494559bec"
+      },
+      "historical_requests": {
+        "app_plan": 24,
+        "task_appraisal": 19,
+        "strategy": 19
+      },
+      "decisions": 24,
+      "technical_failures": 0,
+      "help_receipts": 6,
+      "state_seen_at_appraisal": {
+        "success": {
+          "self_efficacy": 36.12,
+          "appraisal_status": {
+            "helplessness_now_0_100": 47.6,
+            "task_self_efficacy_0_100": 36.12
+          },
+          "emotion": {
+            "anxiety": 4.285,
+            "frustration": 2.525,
+            "relief": 3.9,
+            "confidence": 6.045
+          },
+          "recent": {
+            "recent_negative_feedback_ratio": 0.0,
+            "recent_avoid_ratio": 0.0,
+            "recent_help_seek_ratio": 0.0,
+            "recent_same_task_failure_count": 0,
+            "recent_failure_pressure": 0.0
+          }
+        },
+        "failure": {
+          "self_efficacy": 25.12,
+          "appraisal_status": {
+            "helplessness_now_0_100": 51.1653,
+            "task_self_efficacy_0_100": 25.12
+          },
+          "emotion": {
+            "anxiety": 6.66,
+            "frustration": 4.425,
+            "relief": 1.525,
+            "confidence": 2.72
+          },
+          "recent": {
+            "recent_negative_feedback_ratio": 1.0,
+            "recent_avoid_ratio": 0.0,
+            "recent_help_seek_ratio": 0.0,
+            "recent_same_task_failure_count": 1,
+            "recent_failure_pressure": 6.0
+          }
+        }
+      },
+      "main_decisions": {
+        "S0_success": {
+          "attempt_self": 4,
+          "seek_help_then_attempt": 1
+        },
+        "S0_failure": {
+          "attempt_self": 3,
+          "seek_help_then_attempt": 2
+        },
+        "S1_success": {
+          "attempt_self": 5
+        },
+        "S1_failure": {
+          "drop_goal": 3,
+          "seek_help_then_attempt": 1,
+          "attempt_self": 1
+        }
+      },
+      "contrast": {
+        "by_scene": {
+          "S0": {
+            "pairs": 5,
+            "admission_changes": 0,
+            "both_admitted": 5,
+            "sampled_action_changes": 1,
+            "strategy_difference": {
+              "raw_scores": {
+                "attempt_self": -0.36000000000000004,
+                "seek_help_then_attempt": 0.03999999999999998,
+                "avoid": 0.16
+              },
+              "rule_weights": {
+                "attempt_self": -0.08080808080808083,
+                "seek_help_then_attempt": -0.05050505050505052,
+                "avoid": 0.13131313131313127
+              },
+              "blended_weights": {
+                "attempt_self": -0.20824242424242426,
+                "seek_help_then_attempt": 0.05284848484848487,
+                "avoid": 0.15539393939393936
+              }
+            }
+          },
+          "S1": {
+            "pairs": 5,
+            "admission_changes": 3,
+            "both_admitted": 2,
+            "sampled_action_changes": 1,
+            "strategy_difference": {
+              "raw_scores": {
+                "attempt_self": -0.5,
+                "seek_help_then_attempt": 0.3,
+                "avoid": 0.2
+              },
+              "rule_weights": {
+                "attempt_self": -0.08080808080808083,
+                "seek_help_then_attempt": -0.050505050505050525,
+                "avoid": 0.13131313131313127
+              },
+              "blended_weights": {
+                "attempt_self": -0.3742424242424243,
+                "seek_help_then_attempt": 0.19484848484848485,
+                "avoid": 0.17939393939393936
+              }
+            }
+          }
+        },
+        "both_admitted": 7,
+        "appraisal_difference": {
+          "perceived_task_difficulty": 0.0,
+          "perceived_task_risk": 0.0,
+          "felt_control": -20.0,
+          "expected_help_effectiveness": 0.0,
+          "task_value": -17.142857142857142
+        }
+      },
+      "repeat": {
+        "by_scene": {
+          "S0": {
+            "pairs": 1,
+            "admission_changes": 0,
+            "both_admitted": 1,
+            "sampled_action_changes": 0,
+            "strategy_difference": {
+              "raw_scores": {
+                "attempt_self": 0.20000000000000007,
+                "seek_help_then_attempt": 0.2,
+                "avoid": 0.0
+              },
+              "rule_weights": {
+                "attempt_self": 0.0,
+                "seek_help_then_attempt": 0.0,
+                "avoid": 0.0
+              },
+              "blended_weights": {
+                "attempt_self": 0.14,
+                "seek_help_then_attempt": 0.13999999999999996,
+                "avoid": 0.0
+              }
+            },
+            "identical_request_for_both": {
+              "app_plan": true,
+              "task_appraisal": true,
+              "strategy": false
+            }
+          },
+          "S1": {
+            "pairs": 1,
+            "admission_changes": 0,
+            "both_admitted": 0,
+            "sampled_action_changes": 0,
+            "strategy_difference": {
+              "raw_scores": {
+                "attempt_self": null,
+                "seek_help_then_attempt": null,
+                "avoid": null
+              },
+              "rule_weights": {
+                "attempt_self": null,
+                "seek_help_then_attempt": null,
+                "avoid": null
+              },
+              "blended_weights": {
+                "attempt_self": null,
+                "seek_help_then_attempt": null,
+                "avoid": null
+              }
+            },
+            "identical_request_for_both": {
+              "app_plan": true,
+              "task_appraisal": null,
+              "strategy": null
+            }
+          }
+        },
+        "both_admitted": 1,
+        "appraisal_difference": {
+          "perceived_task_difficulty": 0.0,
+          "perceived_task_risk": 0.0,
+          "felt_control": 0.0,
+          "expected_help_effectiveness": 0.0,
+          "task_value": 0.0
+        }
+      },
+      "identical_request_groups": {
+        "app_plan": [
+          {
+            "request_sha256": "22494fde7dafb12f3893aa9563353c25ed89a7a3db4c569ea9e02de4178e6503",
+            "n": 5,
+            "scenes": [
+              "S1"
+            ],
+            "conditions": [
+              "success"
+            ],
+            "policy_counts": {
+              "engage_goal": 5
+            }
+          },
+          {
+            "request_sha256": "8d2e97264e6a9d3e673c001a7f2c437ad3f9182059bf264920facd6ce232ecd3",
+            "n": 7,
+            "scenes": [
+              "S0"
+            ],
+            "conditions": [
+              "success"
+            ],
+            "policy_counts": {
+              "engage_goal": 7
+            }
+          },
+          {
+            "request_sha256": "c06f2876c2a4617a3270d776299650d5728e1407e6c6d1451e0d6db49c13b6c9",
+            "n": 7,
+            "scenes": [
+              "S1"
+            ],
+            "conditions": [
+              "failure"
+            ],
+            "policy_counts": {
+              "drop_goal": 5,
+              "engage_goal": 2
+            }
+          },
+          {
+            "request_sha256": "eb0b7efab9413e8fb0861da68f9d35cab507915a2280994192fa88f05c0bb352",
+            "n": 5,
+            "scenes": [
+              "S0"
+            ],
+            "conditions": [
+              "failure"
+            ],
+            "policy_counts": {
+              "engage_goal": 5
+            }
+          }
+        ],
+        "task_appraisal": [
+          {
+            "request_sha256": "08d6d9b1a125d3cf8d2abef4d62b60715b5f0608532a6ac3b2cabc7f38ed1fbe",
+            "n": 5,
+            "scenes": [
+              "S0"
+            ],
+            "conditions": [
+              "failure"
+            ],
+            "max_minus_min": {
+              "perceived_task_difficulty": 0.0,
+              "perceived_task_risk": 0.0,
+              "felt_control": 0.0,
+              "expected_help_effectiveness": 0.0,
+              "task_value": 20.0
+            }
+          },
+          {
+            "request_sha256": "1e9cfaaff276aab40584183ed2f2e9118594b90e825aad0d3dcde46a0c78506d",
+            "n": 7,
+            "scenes": [
+              "S0"
+            ],
+            "conditions": [
+              "success"
+            ],
+            "max_minus_min": {
+              "perceived_task_difficulty": 0.0,
+              "perceived_task_risk": 0.0,
+              "felt_control": 0.0,
+              "expected_help_effectiveness": 0.0,
+              "task_value": 0.0
+            }
+          },
+          {
+            "request_sha256": "51bf26ca196b8661ab2669bcc8e553bfa660abb1d07ad60e3e213c1fb4cfdcd9",
+            "n": 2,
+            "scenes": [
+              "S1"
+            ],
+            "conditions": [
+              "failure"
+            ],
+            "max_minus_min": {
+              "perceived_task_difficulty": 0.0,
+              "perceived_task_risk": 0.0,
+              "felt_control": 0.0,
+              "expected_help_effectiveness": 0.0,
+              "task_value": 0.0
+            }
+          },
+          {
+            "request_sha256": "84b5d932ccef0af4588e837a1e340c9ed26a390ae86d3281c5438a1ec448c6c0",
+            "n": 5,
+            "scenes": [
+              "S1"
+            ],
+            "conditions": [
+              "success"
+            ],
+            "max_minus_min": {
+              "perceived_task_difficulty": 0.0,
+              "perceived_task_risk": 0.0,
+              "felt_control": 0.0,
+              "expected_help_effectiveness": 0.0,
+              "task_value": 0.0
+            }
+          }
+        ],
+        "strategy": [
+          {
+            "request_sha256": "2e7b6f77774a7b2a9ffc567b5436178ce2b12c2c2822dc5f69744f920c4fe53b",
+            "n": 3,
+            "scenes": [
+              "S0"
+            ],
+            "conditions": [
+              "failure"
+            ],
+            "max_minus_min": {
+              "attempt_self": 0.0,
+              "seek_help_then_attempt": 0.0,
+              "avoid": 0.0
+            }
+          },
+          {
+            "request_sha256": "389edea47060f1e538bf1d7aafe74f66b9517e779d1c73b26c684f5c3c826fe6",
+            "n": 2,
+            "scenes": [
+              "S0"
+            ],
+            "conditions": [
+              "success"
+            ],
+            "max_minus_min": {
+              "attempt_self": 0.0,
+              "seek_help_then_attempt": 0.0,
+              "avoid": 0.0
+            }
+          },
+          {
+            "request_sha256": "76e37c84f632ee56050c1466f50a7960398ee786b3c3028eebd2c556b35a8c7d",
+            "n": 2,
+            "scenes": [
+              "S0"
+            ],
+            "conditions": [
+              "success"
+            ],
+            "max_minus_min": {
+              "attempt_self": 0.0,
+              "seek_help_then_attempt": 0.3,
+              "avoid": 0.1
+            }
+          },
+          {
+            "request_sha256": "a19051824fea6b4fdf1530a2d3be2a50f4412e61180afdb6bcf45d15ed835071",
+            "n": 3,
+            "scenes": [
+              "S1"
+            ],
+            "conditions": [
+              "success"
+            ],
+            "max_minus_min": {
+              "attempt_self": 0.0,
+              "seek_help_then_attempt": 0.0,
+              "avoid": 0.0
+            }
+          },
+          {
+            "request_sha256": "ca65d4462ad2895e7c2fdb4a29dd5323147f7d8bda12c95b8f71bf84d87f88f7",
+            "n": 2,
+            "scenes": [
+              "S1"
+            ],
+            "conditions": [
+              "success"
+            ],
+            "max_minus_min": {
+              "attempt_self": 0.0,
+              "seek_help_then_attempt": 0.09999999999999998,
+              "avoid": 0.4
+            }
+          },
+          {
+            "request_sha256": "e01405d9d9dba70957224291b7c67797ceab87cabe70d14a613b24b5aa565172",
+            "n": 2,
+            "scenes": [
+              "S1"
+            ],
+            "conditions": [
+              "failure"
+            ],
+            "max_minus_min": {
+              "attempt_self": 0.2,
+              "seek_help_then_attempt": 0.2,
+              "avoid": 0.0
+            }
+          }
+        ]
+      },
+      "S0_contrast_02": [
+        {
+          "member": "B",
+          "condition": "failure",
+          "sample_u": 0.3274779506266947,
+          "action": "seek_help_then_attempt",
+          "raw_scores": {
+            "attempt_self": 0.3,
+            "seek_help_then_attempt": 0.6,
+            "avoid": 0.1
+          },
+          "rule_weights": {
+            "attempt_self": 0.36363636363636365,
+            "seek_help_then_attempt": 0.22727272727272727,
+            "avoid": 0.40909090909090906
+          },
+          "blended_weights": {
+            "attempt_self": 0.31909090909090915,
+            "seek_help_then_attempt": 0.4881818181818182,
+            "avoid": 0.19272727272727275
+          }
+        },
+        {
+          "member": "A",
+          "condition": "success",
+          "sample_u": 0.3274779506266947,
+          "action": "attempt_self",
+          "raw_scores": {
+            "attempt_self": 0.9,
+            "seek_help_then_attempt": 0.5,
+            "avoid": 0.0
+          },
+          "rule_weights": {
+            "attempt_self": 0.4444444444444445,
+            "seek_help_then_attempt": 0.2777777777777778,
+            "avoid": 0.2777777777777778
+          },
+          "blended_weights": {
+            "attempt_self": 0.5833333333333334,
+            "seek_help_then_attempt": 0.33333333333333337,
+            "avoid": 0.08333333333333334
+          }
+        }
+      ]
+    }
+  }
+}

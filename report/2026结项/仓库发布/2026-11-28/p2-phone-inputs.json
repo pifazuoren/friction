@@ -1,0 +1,46 @@
+{
+  "scope": "Actual P0 revised arm. Offline input projection only, no new model replies.",
+  "counts": {
+    "needs_receiving_current_psychology": 18,
+    "secondary_app_inputs_identical_after_removing_task_and_state": 6,
+    "free_hour_needs_receiving_current_psychology": 6
+  },
+  "checked_secondary_calls": [
+    {
+      "trial": "003",
+      "case": "P02-D4-09",
+      "source": "calls.json",
+      "tape_sha256": "ed996a3d347b1184ae170f8f50573b9f2c31c00a143fa9139b2ffb864c1a90ad"
+    },
+    {
+      "trial": "010",
+      "case": "P02-D4-15",
+      "source": "calls.json",
+      "tape_sha256": "03e4bafc249165059040bd9ae582cc59e180206d270fc449c912b5af3537a44e"
+    },
+    {
+      "trial": "020",
+      "case": "P01-D4-15",
+      "source": "calls.json",
+      "tape_sha256": "c076d6b7bef8dcdcd6f51e2ae1568452275316d87f9458bab3573db1c70401ff"
+    },
+    {
+      "trial": "028",
+      "case": "P02-D4-15",
+      "source": "calls.json",
+      "tape_sha256": "f9958c7ca135cd402d085e13433de601294b9a422f2b6ebac75fd4a4ae942a81"
+    },
+    {
+      "trial": "032",
+      "case": "P03-D5-19",
+      "source": "calls.json",
+      "tape_sha256": "1a428c3ceb6c2c114e530c50a05eb6c8b7991a515fbb328e341de40d05c0409b"
+    },
+    {
+      "trial": "036",
+      "case": "P02-D4-09",
+      "source": "calls.json",
+      "tape_sha256": "f6fdcee3eb11366a47b3fc7539cb006cddd2244202b377d15d40f399d405746b"
+    }
+  ]
+}
