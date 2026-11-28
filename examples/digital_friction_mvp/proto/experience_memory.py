@@ -691,6 +691,7 @@ def update_task_domain_memory(
     day: int,
     task_domain_memory: Any,
     task_appraisal_result: Any = None,
+    penalize_helpless_nonattempt: bool = True,
 ) -> dict[str, dict[str, Any]]:
     normalized = _normalize_task_domain_memory(task_domain_memory)
     state = TaskDomainState.from_dict(normalized.get(task.task_family))
@@ -708,6 +709,9 @@ def update_task_domain_memory(
 
     previous_failure_streak = state.same_task_failure_streak
     delta = _task_self_efficacy_delta(outcome)
+    if (not penalize_helpless_nonattempt and outcome.outcome_type == "avoid_without_attempt"
+            and outcome.avoid_reason == "helpless_avoid"):
+        delta = 0.0
     mastery_gain = 0.0
     if outcome.success:
         state.success_count += 1
@@ -988,6 +992,7 @@ def update_experience_memory(
     support_delivery_status: str | None = None,
     requested_support_style: str | None = None,
     requested_support_style_source: str | None = None,
+    penalize_helpless_nonattempt: bool = True,
 ) -> dict[str, Any]:
     support_delivery_status = _episode_delivery_status(outcome, support_response, support_delivery_status)
     normalized_task_memory = _normalize_task_domain_memory(task_domain_memory)
@@ -1000,6 +1005,7 @@ def update_experience_memory(
         day=day,
         task_domain_memory=normalized_task_memory,
         task_appraisal_result=task_appraisal_result,
+        penalize_helpless_nonattempt=penalize_helpless_nonattempt,
     )
     updated_task_state = TaskDomainState.from_dict(
         updated_task_memory.get(task.task_family)

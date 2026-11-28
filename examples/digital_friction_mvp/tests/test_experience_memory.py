@@ -1170,3 +1170,39 @@ def test_update_experience_memory_keeps_support_response_as_audit_only() -> None
         == "high"
     )
     assert "helplessness_delta" not in result["support_response_snapshot"]
+
+
+def test_ablating_direct_nonattempt_penalty_preserves_avoidance_evidence():
+    task = _make_task()
+    outcome = _make_outcome("avoid_without_attempt", avoid_reason="helpless_avoid")
+    starting = build_initial_task_domain_memory(
+        digital_experience=0.3, vision_limit=0.2, past_fraud_experience=0.4
+    )
+    kwargs = dict(task=task, outcome=outcome, day=0, task_domain_memory=starting)
+    base = update_task_domain_memory(**kwargs)
+    off = update_task_domain_memory(**kwargs, penalize_helpless_nonattempt=False)
+    assert base == update_task_domain_memory(**kwargs, penalize_helpless_nonattempt=True)
+    assert base[task.task_family]["avoid_count"] == off[task.task_family]["avoid_count"] == 1
+    assert base[task.task_family]["failure_count"] == off[task.task_family]["failure_count"] == 0
+    assert off[task.task_family]["task_self_efficacy"] == starting[task.task_family]["task_self_efficacy"]
+    baseline_efficacy = base[task.task_family]["task_self_efficacy"]
+    assert off[task.task_family] == {**base[task.task_family], "task_self_efficacy": baseline_efficacy + 2}
+    assert all(base[k] == off[k] for k in starting if k != task.task_family)
+
+
+def test_penalty_intervention_preserves_other_avoidance_and_actual_operations():
+    task = _make_task()
+    starting = build_initial_task_domain_memory(
+        digital_experience=0.4, vision_limit=0.3, past_fraud_experience=0.2
+    )
+    for outcome in (
+        _make_outcome("avoid_without_attempt", avoid_reason="risk_avoid"),
+        _make_outcome("avoid_without_attempt", avoid_reason="low_value_avoid"),
+        _make_outcome("abandon_midway", negative_feedback=True),
+        _make_outcome("failure_even_with_help", help_used=True, negative_feedback=True),
+        _make_outcome("success_self"),
+    ):
+        kwargs = dict(task=task, outcome=outcome, day=1, task_domain_memory=starting)
+        assert update_task_domain_memory(**kwargs) == update_task_domain_memory(
+            **kwargs, penalize_helpless_nonattempt=False
+        )

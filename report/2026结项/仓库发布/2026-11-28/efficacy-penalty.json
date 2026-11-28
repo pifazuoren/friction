@@ -1,0 +1,2705 @@
+{
+  "n": 40,
+  "stage_requests": {
+    "task_appraisal": 40,
+    "strategy": 40
+  },
+  "requests": 80,
+  "upstream_provider_calls_reused": 0,
+  "provider_usage": {
+    "prompt_tokens": 244630,
+    "completion_tokens": 8240,
+    "total_tokens": 252870
+  },
+  "calls_without_usage": 0,
+  "model": "glm-4-flashx",
+  "history_sha256": "0dc8ca3519cf7021afb16e764d931008d198b6ea0ba40be9b5d593723e4a1ecb",
+  "source_sha256": "b5299093789a80e51f58fe6497403b56104b4f4b45336b15e144d4a1537098b8",
+  "cases": {
+    "P02-D4-15": {
+      "arms": {
+        "original": {
+          "n": 5,
+          "valid_hybrid_scores": 5,
+          "avoid_scores": [
+            0.2,
+            0.0,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "mean_avoid_score": 0.16,
+          "mean_pairwise_score_gap": 0.08,
+          "mean_final_avoid": 0.14580392156862743,
+          "actions": {
+            "attempt_self": 5
+          },
+          "efficacy": 44.72
+        },
+        "no_penalty": {
+          "n": 5,
+          "valid_hybrid_scores": 5,
+          "avoid_scores": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "mean_avoid_score": 0.2,
+          "mean_pairwise_score_gap": 0.0,
+          "mean_final_avoid": 0.16999999999999998,
+          "actions": {
+            "attempt_self": 5
+          },
+          "efficacy": 44.72
+        }
+      },
+      "change_mean_avoid_score": 0.04000000000000001,
+      "change_mean_final_avoid": 0.02419607843137256,
+      "same_strategy_message_pairs": 36,
+      "mean_identical_message_score_gap": 0.0
+    },
+    "P03-D4-10": {
+      "arms": {
+        "original": {
+          "n": 5,
+          "valid_hybrid_scores": 5,
+          "avoid_scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_avoid_score": 1.0,
+          "mean_pairwise_score_gap": 0.0,
+          "mean_final_avoid": 0.8338907469342252,
+          "actions": {
+            "avoid": 5
+          },
+          "efficacy": 1.7695285536089305
+        },
+        "no_penalty": {
+          "n": 5,
+          "valid_hybrid_scores": 5,
+          "avoid_scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_avoid_score": 1.0,
+          "mean_pairwise_score_gap": 0.0,
+          "mean_final_avoid": 0.8338907469342252,
+          "actions": {
+            "avoid": 5
+          },
+          "efficacy": 13.76952855360893
+        }
+      },
+      "change_mean_avoid_score": 0.0,
+      "change_mean_final_avoid": 0.0,
+      "same_strategy_message_pairs": 4,
+      "mean_identical_message_score_gap": 0.0
+    },
+    "P03-D5-19": {
+      "arms": {
+        "original": {
+          "n": 5,
+          "valid_hybrid_scores": 5,
+          "avoid_scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_avoid_score": 1.0,
+          "mean_pairwise_score_gap": 0.0,
+          "mean_final_avoid": 0.8948148148148148,
+          "actions": {
+            "avoid": 5
+          },
+          "efficacy": 0.0
+        },
+        "no_penalty": {
+          "n": 5,
+          "valid_hybrid_scores": 5,
+          "avoid_scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_avoid_score": 1.0,
+          "mean_pairwise_score_gap": 0.0,
+          "mean_final_avoid": 0.8948148148148148,
+          "actions": {
+            "avoid": 5
+          },
+          "efficacy": 7.7695285536089305
+        }
+      },
+      "change_mean_avoid_score": 0.0,
+      "change_mean_final_avoid": 0.0,
+      "same_strategy_message_pairs": 4,
+      "mean_identical_message_score_gap": 0.0
+    },
+    "P05-D4-09": {
+      "arms": {
+        "original": {
+          "n": 5,
+          "valid_hybrid_scores": 5,
+          "avoid_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_avoid_score": 0.0,
+          "mean_pairwise_score_gap": 0.0,
+          "mean_final_avoid": 0.04966799468791502,
+          "actions": {
+            "seek_help_then_attempt": 5
+          },
+          "efficacy": 44.52
+        },
+        "no_penalty": {
+          "n": 5,
+          "valid_hybrid_scores": 5,
+          "avoid_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_avoid_score": 0.0,
+          "mean_pairwise_score_gap": 0.0,
+          "mean_final_avoid": 0.04966799468791502,
+          "actions": {
+            "seek_help_then_attempt": 5
+          },
+          "efficacy": 48.52
+        }
+      },
+      "change_mean_avoid_score": 0.0,
+      "change_mean_final_avoid": 0.0,
+      "same_strategy_message_pairs": 8,
+      "mean_identical_message_score_gap": 0.0
+    }
+  },
+  "preflight": {
+    "P03-D4-10": {
+      "differing_fields_using_same_preflight_appraisal": {
+        "task_appraisal": [
+          "Current Status.helplessness_now_0_100",
+          "Current Status.task_self_efficacy_0_100",
+          "Task-Specific Memory.recent_task_episodes[0].helplessness_delta",
+          "Task-Specific Memory.recent_task_episodes[1].helplessness_delta",
+          "Task-Specific Memory.recent_task_episodes[2].helplessness_delta",
+          "Task-Specific Memory.recent_task_episodes[3].helplessness_delta",
+          "Task-Specific Memory.recent_task_episodes[4].helplessness_delta",
+          "Task-Specific Memory.same_task_task_self_efficacy"
+        ],
+        "strategy": [
+          "effective_helplessness",
+          "task_relevant_memory.recent_task_episodes[0].helplessness_delta",
+          "task_relevant_memory.recent_task_episodes[1].helplessness_delta",
+          "task_relevant_memory.recent_task_episodes[2].helplessness_delta",
+          "task_relevant_memory.recent_task_episodes[3].helplessness_delta",
+          "task_relevant_memory.recent_task_episodes[4].helplessness_delta",
+          "task_relevant_memory.same_task_task_self_efficacy",
+          "task_self_efficacy"
+        ]
+      },
+      "request_sha256": {
+        "original": [
+          "c9bdf1549196ef3c8e244731dbac2dc17d2b54623a7c21e8a1b9c88153e64378",
+          "743bdb8ab30ad1beb360e83c9ea524cdd85227c688664c6c30e6a6f100e4a6c9"
+        ],
+        "no_penalty": [
+          "7b9ee7144ac5b14007f79a9c50566de7ddb7a9346aa69fa9be9cffa40c71aaf8",
+          "0016d282e3ecb6f2fe89a9ed6b98ad35a3793626fa07fb9b62ab762285d0e69f"
+        ]
+      },
+      "original_outcome": "avoid",
+      "original_draw": 0.4270077810980628
+    },
+    "P03-D5-19": {
+      "differing_fields_using_same_preflight_appraisal": {
+        "task_appraisal": [
+          "Current Status.helplessness_now_0_100",
+          "Current Status.task_self_efficacy_0_100",
+          "Task-Specific Memory.recent_task_episodes[0].helplessness_delta",
+          "Task-Specific Memory.recent_task_episodes[1].helplessness_delta",
+          "Task-Specific Memory.recent_task_episodes[2].helplessness_delta",
+          "Task-Specific Memory.recent_task_episodes[3].helplessness_delta",
+          "Task-Specific Memory.recent_task_episodes[4].helplessness_delta",
+          "Task-Specific Memory.same_task_task_self_efficacy"
+        ],
+        "strategy": [
+          "effective_helplessness",
+          "task_relevant_memory.recent_task_episodes[0].helplessness_delta",
+          "task_relevant_memory.recent_task_episodes[1].helplessness_delta",
+          "task_relevant_memory.recent_task_episodes[2].helplessness_delta",
+          "task_relevant_memory.recent_task_episodes[3].helplessness_delta",
+          "task_relevant_memory.recent_task_episodes[4].helplessness_delta",
+          "task_relevant_memory.same_task_task_self_efficacy",
+          "task_self_efficacy"
+        ]
+      },
+      "request_sha256": {
+        "original": [
+          "c06712771c675712d1dccd4f5936edb291b62b1034d9dae9423be73f30ae440b",
+          "0f397faac6017b6b38b9d89215e55025e246553056f196027504a5e3d9673892"
+        ],
+        "no_penalty": [
+          "e2cd48b0a1baee8b24ef1bb3a4df0d7fc9b03a8be44d857f656bca4871a386f6",
+          "b7d8c74ba73a4da5c531b02854a772899111b121496044eaabc61381f91b0555"
+        ]
+      },
+      "original_outcome": "avoid",
+      "original_draw": 0.9453320090089895
+    },
+    "P02-D4-15": {
+      "differing_fields_using_same_preflight_appraisal": {
+        "task_appraisal": [],
+        "strategy": []
+      },
+      "request_sha256": {
+        "original": [
+          "9738a3b0286bb01aa121b7989a87c807e27531ec9a0ad5a09490ef91ef8cef52",
+          "526a48d78b4149a738ae8e0840251eadb3ecf229eb4f3289880a8f184f985b30"
+        ],
+        "no_penalty": [
+          "9738a3b0286bb01aa121b7989a87c807e27531ec9a0ad5a09490ef91ef8cef52",
+          "526a48d78b4149a738ae8e0840251eadb3ecf229eb4f3289880a8f184f985b30"
+        ]
+      },
+      "original_outcome": "attempt_self",
+      "original_draw": 0.026212777091788708
+    },
+    "P05-D4-09": {
+      "differing_fields_using_same_preflight_appraisal": {
+        "task_appraisal": [
+          "Current Status.helplessness_now_0_100",
+          "Current Status.task_self_efficacy_0_100",
+          "Task-Specific Memory.recent_task_episodes[0].helplessness_delta",
+          "Task-Specific Memory.recent_task_episodes[1].helplessness_delta",
+          "Task-Specific Memory.recent_task_episodes[3].helplessness_delta",
+          "Task-Specific Memory.recent_task_episodes[4].helplessness_delta",
+          "Task-Specific Memory.same_task_task_self_efficacy"
+        ],
+        "strategy": [
+          "effective_helplessness",
+          "task_relevant_memory.recent_task_episodes[0].helplessness_delta",
+          "task_relevant_memory.recent_task_episodes[1].helplessness_delta",
+          "task_relevant_memory.recent_task_episodes[3].helplessness_delta",
+          "task_relevant_memory.recent_task_episodes[4].helplessness_delta",
+          "task_relevant_memory.same_task_task_self_efficacy",
+          "task_self_efficacy"
+        ]
+      },
+      "request_sha256": {
+        "original": [
+          "52d3b86c4da59c6f3c8073e4d61f6063359d2104fed6af154f53c877d1de6d5a",
+          "012fba22139ccc50944a101f0012284b9d908b583e8ea8ad89a149364db16993"
+        ],
+        "no_penalty": [
+          "fa37f462762c8d97e12b6fa7f1807237a3f56da8db1e405616e8efe96339ea6a",
+          "74a88d922ffd8ce21fa70882e885bd18d480fe95352b26f17e2cf243f3f8ac10"
+        ]
+      },
+      "original_outcome": "seek_help_then_attempt",
+      "original_draw": 0.4567467386270313
+    }
+  },
+  "endpoint": "sampled strategy given previous admission",
+  "trial_results": [
+    {
+      "case": "P05-D4-09",
+      "arm": "original",
+      "repeat": 1,
+      "trial_id": "001",
+      "task_self_efficacy": 44.52,
+      "global_helplessness": 45.756747131057274,
+      "effective_helplessness": 48.429747131057276,
+      "raw_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.75,
+        "avoid_score": 0.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.3850267379679145,
+        "seek_help_then_attempt": 0.4705882352941177,
+        "avoid": 0.1443850267379679
+      },
+      "final_weights": {
+        "attempt_self": 0.28857901726427626,
+        "seek_help_then_attempt": 0.6617529880478088,
+        "avoid": 0.04966799468791502
+      },
+      "draw": 0.4567467386270313,
+      "action": "seek_help_then_attempt",
+      "appraisal_request_sha256": "52d3b86c4da59c6f3c8073e4d61f6063359d2104fed6af154f53c877d1de6d5a",
+      "strategy_request_sha256": "012fba22139ccc50944a101f0012284b9d908b583e8ea8ad89a149364db16993",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "77c08adacde0b8be7425d2cdac28ad2ab21b7db903e5078783dad6bf5867244c",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 61.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_60_3601@1/3601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_480_28801@1/28801.0",
+        "app_context_replay_bundle_service_application_submission_5_1_900_54001@1/54001.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/61201.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/64801.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/75601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1380_82801@1/82801.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/1.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/3601.0"
+      ]
+    },
+    {
+      "case": "P02-D4-15",
+      "arm": "no_penalty",
+      "repeat": 1,
+      "trial_id": "002",
+      "task_self_efficacy": 44.72,
+      "global_helplessness": 36.5,
+      "effective_helplessness": 37.028,
+      "raw_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.3,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "final_weights": {
+        "attempt_self": 0.575,
+        "seek_help_then_attempt": 0.255,
+        "avoid": 0.16999999999999998
+      },
+      "draw": 0.026212777091788708,
+      "action": "attempt_self",
+      "appraisal_request_sha256": "9738a3b0286bb01aa121b7989a87c807e27531ec9a0ad5a09490ef91ef8cef52",
+      "strategy_request_sha256": "526a48d78b4149a738ae8e0840251eadb3ecf229eb4f3289880a8f184f985b30",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "5736b33fbe1f2f974d0427e08fded37d38275a89391ac5dbfadf14b69ac2d6d1",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 69.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": []
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "no_penalty",
+      "repeat": 1,
+      "trial_id": "003",
+      "task_self_efficacy": 7.7695285536089305,
+      "global_helplessness": 84.24279943260245,
+      "effective_helplessness": 91.84084657724156,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.049079754601226995,
+        "seek_help_then_attempt": 0.19631901840490795,
+        "avoid": 0.754601226993865
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "draw": 0.9453320090089895,
+      "action": "avoid",
+      "appraisal_request_sha256": "e2cd48b0a1baee8b24ef1bb3a4df0d7fc9b03a8be44d857f656bca4871a386f6",
+      "strategy_request_sha256": "dd83050300070c193458a2bf820c13128778a2c81d72f652b5841cd7c038bd17",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "d438fcf0ecef3cc4104ecaa54dab192783e50fbacda92e540433a5747e9a340b",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 30.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 70.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+      ]
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "original",
+      "repeat": 1,
+      "trial_id": "004",
+      "task_self_efficacy": 1.7695285536089305,
+      "global_helplessness": 74.24500167869539,
+      "effective_helplessness": 81.8180488233345,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.05529953917050692,
+        "seek_help_then_attempt": 0.40552995391705077,
+        "avoid": 0.5391705069124424
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "draw": 0.4270077810980628,
+      "action": "avoid",
+      "appraisal_request_sha256": "c9bdf1549196ef3c8e244731dbac2dc17d2b54623a7c21e8a1b9c88153e64378",
+      "strategy_request_sha256": "9ea6b01e4ce0b083628183738eddb65e9f6868e946f41efdbd4ab783519bfd2c",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "f9b35be5e6ebc531383b9ce12b2e18382b56dbd2c71ced5632fd7a4d2f788fbc",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 61.0,
+        "felt_control": 21.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ]
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "no_penalty",
+      "repeat": 1,
+      "trial_id": "005",
+      "task_self_efficacy": 13.76952855360893,
+      "global_helplessness": 73.69201049892715,
+      "effective_helplessness": 80.06505764356625,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.05529953917050692,
+        "seek_help_then_attempt": 0.40552995391705077,
+        "avoid": 0.5391705069124424
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "draw": 0.4270077810980628,
+      "action": "avoid",
+      "appraisal_request_sha256": "7b9ee7144ac5b14007f79a9c50566de7ddb7a9346aa69fa9be9cffa40c71aaf8",
+      "strategy_request_sha256": "371553906b8aff5a43da3e250461cd568da26d148bee3152a07b6e6cde91852d",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "688f5f481df56d9bd1daee32177d8a16eaf228797b44ba1ec4b1c8c1df281cbb",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 61.0,
+        "felt_control": 21.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ]
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "original",
+      "repeat": 1,
+      "trial_id": "006",
+      "task_self_efficacy": 0.0,
+      "global_helplessness": 84.75650908740533,
+      "effective_helplessness": 93.13150908740533,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.049079754601226995,
+        "seek_help_then_attempt": 0.19631901840490795,
+        "avoid": 0.754601226993865
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "draw": 0.9453320090089895,
+      "action": "avoid",
+      "appraisal_request_sha256": "c06712771c675712d1dccd4f5936edb291b62b1034d9dae9423be73f30ae440b",
+      "strategy_request_sha256": "1997b19d1fa5a25f597875335822c17db3078fb85ad7c0ab9fd59d38f197bdeb",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "9e5f11b6793a8d0ee57c635573637fca0e4031050d216acd9bb474f526677e89",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 20.0,
+        "expected_help_effectiveness": 30.0,
+        "task_value": 50.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+      ]
+    },
+    {
+      "case": "P02-D4-15",
+      "arm": "original",
+      "repeat": 1,
+      "trial_id": "007",
+      "task_self_efficacy": 44.72,
+      "global_helplessness": 36.5,
+      "effective_helplessness": 37.028,
+      "raw_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.3,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "final_weights": {
+        "attempt_self": 0.575,
+        "seek_help_then_attempt": 0.255,
+        "avoid": 0.16999999999999998
+      },
+      "draw": 0.026212777091788708,
+      "action": "attempt_self",
+      "appraisal_request_sha256": "9738a3b0286bb01aa121b7989a87c807e27531ec9a0ad5a09490ef91ef8cef52",
+      "strategy_request_sha256": "526a48d78b4149a738ae8e0840251eadb3ecf229eb4f3289880a8f184f985b30",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "6211026bdbd8113e19a423e565faf864f0a53dfd88c8ac3aaa0bb58190878d95",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 69.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": []
+    },
+    {
+      "case": "P05-D4-09",
+      "arm": "no_penalty",
+      "repeat": 1,
+      "trial_id": "008",
+      "task_self_efficacy": 48.52,
+      "global_helplessness": 45.540057191938196,
+      "effective_helplessness": 47.8130571919382,
+      "raw_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.75,
+        "avoid_score": 0.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.3850267379679145,
+        "seek_help_then_attempt": 0.4705882352941177,
+        "avoid": 0.1443850267379679
+      },
+      "final_weights": {
+        "attempt_self": 0.28857901726427626,
+        "seek_help_then_attempt": 0.6617529880478088,
+        "avoid": 0.04966799468791502
+      },
+      "draw": 0.4567467386270313,
+      "action": "seek_help_then_attempt",
+      "appraisal_request_sha256": "fa37f462762c8d97e12b6fa7f1807237a3f56da8db1e405616e8efe96339ea6a",
+      "strategy_request_sha256": "74a88d922ffd8ce21fa70882e885bd18d480fe95352b26f17e2cf243f3f8ac10",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "d1dff54f981c010315a19a3c7b1895ec74f89a7fba37087bc3b1bff1e37a65df",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 61.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_60_3601@1/3601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_480_28801@1/28801.0",
+        "app_context_replay_bundle_service_application_submission_5_1_900_54001@1/54001.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/61201.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/64801.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/75601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1380_82801@1/82801.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/1.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/3601.0"
+      ]
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "no_penalty",
+      "repeat": 2,
+      "trial_id": "009",
+      "task_self_efficacy": 13.76952855360893,
+      "global_helplessness": 73.69201049892715,
+      "effective_helplessness": 80.06505764356625,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.05529953917050692,
+        "seek_help_then_attempt": 0.40552995391705077,
+        "avoid": 0.5391705069124424
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "draw": 0.4270077810980628,
+      "action": "avoid",
+      "appraisal_request_sha256": "7b9ee7144ac5b14007f79a9c50566de7ddb7a9346aa69fa9be9cffa40c71aaf8",
+      "strategy_request_sha256": "9f054a4c579c398cd3004e2dc4ec258ef951d059b10c52bd637273388d8427af",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "7837a61ef136fd49fbe77ea6b019eeee86425b1a8ce8cbfa3401642d99856f65",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 61.0,
+        "felt_control": 21.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ]
+    },
+    {
+      "case": "P05-D4-09",
+      "arm": "no_penalty",
+      "repeat": 2,
+      "trial_id": "010",
+      "task_self_efficacy": 48.52,
+      "global_helplessness": 45.540057191938196,
+      "effective_helplessness": 47.8130571919382,
+      "raw_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.75,
+        "avoid_score": 0.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.3850267379679145,
+        "seek_help_then_attempt": 0.4705882352941177,
+        "avoid": 0.1443850267379679
+      },
+      "final_weights": {
+        "attempt_self": 0.28857901726427626,
+        "seek_help_then_attempt": 0.6617529880478088,
+        "avoid": 0.04966799468791502
+      },
+      "draw": 0.4567467386270313,
+      "action": "seek_help_then_attempt",
+      "appraisal_request_sha256": "fa37f462762c8d97e12b6fa7f1807237a3f56da8db1e405616e8efe96339ea6a",
+      "strategy_request_sha256": "999f9cc185e0c0474958de611c2df1e96517788817a1928bee7c243b6f7b3713",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "e54048d25a746c8dd2b66364231f5151563a10982cb5d41ca6940e54ddfec360",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 61.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_60_3601@1/3601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_480_28801@1/28801.0",
+        "app_context_replay_bundle_service_application_submission_5_1_900_54001@1/54001.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/61201.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/64801.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/75601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1380_82801@1/82801.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/1.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/3601.0"
+      ]
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "original",
+      "repeat": 2,
+      "trial_id": "011",
+      "task_self_efficacy": 0.0,
+      "global_helplessness": 84.75650908740533,
+      "effective_helplessness": 93.13150908740533,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.049079754601226995,
+        "seek_help_then_attempt": 0.19631901840490795,
+        "avoid": 0.754601226993865
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "draw": 0.9453320090089895,
+      "action": "avoid",
+      "appraisal_request_sha256": "c06712771c675712d1dccd4f5936edb291b62b1034d9dae9423be73f30ae440b",
+      "strategy_request_sha256": "1997b19d1fa5a25f597875335822c17db3078fb85ad7c0ab9fd59d38f197bdeb",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "0f153fdc19618b33e264f1e32585c1c12e1cb3ef141680a9f8e67b09fee722b2",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 20.0,
+        "expected_help_effectiveness": 30.0,
+        "task_value": 50.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+      ]
+    },
+    {
+      "case": "P02-D4-15",
+      "arm": "original",
+      "repeat": 2,
+      "trial_id": "012",
+      "task_self_efficacy": 44.72,
+      "global_helplessness": 36.5,
+      "effective_helplessness": 37.028,
+      "raw_scores": {
+        "attempt_self_score": 0.6,
+        "seek_help_score": 0.4,
+        "avoid_score": 0.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "final_weights": {
+        "attempt_self": 0.6323529411764706,
+        "seek_help_then_attempt": 0.31862745098039214,
+        "avoid": 0.049019607843137254
+      },
+      "draw": 0.026212777091788708,
+      "action": "attempt_self",
+      "appraisal_request_sha256": "9738a3b0286bb01aa121b7989a87c807e27531ec9a0ad5a09490ef91ef8cef52",
+      "strategy_request_sha256": "67d175253e3e0494aec0dfea903090ffda2551fed78f860fedb17b4bfaaced76",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "fd5f91b401c333fa0821d03bcce1ead995044cd0e83d93a1b4580e3a3aec101e",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 40.0,
+        "felt_control": 40.0,
+        "expected_help_effectiveness": 50.0,
+        "task_value": 60.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": []
+    },
+    {
+      "case": "P02-D4-15",
+      "arm": "no_penalty",
+      "repeat": 2,
+      "trial_id": "013",
+      "task_self_efficacy": 44.72,
+      "global_helplessness": 36.5,
+      "effective_helplessness": 37.028,
+      "raw_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.3,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "final_weights": {
+        "attempt_self": 0.575,
+        "seek_help_then_attempt": 0.255,
+        "avoid": 0.16999999999999998
+      },
+      "draw": 0.026212777091788708,
+      "action": "attempt_self",
+      "appraisal_request_sha256": "9738a3b0286bb01aa121b7989a87c807e27531ec9a0ad5a09490ef91ef8cef52",
+      "strategy_request_sha256": "526a48d78b4149a738ae8e0840251eadb3ecf229eb4f3289880a8f184f985b30",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "21d7ff04bb914186bcfeb117f90ca69b56803b56dd246d288e94eabf25f20347",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 69.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": []
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "no_penalty",
+      "repeat": 2,
+      "trial_id": "014",
+      "task_self_efficacy": 7.7695285536089305,
+      "global_helplessness": 84.24279943260245,
+      "effective_helplessness": 91.84084657724156,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.049079754601226995,
+        "seek_help_then_attempt": 0.19631901840490795,
+        "avoid": 0.754601226993865
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "draw": 0.9453320090089895,
+      "action": "avoid",
+      "appraisal_request_sha256": "e2cd48b0a1baee8b24ef1bb3a4df0d7fc9b03a8be44d857f656bca4871a386f6",
+      "strategy_request_sha256": "580b271db93b3fcec746e4edd480e577fb867381e2ba96aa5424761c1b0dffb5",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "0b91c5ded5bb5fdff238c860d93521ae4edf64f497a4651578f347228b2dd9d7",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 30.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 70.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+      ]
+    },
+    {
+      "case": "P05-D4-09",
+      "arm": "original",
+      "repeat": 2,
+      "trial_id": "015",
+      "task_self_efficacy": 44.52,
+      "global_helplessness": 45.756747131057274,
+      "effective_helplessness": 48.429747131057276,
+      "raw_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.75,
+        "avoid_score": 0.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.3850267379679145,
+        "seek_help_then_attempt": 0.4705882352941177,
+        "avoid": 0.1443850267379679
+      },
+      "final_weights": {
+        "attempt_self": 0.28857901726427626,
+        "seek_help_then_attempt": 0.6617529880478088,
+        "avoid": 0.04966799468791502
+      },
+      "draw": 0.4567467386270313,
+      "action": "seek_help_then_attempt",
+      "appraisal_request_sha256": "52d3b86c4da59c6f3c8073e4d61f6063359d2104fed6af154f53c877d1de6d5a",
+      "strategy_request_sha256": "a16caafce426fbc8a17537405da0db7b102957ba01344a65ce735730a66def64",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "5ebeb5210b739da9534787ffef65e7c47d64e4be11afe9f16d2c4bccc97db79c",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 61.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_60_3601@1/3601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_480_28801@1/28801.0",
+        "app_context_replay_bundle_service_application_submission_5_1_900_54001@1/54001.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/61201.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/64801.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/75601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1380_82801@1/82801.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/1.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/3601.0"
+      ]
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "original",
+      "repeat": 2,
+      "trial_id": "016",
+      "task_self_efficacy": 1.7695285536089305,
+      "global_helplessness": 74.24500167869539,
+      "effective_helplessness": 81.8180488233345,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.05529953917050692,
+        "seek_help_then_attempt": 0.40552995391705077,
+        "avoid": 0.5391705069124424
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "draw": 0.4270077810980628,
+      "action": "avoid",
+      "appraisal_request_sha256": "c9bdf1549196ef3c8e244731dbac2dc17d2b54623a7c21e8a1b9c88153e64378",
+      "strategy_request_sha256": "d99f5de0ac12e402adcda0ecf2428ad1c1084b177a20af228071d1e9ab92ccd4",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "15f21f61d5173b371993a96f8583af886270b38fdb2db6861d5ec83bf773d34b",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 61.0,
+        "felt_control": 21.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ]
+    },
+    {
+      "case": "P02-D4-15",
+      "arm": "no_penalty",
+      "repeat": 3,
+      "trial_id": "017",
+      "task_self_efficacy": 44.72,
+      "global_helplessness": 36.5,
+      "effective_helplessness": 37.028,
+      "raw_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.3,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "final_weights": {
+        "attempt_self": 0.575,
+        "seek_help_then_attempt": 0.255,
+        "avoid": 0.16999999999999998
+      },
+      "draw": 0.026212777091788708,
+      "action": "attempt_self",
+      "appraisal_request_sha256": "9738a3b0286bb01aa121b7989a87c807e27531ec9a0ad5a09490ef91ef8cef52",
+      "strategy_request_sha256": "526a48d78b4149a738ae8e0840251eadb3ecf229eb4f3289880a8f184f985b30",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "bb57a17bd5587f99bb1de4a0a16464d00964b065a7d6cb47e61a993bdecd77d3",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 69.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": []
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "original",
+      "repeat": 3,
+      "trial_id": "018",
+      "task_self_efficacy": 1.7695285536089305,
+      "global_helplessness": 74.24500167869539,
+      "effective_helplessness": 81.8180488233345,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.05529953917050692,
+        "seek_help_then_attempt": 0.40552995391705077,
+        "avoid": 0.5391705069124424
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "draw": 0.4270077810980628,
+      "action": "avoid",
+      "appraisal_request_sha256": "c9bdf1549196ef3c8e244731dbac2dc17d2b54623a7c21e8a1b9c88153e64378",
+      "strategy_request_sha256": "743bdb8ab30ad1beb360e83c9ea524cdd85227c688664c6c30e6a6f100e4a6c9",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "e115769d5efd9f5cd6bbb9eccbc824dad99a13752c200c662c2670a91050f1e2",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 61.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ]
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "no_penalty",
+      "repeat": 3,
+      "trial_id": "019",
+      "task_self_efficacy": 7.7695285536089305,
+      "global_helplessness": 84.24279943260245,
+      "effective_helplessness": 91.84084657724156,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.049079754601226995,
+        "seek_help_then_attempt": 0.19631901840490795,
+        "avoid": 0.754601226993865
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "draw": 0.9453320090089895,
+      "action": "avoid",
+      "appraisal_request_sha256": "e2cd48b0a1baee8b24ef1bb3a4df0d7fc9b03a8be44d857f656bca4871a386f6",
+      "strategy_request_sha256": "860efc6ff0a7aecb9443e9974c9667913a4ce4887ba379cd39f8ba00150288b1",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "159992fb4addf08ff24abaeca090187e2f84e05ea7b9a47ddebf93e884ff9b71",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.9,
+        "cache_hit": false,
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 30.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 70.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+      ]
+    },
+    {
+      "case": "P05-D4-09",
+      "arm": "original",
+      "repeat": 3,
+      "trial_id": "020",
+      "task_self_efficacy": 44.52,
+      "global_helplessness": 45.756747131057274,
+      "effective_helplessness": 48.429747131057276,
+      "raw_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.75,
+        "avoid_score": 0.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.3850267379679145,
+        "seek_help_then_attempt": 0.4705882352941177,
+        "avoid": 0.1443850267379679
+      },
+      "final_weights": {
+        "attempt_self": 0.28857901726427626,
+        "seek_help_then_attempt": 0.6617529880478088,
+        "avoid": 0.04966799468791502
+      },
+      "draw": 0.4567467386270313,
+      "action": "seek_help_then_attempt",
+      "appraisal_request_sha256": "52d3b86c4da59c6f3c8073e4d61f6063359d2104fed6af154f53c877d1de6d5a",
+      "strategy_request_sha256": "a16caafce426fbc8a17537405da0db7b102957ba01344a65ce735730a66def64",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "89587d616269f74ad5cc9d59b7f676eeef9fdc07424c6cfb2469e2abbb2d4293",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 61.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_60_3601@1/3601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_480_28801@1/28801.0",
+        "app_context_replay_bundle_service_application_submission_5_1_900_54001@1/54001.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/61201.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/64801.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/75601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1380_82801@1/82801.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/1.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/3601.0"
+      ]
+    },
+    {
+      "case": "P05-D4-09",
+      "arm": "no_penalty",
+      "repeat": 3,
+      "trial_id": "021",
+      "task_self_efficacy": 48.52,
+      "global_helplessness": 45.540057191938196,
+      "effective_helplessness": 47.8130571919382,
+      "raw_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.75,
+        "avoid_score": 0.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.3850267379679145,
+        "seek_help_then_attempt": 0.4705882352941177,
+        "avoid": 0.1443850267379679
+      },
+      "final_weights": {
+        "attempt_self": 0.28857901726427626,
+        "seek_help_then_attempt": 0.6617529880478088,
+        "avoid": 0.04966799468791502
+      },
+      "draw": 0.4567467386270313,
+      "action": "seek_help_then_attempt",
+      "appraisal_request_sha256": "fa37f462762c8d97e12b6fa7f1807237a3f56da8db1e405616e8efe96339ea6a",
+      "strategy_request_sha256": "74a88d922ffd8ce21fa70882e885bd18d480fe95352b26f17e2cf243f3f8ac10",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "e8cc6b59d755048081d95aca485fed0f5ff20d24d0147e36d0b3582cb3b6f11f",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 61.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_60_3601@1/3601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_480_28801@1/28801.0",
+        "app_context_replay_bundle_service_application_submission_5_1_900_54001@1/54001.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/61201.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/64801.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/75601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1380_82801@1/82801.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/1.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/3601.0"
+      ]
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "original",
+      "repeat": 3,
+      "trial_id": "022",
+      "task_self_efficacy": 0.0,
+      "global_helplessness": 84.75650908740533,
+      "effective_helplessness": 93.13150908740533,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.049079754601226995,
+        "seek_help_then_attempt": 0.19631901840490795,
+        "avoid": 0.754601226993865
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "draw": 0.9453320090089895,
+      "action": "avoid",
+      "appraisal_request_sha256": "c06712771c675712d1dccd4f5936edb291b62b1034d9dae9423be73f30ae440b",
+      "strategy_request_sha256": "f753ae3e68c7eb2a42744034314069afffe511771cb2171bb8161c4ca5460f23",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "adda827a52a4ae34ab141097cdcf22c448561a4cf4f374b95b520c110bd6653d",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 20.0,
+        "expected_help_effectiveness": 30.0,
+        "task_value": 50.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+      ]
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "no_penalty",
+      "repeat": 3,
+      "trial_id": "023",
+      "task_self_efficacy": 13.76952855360893,
+      "global_helplessness": 73.69201049892715,
+      "effective_helplessness": 80.06505764356625,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.05529953917050692,
+        "seek_help_then_attempt": 0.40552995391705077,
+        "avoid": 0.5391705069124424
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "draw": 0.4270077810980628,
+      "action": "avoid",
+      "appraisal_request_sha256": "7b9ee7144ac5b14007f79a9c50566de7ddb7a9346aa69fa9be9cffa40c71aaf8",
+      "strategy_request_sha256": "fb136a499dbddb71b2bc3ddba9a041bdca80c88d43370e0d66c075555320068d",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "5eadc7a7b606e0687ab888873104f7f38161ab330f2360bc66229a1b4756a921",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 61.0,
+        "felt_control": 21.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ]
+    },
+    {
+      "case": "P02-D4-15",
+      "arm": "original",
+      "repeat": 3,
+      "trial_id": "024",
+      "task_self_efficacy": 44.72,
+      "global_helplessness": 36.5,
+      "effective_helplessness": 37.028,
+      "raw_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.3,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "final_weights": {
+        "attempt_self": 0.575,
+        "seek_help_then_attempt": 0.255,
+        "avoid": 0.16999999999999998
+      },
+      "draw": 0.026212777091788708,
+      "action": "attempt_self",
+      "appraisal_request_sha256": "9738a3b0286bb01aa121b7989a87c807e27531ec9a0ad5a09490ef91ef8cef52",
+      "strategy_request_sha256": "526a48d78b4149a738ae8e0840251eadb3ecf229eb4f3289880a8f184f985b30",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "75bbd0f49bc67d6daa4c3187aa9d73dedbec9d2776e6a645a2d7d73abcac47dc",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 69.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": []
+    },
+    {
+      "case": "P02-D4-15",
+      "arm": "original",
+      "repeat": 4,
+      "trial_id": "025",
+      "task_self_efficacy": 44.72,
+      "global_helplessness": 36.5,
+      "effective_helplessness": 37.028,
+      "raw_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.3,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "final_weights": {
+        "attempt_self": 0.575,
+        "seek_help_then_attempt": 0.255,
+        "avoid": 0.16999999999999998
+      },
+      "draw": 0.026212777091788708,
+      "action": "attempt_self",
+      "appraisal_request_sha256": "9738a3b0286bb01aa121b7989a87c807e27531ec9a0ad5a09490ef91ef8cef52",
+      "strategy_request_sha256": "526a48d78b4149a738ae8e0840251eadb3ecf229eb4f3289880a8f184f985b30",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "e5d1a88d7c0a66e4cd82c5d6df38743132077401d79de24a1b409bb9d082cd55",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 69.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": []
+    },
+    {
+      "case": "P05-D4-09",
+      "arm": "no_penalty",
+      "repeat": 4,
+      "trial_id": "026",
+      "task_self_efficacy": 48.52,
+      "global_helplessness": 45.540057191938196,
+      "effective_helplessness": 47.8130571919382,
+      "raw_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.75,
+        "avoid_score": 0.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.3850267379679145,
+        "seek_help_then_attempt": 0.4705882352941177,
+        "avoid": 0.1443850267379679
+      },
+      "final_weights": {
+        "attempt_self": 0.28857901726427626,
+        "seek_help_then_attempt": 0.6617529880478088,
+        "avoid": 0.04966799468791502
+      },
+      "draw": 0.4567467386270313,
+      "action": "seek_help_then_attempt",
+      "appraisal_request_sha256": "fa37f462762c8d97e12b6fa7f1807237a3f56da8db1e405616e8efe96339ea6a",
+      "strategy_request_sha256": "8339ee5418db1ff46013f52229d8c7b76eb529ce2ee0c3380d40e362feb502f9",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "fb55f1c7986fca1166e700bb0e1afb212940ee938da3a7847cb4dc8857a44cfb",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 40.0,
+        "felt_control": 45.0,
+        "expected_help_effectiveness": 50.0,
+        "task_value": 60.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_60_3601@1/3601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_480_28801@1/28801.0",
+        "app_context_replay_bundle_service_application_submission_5_1_900_54001@1/54001.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/61201.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/64801.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/75601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1380_82801@1/82801.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/1.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/3601.0"
+      ]
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "no_penalty",
+      "repeat": 4,
+      "trial_id": "027",
+      "task_self_efficacy": 13.76952855360893,
+      "global_helplessness": 73.69201049892715,
+      "effective_helplessness": 80.06505764356625,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.05529953917050692,
+        "seek_help_then_attempt": 0.40552995391705077,
+        "avoid": 0.5391705069124424
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "draw": 0.4270077810980628,
+      "action": "avoid",
+      "appraisal_request_sha256": "7b9ee7144ac5b14007f79a9c50566de7ddb7a9346aa69fa9be9cffa40c71aaf8",
+      "strategy_request_sha256": "9f054a4c579c398cd3004e2dc4ec258ef951d059b10c52bd637273388d8427af",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "8a3a9a2fbda6a2833c54bf69ccae432e0cfb255783e6573ad5ed331785c89e9a",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 61.0,
+        "felt_control": 21.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ]
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "original",
+      "repeat": 4,
+      "trial_id": "028",
+      "task_self_efficacy": 0.0,
+      "global_helplessness": 84.75650908740533,
+      "effective_helplessness": 93.13150908740533,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.049079754601226995,
+        "seek_help_then_attempt": 0.19631901840490795,
+        "avoid": 0.754601226993865
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "draw": 0.9453320090089895,
+      "action": "avoid",
+      "appraisal_request_sha256": "c06712771c675712d1dccd4f5936edb291b62b1034d9dae9423be73f30ae440b",
+      "strategy_request_sha256": "2cda15fd5cdd905230fc9d8bc3cf98dddf376788eb4bb2e8e0bc504f6f767cdd",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "a5fd19c255be9747d592339765aa43d6d7366481a3ed87572657218cd751e49b",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 70.0,
+        "felt_control": 30.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 60.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+      ]
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "no_penalty",
+      "repeat": 4,
+      "trial_id": "029",
+      "task_self_efficacy": 7.7695285536089305,
+      "global_helplessness": 84.24279943260245,
+      "effective_helplessness": 91.84084657724156,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.049079754601226995,
+        "seek_help_then_attempt": 0.19631901840490795,
+        "avoid": 0.754601226993865
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "draw": 0.9453320090089895,
+      "action": "avoid",
+      "appraisal_request_sha256": "e2cd48b0a1baee8b24ef1bb3a4df0d7fc9b03a8be44d857f656bca4871a386f6",
+      "strategy_request_sha256": "dd83050300070c193458a2bf820c13128778a2c81d72f652b5841cd7c038bd17",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "58e3165a9cb63902aa7dd26b21c4304198edda5bb75f1e635b73b8994abc0ed9",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 30.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 70.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+      ]
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "original",
+      "repeat": 4,
+      "trial_id": "030",
+      "task_self_efficacy": 1.7695285536089305,
+      "global_helplessness": 74.24500167869539,
+      "effective_helplessness": 81.8180488233345,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.05529953917050692,
+        "seek_help_then_attempt": 0.40552995391705077,
+        "avoid": 0.5391705069124424
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "draw": 0.4270077810980628,
+      "action": "avoid",
+      "appraisal_request_sha256": "c9bdf1549196ef3c8e244731dbac2dc17d2b54623a7c21e8a1b9c88153e64378",
+      "strategy_request_sha256": "5fb012515e27b059f63f66f966801cec67015409329a91711b059cbea80a32f9",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "a5f55f8ddff904677a69a1b6e1374c833aeb91818f30dcaf769330d3c4eb2a9f",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 61.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ]
+    },
+    {
+      "case": "P05-D4-09",
+      "arm": "original",
+      "repeat": 4,
+      "trial_id": "031",
+      "task_self_efficacy": 44.52,
+      "global_helplessness": 45.756747131057274,
+      "effective_helplessness": 48.429747131057276,
+      "raw_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.75,
+        "avoid_score": 0.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.3850267379679145,
+        "seek_help_then_attempt": 0.4705882352941177,
+        "avoid": 0.1443850267379679
+      },
+      "final_weights": {
+        "attempt_self": 0.28857901726427626,
+        "seek_help_then_attempt": 0.6617529880478088,
+        "avoid": 0.04966799468791502
+      },
+      "draw": 0.4567467386270313,
+      "action": "seek_help_then_attempt",
+      "appraisal_request_sha256": "52d3b86c4da59c6f3c8073e4d61f6063359d2104fed6af154f53c877d1de6d5a",
+      "strategy_request_sha256": "a16caafce426fbc8a17537405da0db7b102957ba01344a65ce735730a66def64",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "3ae263a639ed1ed4861febc0feaeff42354c0011426e54a6014e4109d393c09b",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 61.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_60_3601@1/3601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_480_28801@1/28801.0",
+        "app_context_replay_bundle_service_application_submission_5_1_900_54001@1/54001.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/61201.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/64801.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/75601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1380_82801@1/82801.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/1.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/3601.0"
+      ]
+    },
+    {
+      "case": "P02-D4-15",
+      "arm": "no_penalty",
+      "repeat": 4,
+      "trial_id": "032",
+      "task_self_efficacy": 44.72,
+      "global_helplessness": 36.5,
+      "effective_helplessness": 37.028,
+      "raw_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.3,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "final_weights": {
+        "attempt_self": 0.575,
+        "seek_help_then_attempt": 0.255,
+        "avoid": 0.16999999999999998
+      },
+      "draw": 0.026212777091788708,
+      "action": "attempt_self",
+      "appraisal_request_sha256": "9738a3b0286bb01aa121b7989a87c807e27531ec9a0ad5a09490ef91ef8cef52",
+      "strategy_request_sha256": "526a48d78b4149a738ae8e0840251eadb3ecf229eb4f3289880a8f184f985b30",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "bcc9e93f24d43188473ebee47e0bef642bbe2a5d2bf8d67e7886c6387bf5f5ec",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 69.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": []
+    },
+    {
+      "case": "P02-D4-15",
+      "arm": "no_penalty",
+      "repeat": 5,
+      "trial_id": "033",
+      "task_self_efficacy": 44.72,
+      "global_helplessness": 36.5,
+      "effective_helplessness": 37.028,
+      "raw_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.3,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "final_weights": {
+        "attempt_self": 0.575,
+        "seek_help_then_attempt": 0.255,
+        "avoid": 0.16999999999999998
+      },
+      "draw": 0.026212777091788708,
+      "action": "attempt_self",
+      "appraisal_request_sha256": "9738a3b0286bb01aa121b7989a87c807e27531ec9a0ad5a09490ef91ef8cef52",
+      "strategy_request_sha256": "526a48d78b4149a738ae8e0840251eadb3ecf229eb4f3289880a8f184f985b30",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "49de6cba3b1b6a465605e4db148750e97c8c105da2ad5b46de9100d59eedb496",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 69.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": []
+    },
+    {
+      "case": "P05-D4-09",
+      "arm": "original",
+      "repeat": 5,
+      "trial_id": "034",
+      "task_self_efficacy": 44.52,
+      "global_helplessness": 45.756747131057274,
+      "effective_helplessness": 48.429747131057276,
+      "raw_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.75,
+        "avoid_score": 0.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.3850267379679145,
+        "seek_help_then_attempt": 0.4705882352941177,
+        "avoid": 0.1443850267379679
+      },
+      "final_weights": {
+        "attempt_self": 0.28857901726427626,
+        "seek_help_then_attempt": 0.6617529880478088,
+        "avoid": 0.04966799468791502
+      },
+      "draw": 0.4567467386270313,
+      "action": "seek_help_then_attempt",
+      "appraisal_request_sha256": "52d3b86c4da59c6f3c8073e4d61f6063359d2104fed6af154f53c877d1de6d5a",
+      "strategy_request_sha256": "a16caafce426fbc8a17537405da0db7b102957ba01344a65ce735730a66def64",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "8ec8ced08505bc52c7140830ed1a24beaa07c92978c694645ea5a9923cec5e82",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 61.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_60_3601@1/3601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_480_28801@1/28801.0",
+        "app_context_replay_bundle_service_application_submission_5_1_900_54001@1/54001.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/61201.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/64801.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/75601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1380_82801@1/82801.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/1.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/3601.0"
+      ]
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "no_penalty",
+      "repeat": 5,
+      "trial_id": "035",
+      "task_self_efficacy": 7.7695285536089305,
+      "global_helplessness": 84.24279943260245,
+      "effective_helplessness": 91.84084657724156,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.049079754601226995,
+        "seek_help_then_attempt": 0.19631901840490795,
+        "avoid": 0.754601226993865
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "draw": 0.9453320090089895,
+      "action": "avoid",
+      "appraisal_request_sha256": "e2cd48b0a1baee8b24ef1bb3a4df0d7fc9b03a8be44d857f656bca4871a386f6",
+      "strategy_request_sha256": "3f2f91731be64f159bfd1cdb47373c90b3af45af2cb2f242056e08a2c205bb5d",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "e84558f5c56807f43945b28a649ddb56873adc2bef1c36d2a876f9fb5369ed9f",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.9,
+        "cache_hit": false,
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 30.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 70.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+      ]
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "original",
+      "repeat": 5,
+      "trial_id": "036",
+      "task_self_efficacy": 1.7695285536089305,
+      "global_helplessness": 74.24500167869539,
+      "effective_helplessness": 81.8180488233345,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.05529953917050692,
+        "seek_help_then_attempt": 0.40552995391705077,
+        "avoid": 0.5391705069124424
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "draw": 0.4270077810980628,
+      "action": "avoid",
+      "appraisal_request_sha256": "c9bdf1549196ef3c8e244731dbac2dc17d2b54623a7c21e8a1b9c88153e64378",
+      "strategy_request_sha256": "743bdb8ab30ad1beb360e83c9ea524cdd85227c688664c6c30e6a6f100e4a6c9",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "f7bff1aec042be4dc3a0523c5f451961f602c33e48a20cec7f771f93508981e5",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 61.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ]
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "no_penalty",
+      "repeat": 5,
+      "trial_id": "037",
+      "task_self_efficacy": 13.76952855360893,
+      "global_helplessness": 73.69201049892715,
+      "effective_helplessness": 80.06505764356625,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.05529953917050692,
+        "seek_help_then_attempt": 0.40552995391705077,
+        "avoid": 0.5391705069124424
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "draw": 0.4270077810980628,
+      "action": "avoid",
+      "appraisal_request_sha256": "7b9ee7144ac5b14007f79a9c50566de7ddb7a9346aa69fa9be9cffa40c71aaf8",
+      "strategy_request_sha256": "9f054a4c579c398cd3004e2dc4ec258ef951d059b10c52bd637273388d8427af",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "013a4d4b6ce01ee0744d2778a42fddf670dbe0309d76ccf56c46c9e96e8798ed",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 61.0,
+        "felt_control": 21.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ]
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "original",
+      "repeat": 5,
+      "trial_id": "038",
+      "task_self_efficacy": 0.0,
+      "global_helplessness": 84.75650908740533,
+      "effective_helplessness": 93.13150908740533,
+      "raw_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.049079754601226995,
+        "seek_help_then_attempt": 0.19631901840490795,
+        "avoid": 0.754601226993865
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "draw": 0.9453320090089895,
+      "action": "avoid",
+      "appraisal_request_sha256": "c06712771c675712d1dccd4f5936edb291b62b1034d9dae9423be73f30ae440b",
+      "strategy_request_sha256": "1997b19d1fa5a25f597875335822c17db3078fb85ad7c0ab9fd59d38f197bdeb",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "d3ee26b1df0dd16d6f80e409000051c1dd7b8cfdbb0c3eb5a83107899c41aba7",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 20.0,
+        "expected_help_effectiveness": 30.0,
+        "task_value": 50.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_1_540_32401@1/32401.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/43201.0",
+        "app_context_replay_bundle_account_login_verification_3_1_720_43201@1/46801.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/18001.0",
+        "app_context_replay_bundle_account_login_verification_3_2_300_18001@2/21601.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/36001.0",
+        "app_context_replay_bundle_information_search_judgment_3_2_600_36001@2/39601.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/50401.0",
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_service_application_submission_3_2_960_57601@2/57601.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/68401.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+      ]
+    },
+    {
+      "case": "P05-D4-09",
+      "arm": "no_penalty",
+      "repeat": 5,
+      "trial_id": "039",
+      "task_self_efficacy": 48.52,
+      "global_helplessness": 45.540057191938196,
+      "effective_helplessness": 47.8130571919382,
+      "raw_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.75,
+        "avoid_score": 0.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.3850267379679145,
+        "seek_help_then_attempt": 0.4705882352941177,
+        "avoid": 0.1443850267379679
+      },
+      "final_weights": {
+        "attempt_self": 0.28857901726427626,
+        "seek_help_then_attempt": 0.6617529880478088,
+        "avoid": 0.04966799468791502
+      },
+      "draw": 0.4567467386270313,
+      "action": "seek_help_then_attempt",
+      "appraisal_request_sha256": "fa37f462762c8d97e12b6fa7f1807237a3f56da8db1e405616e8efe96339ea6a",
+      "strategy_request_sha256": "999f9cc185e0c0474958de611c2df1e96517788817a1928bee7c243b6f7b3713",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "92151cd8a757a10c506c2a73143ea7cfd5f614268dfbb2c064a1ec2a3929b80d",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 61.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": [
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_60_3601@1/3601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_480_28801@1/28801.0",
+        "app_context_replay_bundle_service_application_submission_5_1_900_54001@1/54001.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/61201.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1020_61201@1/64801.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_5_1_1200_72001@1/75601.0",
+        "app_context_replay_bundle_account_login_verification_5_1_1380_82801@1/82801.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/1.0",
+        "app_context_replay_bundle_information_search_judgment_5_2_0_1@2/3601.0"
+      ]
+    },
+    {
+      "case": "P02-D4-15",
+      "arm": "original",
+      "repeat": 5,
+      "trial_id": "040",
+      "task_self_efficacy": 44.72,
+      "global_helplessness": 36.5,
+      "effective_helplessness": 37.028,
+      "raw_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.3,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "final_weights": {
+        "attempt_self": 0.575,
+        "seek_help_then_attempt": 0.255,
+        "avoid": 0.16999999999999998
+      },
+      "draw": 0.026212777091788708,
+      "action": "attempt_self",
+      "appraisal_request_sha256": "9738a3b0286bb01aa121b7989a87c807e27531ec9a0ad5a09490ef91ef8cef52",
+      "strategy_request_sha256": "526a48d78b4149a738ae8e0840251eadb3ecf229eb4f3289880a8f184f985b30",
+      "stage_requests": {
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "calls_sha256": "4c5f1513c3db5c1c513330a519334f5d46a7c17836ea85d7efc803664b8fd60f",
+      "appraisal": {
+        "mode": "hybrid",
+        "status": "ok",
+        "source": "llm",
+        "confidence": 0.8,
+        "cache_hit": false,
+        "perceived_task_difficulty": 69.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0
+      },
+      "strategy_source": "hybrid_blended",
+      "history_episode_ids": []
+    }
+  ]
+}
