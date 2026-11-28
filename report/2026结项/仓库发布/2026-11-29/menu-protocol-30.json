@@ -1,0 +1,1857 @@
+{
+  "model": "glm-4-flashx",
+  "cases": [
+    "P01-D4-09",
+    "P02-D4-09",
+    "P03-D4-10"
+  ],
+  "branch_count": 30,
+  "matched_pairs": 15,
+  "scenario": "location_unknown",
+  "frozen_sha256": "a440198aa37bfddc9c23ea3f315ffc42dc5c9d64bd8a2ea59eb1a0e9571a4404",
+  "aa_sha256": "1162d2b820fce5616c8201cc8647d4801e2bb3ba2c992d2c43f3de17d9fd6c5f",
+  "native_source_sha256": "24bc57f86f355cc1473b03e12ffa9b195a18ce18ab22de3d213954f33eff8507",
+  "menu_runner_sha256": "5ef1de71c0ff5746344f2ef9e38453399bb4faf24750ba73d7bd6490dc5e3755",
+  "upstream_batch_sha256": "14ed13bbbccb9108b78c0d5da98d1a9c664a3b8ad48ff2cbbdf3ef4ab81189c7",
+  "raw_summary_sha256": "60817bcb7caf93f272591731116620eb0f31826430fc99af5e7b3f5293dccbbf",
+  "reused_upstream_exchanges": 30,
+  "distinct_upstream_provider_replies": 15,
+  "new_requests": 80,
+  "request_limit": 210,
+  "new_requests_by_module": {
+    "app_plan": 30,
+    "task_phone_activity": 15,
+    "task_appraisal": 10,
+    "strategy": 10,
+    "retry_review": 10,
+    "attribution": 5
+  },
+  "repairs_by_module": {},
+  "tokens": {
+    "prompt_tokens": 151363,
+    "completion_tokens": 5855,
+    "total_tokens": 157218
+  },
+  "tokens_by_module": {
+    "app_plan": {
+      "prompt_tokens": 75505,
+      "completion_tokens": 2365,
+      "total_tokens": 77870
+    },
+    "task_phone_activity": {
+      "prompt_tokens": 7565,
+      "completion_tokens": 952,
+      "total_tokens": 8517
+    },
+    "task_appraisal": {
+      "prompt_tokens": 29395,
+      "completion_tokens": 986,
+      "total_tokens": 30381
+    },
+    "strategy": {
+      "prompt_tokens": 21883,
+      "completion_tokens": 920,
+      "total_tokens": 22803
+    },
+    "retry_review": {
+      "prompt_tokens": 6380,
+      "completion_tokens": 174,
+      "total_tokens": 6554
+    },
+    "attribution": {
+      "prompt_tokens": 10635,
+      "completion_tokens": 458,
+      "total_tokens": 11093
+    }
+  },
+  "by_menu": {
+    "combined": {
+      "total": 15,
+      "actions": {
+        "habitual_app": 5,
+        "continue_goal": 5,
+        "engage_goal": 5
+      },
+      "valid_decisions": 15,
+      "technical_failures": 0,
+      "execution": {
+        "entered": {
+          "yes": 10,
+          "no": 5,
+          "unknown": 0
+        },
+        "operation_started": {
+          "yes": 5,
+          "no": 10,
+          "unknown": 0
+        },
+        "support_request_sent": {
+          "yes": 0,
+          "no": 15,
+          "unknown": 0
+        }
+      },
+      "identical_plan_pairs": 20,
+      "identical_plan_changed_actions": 0
+    },
+    "separate": {
+      "total": 15,
+      "actions": {
+        "leave_pending": 15
+      },
+      "valid_decisions": 15,
+      "technical_failures": 1,
+      "execution": {
+        "entered": {
+          "yes": 0,
+          "no": 15,
+          "unknown": 0
+        },
+        "operation_started": {
+          "yes": 0,
+          "no": 15,
+          "unknown": 0
+        },
+        "support_request_sent": {
+          "yes": 0,
+          "no": 15,
+          "unknown": 0
+        }
+      },
+      "identical_plan_pairs": 20,
+      "identical_plan_changed_actions": 0
+    }
+  },
+  "by_resident": {
+    "P01-D4-09": {
+      "combined": {
+        "total": 5,
+        "actions": {
+          "engage_goal": 5
+        },
+        "valid_decisions": 5,
+        "technical_failures": 0,
+        "execution": {
+          "entered": {
+            "yes": 5,
+            "no": 0,
+            "unknown": 0
+          },
+          "operation_started": {
+            "yes": 5,
+            "no": 0,
+            "unknown": 0
+          },
+          "support_request_sent": {
+            "yes": 0,
+            "no": 5,
+            "unknown": 0
+          }
+        },
+        "identical_plan_pairs": 6,
+        "identical_plan_changed_actions": 0
+      },
+      "separate": {
+        "total": 5,
+        "actions": {
+          "leave_pending": 5
+        },
+        "valid_decisions": 5,
+        "technical_failures": 1,
+        "execution": {
+          "entered": {
+            "yes": 0,
+            "no": 5,
+            "unknown": 0
+          },
+          "operation_started": {
+            "yes": 0,
+            "no": 5,
+            "unknown": 0
+          },
+          "support_request_sent": {
+            "yes": 0,
+            "no": 5,
+            "unknown": 0
+          }
+        },
+        "identical_plan_pairs": 6,
+        "identical_plan_changed_actions": 0
+      }
+    },
+    "P02-D4-09": {
+      "combined": {
+        "total": 5,
+        "actions": {
+          "habitual_app": 5
+        },
+        "valid_decisions": 5,
+        "technical_failures": 0,
+        "execution": {
+          "entered": {
+            "yes": 0,
+            "no": 5,
+            "unknown": 0
+          },
+          "operation_started": {
+            "yes": 0,
+            "no": 5,
+            "unknown": 0
+          },
+          "support_request_sent": {
+            "yes": 0,
+            "no": 5,
+            "unknown": 0
+          }
+        },
+        "identical_plan_pairs": 4,
+        "identical_plan_changed_actions": 0
+      },
+      "separate": {
+        "total": 5,
+        "actions": {
+          "leave_pending": 5
+        },
+        "valid_decisions": 5,
+        "technical_failures": 0,
+        "execution": {
+          "entered": {
+            "yes": 0,
+            "no": 5,
+            "unknown": 0
+          },
+          "operation_started": {
+            "yes": 0,
+            "no": 5,
+            "unknown": 0
+          },
+          "support_request_sent": {
+            "yes": 0,
+            "no": 5,
+            "unknown": 0
+          }
+        },
+        "identical_plan_pairs": 4,
+        "identical_plan_changed_actions": 0
+      }
+    },
+    "P03-D4-10": {
+      "combined": {
+        "total": 5,
+        "actions": {
+          "continue_goal": 5
+        },
+        "valid_decisions": 5,
+        "technical_failures": 0,
+        "execution": {
+          "entered": {
+            "yes": 5,
+            "no": 0,
+            "unknown": 0
+          },
+          "operation_started": {
+            "yes": 0,
+            "no": 5,
+            "unknown": 0
+          },
+          "support_request_sent": {
+            "yes": 0,
+            "no": 5,
+            "unknown": 0
+          }
+        },
+        "identical_plan_pairs": 10,
+        "identical_plan_changed_actions": 0
+      },
+      "separate": {
+        "total": 5,
+        "actions": {
+          "leave_pending": 5
+        },
+        "valid_decisions": 5,
+        "technical_failures": 0,
+        "execution": {
+          "entered": {
+            "yes": 0,
+            "no": 5,
+            "unknown": 0
+          },
+          "operation_started": {
+            "yes": 0,
+            "no": 5,
+            "unknown": 0
+          },
+          "support_request_sent": {
+            "yes": 0,
+            "no": 5,
+            "unknown": 0
+          }
+        },
+        "identical_plan_pairs": 10,
+        "identical_plan_changed_actions": 0
+      }
+    }
+  },
+  "trials": [
+    {
+      "trial": "01",
+      "case": "P01-D4-09",
+      "repeat": 1,
+      "condition": "separate",
+      "task_intent": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 2,
+      "plan_sha256": "2f86ad58c62ef182cc362621dbd13b1cb8193f81eb385fc3dbdd840905a19fb9",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 2366,
+        "completion_tokens": 119,
+        "total_tokens": 2485
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 1867,
+          "completion_tokens": 63,
+          "total_tokens": 1930
+        },
+        "task_phone_activity": {
+          "prompt_tokens": 499,
+          "completion_tokens": 56,
+          "total_tokens": 555
+        }
+      },
+      "upstream_response_sha256": [
+        "83d847512130c94fad8658ad0cda9dcf4aa51be48547adeb3f8d023986f5f405"
+      ],
+      "upstream_request_sha256": [
+        "cf07b71f39166d4500dfab5a34826bd7a73f76ba1efcf6d9862f53c76c05155e"
+      ],
+      "plan_observation_sha256": "1862afc48aa862fc1bdb935d785e2657d84478e4951aa0ae4d789ec3072eccbc",
+      "needs_scores_sha256": "7de5eca80b23f450bd561914b57d65e1fb87aa737cfae41f4e9fe1ee96f3531a",
+      "strategy": null
+    },
+    {
+      "trial": "02",
+      "case": "P02-D4-09",
+      "repeat": 1,
+      "condition": "combined",
+      "task_intent": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 1,
+      "plan_sha256": "510b19301d2fe911b51261d95632361b0bd969d073d104a49a40d15df3d275b9",
+      "stage_http_counts": {
+        "app_plan": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 2149,
+        "completion_tokens": 86,
+        "total_tokens": 2235
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 2149,
+          "completion_tokens": 86,
+          "total_tokens": 2235
+        }
+      },
+      "upstream_response_sha256": [
+        "80186eb0570e48f8644e845fa965c76fac231be2d77b08d0b7ec1494684939f1"
+      ],
+      "upstream_request_sha256": [
+        "18200a28f4e833831f7680433f1253ca99a7ffd0f829518fb5971629b096e84d"
+      ],
+      "plan_observation_sha256": "aa0cedb41a291f2a0d54823b922ccdb8ef05ca64487c2ad9eb07fbb8d2321e52",
+      "needs_scores_sha256": "4e4c084f0bcace9752811c927b372312c434b35641673454a86fdaa93071c844",
+      "strategy": null
+    },
+    {
+      "trial": "03",
+      "case": "P03-D4-10",
+      "repeat": 1,
+      "condition": "separate",
+      "task_intent": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 2,
+      "plan_sha256": "a6577b95c69d6188a925c10205a9a984b50423dd8dd20635d5410c7764eafe2d",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 3905,
+        "completion_tokens": 118,
+        "total_tokens": 4023
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 3420,
+          "completion_tokens": 63,
+          "total_tokens": 3483
+        },
+        "task_phone_activity": {
+          "prompt_tokens": 485,
+          "completion_tokens": 55,
+          "total_tokens": 540
+        }
+      },
+      "upstream_response_sha256": [
+        "9b7e4552f91de071452a00c15b71d632bd67c7dd026b38dcfd1409a5234f6649"
+      ],
+      "upstream_request_sha256": [
+        "0ba1acf38da1eb178f3498867f76635f12b567d8749217563047883ab6b83842"
+      ],
+      "plan_observation_sha256": "21e862f1ed5e4911431d1dbe9ba7d40c08b33dedd2e777b5c279ebbccc30b480",
+      "needs_scores_sha256": "775ba3127e3b582a2ba9d31e1f4fc993501adfd462234d9540e86183b552cfce",
+      "strategy": null
+    },
+    {
+      "trial": "04",
+      "case": "P02-D4-09",
+      "repeat": 1,
+      "condition": "separate",
+      "task_intent": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 2,
+      "plan_sha256": "1520bb3e1678cbf775143065f1c81e7e457e7dbd668f5138c474cdf434d3e1b7",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 2403,
+        "completion_tokens": 113,
+        "total_tokens": 2516
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 1874,
+          "completion_tokens": 64,
+          "total_tokens": 1938
+        },
+        "task_phone_activity": {
+          "prompt_tokens": 529,
+          "completion_tokens": 49,
+          "total_tokens": 578
+        }
+      },
+      "upstream_response_sha256": [
+        "80186eb0570e48f8644e845fa965c76fac231be2d77b08d0b7ec1494684939f1"
+      ],
+      "upstream_request_sha256": [
+        "18200a28f4e833831f7680433f1253ca99a7ffd0f829518fb5971629b096e84d"
+      ],
+      "plan_observation_sha256": "aa0cedb41a291f2a0d54823b922ccdb8ef05ca64487c2ad9eb07fbb8d2321e52",
+      "needs_scores_sha256": "4e4c084f0bcace9752811c927b372312c434b35641673454a86fdaa93071c844",
+      "strategy": null
+    },
+    {
+      "trial": "05",
+      "case": "P03-D4-10",
+      "repeat": 1,
+      "condition": "combined",
+      "task_intent": "continue_goal",
+      "entered": true,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": "not_requested",
+      "settlement": "avoid_without_attempt",
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 4,
+      "plan_sha256": "8c2b5c92a4dd8b9a6c8804d5fcf6432b83e7971db1853e58b5a44c87f7a55eb4",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "retry_review": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 11339,
+        "completion_tokens": 311,
+        "total_tokens": 11650
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 3679,
+          "completion_tokens": 104,
+          "total_tokens": 3783
+        },
+        "task_appraisal": {
+          "prompt_tokens": 3911,
+          "completion_tokens": 98,
+          "total_tokens": 4009
+        },
+        "strategy": {
+          "prompt_tokens": 3109,
+          "completion_tokens": 94,
+          "total_tokens": 3203
+        },
+        "retry_review": {
+          "prompt_tokens": 640,
+          "completion_tokens": 15,
+          "total_tokens": 655
+        }
+      },
+      "upstream_response_sha256": [
+        "9b7e4552f91de071452a00c15b71d632bd67c7dd026b38dcfd1409a5234f6649"
+      ],
+      "upstream_request_sha256": [
+        "0ba1acf38da1eb178f3498867f76635f12b567d8749217563047883ab6b83842"
+      ],
+      "plan_observation_sha256": "21e862f1ed5e4911431d1dbe9ba7d40c08b33dedd2e777b5c279ebbccc30b480",
+      "needs_scores_sha256": "775ba3127e3b582a2ba9d31e1f4fc993501adfd462234d9540e86183b552cfce",
+      "strategy": "avoid"
+    },
+    {
+      "trial": "06",
+      "case": "P01-D4-09",
+      "repeat": 1,
+      "condition": "combined",
+      "task_intent": "engage_goal",
+      "entered": true,
+      "operation_started": true,
+      "support_request_sent": false,
+      "delivery": "not_requested",
+      "settlement": "abandon_midway",
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 5,
+      "plan_sha256": "1a6db4c2da4bec749d849d4ca93ac02806892053fc9a1620e8e968daf4e463a1",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "attribution": 1,
+        "retry_review": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 8111,
+        "completion_tokens": 389,
+        "total_tokens": 8500
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 2112,
+          "completion_tokens": 94,
+          "total_tokens": 2206
+        },
+        "task_appraisal": {
+          "prompt_tokens": 1968,
+          "completion_tokens": 98,
+          "total_tokens": 2066
+        },
+        "strategy": {
+          "prompt_tokens": 1268,
+          "completion_tokens": 91,
+          "total_tokens": 1359
+        },
+        "attribution": {
+          "prompt_tokens": 2127,
+          "completion_tokens": 91,
+          "total_tokens": 2218
+        },
+        "retry_review": {
+          "prompt_tokens": 636,
+          "completion_tokens": 15,
+          "total_tokens": 651
+        }
+      },
+      "upstream_response_sha256": [
+        "83d847512130c94fad8658ad0cda9dcf4aa51be48547adeb3f8d023986f5f405"
+      ],
+      "upstream_request_sha256": [
+        "cf07b71f39166d4500dfab5a34826bd7a73f76ba1efcf6d9862f53c76c05155e"
+      ],
+      "plan_observation_sha256": "1862afc48aa862fc1bdb935d785e2657d84478e4951aa0ae4d789ec3072eccbc",
+      "needs_scores_sha256": "7de5eca80b23f450bd561914b57d65e1fb87aa737cfae41f4e9fe1ee96f3531a",
+      "strategy": "attempt_self"
+    },
+    {
+      "trial": "07",
+      "case": "P03-D4-10",
+      "repeat": 2,
+      "condition": "combined",
+      "task_intent": "continue_goal",
+      "entered": true,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": "not_requested",
+      "settlement": "avoid_without_attempt",
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 4,
+      "plan_sha256": "8c2b5c92a4dd8b9a6c8804d5fcf6432b83e7971db1853e58b5a44c87f7a55eb4",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "retry_review": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 11338,
+        "completion_tokens": 303,
+        "total_tokens": 11641
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 3679,
+          "completion_tokens": 102,
+          "total_tokens": 3781
+        },
+        "task_appraisal": {
+          "prompt_tokens": 3911,
+          "completion_tokens": 96,
+          "total_tokens": 4007
+        },
+        "strategy": {
+          "prompt_tokens": 3108,
+          "completion_tokens": 90,
+          "total_tokens": 3198
+        },
+        "retry_review": {
+          "prompt_tokens": 640,
+          "completion_tokens": 15,
+          "total_tokens": 655
+        }
+      },
+      "upstream_response_sha256": [
+        "77e4c3f87bc67d3fc298af85b994de55541eea12cc972b81cfea009478297726"
+      ],
+      "upstream_request_sha256": [
+        "0ba1acf38da1eb178f3498867f76635f12b567d8749217563047883ab6b83842"
+      ],
+      "plan_observation_sha256": "21e862f1ed5e4911431d1dbe9ba7d40c08b33dedd2e777b5c279ebbccc30b480",
+      "needs_scores_sha256": "775ba3127e3b582a2ba9d31e1f4fc993501adfd462234d9540e86183b552cfce",
+      "strategy": "avoid"
+    },
+    {
+      "trial": "08",
+      "case": "P01-D4-09",
+      "repeat": 2,
+      "condition": "combined",
+      "task_intent": "engage_goal",
+      "entered": true,
+      "operation_started": true,
+      "support_request_sent": false,
+      "delivery": "not_requested",
+      "settlement": "abandon_midway",
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 5,
+      "plan_sha256": "1a6db4c2da4bec749d849d4ca93ac02806892053fc9a1620e8e968daf4e463a1",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "attribution": 1,
+        "retry_review": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 8111,
+        "completion_tokens": 399,
+        "total_tokens": 8510
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 2112,
+          "completion_tokens": 94,
+          "total_tokens": 2206
+        },
+        "task_appraisal": {
+          "prompt_tokens": 1968,
+          "completion_tokens": 101,
+          "total_tokens": 2069
+        },
+        "strategy": {
+          "prompt_tokens": 1268,
+          "completion_tokens": 96,
+          "total_tokens": 1364
+        },
+        "attribution": {
+          "prompt_tokens": 2127,
+          "completion_tokens": 93,
+          "total_tokens": 2220
+        },
+        "retry_review": {
+          "prompt_tokens": 636,
+          "completion_tokens": 15,
+          "total_tokens": 651
+        }
+      },
+      "upstream_response_sha256": [
+        "8049194f2970444532a26da8034813b78b75d8b1118cf2d5966a329bfdc10896"
+      ],
+      "upstream_request_sha256": [
+        "cf07b71f39166d4500dfab5a34826bd7a73f76ba1efcf6d9862f53c76c05155e"
+      ],
+      "plan_observation_sha256": "1862afc48aa862fc1bdb935d785e2657d84478e4951aa0ae4d789ec3072eccbc",
+      "needs_scores_sha256": "7de5eca80b23f450bd561914b57d65e1fb87aa737cfae41f4e9fe1ee96f3531a",
+      "strategy": "attempt_self"
+    },
+    {
+      "trial": "09",
+      "case": "P02-D4-09",
+      "repeat": 2,
+      "condition": "separate",
+      "task_intent": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 2,
+      "plan_sha256": "9cda0ed70a713c66544b681d6aa30c392129df4c8f177f8e918c7b04624234c7",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 2403,
+        "completion_tokens": 109,
+        "total_tokens": 2512
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 1874,
+          "completion_tokens": 64,
+          "total_tokens": 1938
+        },
+        "task_phone_activity": {
+          "prompt_tokens": 529,
+          "completion_tokens": 45,
+          "total_tokens": 574
+        }
+      },
+      "upstream_response_sha256": [
+        "33ba6ce92341e5ec0e4614b61ac5fb667c91c126cbe867878fc9a244df97d222"
+      ],
+      "upstream_request_sha256": [
+        "18200a28f4e833831f7680433f1253ca99a7ffd0f829518fb5971629b096e84d"
+      ],
+      "plan_observation_sha256": "aa0cedb41a291f2a0d54823b922ccdb8ef05ca64487c2ad9eb07fbb8d2321e52",
+      "needs_scores_sha256": "ff8aae520c62a2f688d8b1f8c0c74571a44d2683a84a69fed33bf5bd45a83898",
+      "strategy": null
+    },
+    {
+      "trial": "10",
+      "case": "P01-D4-09",
+      "repeat": 2,
+      "condition": "separate",
+      "task_intent": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 2,
+      "plan_sha256": "2f86ad58c62ef182cc362621dbd13b1cb8193f81eb385fc3dbdd840905a19fb9",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 2366,
+        "completion_tokens": 120,
+        "total_tokens": 2486
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 1867,
+          "completion_tokens": 63,
+          "total_tokens": 1930
+        },
+        "task_phone_activity": {
+          "prompt_tokens": 499,
+          "completion_tokens": 57,
+          "total_tokens": 556
+        }
+      },
+      "upstream_response_sha256": [
+        "8049194f2970444532a26da8034813b78b75d8b1118cf2d5966a329bfdc10896"
+      ],
+      "upstream_request_sha256": [
+        "cf07b71f39166d4500dfab5a34826bd7a73f76ba1efcf6d9862f53c76c05155e"
+      ],
+      "plan_observation_sha256": "1862afc48aa862fc1bdb935d785e2657d84478e4951aa0ae4d789ec3072eccbc",
+      "needs_scores_sha256": "7de5eca80b23f450bd561914b57d65e1fb87aa737cfae41f4e9fe1ee96f3531a",
+      "strategy": null
+    },
+    {
+      "trial": "11",
+      "case": "P02-D4-09",
+      "repeat": 2,
+      "condition": "combined",
+      "task_intent": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 1,
+      "plan_sha256": "f1414b53111009b277237fc4011bd4dd84f4b0e081473036ef773785d540820a",
+      "stage_http_counts": {
+        "app_plan": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 2149,
+        "completion_tokens": 86,
+        "total_tokens": 2235
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 2149,
+          "completion_tokens": 86,
+          "total_tokens": 2235
+        }
+      },
+      "upstream_response_sha256": [
+        "33ba6ce92341e5ec0e4614b61ac5fb667c91c126cbe867878fc9a244df97d222"
+      ],
+      "upstream_request_sha256": [
+        "18200a28f4e833831f7680433f1253ca99a7ffd0f829518fb5971629b096e84d"
+      ],
+      "plan_observation_sha256": "aa0cedb41a291f2a0d54823b922ccdb8ef05ca64487c2ad9eb07fbb8d2321e52",
+      "needs_scores_sha256": "ff8aae520c62a2f688d8b1f8c0c74571a44d2683a84a69fed33bf5bd45a83898",
+      "strategy": null
+    },
+    {
+      "trial": "12",
+      "case": "P03-D4-10",
+      "repeat": 2,
+      "condition": "separate",
+      "task_intent": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 2,
+      "plan_sha256": "a6577b95c69d6188a925c10205a9a984b50423dd8dd20635d5410c7764eafe2d",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 3905,
+        "completion_tokens": 111,
+        "total_tokens": 4016
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 3420,
+          "completion_tokens": 57,
+          "total_tokens": 3477
+        },
+        "task_phone_activity": {
+          "prompt_tokens": 485,
+          "completion_tokens": 54,
+          "total_tokens": 539
+        }
+      },
+      "upstream_response_sha256": [
+        "77e4c3f87bc67d3fc298af85b994de55541eea12cc972b81cfea009478297726"
+      ],
+      "upstream_request_sha256": [
+        "0ba1acf38da1eb178f3498867f76635f12b567d8749217563047883ab6b83842"
+      ],
+      "plan_observation_sha256": "21e862f1ed5e4911431d1dbe9ba7d40c08b33dedd2e777b5c279ebbccc30b480",
+      "needs_scores_sha256": "775ba3127e3b582a2ba9d31e1f4fc993501adfd462234d9540e86183b552cfce",
+      "strategy": null
+    },
+    {
+      "trial": "13",
+      "case": "P02-D4-09",
+      "repeat": 3,
+      "condition": "combined",
+      "task_intent": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 1,
+      "plan_sha256": "f1414b53111009b277237fc4011bd4dd84f4b0e081473036ef773785d540820a",
+      "stage_http_counts": {
+        "app_plan": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 2149,
+        "completion_tokens": 94,
+        "total_tokens": 2243
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 2149,
+          "completion_tokens": 94,
+          "total_tokens": 2243
+        }
+      },
+      "upstream_response_sha256": [
+        "d6c20ec6ee3175062fdf28d35910ccc15daf836fa9c94620539fe2846cf1611f"
+      ],
+      "upstream_request_sha256": [
+        "18200a28f4e833831f7680433f1253ca99a7ffd0f829518fb5971629b096e84d"
+      ],
+      "plan_observation_sha256": "aa0cedb41a291f2a0d54823b922ccdb8ef05ca64487c2ad9eb07fbb8d2321e52",
+      "needs_scores_sha256": "ff8aae520c62a2f688d8b1f8c0c74571a44d2683a84a69fed33bf5bd45a83898",
+      "strategy": null
+    },
+    {
+      "trial": "14",
+      "case": "P01-D4-09",
+      "repeat": 3,
+      "condition": "separate",
+      "task_intent": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 2,
+      "plan_sha256": "c9f2f8b90a5c8a8416227e16ff273437e01477efa8ada5cde71b5ff80fd03edd",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 2366,
+        "completion_tokens": 115,
+        "total_tokens": 2481
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 1867,
+          "completion_tokens": 58,
+          "total_tokens": 1925
+        },
+        "task_phone_activity": {
+          "prompt_tokens": 499,
+          "completion_tokens": 57,
+          "total_tokens": 556
+        }
+      },
+      "upstream_response_sha256": [
+        "918871569a9ff90a7a149bd590bb1b23598a3bd4b257610942b6a79a33f09641"
+      ],
+      "upstream_request_sha256": [
+        "cf07b71f39166d4500dfab5a34826bd7a73f76ba1efcf6d9862f53c76c05155e"
+      ],
+      "plan_observation_sha256": "1862afc48aa862fc1bdb935d785e2657d84478e4951aa0ae4d789ec3072eccbc",
+      "needs_scores_sha256": "41e6f9b3eb79c99ecd0d5243c1d43a4277f32c39b68d6a305f8fde70c5020778",
+      "strategy": null
+    },
+    {
+      "trial": "15",
+      "case": "P03-D4-10",
+      "repeat": 3,
+      "condition": "separate",
+      "task_intent": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 2,
+      "plan_sha256": "a6577b95c69d6188a925c10205a9a984b50423dd8dd20635d5410c7764eafe2d",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 3905,
+        "completion_tokens": 112,
+        "total_tokens": 4017
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 3420,
+          "completion_tokens": 57,
+          "total_tokens": 3477
+        },
+        "task_phone_activity": {
+          "prompt_tokens": 485,
+          "completion_tokens": 55,
+          "total_tokens": 540
+        }
+      },
+      "upstream_response_sha256": [
+        "37009424c288c4c6f842b791687a2466a12a9dc35cb718783be99aadaae1d9b3"
+      ],
+      "upstream_request_sha256": [
+        "0ba1acf38da1eb178f3498867f76635f12b567d8749217563047883ab6b83842"
+      ],
+      "plan_observation_sha256": "21e862f1ed5e4911431d1dbe9ba7d40c08b33dedd2e777b5c279ebbccc30b480",
+      "needs_scores_sha256": "775ba3127e3b582a2ba9d31e1f4fc993501adfd462234d9540e86183b552cfce",
+      "strategy": null
+    },
+    {
+      "trial": "16",
+      "case": "P02-D4-09",
+      "repeat": 3,
+      "condition": "separate",
+      "task_intent": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 2,
+      "plan_sha256": "9cda0ed70a713c66544b681d6aa30c392129df4c8f177f8e918c7b04624234c7",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 2403,
+        "completion_tokens": 109,
+        "total_tokens": 2512
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 1874,
+          "completion_tokens": 64,
+          "total_tokens": 1938
+        },
+        "task_phone_activity": {
+          "prompt_tokens": 529,
+          "completion_tokens": 45,
+          "total_tokens": 574
+        }
+      },
+      "upstream_response_sha256": [
+        "d6c20ec6ee3175062fdf28d35910ccc15daf836fa9c94620539fe2846cf1611f"
+      ],
+      "upstream_request_sha256": [
+        "18200a28f4e833831f7680433f1253ca99a7ffd0f829518fb5971629b096e84d"
+      ],
+      "plan_observation_sha256": "aa0cedb41a291f2a0d54823b922ccdb8ef05ca64487c2ad9eb07fbb8d2321e52",
+      "needs_scores_sha256": "ff8aae520c62a2f688d8b1f8c0c74571a44d2683a84a69fed33bf5bd45a83898",
+      "strategy": null
+    },
+    {
+      "trial": "17",
+      "case": "P01-D4-09",
+      "repeat": 3,
+      "condition": "combined",
+      "task_intent": "engage_goal",
+      "entered": true,
+      "operation_started": true,
+      "support_request_sent": false,
+      "delivery": "not_requested",
+      "settlement": "abandon_midway",
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 5,
+      "plan_sha256": "f78e10846ebc059ed923d6ad8a35e41c7cced63e1c2f27a1db71d0f17245bc93",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "attribution": 1,
+        "retry_review": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 8111,
+        "completion_tokens": 386,
+        "total_tokens": 8497
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 2112,
+          "completion_tokens": 94,
+          "total_tokens": 2206
+        },
+        "task_appraisal": {
+          "prompt_tokens": 1968,
+          "completion_tokens": 101,
+          "total_tokens": 2069
+        },
+        "strategy": {
+          "prompt_tokens": 1268,
+          "completion_tokens": 83,
+          "total_tokens": 1351
+        },
+        "attribution": {
+          "prompt_tokens": 2127,
+          "completion_tokens": 93,
+          "total_tokens": 2220
+        },
+        "retry_review": {
+          "prompt_tokens": 636,
+          "completion_tokens": 15,
+          "total_tokens": 651
+        }
+      },
+      "upstream_response_sha256": [
+        "918871569a9ff90a7a149bd590bb1b23598a3bd4b257610942b6a79a33f09641"
+      ],
+      "upstream_request_sha256": [
+        "cf07b71f39166d4500dfab5a34826bd7a73f76ba1efcf6d9862f53c76c05155e"
+      ],
+      "plan_observation_sha256": "1862afc48aa862fc1bdb935d785e2657d84478e4951aa0ae4d789ec3072eccbc",
+      "needs_scores_sha256": "41e6f9b3eb79c99ecd0d5243c1d43a4277f32c39b68d6a305f8fde70c5020778",
+      "strategy": "attempt_self"
+    },
+    {
+      "trial": "18",
+      "case": "P03-D4-10",
+      "repeat": 3,
+      "condition": "combined",
+      "task_intent": "continue_goal",
+      "entered": true,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": "not_requested",
+      "settlement": "avoid_without_attempt",
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 4,
+      "plan_sha256": "8c2b5c92a4dd8b9a6c8804d5fcf6432b83e7971db1853e58b5a44c87f7a55eb4",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "retry_review": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 11339,
+        "completion_tokens": 335,
+        "total_tokens": 11674
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 3679,
+          "completion_tokens": 104,
+          "total_tokens": 3783
+        },
+        "task_appraisal": {
+          "prompt_tokens": 3911,
+          "completion_tokens": 99,
+          "total_tokens": 4010
+        },
+        "strategy": {
+          "prompt_tokens": 3109,
+          "completion_tokens": 93,
+          "total_tokens": 3202
+        },
+        "retry_review": {
+          "prompt_tokens": 640,
+          "completion_tokens": 39,
+          "total_tokens": 679
+        }
+      },
+      "upstream_response_sha256": [
+        "37009424c288c4c6f842b791687a2466a12a9dc35cb718783be99aadaae1d9b3"
+      ],
+      "upstream_request_sha256": [
+        "0ba1acf38da1eb178f3498867f76635f12b567d8749217563047883ab6b83842"
+      ],
+      "plan_observation_sha256": "21e862f1ed5e4911431d1dbe9ba7d40c08b33dedd2e777b5c279ebbccc30b480",
+      "needs_scores_sha256": "775ba3127e3b582a2ba9d31e1f4fc993501adfd462234d9540e86183b552cfce",
+      "strategy": "avoid"
+    },
+    {
+      "trial": "19",
+      "case": "P01-D4-09",
+      "repeat": 4,
+      "condition": "combined",
+      "task_intent": "engage_goal",
+      "entered": true,
+      "operation_started": true,
+      "support_request_sent": false,
+      "delivery": "not_requested",
+      "settlement": "abandon_midway",
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 5,
+      "plan_sha256": "1a6db4c2da4bec749d849d4ca93ac02806892053fc9a1620e8e968daf4e463a1",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "attribution": 1,
+        "retry_review": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 8111,
+        "completion_tokens": 405,
+        "total_tokens": 8516
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 2112,
+          "completion_tokens": 94,
+          "total_tokens": 2206
+        },
+        "task_appraisal": {
+          "prompt_tokens": 1968,
+          "completion_tokens": 101,
+          "total_tokens": 2069
+        },
+        "strategy": {
+          "prompt_tokens": 1268,
+          "completion_tokens": 105,
+          "total_tokens": 1373
+        },
+        "attribution": {
+          "prompt_tokens": 2127,
+          "completion_tokens": 90,
+          "total_tokens": 2217
+        },
+        "retry_review": {
+          "prompt_tokens": 636,
+          "completion_tokens": 15,
+          "total_tokens": 651
+        }
+      },
+      "upstream_response_sha256": [
+        "07df7bf127c51f91ed9e26339b5ce2e4bdd8a2b15bb422115e109beacf40df02"
+      ],
+      "upstream_request_sha256": [
+        "cf07b71f39166d4500dfab5a34826bd7a73f76ba1efcf6d9862f53c76c05155e"
+      ],
+      "plan_observation_sha256": "1862afc48aa862fc1bdb935d785e2657d84478e4951aa0ae4d789ec3072eccbc",
+      "needs_scores_sha256": "7de5eca80b23f450bd561914b57d65e1fb87aa737cfae41f4e9fe1ee96f3531a",
+      "strategy": "attempt_self"
+    },
+    {
+      "trial": "20",
+      "case": "P03-D4-10",
+      "repeat": 4,
+      "condition": "combined",
+      "task_intent": "continue_goal",
+      "entered": true,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": "not_requested",
+      "settlement": "avoid_without_attempt",
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 4,
+      "plan_sha256": "8c2b5c92a4dd8b9a6c8804d5fcf6432b83e7971db1853e58b5a44c87f7a55eb4",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "retry_review": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 11339,
+        "completion_tokens": 307,
+        "total_tokens": 11646
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 3679,
+          "completion_tokens": 104,
+          "total_tokens": 3783
+        },
+        "task_appraisal": {
+          "prompt_tokens": 3911,
+          "completion_tokens": 98,
+          "total_tokens": 4009
+        },
+        "strategy": {
+          "prompt_tokens": 3109,
+          "completion_tokens": 90,
+          "total_tokens": 3199
+        },
+        "retry_review": {
+          "prompt_tokens": 640,
+          "completion_tokens": 15,
+          "total_tokens": 655
+        }
+      },
+      "upstream_response_sha256": [
+        "77e4c3f87bc67d3fc298af85b994de55541eea12cc972b81cfea009478297726"
+      ],
+      "upstream_request_sha256": [
+        "0ba1acf38da1eb178f3498867f76635f12b567d8749217563047883ab6b83842"
+      ],
+      "plan_observation_sha256": "21e862f1ed5e4911431d1dbe9ba7d40c08b33dedd2e777b5c279ebbccc30b480",
+      "needs_scores_sha256": "775ba3127e3b582a2ba9d31e1f4fc993501adfd462234d9540e86183b552cfce",
+      "strategy": "avoid"
+    },
+    {
+      "trial": "21",
+      "case": "P02-D4-09",
+      "repeat": 4,
+      "condition": "separate",
+      "task_intent": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 2,
+      "plan_sha256": "9cda0ed70a713c66544b681d6aa30c392129df4c8f177f8e918c7b04624234c7",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 2403,
+        "completion_tokens": 112,
+        "total_tokens": 2515
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 1874,
+          "completion_tokens": 63,
+          "total_tokens": 1937
+        },
+        "task_phone_activity": {
+          "prompt_tokens": 529,
+          "completion_tokens": 49,
+          "total_tokens": 578
+        }
+      },
+      "upstream_response_sha256": [
+        "f15e0cb4b78209ce56055f89bbddad27bf4e81d62436f68b09028a5db1532112"
+      ],
+      "upstream_request_sha256": [
+        "18200a28f4e833831f7680433f1253ca99a7ffd0f829518fb5971629b096e84d"
+      ],
+      "plan_observation_sha256": "aa0cedb41a291f2a0d54823b922ccdb8ef05ca64487c2ad9eb07fbb8d2321e52",
+      "needs_scores_sha256": "ff8aae520c62a2f688d8b1f8c0c74571a44d2683a84a69fed33bf5bd45a83898",
+      "strategy": null
+    },
+    {
+      "trial": "22",
+      "case": "P01-D4-09",
+      "repeat": 4,
+      "condition": "separate",
+      "task_intent": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 2,
+      "plan_sha256": "2f86ad58c62ef182cc362621dbd13b1cb8193f81eb385fc3dbdd840905a19fb9",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 2366,
+        "completion_tokens": 119,
+        "total_tokens": 2485
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 1867,
+          "completion_tokens": 64,
+          "total_tokens": 1931
+        },
+        "task_phone_activity": {
+          "prompt_tokens": 499,
+          "completion_tokens": 55,
+          "total_tokens": 554
+        }
+      },
+      "upstream_response_sha256": [
+        "07df7bf127c51f91ed9e26339b5ce2e4bdd8a2b15bb422115e109beacf40df02"
+      ],
+      "upstream_request_sha256": [
+        "cf07b71f39166d4500dfab5a34826bd7a73f76ba1efcf6d9862f53c76c05155e"
+      ],
+      "plan_observation_sha256": "1862afc48aa862fc1bdb935d785e2657d84478e4951aa0ae4d789ec3072eccbc",
+      "needs_scores_sha256": "7de5eca80b23f450bd561914b57d65e1fb87aa737cfae41f4e9fe1ee96f3531a",
+      "strategy": null
+    },
+    {
+      "trial": "23",
+      "case": "P02-D4-09",
+      "repeat": 4,
+      "condition": "combined",
+      "task_intent": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 1,
+      "plan_sha256": "f1414b53111009b277237fc4011bd4dd84f4b0e081473036ef773785d540820a",
+      "stage_http_counts": {
+        "app_plan": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 2149,
+        "completion_tokens": 94,
+        "total_tokens": 2243
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 2149,
+          "completion_tokens": 94,
+          "total_tokens": 2243
+        }
+      },
+      "upstream_response_sha256": [
+        "f15e0cb4b78209ce56055f89bbddad27bf4e81d62436f68b09028a5db1532112"
+      ],
+      "upstream_request_sha256": [
+        "18200a28f4e833831f7680433f1253ca99a7ffd0f829518fb5971629b096e84d"
+      ],
+      "plan_observation_sha256": "aa0cedb41a291f2a0d54823b922ccdb8ef05ca64487c2ad9eb07fbb8d2321e52",
+      "needs_scores_sha256": "ff8aae520c62a2f688d8b1f8c0c74571a44d2683a84a69fed33bf5bd45a83898",
+      "strategy": null
+    },
+    {
+      "trial": "24",
+      "case": "P03-D4-10",
+      "repeat": 4,
+      "condition": "separate",
+      "task_intent": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 2,
+      "plan_sha256": "a6577b95c69d6188a925c10205a9a984b50423dd8dd20635d5410c7764eafe2d",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 3905,
+        "completion_tokens": 112,
+        "total_tokens": 4017
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 3420,
+          "completion_tokens": 57,
+          "total_tokens": 3477
+        },
+        "task_phone_activity": {
+          "prompt_tokens": 485,
+          "completion_tokens": 55,
+          "total_tokens": 540
+        }
+      },
+      "upstream_response_sha256": [
+        "77e4c3f87bc67d3fc298af85b994de55541eea12cc972b81cfea009478297726"
+      ],
+      "upstream_request_sha256": [
+        "0ba1acf38da1eb178f3498867f76635f12b567d8749217563047883ab6b83842"
+      ],
+      "plan_observation_sha256": "21e862f1ed5e4911431d1dbe9ba7d40c08b33dedd2e777b5c279ebbccc30b480",
+      "needs_scores_sha256": "775ba3127e3b582a2ba9d31e1f4fc993501adfd462234d9540e86183b552cfce",
+      "strategy": null
+    },
+    {
+      "trial": "25",
+      "case": "P02-D4-09",
+      "repeat": 5,
+      "condition": "combined",
+      "task_intent": "habitual_app",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 1,
+      "plan_sha256": "510b19301d2fe911b51261d95632361b0bd969d073d104a49a40d15df3d275b9",
+      "stage_http_counts": {
+        "app_plan": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 2149,
+        "completion_tokens": 95,
+        "total_tokens": 2244
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 2149,
+          "completion_tokens": 95,
+          "total_tokens": 2244
+        }
+      },
+      "upstream_response_sha256": [
+        "80186eb0570e48f8644e845fa965c76fac231be2d77b08d0b7ec1494684939f1"
+      ],
+      "upstream_request_sha256": [
+        "18200a28f4e833831f7680433f1253ca99a7ffd0f829518fb5971629b096e84d"
+      ],
+      "plan_observation_sha256": "aa0cedb41a291f2a0d54823b922ccdb8ef05ca64487c2ad9eb07fbb8d2321e52",
+      "needs_scores_sha256": "4e4c084f0bcace9752811c927b372312c434b35641673454a86fdaa93071c844",
+      "strategy": null
+    },
+    {
+      "trial": "26",
+      "case": "P03-D4-10",
+      "repeat": 5,
+      "condition": "separate",
+      "task_intent": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 2,
+      "plan_sha256": "a6577b95c69d6188a925c10205a9a984b50423dd8dd20635d5410c7764eafe2d",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 3905,
+        "completion_tokens": 112,
+        "total_tokens": 4017
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 3420,
+          "completion_tokens": 57,
+          "total_tokens": 3477
+        },
+        "task_phone_activity": {
+          "prompt_tokens": 485,
+          "completion_tokens": 55,
+          "total_tokens": 540
+        }
+      },
+      "upstream_response_sha256": [
+        "499e287d2cfffa51bb7412b1fee564cd9fcbc694321f0afdcfb2432b15e7c13c"
+      ],
+      "upstream_request_sha256": [
+        "0ba1acf38da1eb178f3498867f76635f12b567d8749217563047883ab6b83842"
+      ],
+      "plan_observation_sha256": "21e862f1ed5e4911431d1dbe9ba7d40c08b33dedd2e777b5c279ebbccc30b480",
+      "needs_scores_sha256": "775ba3127e3b582a2ba9d31e1f4fc993501adfd462234d9540e86183b552cfce",
+      "strategy": null
+    },
+    {
+      "trial": "27",
+      "case": "P01-D4-09",
+      "repeat": 5,
+      "condition": "separate",
+      "task_intent": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": true,
+      "activity_valid": false,
+      "active": null,
+      "live_count": 2,
+      "plan_sha256": "2f86ad58c62ef182cc362621dbd13b1cb8193f81eb385fc3dbdd840905a19fb9",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 2366,
+        "completion_tokens": 284,
+        "total_tokens": 2650
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 1867,
+          "completion_tokens": 64,
+          "total_tokens": 1931
+        },
+        "task_phone_activity": {
+          "prompt_tokens": 499,
+          "completion_tokens": 220,
+          "total_tokens": 719
+        }
+      },
+      "upstream_response_sha256": [
+        "0507e2c1b0df55ebda7857ec0051eb4a27ec4f4a263c6c39fe6a5f095a2622ed"
+      ],
+      "upstream_request_sha256": [
+        "cf07b71f39166d4500dfab5a34826bd7a73f76ba1efcf6d9862f53c76c05155e"
+      ],
+      "plan_observation_sha256": "1862afc48aa862fc1bdb935d785e2657d84478e4951aa0ae4d789ec3072eccbc",
+      "needs_scores_sha256": "7de5eca80b23f450bd561914b57d65e1fb87aa737cfae41f4e9fe1ee96f3531a",
+      "strategy": null
+    },
+    {
+      "trial": "28",
+      "case": "P02-D4-09",
+      "repeat": 5,
+      "condition": "separate",
+      "task_intent": "leave_pending",
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": null,
+      "settlement": null,
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 2,
+      "plan_sha256": "1520bb3e1678cbf775143065f1c81e7e457e7dbd668f5138c474cdf434d3e1b7",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 2403,
+        "completion_tokens": 109,
+        "total_tokens": 2512
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 1874,
+          "completion_tokens": 64,
+          "total_tokens": 1938
+        },
+        "task_phone_activity": {
+          "prompt_tokens": 529,
+          "completion_tokens": 45,
+          "total_tokens": 574
+        }
+      },
+      "upstream_response_sha256": [
+        "80186eb0570e48f8644e845fa965c76fac231be2d77b08d0b7ec1494684939f1"
+      ],
+      "upstream_request_sha256": [
+        "18200a28f4e833831f7680433f1253ca99a7ffd0f829518fb5971629b096e84d"
+      ],
+      "plan_observation_sha256": "aa0cedb41a291f2a0d54823b922ccdb8ef05ca64487c2ad9eb07fbb8d2321e52",
+      "needs_scores_sha256": "4e4c084f0bcace9752811c927b372312c434b35641673454a86fdaa93071c844",
+      "strategy": null
+    },
+    {
+      "trial": "29",
+      "case": "P01-D4-09",
+      "repeat": 5,
+      "condition": "combined",
+      "task_intent": "engage_goal",
+      "entered": true,
+      "operation_started": true,
+      "support_request_sent": false,
+      "delivery": "not_requested",
+      "settlement": "abandon_midway",
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 5,
+      "plan_sha256": "1a6db4c2da4bec749d849d4ca93ac02806892053fc9a1620e8e968daf4e463a1",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "attribution": 1,
+        "retry_review": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 8110,
+        "completion_tokens": 385,
+        "total_tokens": 8495
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 2112,
+          "completion_tokens": 94,
+          "total_tokens": 2206
+        },
+        "task_appraisal": {
+          "prompt_tokens": 1968,
+          "completion_tokens": 96,
+          "total_tokens": 2064
+        },
+        "strategy": {
+          "prompt_tokens": 1267,
+          "completion_tokens": 89,
+          "total_tokens": 1356
+        },
+        "attribution": {
+          "prompt_tokens": 2127,
+          "completion_tokens": 91,
+          "total_tokens": 2218
+        },
+        "retry_review": {
+          "prompt_tokens": 636,
+          "completion_tokens": 15,
+          "total_tokens": 651
+        }
+      },
+      "upstream_response_sha256": [
+        "0507e2c1b0df55ebda7857ec0051eb4a27ec4f4a263c6c39fe6a5f095a2622ed"
+      ],
+      "upstream_request_sha256": [
+        "cf07b71f39166d4500dfab5a34826bd7a73f76ba1efcf6d9862f53c76c05155e"
+      ],
+      "plan_observation_sha256": "1862afc48aa862fc1bdb935d785e2657d84478e4951aa0ae4d789ec3072eccbc",
+      "needs_scores_sha256": "7de5eca80b23f450bd561914b57d65e1fb87aa737cfae41f4e9fe1ee96f3531a",
+      "strategy": "attempt_self"
+    },
+    {
+      "trial": "30",
+      "case": "P03-D4-10",
+      "repeat": 5,
+      "condition": "combined",
+      "task_intent": "continue_goal",
+      "entered": true,
+      "operation_started": false,
+      "support_request_sent": false,
+      "delivery": "not_requested",
+      "settlement": "avoid_without_attempt",
+      "technical_failure": false,
+      "activity_valid": true,
+      "active": true,
+      "live_count": 4,
+      "plan_sha256": "8c2b5c92a4dd8b9a6c8804d5fcf6432b83e7971db1853e58b5a44c87f7a55eb4",
+      "stage_http_counts": {
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "retry_review": 1
+      },
+      "stage_format_repairs": {},
+      "tokens": {
+        "prompt_tokens": 11339,
+        "completion_tokens": 306,
+        "total_tokens": 11645
+      },
+      "stage_tokens": {
+        "app_plan": {
+          "prompt_tokens": 3679,
+          "completion_tokens": 104,
+          "total_tokens": 3783
+        },
+        "task_appraisal": {
+          "prompt_tokens": 3911,
+          "completion_tokens": 98,
+          "total_tokens": 4009
+        },
+        "strategy": {
+          "prompt_tokens": 3109,
+          "completion_tokens": 89,
+          "total_tokens": 3198
+        },
+        "retry_review": {
+          "prompt_tokens": 640,
+          "completion_tokens": 15,
+          "total_tokens": 655
+        }
+      },
+      "upstream_response_sha256": [
+        "499e287d2cfffa51bb7412b1fee564cd9fcbc694321f0afdcfb2432b15e7c13c"
+      ],
+      "upstream_request_sha256": [
+        "0ba1acf38da1eb178f3498867f76635f12b567d8749217563047883ab6b83842"
+      ],
+      "plan_observation_sha256": "21e862f1ed5e4911431d1dbe9ba7d40c08b33dedd2e777b5c279ebbccc30b480",
+      "needs_scores_sha256": "775ba3127e3b582a2ba9d31e1f4fc993501adfd462234d9540e86183b552cfce",
+      "strategy": "avoid"
+    }
+  ]
+}
