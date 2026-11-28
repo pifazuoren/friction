@@ -1,0 +1,913 @@
+{
+  "model": "glm-4-flashx",
+  "http_requests": 32,
+  "token_usage": {
+    "total_tokens": 92042,
+    "prompt_tokens": 89594,
+    "completion_tokens": 2448
+  },
+  "historical_reuses": 8,
+  "source_sha256": "07d377acab527c1cefe0f8f5a8f9111004499f872b7300ff9f214cd9cae69cb0",
+  "frozen_sha256": "a440198aa37bfddc9c23ea3f315ffc42dc5c9d64bd8a2ea59eb1a0e9571a4404",
+  "preflight": {
+    "P03-D4-10": {
+      "single": {
+        "request_sha256": "3db8835d1536af248512da103a16b31f2fc2446340a21b32ad4104e2bdddeac8",
+        "targets": {
+          "g1": "goal-opp-2d71fdbb9ab6517f7866"
+        },
+        "actions": [
+          "habitual_app@open:communication_social_context",
+          "habitual_app@open:device_tool_context",
+          "habitual_app@open:finance_context",
+          "habitual_app@open:media_entertainment_context",
+          "habitual_app@open:public_service_context",
+          "no_app",
+          "continue_goal@g1@open:public_service_context",
+          "drop_goal@g1"
+        ],
+        "available": [
+          "opp-2d71fdbb9ab6517f7866"
+        ],
+        "goal": "goal-opp-2d71fdbb9ab6517f7866",
+        "recorded_visits": [
+          "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+        ],
+        "strict_replay_calls": 5
+      },
+      "persistent": {
+        "request_sha256": "48990c1f07896972ae9e672807fc536f3d023a0d9ed5cd0ff9f5b2447768772f",
+        "targets": {
+          "g1": "goal-opp-2d71fdbb9ab6517f7866"
+        },
+        "actions": [
+          "habitual_app@open:communication_social_context",
+          "habitual_app@open:device_tool_context",
+          "habitual_app@open:finance_context",
+          "habitual_app@open:media_entertainment_context",
+          "habitual_app@open:public_service_context",
+          "no_app",
+          "continue_goal@g1@open:public_service_context",
+          "drop_goal@g1"
+        ],
+        "available": [
+          "opp-2d71fdbb9ab6517f7866"
+        ],
+        "goal": "goal-opp-2d71fdbb9ab6517f7866",
+        "recorded_visits": [
+          "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+        ]
+      }
+    },
+    "P03-D5-19": {
+      "single": {
+        "request_sha256": "eb64db8c3aedb81436ae6e35642522e4202c02c8c837064f151463d0bcc08679",
+        "targets": {
+          "g1": "goal-opp-2d71fdbb9ab6517f7866"
+        },
+        "actions": [
+          "habitual_app@open:communication_social_context",
+          "habitual_app@open:device_tool_context",
+          "habitual_app@open:finance_context",
+          "habitual_app@open:media_entertainment_context",
+          "habitual_app@open:public_service_context",
+          "no_app",
+          "continue_goal@g1@open:public_service_context",
+          "drop_goal@g1"
+        ],
+        "available": [
+          "opp-2d71fdbb9ab6517f7866",
+          "opp-347cbae17490b36a40c0"
+        ],
+        "goal": "goal-opp-2d71fdbb9ab6517f7866",
+        "recorded_visits": [
+          "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+          "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+          "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+          "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+          "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+          "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+        ],
+        "strict_replay_calls": 5
+      },
+      "persistent": {
+        "request_sha256": "9d7eb63974c47c18b3ab5c9002cf4e0c61d0d19d76eefcb75ef9924b21feaa6b",
+        "targets": {
+          "g1": "goal-opp-2d71fdbb9ab6517f7866",
+          "o1": "opp-347cbae17490b36a40c0"
+        },
+        "actions": [
+          "habitual_app@open:communication_social_context",
+          "habitual_app@open:device_tool_context",
+          "habitual_app@open:finance_context",
+          "habitual_app@open:media_entertainment_context",
+          "habitual_app@open:public_service_context",
+          "no_app",
+          "continue_goal@g1@open:public_service_context",
+          "drop_goal@g1",
+          "engage_goal@o1@open:public_service_context",
+          "drop_goal@o1"
+        ],
+        "available": [
+          "opp-2d71fdbb9ab6517f7866",
+          "opp-347cbae17490b36a40c0"
+        ],
+        "goal": "goal-opp-2d71fdbb9ab6517f7866",
+        "recorded_visits": [
+          "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+          "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+          "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+          "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+          "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+          "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+        ]
+      }
+    }
+  },
+  "controlled": {
+    "provider_requests": 0,
+    "cases": {
+      "P03-D4-10": "db2e978647fda06f52d461bc613302300ab78d25daf4167d200dccfd43835e00",
+      "P03-D5-19": "7050606216a9f06f1c4de22c4d2e70df4f17dfafac27e7196a68dee1d6495879"
+    },
+    "source_goal": {
+      "goal_id": "goal-opp-2d71fdbb9ab6517f7866",
+      "linked_task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+      "decision_index": 1,
+      "operation_attempt_count": 0,
+      "last_episode_ids": [
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ]
+    },
+    "controlled_episode": "scenario-D4-10-no-operation",
+    "controlled_secondary_offer_id": "opp-347cbae17490b36a40c0",
+    "note": "Public production goal observation, compact Plan decode, native routing, event settlement and JSON restore. Choices, the D4 arrival time, and helper change were scripted.",
+    "checks": [
+      {
+        "scenario": "due",
+        "now": 82,
+        "targets": {
+          "g1": "goal-opp-2d71fdbb9ab6517f7866"
+        },
+        "actions": [
+          "habitual_app@open:communication_social_context",
+          "habitual_app@open:public_service_context",
+          "no_app",
+          "continue_goal@g1@open:public_service_context",
+          "drop_goal@g1"
+        ],
+        "scripted_choice": "continue_goal@g1@open:public_service_context",
+        "goal_after": {
+          "goal_id": "goal-opp-2d71fdbb9ab6517f7866",
+          "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+          "task_family": "account_login_verification",
+          "required_channel": "public_service_context",
+          "visible_description": "Sign into your account to access a service.",
+          "status": "needs_review",
+          "known_deadline_sim_hour": null,
+          "created_at_sim_hour": 81,
+          "accepted_at_sim_hour": 81,
+          "next_review_at_sim_hour": null,
+          "decision_index": 2,
+          "operation_attempt_count": 0,
+          "linked_task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+          "last_episode_ids": [
+            "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+            "scenario-D4-10-no-operation"
+          ]
+        }
+      },
+      {
+        "scenario": "next_day_reminder",
+        "now": 82,
+        "targets": {
+          "g1": "goal-opp-2d71fdbb9ab6517f7866"
+        },
+        "actions": [
+          "habitual_app@open:communication_social_context",
+          "habitual_app@open:public_service_context",
+          "no_app",
+          "continue_goal@g1@open:public_service_context",
+          "drop_goal@g1"
+        ],
+        "scripted_choice": null,
+        "goal_after": {
+          "goal_id": "goal-opp-2d71fdbb9ab6517f7866",
+          "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+          "task_family": "account_login_verification",
+          "required_channel": "public_service_context",
+          "visible_description": "Sign into your account to access a service.",
+          "status": "deferred",
+          "known_deadline_sim_hour": null,
+          "created_at_sim_hour": 81,
+          "accepted_at_sim_hour": 81,
+          "next_review_at_sim_hour": 106,
+          "decision_index": 2,
+          "operation_attempt_count": 0,
+          "linked_task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+          "last_episode_ids": [
+            "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+            "scenario-D4-10-no-operation"
+          ],
+          "review_next_step": "明天再查看步骤。"
+        },
+        "scripted_appointment": 106
+      },
+      {
+        "scenario": "not_due",
+        "now": 83,
+        "targets": {},
+        "actions": [
+          "no_app"
+        ],
+        "scripted_choice": "no_app",
+        "goal_after": {
+          "goal_id": "goal-opp-2d71fdbb9ab6517f7866",
+          "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+          "task_family": "account_login_verification",
+          "required_channel": "public_service_context",
+          "visible_description": "Sign into your account to access a service.",
+          "status": "deferred",
+          "known_deadline_sim_hour": null,
+          "created_at_sim_hour": 81,
+          "accepted_at_sim_hour": 81,
+          "next_review_at_sim_hour": 106,
+          "decision_index": 2,
+          "operation_attempt_count": 0,
+          "linked_task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+          "last_episode_ids": [
+            "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+            "scenario-D4-10-no-operation"
+          ],
+          "review_next_step": "明天再查看步骤。"
+        }
+      },
+      {
+        "scenario": "next_day_due",
+        "now": 106,
+        "targets": {
+          "g1": "goal-opp-2d71fdbb9ab6517f7866"
+        },
+        "actions": [
+          "habitual_app@open:communication_social_context",
+          "habitual_app@open:public_service_context",
+          "no_app",
+          "continue_goal@g1@open:public_service_context",
+          "drop_goal@g1"
+        ],
+        "scripted_choice": "continue_goal@g1@open:public_service_context",
+        "goal_after": {
+          "goal_id": "goal-opp-2d71fdbb9ab6517f7866",
+          "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+          "task_family": "account_login_verification",
+          "required_channel": "public_service_context",
+          "visible_description": "Sign into your account to access a service.",
+          "status": "engaged",
+          "known_deadline_sim_hour": null,
+          "created_at_sim_hour": 81,
+          "accepted_at_sim_hour": 81,
+          "next_review_at_sim_hour": null,
+          "decision_index": 3,
+          "operation_attempt_count": 0,
+          "linked_task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+          "last_episode_ids": [
+            "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+            "scenario-D4-10-no-operation"
+          ]
+        }
+      },
+      {
+        "scenario": "other_task_while_waiting",
+        "now": 83,
+        "targets": {
+          "o1": "opp-347cbae17490b36a40c0"
+        },
+        "actions": [
+          "habitual_app@open:communication_social_context",
+          "habitual_app@open:public_service_context",
+          "no_app",
+          "engage_goal@o1@open:public_service_context",
+          "drop_goal@o1"
+        ],
+        "scripted_choice": "engage_goal@o1@open:public_service_context",
+        "goal_after": {
+          "goal_id": "goal-opp-347cbae17490b36a40c0",
+          "opportunity_id": "opp-347cbae17490b36a40c0",
+          "task_family": "account_login_verification",
+          "required_channel": "public_service_context",
+          "visible_description": "Sign into your account to access a service.",
+          "status": "completed",
+          "known_deadline_sim_hour": null,
+          "created_at_sim_hour": 83,
+          "accepted_at_sim_hour": 83,
+          "next_review_at_sim_hour": null,
+          "decision_index": 1,
+          "operation_attempt_count": 1,
+          "linked_task_id": "scheduled_login_account_login_verification_3_4_540_32401",
+          "last_episode_ids": [
+            "scenario-other-completed"
+          ]
+        },
+        "parked_history": {
+          "goal_id": "goal-opp-2d71fdbb9ab6517f7866",
+          "linked_task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+          "decision_index": 2,
+          "operation_attempt_count": 0,
+          "last_episode_ids": [
+            "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+            "scenario-D4-10-no-operation"
+          ]
+        },
+        "due_targets_after_other_task": {
+          "g1": "goal-opp-2d71fdbb9ab6517f7866"
+        }
+      },
+      {
+        "scenario": "parked_without_cue",
+        "now": 83,
+        "targets": {},
+        "actions": [
+          "no_app"
+        ],
+        "scripted_choice": "no_app",
+        "goal_after": {
+          "goal_id": "goal-opp-2d71fdbb9ab6517f7866",
+          "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+          "task_family": "account_login_verification",
+          "required_channel": "public_service_context",
+          "visible_description": "Sign into your account to access a service.",
+          "status": "no_reminder",
+          "known_deadline_sim_hour": null,
+          "created_at_sim_hour": 81,
+          "accepted_at_sim_hour": 81,
+          "next_review_at_sim_hour": null,
+          "decision_index": 2,
+          "operation_attempt_count": 0,
+          "linked_task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+          "last_episode_ids": [
+            "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+            "scenario-D4-10-no-operation"
+          ]
+        }
+      },
+      {
+        "scenario": "voluntary_recall_after_help_became_available",
+        "now": 84,
+        "targets": {
+          "g1": "goal-opp-2d71fdbb9ab6517f7866"
+        },
+        "actions": [
+          "habitual_app@open:communication_social_context",
+          "habitual_app@open:public_service_context",
+          "no_app",
+          "recall_goal@g1"
+        ],
+        "scripted_choice": "recall_goal@g1",
+        "goal_after": {
+          "goal_id": "goal-opp-2d71fdbb9ab6517f7866",
+          "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+          "task_family": "account_login_verification",
+          "required_channel": "public_service_context",
+          "visible_description": "Sign into your account to access a service.",
+          "status": "needs_review",
+          "known_deadline_sim_hour": null,
+          "created_at_sim_hour": 81,
+          "accepted_at_sim_hour": 81,
+          "next_review_at_sim_hour": null,
+          "decision_index": 2,
+          "operation_attempt_count": 0,
+          "linked_task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+          "last_episode_ids": [
+            "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+            "scenario-D4-10-no-operation"
+          ]
+        },
+        "cues": [
+          {
+            "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+            "kind": "helper_became_available",
+            "sim_hour": 84
+          }
+        ]
+      },
+      {
+        "scenario": "ignore_recall_cue",
+        "now": 84,
+        "targets": {
+          "g1": "goal-opp-2d71fdbb9ab6517f7866"
+        },
+        "actions": [
+          "habitual_app@open:communication_social_context",
+          "habitual_app@open:public_service_context",
+          "no_app",
+          "recall_goal@g1"
+        ],
+        "scripted_choice": "no_app",
+        "goal_after": {
+          "goal_id": "goal-opp-2d71fdbb9ab6517f7866",
+          "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+          "task_family": "account_login_verification",
+          "required_channel": "public_service_context",
+          "visible_description": "Sign into your account to access a service.",
+          "status": "no_reminder",
+          "known_deadline_sim_hour": null,
+          "created_at_sim_hour": 81,
+          "accepted_at_sim_hour": 81,
+          "next_review_at_sim_hour": null,
+          "decision_index": 2,
+          "operation_attempt_count": 0,
+          "linked_task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+          "last_episode_ids": [
+            "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+            "scenario-D4-10-no-operation"
+          ]
+        },
+        "next_hour_targets": {}
+      },
+      {
+        "scenario": "voluntary_recall_after_own_channel_use",
+        "now": 84,
+        "targets": {
+          "g1": "goal-opp-2d71fdbb9ab6517f7866"
+        },
+        "actions": [
+          "habitual_app@open:communication_social_context",
+          "habitual_app@open:public_service_context",
+          "no_app",
+          "recall_goal@g1"
+        ],
+        "scripted_choice": "recall_goal@g1",
+        "goal_after": {
+          "goal_id": "goal-opp-2d71fdbb9ab6517f7866",
+          "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+          "task_family": "account_login_verification",
+          "required_channel": "public_service_context",
+          "visible_description": "Sign into your account to access a service.",
+          "status": "needs_review",
+          "known_deadline_sim_hour": null,
+          "created_at_sim_hour": 81,
+          "accepted_at_sim_hour": 81,
+          "next_review_at_sim_hour": null,
+          "decision_index": 2,
+          "operation_attempt_count": 0,
+          "linked_task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+          "last_episode_ids": [
+            "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+            "scenario-D4-10-no-operation"
+          ]
+        },
+        "cues": [
+          {
+            "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+            "kind": "own_recent_channel_use",
+            "sim_hour": 84,
+            "activity_sim_hour": 83,
+            "channel": "public_service_context",
+            "openings": 1
+          }
+        ]
+      },
+      {
+        "scenario": "permanent_drop",
+        "now": 82,
+        "targets": {
+          "g1": "goal-opp-2d71fdbb9ab6517f7866"
+        },
+        "actions": [
+          "habitual_app@open:communication_social_context",
+          "habitual_app@open:public_service_context",
+          "no_app",
+          "continue_goal@g1@open:public_service_context",
+          "drop_goal@g1"
+        ],
+        "scripted_choice": "drop_goal@g1",
+        "goal_after": {
+          "goal_id": "goal-opp-2d71fdbb9ab6517f7866",
+          "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+          "task_family": "account_login_verification",
+          "required_channel": "public_service_context",
+          "visible_description": "Sign into your account to access a service.",
+          "status": "dropped",
+          "known_deadline_sim_hour": null,
+          "created_at_sim_hour": 81,
+          "accepted_at_sim_hour": 81,
+          "next_review_at_sim_hour": null,
+          "decision_index": 2,
+          "operation_attempt_count": 0,
+          "linked_task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+          "last_episode_ids": [
+            "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0",
+            "scenario-D4-10-no-operation"
+          ]
+        },
+        "later_targets": {
+          "o1": "opp-347cbae17490b36a40c0"
+        }
+      }
+    ]
+  },
+  "independent_trials": [
+    {
+      "trial": "01",
+      "case": "P03-D4-10",
+      "baseline_state_sha256": "db2e978647fda06f52d461bc613302300ab78d25daf4167d200dccfd43835e00",
+      "arm": "single",
+      "repeat": 1,
+      "technical_failure": false,
+      "choice": "continue_goal",
+      "plan_reason": "I need to sign into my account to access a service, and I am confident in completing this task.",
+      "task_entered": true,
+      "operation_started": false,
+      "target_goal_id": "goal-opp-2d71fdbb9ab6517f7866",
+      "outcome": "avoid_without_attempt",
+      "episode_id": "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+      "support_delivery": "not_requested",
+      "reminder": "scheduled",
+      "after_hours": 2,
+      "declared_next_step": null,
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.4270077810980628,
+          "action": "avoid",
+          "weights": {
+            "attempt_self": 0.048383500557413604,
+            "seek_help_then_attempt": 0.11772575250836126,
+            "avoid": 0.8338907469342252
+          }
+        }
+      },
+      "input_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ],
+      "upstream_needs_sha256": "d72a35472af89a20adfd60bd37485b6c4cf0c9de8991ed943534bc113a10f0ba",
+      "plan_sha256": "3db8835d1536af248512da103a16b31f2fc2446340a21b32ad4104e2bdddeac8",
+      "wire_journal_sha256": "e5204ca5aec18669d84f088dbce949171446754a0b0867e43d3818f3d53005a2",
+      "http_requests": 4
+    },
+    {
+      "trial": "02",
+      "case": "P03-D5-19",
+      "baseline_state_sha256": "7050606216a9f06f1c4de22c4d2e70df4f17dfafac27e7196a68dee1d6495879",
+      "arm": "persistent",
+      "repeat": 1,
+      "technical_failure": false,
+      "choice": "engage_goal",
+      "plan_reason": "I need to sign in to my account to access a service, and I feel confident in doing so.",
+      "task_entered": true,
+      "operation_started": false,
+      "target_goal_id": "goal-opp-347cbae17490b36a40c0",
+      "outcome": "avoid_without_attempt",
+      "episode_id": "scheduled_login_account_login_verification_3_4_540_32401@4/68401.0",
+      "support_delivery": "not_requested",
+      "reminder": "no_reminder",
+      "after_hours": null,
+      "declared_next_step": null,
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.8982132823205234,
+          "action": "avoid",
+          "weights": {
+            "attempt_self": 0.0482962962962963,
+            "seek_help_then_attempt": 0.05688888888888889,
+            "avoid": 0.8948148148148148
+          }
+        }
+      },
+      "input_episode_ids": [
+        "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+      ],
+      "upstream_needs_sha256": "520ed5513b6f144c58e4eef3e097f8bada6eebbd70583b8bf7f5e44ed0fa9282",
+      "plan_sha256": "9d7eb63974c47c18b3ab5c9002cf4e0c61d0d19d76eefcb75ef9924b21feaa6b",
+      "wire_journal_sha256": "42fef56f929c7b3c3c68b4cfa4a26f10a23b97e447769f7fe26f7327c8cfb136",
+      "http_requests": 4
+    },
+    {
+      "trial": "03",
+      "case": "P03-D4-10",
+      "baseline_state_sha256": "db2e978647fda06f52d461bc613302300ab78d25daf4167d200dccfd43835e00",
+      "arm": "persistent",
+      "repeat": 1,
+      "technical_failure": false,
+      "choice": "continue_goal",
+      "plan_reason": "I need to sign into my account to access a service, and it's important to do it now.",
+      "task_entered": true,
+      "operation_started": false,
+      "target_goal_id": "goal-opp-2d71fdbb9ab6517f7866",
+      "outcome": "avoid_without_attempt",
+      "episode_id": "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+      "support_delivery": "not_requested",
+      "reminder": "no_reminder",
+      "after_hours": null,
+      "declared_next_step": null,
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.4270077810980628,
+          "action": "avoid",
+          "weights": {
+            "attempt_self": 0.048383500557413604,
+            "seek_help_then_attempt": 0.11772575250836126,
+            "avoid": 0.8338907469342252
+          }
+        }
+      },
+      "input_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ],
+      "upstream_needs_sha256": "d72a35472af89a20adfd60bd37485b6c4cf0c9de8991ed943534bc113a10f0ba",
+      "plan_sha256": "48990c1f07896972ae9e672807fc536f3d023a0d9ed5cd0ff9f5b2447768772f",
+      "wire_journal_sha256": "91f67968813275707355977bafeebbdfaed39475783e29371e9c7c6110f2ce21",
+      "http_requests": 4
+    },
+    {
+      "trial": "04",
+      "case": "P03-D5-19",
+      "baseline_state_sha256": "7050606216a9f06f1c4de22c4d2e70df4f17dfafac27e7196a68dee1d6495879",
+      "arm": "single",
+      "repeat": 1,
+      "technical_failure": false,
+      "choice": "continue_goal",
+      "plan_reason": "I need to sign in to my account to access a service, and I am confident I can do it now.",
+      "task_entered": true,
+      "operation_started": false,
+      "target_goal_id": "goal-opp-2d71fdbb9ab6517f7866",
+      "outcome": "avoid_without_attempt",
+      "episode_id": "scheduled_login_account_login_verification_3_3_540_32401@4/68401.0",
+      "support_delivery": "not_requested",
+      "reminder": "scheduled",
+      "after_hours": 2,
+      "declared_next_step": null,
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.9453320090089895,
+          "action": "avoid",
+          "weights": {
+            "attempt_self": 0.0482962962962963,
+            "seek_help_then_attempt": 0.05688888888888889,
+            "avoid": 0.8948148148148148
+          }
+        }
+      },
+      "input_episode_ids": [
+        "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+      ],
+      "upstream_needs_sha256": "520ed5513b6f144c58e4eef3e097f8bada6eebbd70583b8bf7f5e44ed0fa9282",
+      "plan_sha256": "eb64db8c3aedb81436ae6e35642522e4202c02c8c837064f151463d0bcc08679",
+      "wire_journal_sha256": "b9168a795cb5b267831b8825edd58400187fd8edae46188f3ff8d3bfbaada146",
+      "http_requests": 4
+    },
+    {
+      "trial": "05",
+      "case": "P03-D5-19",
+      "baseline_state_sha256": "7050606216a9f06f1c4de22c4d2e70df4f17dfafac27e7196a68dee1d6495879",
+      "arm": "single",
+      "repeat": 2,
+      "technical_failure": false,
+      "choice": "continue_goal",
+      "plan_reason": "I need to sign in to my account to access a service, and I am confident I can do it now.",
+      "task_entered": true,
+      "operation_started": false,
+      "target_goal_id": "goal-opp-2d71fdbb9ab6517f7866",
+      "outcome": "avoid_without_attempt",
+      "episode_id": "scheduled_login_account_login_verification_3_3_540_32401@4/68401.0",
+      "support_delivery": "not_requested",
+      "reminder": "scheduled",
+      "after_hours": 1,
+      "declared_next_step": null,
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.9453320090089895,
+          "action": "avoid",
+          "weights": {
+            "attempt_self": 0.0482962962962963,
+            "seek_help_then_attempt": 0.05688888888888889,
+            "avoid": 0.8948148148148148
+          }
+        }
+      },
+      "input_episode_ids": [
+        "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+      ],
+      "upstream_needs_sha256": "520ed5513b6f144c58e4eef3e097f8bada6eebbd70583b8bf7f5e44ed0fa9282",
+      "plan_sha256": "eb64db8c3aedb81436ae6e35642522e4202c02c8c837064f151463d0bcc08679",
+      "wire_journal_sha256": "4fac2a261f34e44c984451cd0121da1118d308a7d254929ad96bbbd3acc1e78b",
+      "http_requests": 4
+    },
+    {
+      "trial": "06",
+      "case": "P03-D4-10",
+      "baseline_state_sha256": "db2e978647fda06f52d461bc613302300ab78d25daf4167d200dccfd43835e00",
+      "arm": "persistent",
+      "repeat": 2,
+      "technical_failure": false,
+      "choice": "continue_goal",
+      "plan_reason": "I need to sign into my account to access a service, and it's important to do it now.",
+      "task_entered": true,
+      "operation_started": false,
+      "target_goal_id": "goal-opp-2d71fdbb9ab6517f7866",
+      "outcome": "avoid_without_attempt",
+      "episode_id": "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+      "support_delivery": "not_requested",
+      "reminder": "no_reminder",
+      "after_hours": null,
+      "declared_next_step": null,
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.4270077810980628,
+          "action": "avoid",
+          "weights": {
+            "attempt_self": 0.048383500557413604,
+            "seek_help_then_attempt": 0.11772575250836126,
+            "avoid": 0.8338907469342252
+          }
+        }
+      },
+      "input_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ],
+      "upstream_needs_sha256": "d72a35472af89a20adfd60bd37485b6c4cf0c9de8991ed943534bc113a10f0ba",
+      "plan_sha256": "48990c1f07896972ae9e672807fc536f3d023a0d9ed5cd0ff9f5b2447768772f",
+      "wire_journal_sha256": "0fa058e3adbdc6f7cbf416b306287e7a259fbeaba8773b859d3453c1af3bc7a4",
+      "http_requests": 4
+    },
+    {
+      "trial": "07",
+      "case": "P03-D5-19",
+      "baseline_state_sha256": "7050606216a9f06f1c4de22c4d2e70df4f17dfafac27e7196a68dee1d6495879",
+      "arm": "persistent",
+      "repeat": 2,
+      "technical_failure": false,
+      "choice": "continue_goal",
+      "plan_reason": "I need to sign in to my account to access a service, and I am confident in my ability to do so.",
+      "task_entered": true,
+      "operation_started": false,
+      "target_goal_id": "goal-opp-2d71fdbb9ab6517f7866",
+      "outcome": "avoid_without_attempt",
+      "episode_id": "scheduled_login_account_login_verification_3_3_540_32401@4/68401.0",
+      "support_delivery": "not_requested",
+      "reminder": "no_reminder",
+      "after_hours": null,
+      "declared_next_step": null,
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.9453320090089895,
+          "action": "avoid",
+          "weights": {
+            "attempt_self": 0.0482962962962963,
+            "seek_help_then_attempt": 0.05688888888888889,
+            "avoid": 0.8948148148148148
+          }
+        }
+      },
+      "input_episode_ids": [
+        "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/43201.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/54001.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/64801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/68401.0"
+      ],
+      "upstream_needs_sha256": "520ed5513b6f144c58e4eef3e097f8bada6eebbd70583b8bf7f5e44ed0fa9282",
+      "plan_sha256": "9d7eb63974c47c18b3ab5c9002cf4e0c61d0d19d76eefcb75ef9924b21feaa6b",
+      "wire_journal_sha256": "ed06ae7431a0a29dad47e996d8cd3479c32fe9920b73f0254dbdca9543cc9676",
+      "http_requests": 4
+    },
+    {
+      "trial": "08",
+      "case": "P03-D4-10",
+      "baseline_state_sha256": "db2e978647fda06f52d461bc613302300ab78d25daf4167d200dccfd43835e00",
+      "arm": "single",
+      "repeat": 2,
+      "technical_failure": false,
+      "choice": "continue_goal",
+      "plan_reason": "I need to access a service and it's important to me.",
+      "task_entered": true,
+      "operation_started": false,
+      "target_goal_id": "goal-opp-2d71fdbb9ab6517f7866",
+      "outcome": "avoid_without_attempt",
+      "episode_id": "scheduled_login_account_login_verification_3_3_540_32401@3/36001.0",
+      "support_delivery": "not_requested",
+      "reminder": "scheduled",
+      "after_hours": 2,
+      "declared_next_step": null,
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.4270077810980628,
+          "action": "avoid",
+          "weights": {
+            "attempt_self": 0.048383500557413604,
+            "seek_help_then_attempt": 0.11772575250836126,
+            "avoid": 0.8338907469342252
+          }
+        }
+      },
+      "input_episode_ids": [
+        "app_context_replay_bundle_account_login_verification_3_2_840_50401@2/54001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1140_68401@2/72001.0",
+        "app_context_replay_bundle_payment_risk_confirmation_3_2_1260_75601@2/75601.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/79201.0",
+        "app_context_replay_bundle_service_application_submission_3_2_1320_79201@2/82801.0",
+        "scheduled_login_account_login_verification_3_3_540_32401@3/32401.0"
+      ],
+      "upstream_needs_sha256": "d72a35472af89a20adfd60bd37485b6c4cf0c9de8991ed943534bc113a10f0ba",
+      "plan_sha256": "3db8835d1536af248512da103a16b31f2fc2446340a21b32ad4104e2bdddeac8",
+      "wire_journal_sha256": "9a017010ba98d7546120b913f2fb74e77bc673c887b5b6eff4e1c54080ede9eb",
+      "http_requests": 4
+    }
+  ],
+  "same_input_repetitions": [
+    {
+      "case": "P03-D4-10",
+      "arm": "single",
+      "same_choice": true,
+      "same_operation": true,
+      "same_review": true
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "persistent",
+      "same_choice": true,
+      "same_operation": true,
+      "same_review": true
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "single",
+      "same_choice": true,
+      "same_operation": true,
+      "same_review": false
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "persistent",
+      "same_choice": false,
+      "same_operation": true,
+      "same_review": true
+    }
+  ]
+}
