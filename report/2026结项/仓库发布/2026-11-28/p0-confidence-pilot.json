@@ -9,7 +9,6 @@
   },
   "completed_hours": 2,
   "complete": false,
-  "design_sha256": "b142f62134cb672239a5a04c2eacebc1e906e3974bec53570295bae6e7baab09",
   "decisions": [
     {
       "case": "P01-D4-09",
@@ -43,5 +42,7 @@
     }
   ],
   "interim_check": "Both native hours finished. The post-format treatment returned an action with confidence below the unchanged 0.5 threshold.",
-  "role": "First two hours of the revised protocol, included once in the planned 36. Low confidence was kept as an unavailable execution."
+  "role": "First two hours of the revised protocol, included once in the planned 36. Low confidence was kept as an unavailable execution.",
+  "source_sha256": "b142f62134cb672239a5a04c2eacebc1e906e3974bec53570295bae6e7baab09",
+  "design_sha256": "378cf4ecd35c47d225cd2c6ced483939f42ac2f161caaabd05500f8dd754fe30"
 }
