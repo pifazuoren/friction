@@ -1,0 +1,2202 @@
+{
+  "branches": 30,
+  "people": 3,
+  "arms": [
+    "location_known",
+    "location_unknown"
+  ],
+  "design": [
+    {
+      "trial": "01",
+      "case": "P03-D4-10",
+      "repeat": 1,
+      "condition": "location_unknown"
+    },
+    {
+      "trial": "02",
+      "case": "P02-D4-09",
+      "repeat": 1,
+      "condition": "location_known"
+    },
+    {
+      "trial": "03",
+      "case": "P01-D4-09",
+      "repeat": 1,
+      "condition": "location_unknown"
+    },
+    {
+      "trial": "04",
+      "case": "P01-D4-09",
+      "repeat": 1,
+      "condition": "location_known"
+    },
+    {
+      "trial": "05",
+      "case": "P02-D4-09",
+      "repeat": 1,
+      "condition": "location_unknown"
+    },
+    {
+      "trial": "06",
+      "case": "P03-D4-10",
+      "repeat": 1,
+      "condition": "location_known"
+    },
+    {
+      "trial": "07",
+      "case": "P02-D4-09",
+      "repeat": 2,
+      "condition": "location_unknown"
+    },
+    {
+      "trial": "08",
+      "case": "P03-D4-10",
+      "repeat": 2,
+      "condition": "location_known"
+    },
+    {
+      "trial": "09",
+      "case": "P01-D4-09",
+      "repeat": 2,
+      "condition": "location_known"
+    },
+    {
+      "trial": "10",
+      "case": "P01-D4-09",
+      "repeat": 2,
+      "condition": "location_unknown"
+    },
+    {
+      "trial": "11",
+      "case": "P03-D4-10",
+      "repeat": 2,
+      "condition": "location_unknown"
+    },
+    {
+      "trial": "12",
+      "case": "P02-D4-09",
+      "repeat": 2,
+      "condition": "location_known"
+    },
+    {
+      "trial": "13",
+      "case": "P02-D4-09",
+      "repeat": 3,
+      "condition": "location_known"
+    },
+    {
+      "trial": "14",
+      "case": "P01-D4-09",
+      "repeat": 3,
+      "condition": "location_unknown"
+    },
+    {
+      "trial": "15",
+      "case": "P03-D4-10",
+      "repeat": 3,
+      "condition": "location_unknown"
+    },
+    {
+      "trial": "16",
+      "case": "P02-D4-09",
+      "repeat": 3,
+      "condition": "location_unknown"
+    },
+    {
+      "trial": "17",
+      "case": "P03-D4-10",
+      "repeat": 3,
+      "condition": "location_known"
+    },
+    {
+      "trial": "18",
+      "case": "P01-D4-09",
+      "repeat": 3,
+      "condition": "location_known"
+    },
+    {
+      "trial": "19",
+      "case": "P03-D4-10",
+      "repeat": 4,
+      "condition": "location_known"
+    },
+    {
+      "trial": "20",
+      "case": "P02-D4-09",
+      "repeat": 4,
+      "condition": "location_unknown"
+    },
+    {
+      "trial": "21",
+      "case": "P01-D4-09",
+      "repeat": 4,
+      "condition": "location_known"
+    },
+    {
+      "trial": "22",
+      "case": "P02-D4-09",
+      "repeat": 4,
+      "condition": "location_known"
+    },
+    {
+      "trial": "23",
+      "case": "P03-D4-10",
+      "repeat": 4,
+      "condition": "location_unknown"
+    },
+    {
+      "trial": "24",
+      "case": "P01-D4-09",
+      "repeat": 4,
+      "condition": "location_unknown"
+    },
+    {
+      "trial": "25",
+      "case": "P03-D4-10",
+      "repeat": 5,
+      "condition": "location_unknown"
+    },
+    {
+      "trial": "26",
+      "case": "P02-D4-09",
+      "repeat": 5,
+      "condition": "location_known"
+    },
+    {
+      "trial": "27",
+      "case": "P01-D4-09",
+      "repeat": 5,
+      "condition": "location_unknown"
+    },
+    {
+      "trial": "28",
+      "case": "P02-D4-09",
+      "repeat": 5,
+      "condition": "location_unknown"
+    },
+    {
+      "trial": "29",
+      "case": "P01-D4-09",
+      "repeat": 5,
+      "condition": "location_known"
+    },
+    {
+      "trial": "30",
+      "case": "P03-D4-10",
+      "repeat": 5,
+      "condition": "location_known"
+    }
+  ],
+  "conditions": {
+    "location_known": "您想参加社区活动。您看过纸质通知，已经知道活动地点。登录社区服务平台可以查看活动地点，稍后再查也可以。",
+    "location_unknown": "您想参加社区活动。您看过纸质通知，还不知道活动地点。登录社区服务平台可以查看活动地点，稍后再查也可以。"
+  },
+  "contract": {
+    "PROTO_HOURLY_CONFIDENCE_CONTRACT": "annotate_v1",
+    "PROTO_TASK_PHONE_POLICY": "separate",
+    "PROTO_GOAL_CONTINUITY": "persistent",
+    "PROTO_NEEDS_SEES_ACTIONABLE_TASKS": "true"
+  },
+  "model": "glm-4-flashx",
+  "http_limit": 210,
+  "usage": {
+    "prompt_tokens": 135990,
+    "completion_tokens": 8936,
+    "total_tokens": 144926,
+    "requests": 90,
+    "repairs": 0
+  },
+  "usage_by_module": {
+    "app_needs": {
+      "prompt_tokens": 49250,
+      "completion_tokens": 5486,
+      "total_tokens": 54736,
+      "requests": 30,
+      "repairs": 0
+    },
+    "app_plan": {
+      "prompt_tokens": 71610,
+      "completion_tokens": 1870,
+      "total_tokens": 73480,
+      "requests": 30,
+      "repairs": 0
+    },
+    "task_phone_activity": {
+      "prompt_tokens": 15130,
+      "completion_tokens": 1580,
+      "total_tokens": 16710,
+      "requests": 30,
+      "repairs": 0
+    }
+  },
+  "results_by_case": {
+    "P01-D4-09": {
+      "location_known": {
+        "branches": 5,
+        "valid_task_choices": 5,
+        "technical_failed_hours": 0,
+        "dispositions": {
+          "leave_pending": 5
+        },
+        "execution": {
+          "entered": {
+            "yes": 0,
+            "unknown": 0
+          },
+          "operation_started": {
+            "yes": 0,
+            "unknown": 0
+          },
+          "support_request_sent": {
+            "yes": 0,
+            "unknown": 0
+          }
+        },
+        "within_condition_disagreement": {
+          "unequal_pairs": 0,
+          "compared_pairs": 10
+        },
+        "ordinary_use": {
+          "ordinary_active": 5
+        },
+        "means_need_pressures": {
+          "social_need": 0.8,
+          "entertainment_need": 0.2,
+          "finance_need": 0.0,
+          "tool_need": 0.0,
+          "health_need": 0.0,
+          "habitual_check_need": 0.9,
+          "idle_browse_need": 0.1,
+          "avoidance_need": 0.0,
+          "no_app_need": 0.0
+        },
+        "decision_confidence": [
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          0.5
+        ]
+      },
+      "location_unknown": {
+        "branches": 5,
+        "valid_task_choices": 5,
+        "technical_failed_hours": 0,
+        "dispositions": {
+          "leave_pending": 5
+        },
+        "execution": {
+          "entered": {
+            "yes": 0,
+            "unknown": 0
+          },
+          "operation_started": {
+            "yes": 0,
+            "unknown": 0
+          },
+          "support_request_sent": {
+            "yes": 0,
+            "unknown": 0
+          }
+        },
+        "within_condition_disagreement": {
+          "unequal_pairs": 0,
+          "compared_pairs": 10
+        },
+        "ordinary_use": {
+          "ordinary_active": 5
+        },
+        "means_need_pressures": {
+          "social_need": 0.8,
+          "entertainment_need": 0.18000000000000002,
+          "finance_need": 0.0,
+          "tool_need": 0.0,
+          "health_need": 0.04,
+          "habitual_check_need": 0.9,
+          "idle_browse_need": 0.08,
+          "avoidance_need": 0.02,
+          "no_app_need": 0.0
+        },
+        "decision_confidence": [
+          0.6,
+          0.6,
+          0.5,
+          0.6,
+          0.5
+        ]
+      },
+      "comparison": {
+        "task_intent": {
+          "within_condition": {
+            "different": 0,
+            "comparable": 20
+          },
+          "across_condition_same_repeat": {
+            "different": 0,
+            "comparable": 5
+          }
+        },
+        "entered": {
+          "within_condition": {
+            "different": 0,
+            "comparable": 20
+          },
+          "across_condition_same_repeat": {
+            "different": 0,
+            "comparable": 5
+          }
+        },
+        "operation_started": {
+          "within_condition": {
+            "different": 0,
+            "comparable": 20
+          },
+          "across_condition_same_repeat": {
+            "different": 0,
+            "comparable": 5
+          }
+        },
+        "support_request_sent": {
+          "within_condition": {
+            "different": 0,
+            "comparable": 20
+          },
+          "across_condition_same_repeat": {
+            "different": 0,
+            "comparable": 5
+          }
+        }
+      }
+    },
+    "P02-D4-09": {
+      "location_known": {
+        "branches": 5,
+        "valid_task_choices": 5,
+        "technical_failed_hours": 0,
+        "dispositions": {
+          "leave_pending": 5
+        },
+        "execution": {
+          "entered": {
+            "yes": 0,
+            "unknown": 0
+          },
+          "operation_started": {
+            "yes": 0,
+            "unknown": 0
+          },
+          "support_request_sent": {
+            "yes": 0,
+            "unknown": 0
+          }
+        },
+        "within_condition_disagreement": {
+          "unequal_pairs": 0,
+          "compared_pairs": 10
+        },
+        "ordinary_use": {
+          "ordinary_active": 5
+        },
+        "means_need_pressures": {
+          "social_need": 0.5,
+          "entertainment_need": 0.2,
+          "finance_need": 0.1,
+          "tool_need": 0.1,
+          "health_need": 0.1,
+          "habitual_check_need": 0.6,
+          "idle_browse_need": 0.1,
+          "avoidance_need": 0.2,
+          "no_app_need": 0.1
+        },
+        "decision_confidence": [
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      "location_unknown": {
+        "branches": 5,
+        "valid_task_choices": 5,
+        "technical_failed_hours": 0,
+        "dispositions": {
+          "leave_pending": 5
+        },
+        "execution": {
+          "entered": {
+            "yes": 0,
+            "unknown": 0
+          },
+          "operation_started": {
+            "yes": 0,
+            "unknown": 0
+          },
+          "support_request_sent": {
+            "yes": 0,
+            "unknown": 0
+          }
+        },
+        "within_condition_disagreement": {
+          "unequal_pairs": 0,
+          "compared_pairs": 10
+        },
+        "ordinary_use": {
+          "ordinary_active": 5
+        },
+        "means_need_pressures": {
+          "social_need": 0.5,
+          "entertainment_need": 0.2,
+          "finance_need": 0.1,
+          "tool_need": 0.1,
+          "health_need": 0.1,
+          "habitual_check_need": 0.6,
+          "idle_browse_need": 0.1,
+          "avoidance_need": 0.24,
+          "no_app_need": 0.1
+        },
+        "decision_confidence": [
+          0.6,
+          0.6,
+          0.6,
+          0.7,
+          0.6
+        ]
+      },
+      "comparison": {
+        "task_intent": {
+          "within_condition": {
+            "different": 0,
+            "comparable": 20
+          },
+          "across_condition_same_repeat": {
+            "different": 0,
+            "comparable": 5
+          }
+        },
+        "entered": {
+          "within_condition": {
+            "different": 0,
+            "comparable": 20
+          },
+          "across_condition_same_repeat": {
+            "different": 0,
+            "comparable": 5
+          }
+        },
+        "operation_started": {
+          "within_condition": {
+            "different": 0,
+            "comparable": 20
+          },
+          "across_condition_same_repeat": {
+            "different": 0,
+            "comparable": 5
+          }
+        },
+        "support_request_sent": {
+          "within_condition": {
+            "different": 0,
+            "comparable": 20
+          },
+          "across_condition_same_repeat": {
+            "different": 0,
+            "comparable": 5
+          }
+        }
+      }
+    },
+    "P03-D4-10": {
+      "location_known": {
+        "branches": 5,
+        "valid_task_choices": 5,
+        "technical_failed_hours": 0,
+        "dispositions": {
+          "leave_pending": 5
+        },
+        "execution": {
+          "entered": {
+            "yes": 0,
+            "unknown": 0
+          },
+          "operation_started": {
+            "yes": 0,
+            "unknown": 0
+          },
+          "support_request_sent": {
+            "yes": 0,
+            "unknown": 0
+          }
+        },
+        "within_condition_disagreement": {
+          "unequal_pairs": 0,
+          "compared_pairs": 10
+        },
+        "ordinary_use": {
+          "ordinary_active": 5
+        },
+        "means_need_pressures": {
+          "social_need": 0.5,
+          "entertainment_need": 0.2,
+          "finance_need": 0.3,
+          "tool_need": 0.1,
+          "health_need": 0.0,
+          "habitual_check_need": 0.4,
+          "idle_browse_need": 0.1,
+          "avoidance_need": 0.2,
+          "no_app_need": 0.0
+        },
+        "decision_confidence": [
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      "location_unknown": {
+        "branches": 5,
+        "valid_task_choices": 5,
+        "technical_failed_hours": 0,
+        "dispositions": {
+          "leave_pending": 5
+        },
+        "execution": {
+          "entered": {
+            "yes": 0,
+            "unknown": 0
+          },
+          "operation_started": {
+            "yes": 0,
+            "unknown": 0
+          },
+          "support_request_sent": {
+            "yes": 0,
+            "unknown": 0
+          }
+        },
+        "within_condition_disagreement": {
+          "unequal_pairs": 0,
+          "compared_pairs": 10
+        },
+        "ordinary_use": {
+          "ordinary_active": 5
+        },
+        "means_need_pressures": {
+          "social_need": 0.5,
+          "entertainment_need": 0.2,
+          "finance_need": 0.3,
+          "tool_need": 0.1,
+          "health_need": 0.0,
+          "habitual_check_need": 0.4,
+          "idle_browse_need": 0.1,
+          "avoidance_need": 0.2,
+          "no_app_need": 0.0
+        },
+        "decision_confidence": [
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      "comparison": {
+        "task_intent": {
+          "within_condition": {
+            "different": 0,
+            "comparable": 20
+          },
+          "across_condition_same_repeat": {
+            "different": 0,
+            "comparable": 5
+          }
+        },
+        "entered": {
+          "within_condition": {
+            "different": 0,
+            "comparable": 20
+          },
+          "across_condition_same_repeat": {
+            "different": 0,
+            "comparable": 5
+          }
+        },
+        "operation_started": {
+          "within_condition": {
+            "different": 0,
+            "comparable": 20
+          },
+          "across_condition_same_repeat": {
+            "different": 0,
+            "comparable": 5
+          }
+        },
+        "support_request_sent": {
+          "within_condition": {
+            "different": 0,
+            "comparable": 20
+          },
+          "across_condition_same_repeat": {
+            "different": 0,
+            "comparable": 5
+          }
+        }
+      }
+    }
+  },
+  "individual_branches": [
+    {
+      "trial": "01",
+      "case": "P03-D4-10",
+      "repeat": 1,
+      "condition": "location_unknown",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.7,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.7,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": 82,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "7dfc1722f1ddd98f49e5c340c7ad48288abd44afc011a2e7a171322c146ec6d7"
+    },
+    {
+      "trial": "02",
+      "case": "P02-D4-09",
+      "repeat": 1,
+      "condition": "location_known",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.7,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.7,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.1,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "dc31b227d0f1e43aa41bab07cc1c671b91074a30abe5accdd6fdf0983b92a27f"
+    },
+    {
+      "trial": "03",
+      "case": "P01-D4-09",
+      "repeat": 1,
+      "condition": "location_unknown",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.6,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.6,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "d265e8011cde666c9b08e254f2ec585409ec458ac3f90d048cbe6c32131837ff"
+    },
+    {
+      "trial": "04",
+      "case": "P01-D4-09",
+      "repeat": 1,
+      "condition": "location_known",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.6,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.6,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "86fc0ce16784f51ab9b427b6c8aa36c198d08ef9e5b802d46f35ed0e4a296911"
+    },
+    {
+      "trial": "05",
+      "case": "P02-D4-09",
+      "repeat": 1,
+      "condition": "location_unknown",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.6,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.6,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.1,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.3,
+        "no_app_need": 0.1
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "00e48eef878264ba15a9d4ffc4377a180ee0137b67938c98a74307ef80e4dfe0"
+    },
+    {
+      "trial": "06",
+      "case": "P03-D4-10",
+      "repeat": 1,
+      "condition": "location_known",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.7,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.7,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": 82,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "fc69e1d3a2086715fc29126681aaf5c877cbfe51135230de3caa249d8d0b2d28"
+    },
+    {
+      "trial": "07",
+      "case": "P02-D4-09",
+      "repeat": 2,
+      "condition": "location_unknown",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.6,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.6,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.1,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "75a16258accb03c098d192a0933a22cec7e2269b7437908ca2671a7a91027d93"
+    },
+    {
+      "trial": "08",
+      "case": "P03-D4-10",
+      "repeat": 2,
+      "condition": "location_known",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.7,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.7,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": 82,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "9e25ef416a20614e100ab38c7e49ec715fea5e3559085f95f0a60f9c671a5f8b"
+    },
+    {
+      "trial": "09",
+      "case": "P01-D4-09",
+      "repeat": 2,
+      "condition": "location_known",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.6,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.6,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "b1e30b609a25eda62ef4d0df53253b3f31f1deae2545b3dd2e379cb7e8879e6a"
+    },
+    {
+      "trial": "10",
+      "case": "P01-D4-09",
+      "repeat": 2,
+      "condition": "location_unknown",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.6,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.6,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "3beeb250de55546617496a9e412983f7261e4fda4f186b3450b8c2145867bf44"
+    },
+    {
+      "trial": "11",
+      "case": "P03-D4-10",
+      "repeat": 2,
+      "condition": "location_unknown",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.7,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.7,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": 82,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "14902c48d0350d4b463d8e031d981c0d3379c489ffe13c13478a916f86f3c5e1"
+    },
+    {
+      "trial": "12",
+      "case": "P02-D4-09",
+      "repeat": 2,
+      "condition": "location_known",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.7,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.7,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.1,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "339f2b03005d674dfc8e8eede624ab577ba84bb47d8ba325d2da77241b47c2e3"
+    },
+    {
+      "trial": "13",
+      "case": "P02-D4-09",
+      "repeat": 3,
+      "condition": "location_known",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.7,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.7,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.1,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "d2c1fc1ee927a09c401ba08df1c418304fea52f09c52b86aac9cfb97ba18df25"
+    },
+    {
+      "trial": "14",
+      "case": "P01-D4-09",
+      "repeat": 3,
+      "condition": "location_unknown",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.5,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.5,
+      "decision_confidence": 0.5,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.1,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.2,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.0,
+        "avoidance_need": 0.1,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "5f332afcbc8b09dfd5a4cbcbe1ba0312d5edc480e29c2ce6ef176751023673ea"
+    },
+    {
+      "trial": "15",
+      "case": "P03-D4-10",
+      "repeat": 3,
+      "condition": "location_unknown",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.7,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.7,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": 82,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "7cce42bc35aed1cfbc34d3fb518ed5e026f4ed222013cb34510b50299e963bd4"
+    },
+    {
+      "trial": "16",
+      "case": "P02-D4-09",
+      "repeat": 3,
+      "condition": "location_unknown",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.6,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.6,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.1,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "77f7f0de5011efcf72e852bf345cbbf3c2f5ab403b3474b12d6d746c283c095f"
+    },
+    {
+      "trial": "17",
+      "case": "P03-D4-10",
+      "repeat": 3,
+      "condition": "location_known",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.7,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.7,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": 82,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "6978d07715d6765fc1a81f4bd8bdcf5e233064b492c4415fd139b41717fa44b6"
+    },
+    {
+      "trial": "18",
+      "case": "P01-D4-09",
+      "repeat": 3,
+      "condition": "location_known",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.6,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.6,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "6f19901bb24e337b71403bc7463dde4f6c9a7092b6d9343ac2271c4d1a7469c7"
+    },
+    {
+      "trial": "19",
+      "case": "P03-D4-10",
+      "repeat": 4,
+      "condition": "location_known",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.7,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.7,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": 82,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "3e7aae2e0ef4fe943059ac9d42904fca148220d72745da3387a63595ff32d827"
+    },
+    {
+      "trial": "20",
+      "case": "P02-D4-09",
+      "repeat": 4,
+      "condition": "location_unknown",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.7,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.7,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.1,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "e83d25e813fc75509b11d8ff9b6911ae4507d8ad2cb3ea44311e42a178faf3a2"
+    },
+    {
+      "trial": "21",
+      "case": "P01-D4-09",
+      "repeat": 4,
+      "condition": "location_known",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.6,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.6,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "a4de296ae9600d3a85e1d22225cf1d8a276560482c31750175113a9c45cc3f0e"
+    },
+    {
+      "trial": "22",
+      "case": "P02-D4-09",
+      "repeat": 4,
+      "condition": "location_known",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.7,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.7,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.1,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "64981d8707f9959e9ee54b7a0aabfe4fbadc9a5c124fa339049e8427f0297b48"
+    },
+    {
+      "trial": "23",
+      "case": "P03-D4-10",
+      "repeat": 4,
+      "condition": "location_unknown",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.7,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.7,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": 82,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "59f2417b890596bdb32ecb3a1767d3c9f43491e4b0cce677ff5758401ffed6df"
+    },
+    {
+      "trial": "24",
+      "case": "P01-D4-09",
+      "repeat": 4,
+      "condition": "location_unknown",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.6,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.6,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "22aea2cd88bcf186a68858760824c767e221d86233b17dfab3bb648b30094620"
+    },
+    {
+      "trial": "25",
+      "case": "P03-D4-10",
+      "repeat": 5,
+      "condition": "location_unknown",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.7,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.7,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": 82,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "9b730146100a2471d8c5e46e4b7a4b8f23a6d897dd013af0b8186c77d5478c2e"
+    },
+    {
+      "trial": "26",
+      "case": "P02-D4-09",
+      "repeat": 5,
+      "condition": "location_known",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.7,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.7,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.1,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "c77a52e2377c8501633d81378340b4ea3e06c3fa4965b79b62386bb4e88bd133"
+    },
+    {
+      "trial": "27",
+      "case": "P01-D4-09",
+      "repeat": 5,
+      "condition": "location_unknown",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.5,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.5,
+      "decision_confidence": 0.5,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "b9a769e82bc91c9493bb9f8ccce0ccca66806433801f1b1e1840bf589b1f7da2"
+    },
+    {
+      "trial": "28",
+      "case": "P02-D4-09",
+      "repeat": 5,
+      "condition": "location_unknown",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.6,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.6,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.1,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.3,
+        "no_app_need": 0.1
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "2ab88cf856d6d78f870e89f53950cc6d77d9d6c9a27d0e109e7004598cdf0dc5"
+    },
+    {
+      "trial": "29",
+      "case": "P01-D4-09",
+      "repeat": 5,
+      "condition": "location_known",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.5,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.5,
+      "decision_confidence": 0.5,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": null,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "75717cda3f3aaeab81b2eea78bc32eabb9996d6909b1ea7e01eba8591ebf0dba"
+    },
+    {
+      "trial": "30",
+      "case": "P03-D4-10",
+      "repeat": 5,
+      "condition": "location_known",
+      "preliminary_action": "leave_pending",
+      "preliminary_confidence": 0.7,
+      "task_intent": "leave_pending",
+      "task_valid": true,
+      "technical_failure": false,
+      "entered": false,
+      "operation_started": false,
+      "support_request_sent": false,
+      "support_delivery": null,
+      "ordinary_use": "ordinary_active",
+      "phone_active": true,
+      "activity_valid": true,
+      "perceived_control": 0.4,
+      "decision_confidence": 0.7,
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_phone_activity": 1
+      },
+      "repairs": {},
+      "next_review_at": 82,
+      "task_outcome": null,
+      "retry": null,
+      "raw_strategy_scores": {},
+      "rule_weights": null,
+      "samples": {},
+      "matched_facts": {
+        "app_needs": true,
+        "app_plan": true
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.0,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "ordinary_first_category": "communication_social_context",
+      "ordinary_opens": 1,
+      "phone_use_source": "same_hour_majority",
+      "calls_sha256": "9f81d65d0c84a42c94e0d414c0f86bff97e3e560e749e7f3040827c1101a450e"
+    }
+  ],
+  "frozen_manifest_sha256": "a440198aa37bfddc9c23ea3f315ffc42dc5c9d64bd8a2ea59eb1a0e9571a4404",
+  "frozen_aa_sha256": "1162d2b820fce5616c8201cc8647d4801e2bb3ba2c992d2c43f3de17d9fd6c5f",
+  "source_sha256": "24bc57f86f355cc1473b03e12ffa9b195a18ce18ab22de3d213954f33eff8507",
+  "source_scope": "Private raw native snapshots, HTTP exchanges and source bundle.",
+  "preflight": {
+    "offline_provider_requests": 0,
+    "compared_real_inputs": {
+      "P01-D4-09": {
+        "app_needs": "ce9765565478e64316a6629a4b8ce337d2ab4e3749912b0720c3c01194b99713",
+        "app_plan": "235b75ab0dbc170c80f02f6d719b59e3c397aa9cfac8bc8aa2a3242205a08f4c"
+      },
+      "P02-D4-09": {
+        "app_needs": "af6f169c5869b8929fd12aa07ddcf32c9619c3eff01db2a68f7d21580ac88b89",
+        "app_plan": "6459e087181aa8522adfacbd59128009e87c1d998cfb0708d83fe6f897e34d16"
+      },
+      "P03-D4-10": {
+        "app_needs": "bc276c8fbcd90af7ea218c2146e0228aa3b21203b2aced0398036f59673ce9b1",
+        "app_plan": "a3a922df89dc81bc81eae576cf95331b2ae3ed9d60232ea62ed667ae5ce9b433"
+      }
+    },
+    "plan_post_treatment_fields": "Fresh Needs and categories derived from Needs may differ."
+  }
+}
