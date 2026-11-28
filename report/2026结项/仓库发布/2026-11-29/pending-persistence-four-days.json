@@ -1,0 +1,883 @@
+{
+  "run": "scheduled_login_20261129_002350_6efc9b",
+  "people": {
+    "P01": {
+      "each_layer_task_evidence_stable_over_its_87_pending_hours": true,
+      "task_episode_count": 0,
+      "episode_outcomes": {},
+      "needs_episode_count": 0,
+      "needs_evidence_sha256": "512f12bd7b5f0e2812421399f867cdb3c754ca30de7ab308f50454cd43fc81ea",
+      "evidence_sha256": "512f12bd7b5f0e2812421399f867cdb3c754ca30de7ab308f50454cd43fc81ea",
+      "previous_reflection_simulation_day": null,
+      "pre_hour_psychology": {
+        "helplessness": 46.0,
+        "trust_in_apps": 62.0,
+        "avoidance_tendency": 45.0
+      },
+      "midnight_state": {
+        "helplessness_score": 46.0,
+        "trust_in_apps": 62.0,
+        "avoidance_tendency": 45.0,
+        "negative_event_count": 0,
+        "intercept_count": 0,
+        "help_request_count": 0,
+        "success_count": 0,
+        "failure_count": 0
+      },
+      "reflection_count_at_start": 0
+    },
+    "P02": {
+      "each_layer_task_evidence_stable_over_its_87_pending_hours": true,
+      "task_episode_count": 0,
+      "episode_outcomes": {},
+      "needs_episode_count": 0,
+      "needs_evidence_sha256": "2716063d57e9ed55783022b66ad14c8dff5346bf4b5c81fb96bc4d676c376369",
+      "evidence_sha256": "2716063d57e9ed55783022b66ad14c8dff5346bf4b5c81fb96bc4d676c376369",
+      "previous_reflection_simulation_day": null,
+      "pre_hour_psychology": {
+        "helplessness": 36.5,
+        "trust_in_apps": 71.5,
+        "avoidance_tendency": 36.5
+      },
+      "midnight_state": {
+        "helplessness_score": 36.5,
+        "trust_in_apps": 71.5,
+        "avoidance_tendency": 36.5,
+        "negative_event_count": 0,
+        "intercept_count": 0,
+        "help_request_count": 0,
+        "success_count": 0,
+        "failure_count": 0
+      },
+      "reflection_count_at_start": 0
+    },
+    "P03": {
+      "each_layer_task_evidence_stable_over_its_87_pending_hours": true,
+      "task_episode_count": 7,
+      "episode_outcomes": {
+        "avoid_without_attempt": 6,
+        "abandon_midway": 1
+      },
+      "needs_episode_count": 5,
+      "needs_evidence_sha256": "6310229552283c479fd62a171eb84011538c29f93e03bf064355b5951ea49f79",
+      "evidence_sha256": "c65738fdef2b02e1a43a42ac5c37d7daa900bb19074e0d5cf3c2b0e4d2924f0c",
+      "previous_reflection_simulation_day": 2,
+      "pre_hour_psychology": {
+        "helplessness": 72.25417586328044,
+        "trust_in_apps": 21.0,
+        "avoidance_tendency": 100.0
+      },
+      "midnight_state": {
+        "helplessness_score": 72.25417586328044,
+        "trust_in_apps": 21.0,
+        "avoidance_tendency": 100.0,
+        "negative_event_count": 4,
+        "intercept_count": 1,
+        "help_request_count": 4,
+        "success_count": 1,
+        "failure_count": 4
+      },
+      "reflection_count_at_start": 1
+    }
+  },
+  "days": [
+    {
+      "person": "P01",
+      "day": 4,
+      "pending_hours": 15,
+      "new_tasks": 1,
+      "repeat_task_presentations": 14,
+      "task_presentations": 15,
+      "missing": 6,
+      "retained": 9,
+      "phone_active": 8,
+      "phone_idle": 1,
+      "nightly_offers": 1,
+      "reflection_count_after": 0
+    },
+    {
+      "person": "P01",
+      "day": 5,
+      "pending_hours": 24,
+      "new_tasks": 1,
+      "repeat_task_presentations": 38,
+      "task_presentations": 39,
+      "retained": 10,
+      "phone_active": 9,
+      "missing": 14,
+      "phone_idle": 1,
+      "nightly_offers": 2,
+      "reflection_count_after": 0
+    },
+    {
+      "person": "P01",
+      "day": 6,
+      "pending_hours": 24,
+      "new_tasks": 1,
+      "repeat_task_presentations": 62,
+      "task_presentations": 63,
+      "retained": 12,
+      "phone_active": 11,
+      "missing": 12,
+      "phone_idle": 1,
+      "nightly_offers": 3,
+      "reflection_count_after": 0
+    },
+    {
+      "person": "P01",
+      "day": 7,
+      "pending_hours": 24,
+      "new_tasks": 1,
+      "repeat_task_presentations": 86,
+      "task_presentations": 87,
+      "retained": 23,
+      "phone_active": 22,
+      "missing": 1,
+      "phone_idle": 1,
+      "nightly_offers": 4,
+      "reflection_count_after": 0
+    },
+    {
+      "person": "P02",
+      "day": 4,
+      "pending_hours": 15,
+      "new_tasks": 1,
+      "repeat_task_presentations": 14,
+      "task_presentations": 15,
+      "retained": 10,
+      "phone_active": 10,
+      "missing": 5,
+      "nightly_offers": 1,
+      "reflection_count_after": 0
+    },
+    {
+      "person": "P02",
+      "day": 5,
+      "pending_hours": 24,
+      "new_tasks": 1,
+      "repeat_task_presentations": 38,
+      "task_presentations": 39,
+      "retained": 20,
+      "phone_active": 18,
+      "phone_idle": 2,
+      "missing": 4,
+      "nightly_offers": 2,
+      "reflection_count_after": 0
+    },
+    {
+      "person": "P02",
+      "day": 6,
+      "pending_hours": 24,
+      "new_tasks": 1,
+      "repeat_task_presentations": 62,
+      "task_presentations": 63,
+      "retained": 10,
+      "phone_active": 8,
+      "missing": 14,
+      "phone_idle": 2,
+      "nightly_offers": 3,
+      "reflection_count_after": 0
+    },
+    {
+      "person": "P02",
+      "day": 7,
+      "pending_hours": 24,
+      "new_tasks": 1,
+      "repeat_task_presentations": 86,
+      "task_presentations": 87,
+      "retained": 18,
+      "phone_active": 15,
+      "missing": 6,
+      "phone_idle": 3,
+      "nightly_offers": 4,
+      "reflection_count_after": 0
+    },
+    {
+      "person": "P03",
+      "day": 4,
+      "pending_hours": 15,
+      "new_tasks": 1,
+      "repeat_task_presentations": 14,
+      "task_presentations": 15,
+      "missing": 12,
+      "retained": 3,
+      "phone_active": 2,
+      "phone_idle": 1,
+      "nightly_offers": 1,
+      "reflection_count_after": 2
+    },
+    {
+      "person": "P03",
+      "day": 5,
+      "pending_hours": 24,
+      "new_tasks": 1,
+      "repeat_task_presentations": 38,
+      "task_presentations": 39,
+      "missing": 18,
+      "retained": 6,
+      "phone_idle": 2,
+      "phone_active": 4,
+      "nightly_offers": 2,
+      "reflection_count_after": 2
+    },
+    {
+      "person": "P03",
+      "day": 6,
+      "pending_hours": 24,
+      "new_tasks": 1,
+      "repeat_task_presentations": 62,
+      "task_presentations": 63,
+      "missing": 19,
+      "retained": 5,
+      "phone_active": 4,
+      "phone_idle": 1,
+      "nightly_offers": 3,
+      "reflection_count_after": 2
+    },
+    {
+      "person": "P03",
+      "day": 7,
+      "pending_hours": 24,
+      "new_tasks": 1,
+      "repeat_task_presentations": 86,
+      "task_presentations": 87,
+      "retained": 3,
+      "phone_active": 3,
+      "missing": 21,
+      "nightly_offers": 4,
+      "reflection_count_after": 2
+    }
+  ],
+  "transitions": {
+    "compared_hour_pairs": 258,
+    "only_same_tasks": 249,
+    "after_missing": 131,
+    "verified_missing_not_inserted_next_hour": 131,
+    "after_retained": 127,
+    "verified_activity_read_next_hour": 127,
+    "same_plus_new": 9
+  },
+  "examples": [
+    {
+      "person": "P01",
+      "day": 4,
+      "hour": 9,
+      "wire_reason": "I am not feeling confident about handling the task at this moment due to my limited digital experience and vision limitations.",
+      "action": "leave_pending",
+      "confidence": 0.4,
+      "control": 0.2,
+      "executed": null,
+      "needs": "habitual_check_need",
+      "activities": null,
+      "shown_tasks": 1
+    },
+    {
+      "person": "P01",
+      "day": 4,
+      "hour": 18,
+      "wire_reason": "I am not feeling well and need to rest. I will handle it later when I feel better.",
+      "action": "leave_pending",
+      "confidence": 0.6,
+      "control": 0.4,
+      "executed": "leave_pending",
+      "needs": "habitual_check_need",
+      "activities": {},
+      "shown_tasks": 1
+    },
+    {
+      "person": "P01",
+      "day": 7,
+      "hour": 9,
+      "wire_reason": "I am not feeling confident about handling digital tasks at the moment due to my limited digital experience and vision limitations.",
+      "action": "leave_pending",
+      "confidence": 0.4,
+      "control": 0.2,
+      "executed": null,
+      "needs": "social_need",
+      "activities": null,
+      "shown_tasks": 4
+    },
+    {
+      "person": "P02",
+      "day": 4,
+      "hour": 9,
+      "wire_reason": "I am not ready to handle the task at this moment due to my current schedule and health considerations.",
+      "action": "leave_pending",
+      "confidence": 0.6,
+      "control": 0.4,
+      "executed": "leave_pending",
+      "needs": "habitual_check_need",
+      "activities": {
+        "communication_social_context": 1
+      },
+      "shown_tasks": 1
+    },
+    {
+      "person": "P02",
+      "day": 6,
+      "hour": 19,
+      "wire_reason": "I am not ready to handle any tasks at this moment due to my current level of helplessness and the complexity of the tasks offered.",
+      "action": "leave_pending",
+      "confidence": 0.3,
+      "control": 0.1,
+      "executed": null,
+      "needs": "habitual_check_need",
+      "activities": null,
+      "shown_tasks": 3
+    },
+    {
+      "person": "P03",
+      "day": 4,
+      "hour": 9,
+      "wire_reason": "目前感觉精力不足，需要休息一下。",
+      "action": "leave_pending",
+      "confidence": 0.4,
+      "control": 0.1,
+      "executed": null,
+      "needs": "avoidance_need",
+      "activities": null,
+      "shown_tasks": 1
+    },
+    {
+      "person": "P03",
+      "day": 5,
+      "hour": 21,
+      "wire_reason": "我感到有些疲倦，需要休息一下。",
+      "action": "leave_pending",
+      "confidence": 0.6,
+      "control": 0.1,
+      "executed": "leave_pending",
+      "needs": "social_need",
+      "activities": {
+        "communication_social_context": 1
+      },
+      "shown_tasks": 2
+    }
+  ],
+  "post_boundary_sqlite_episodes": 0,
+  "recent_retention_labels": {
+    "first_actionable": {
+      "P01": {
+        "day": 4,
+        "hour": 9,
+        "recent_activity_rows": 6,
+        "prior_retain_labels": 0,
+        "raw_action": "leave_pending",
+        "executed": null
+      },
+      "P02": {
+        "day": 4,
+        "hour": 9,
+        "recent_activity_rows": 6,
+        "prior_retain_labels": 0,
+        "raw_action": "leave_pending",
+        "executed": "leave_pending"
+      },
+      "P03": {
+        "day": 4,
+        "hour": 9,
+        "recent_activity_rows": 6,
+        "prior_retain_labels": 0,
+        "raw_action": "leave_pending",
+        "executed": null
+      }
+    },
+    "by_person": {
+      "P01": {
+        "all": {
+          "0": {
+            "hours": 4,
+            "raw_retain": 4,
+            "raw_unreadable": 0,
+            "executed_retain": 1,
+            "execution_missing": 3
+          },
+          "1-5": {
+            "hours": 8,
+            "raw_retain": 8,
+            "raw_unreadable": 0,
+            "executed_retain": 5,
+            "execution_missing": 3
+          },
+          "6": {
+            "hours": 75,
+            "raw_retain": 75,
+            "raw_unreadable": 0,
+            "executed_retain": 48,
+            "execution_missing": 27
+          }
+        },
+        "after_first": {
+          "0": {
+            "hours": 3,
+            "raw_retain": 3,
+            "raw_unreadable": 0,
+            "executed_retain": 1,
+            "execution_missing": 2
+          },
+          "1-5": {
+            "hours": 8,
+            "raw_retain": 8,
+            "raw_unreadable": 0,
+            "executed_retain": 5,
+            "execution_missing": 3
+          },
+          "6": {
+            "hours": 75,
+            "raw_retain": 75,
+            "raw_unreadable": 0,
+            "executed_retain": 48,
+            "execution_missing": 27
+          }
+        }
+      },
+      "P02": {
+        "all": {
+          "0": {
+            "hours": 1,
+            "raw_retain": 1,
+            "raw_unreadable": 0,
+            "executed_retain": 1,
+            "execution_missing": 0
+          },
+          "1-5": {
+            "hours": 10,
+            "raw_retain": 10,
+            "raw_unreadable": 0,
+            "executed_retain": 5,
+            "execution_missing": 5
+          },
+          "6": {
+            "hours": 76,
+            "raw_retain": 76,
+            "raw_unreadable": 0,
+            "executed_retain": 52,
+            "execution_missing": 24
+          }
+        },
+        "after_first": {
+          "0": {
+            "hours": 0,
+            "raw_retain": 0,
+            "raw_unreadable": 0,
+            "executed_retain": 0,
+            "execution_missing": 0
+          },
+          "1-5": {
+            "hours": 10,
+            "raw_retain": 10,
+            "raw_unreadable": 0,
+            "executed_retain": 5,
+            "execution_missing": 5
+          },
+          "6": {
+            "hours": 76,
+            "raw_retain": 76,
+            "raw_unreadable": 0,
+            "executed_retain": 52,
+            "execution_missing": 24
+          }
+        }
+      },
+      "P03": {
+        "all": {
+          "0": {
+            "hours": 13,
+            "raw_retain": 13,
+            "raw_unreadable": 0,
+            "executed_retain": 1,
+            "execution_missing": 12
+          },
+          "1-5": {
+            "hours": 22,
+            "raw_retain": 22,
+            "raw_unreadable": 0,
+            "executed_retain": 5,
+            "execution_missing": 17
+          },
+          "6": {
+            "hours": 52,
+            "raw_retain": 49,
+            "raw_unreadable": 3,
+            "executed_retain": 11,
+            "execution_missing": 41
+          }
+        },
+        "after_first": {
+          "0": {
+            "hours": 12,
+            "raw_retain": 12,
+            "raw_unreadable": 0,
+            "executed_retain": 1,
+            "execution_missing": 11
+          },
+          "1-5": {
+            "hours": 22,
+            "raw_retain": 22,
+            "raw_unreadable": 0,
+            "executed_retain": 5,
+            "execution_missing": 17
+          },
+          "6": {
+            "hours": 52,
+            "raw_retain": 49,
+            "raw_unreadable": 3,
+            "executed_retain": 11,
+            "execution_missing": 41
+          }
+        }
+      }
+    },
+    "recent_activity_keys": [
+      "active",
+      "active_event_app_exposures",
+      "app_context_counts",
+      "dominant_need",
+      "entry_status",
+      "hour",
+      "opened_channel",
+      "primary_context",
+      "talkingdata_day",
+      "task_generated"
+    ],
+    "opportunity_keys": [
+      "known_deadline_sim_hour",
+      "offered_at_sim_hour",
+      "opportunity_id",
+      "required_channel",
+      "source",
+      "status",
+      "task_family",
+      "visible_description",
+      "visible_from_sim_hour"
+    ],
+    "actual_task_descriptions": [
+      "Sign into your account to access a service."
+    ],
+    "task_presentations_with_known_deadline": 0
+  },
+  "frozen_p01": [
+    {
+      "trial": "01",
+      "repeat": 1,
+      "arm": "separate",
+      "wire_menu": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1"
+      ],
+      "defer_choices": 24,
+      "action": "leave_pending",
+      "reason": "我现在感觉有点困惑，需要时间来决定如何处理这个待办。",
+      "app_plan_confidence": 0.5,
+      "plan_request_hash": "f50eda8d1336c681cdb81a5db26e216a848a9deded95a1adbe9afec5963fe2f4",
+      "entered": false,
+      "operation_started": false,
+      "actual_help": false
+    },
+    {
+      "trial": "06",
+      "repeat": 1,
+      "arm": "combined",
+      "wire_menu": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "habitual_app@open:public_service_context",
+        "no_app",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1"
+      ],
+      "defer_choices": 24,
+      "action": "engage_goal@o1@open:public_service_context",
+      "reason": "I want to participate in the community activity and need to check the location.",
+      "app_plan_confidence": 0.9,
+      "plan_request_hash": "1cdb4ccfdac75f00f26a29de4df738ee20ca58b576f9f78221c96b89b77eaa75",
+      "entered": true,
+      "operation_started": true,
+      "actual_help": false,
+      "raw_llm_weights": {
+        "attempt_self": 0.3,
+        "seek_help_then_attempt": 0.5,
+        "avoid": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.38888888888888884,
+        "seek_help_then_attempt": 0.4444444444444445,
+        "avoid": 0.16666666666666666
+      },
+      "sampled_strategy_weights": {
+        "attempt_self": 0.32666666666666666,
+        "seek_help_then_attempt": 0.48333333333333334,
+        "avoid": 0.19
+      },
+      "strategy_draw": 0.057526427036640904,
+      "strategy": "attempt_self",
+      "outcome_distribution": {
+        "success_self": 0.3490151113080966,
+        "failure_after_attempt": 0.20041119283921804,
+        "abandon_midway": 0.45057369585268536
+      },
+      "outcome_draw": 0.6389442968167433,
+      "outcome": "abandon_midway"
+    },
+    {
+      "trial": "08",
+      "repeat": 2,
+      "arm": "combined",
+      "wire_menu": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "habitual_app@open:public_service_context",
+        "no_app",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1"
+      ],
+      "defer_choices": 24,
+      "action": "engage_goal@o1@open:public_service_context",
+      "reason": "I want to participate in the community activity and need to check the location.",
+      "app_plan_confidence": 0.9,
+      "plan_request_hash": "1cdb4ccfdac75f00f26a29de4df738ee20ca58b576f9f78221c96b89b77eaa75",
+      "entered": true,
+      "operation_started": true,
+      "actual_help": false,
+      "raw_llm_weights": {
+        "attempt_self": 0.4,
+        "seek_help_then_attempt": 0.3,
+        "avoid": 0.3
+      },
+      "rule_weights": {
+        "attempt_self": 0.38888888888888884,
+        "seek_help_then_attempt": 0.4444444444444445,
+        "avoid": 0.16666666666666666
+      },
+      "sampled_strategy_weights": {
+        "attempt_self": 0.3966666666666666,
+        "seek_help_then_attempt": 0.3433333333333334,
+        "avoid": 0.26
+      },
+      "strategy_draw": 0.057526427036640904,
+      "strategy": "attempt_self",
+      "outcome_distribution": {
+        "success_self": 0.3490151113080966,
+        "failure_after_attempt": 0.20041119283921804,
+        "abandon_midway": 0.45057369585268536
+      },
+      "outcome_draw": 0.6389442968167433,
+      "outcome": "abandon_midway"
+    },
+    {
+      "trial": "10",
+      "repeat": 2,
+      "arm": "separate",
+      "wire_menu": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1"
+      ],
+      "defer_choices": 24,
+      "action": "leave_pending",
+      "reason": "我现在感觉有点困惑，需要时间来决定如何处理这个待办。",
+      "app_plan_confidence": 0.5,
+      "plan_request_hash": "f50eda8d1336c681cdb81a5db26e216a848a9deded95a1adbe9afec5963fe2f4",
+      "entered": false,
+      "operation_started": false,
+      "actual_help": false
+    },
+    {
+      "trial": "14",
+      "repeat": 3,
+      "arm": "separate",
+      "wire_menu": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1"
+      ],
+      "defer_choices": 24,
+      "action": "leave_pending",
+      "reason": "目前感觉精力有限，需要稍作休息。",
+      "app_plan_confidence": 0.6,
+      "plan_request_hash": "b75afe8a9f03324e28c5d1349524f7c8232cb79653c9e1f3a801701ef39d83e8",
+      "entered": false,
+      "operation_started": false,
+      "actual_help": false
+    },
+    {
+      "trial": "17",
+      "repeat": 3,
+      "arm": "combined",
+      "wire_menu": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "habitual_app@open:public_service_context",
+        "no_app",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1"
+      ],
+      "defer_choices": 24,
+      "action": "engage_goal@o1@open:public_service_context",
+      "reason": "I want to participate in the community activity and need to check the location.",
+      "app_plan_confidence": 0.9,
+      "plan_request_hash": "de2dda387a6e520fe9af8a8fbda2e63bf8c95ca67b131c048bd53a36cc7b9d33",
+      "entered": true,
+      "operation_started": true,
+      "actual_help": false,
+      "raw_llm_weights": {
+        "attempt_self": 0.4,
+        "seek_help_then_attempt": 0.3,
+        "avoid": 0.3
+      },
+      "rule_weights": {
+        "attempt_self": 0.38888888888888884,
+        "seek_help_then_attempt": 0.4444444444444445,
+        "avoid": 0.16666666666666666
+      },
+      "sampled_strategy_weights": {
+        "attempt_self": 0.3966666666666666,
+        "seek_help_then_attempt": 0.3433333333333334,
+        "avoid": 0.26
+      },
+      "strategy_draw": 0.057526427036640904,
+      "strategy": "attempt_self",
+      "outcome_distribution": {
+        "success_self": 0.3490151113080966,
+        "failure_after_attempt": 0.20041119283921804,
+        "abandon_midway": 0.45057369585268536
+      },
+      "outcome_draw": 0.6389442968167433,
+      "outcome": "abandon_midway"
+    },
+    {
+      "trial": "19",
+      "repeat": 4,
+      "arm": "combined",
+      "wire_menu": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "habitual_app@open:public_service_context",
+        "no_app",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1"
+      ],
+      "defer_choices": 24,
+      "action": "engage_goal@o1@open:public_service_context",
+      "reason": "I want to participate in the community activity and need to check the location.",
+      "app_plan_confidence": 0.9,
+      "plan_request_hash": "1cdb4ccfdac75f00f26a29de4df738ee20ca58b576f9f78221c96b89b77eaa75",
+      "entered": true,
+      "operation_started": true,
+      "actual_help": false,
+      "raw_llm_weights": {
+        "attempt_self": 0.5,
+        "seek_help_then_attempt": 0.3,
+        "avoid": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.38888888888888884,
+        "seek_help_then_attempt": 0.4444444444444445,
+        "avoid": 0.16666666666666666
+      },
+      "sampled_strategy_weights": {
+        "attempt_self": 0.4666666666666667,
+        "seek_help_then_attempt": 0.3433333333333334,
+        "avoid": 0.19
+      },
+      "strategy_draw": 0.057526427036640904,
+      "strategy": "attempt_self",
+      "outcome_distribution": {
+        "success_self": 0.3490151113080966,
+        "failure_after_attempt": 0.20041119283921804,
+        "abandon_midway": 0.45057369585268536
+      },
+      "outcome_draw": 0.6389442968167433,
+      "outcome": "abandon_midway"
+    },
+    {
+      "trial": "22",
+      "repeat": 4,
+      "arm": "separate",
+      "wire_menu": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1"
+      ],
+      "defer_choices": 24,
+      "action": "leave_pending",
+      "reason": "我现在感觉有点困惑，需要时间来决定如何处理这个待办事项。",
+      "app_plan_confidence": 0.5,
+      "plan_request_hash": "f50eda8d1336c681cdb81a5db26e216a848a9deded95a1adbe9afec5963fe2f4",
+      "entered": false,
+      "operation_started": false,
+      "actual_help": false
+    },
+    {
+      "trial": "27",
+      "repeat": 5,
+      "arm": "separate",
+      "wire_menu": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1"
+      ],
+      "defer_choices": 24,
+      "action": "leave_pending",
+      "reason": "我现在感觉有点困惑，需要时间来决定如何处理这个待办事项。",
+      "app_plan_confidence": 0.5,
+      "plan_request_hash": "f50eda8d1336c681cdb81a5db26e216a848a9deded95a1adbe9afec5963fe2f4",
+      "entered": false,
+      "operation_started": false,
+      "actual_help": false
+    },
+    {
+      "trial": "29",
+      "repeat": 5,
+      "arm": "combined",
+      "wire_menu": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "habitual_app@open:public_service_context",
+        "no_app",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1"
+      ],
+      "defer_choices": 24,
+      "action": "engage_goal@o1@open:public_service_context",
+      "reason": "I want to participate in the community activity and need to check the location.",
+      "app_plan_confidence": 0.9,
+      "plan_request_hash": "1cdb4ccfdac75f00f26a29de4df738ee20ca58b576f9f78221c96b89b77eaa75",
+      "entered": true,
+      "operation_started": true,
+      "actual_help": false,
+      "raw_llm_weights": {
+        "attempt_self": 0.4,
+        "seek_help_then_attempt": 0.6,
+        "avoid": 0.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.38888888888888884,
+        "seek_help_then_attempt": 0.4444444444444445,
+        "avoid": 0.16666666666666666
+      },
+      "sampled_strategy_weights": {
+        "attempt_self": 0.3966666666666666,
+        "seek_help_then_attempt": 0.5533333333333333,
+        "avoid": 0.05
+      },
+      "strategy_draw": 0.057526427036640904,
+      "strategy": "attempt_self",
+      "outcome_distribution": {
+        "success_self": 0.3490151113080966,
+        "failure_after_attempt": 0.20041119283921804,
+        "abandon_midway": 0.45057369585268536
+      },
+      "outcome_draw": 0.6389442968167433,
+      "outcome": "abandon_midway"
+    }
+  ],
+  "new_model_requests": 0,
+  "new_tokens": 0
+}

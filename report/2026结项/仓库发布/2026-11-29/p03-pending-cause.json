@@ -1,0 +1,1552 @@
+{
+  "model": "glm-4-flashx",
+  "actor": "P03",
+  "intervention": "only display resident's initial login efficacy",
+  "displayed_initial_efficacy": 22.92,
+  "daily_historical": {
+    "4": {
+      "split": {
+        "pending_hours": 15,
+        "leave_pending": 3,
+        "technical_missing": 12,
+        "strategy_calls": 0
+      },
+      "combined": {
+        "strategy_entries": 6,
+        "operations": 1,
+        "help_delivered": 1
+      },
+      "historical_strategies": [
+        {
+          "day": 4,
+          "hour": 9,
+          "upper_action": "engage_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 3.7695,
+          "helplessness": 79.6272,
+          "felt_control": 21.0,
+          "task_value": 41.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.05529953917050692,
+            "seek_help_then_attempt": 0.40552995391705077,
+            "avoid": 0.5391705069124424
+          },
+          "original_request_sha256": "b6fd619c2def8a07c16fad1343464d973ca8cb0c57b118bbf704ccbc1c5d5c79",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 0.8,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.048383500557413604,
+            "seek_help_then_attempt": 0.11772575250836123,
+            "avoid": 0.8338907469342252
+          },
+          "nonavoid_probability": 0.16610925306577484,
+          "strategy_draw": 0.2635904433350189,
+          "sampled_strategy": "avoid"
+        },
+        {
+          "day": 4,
+          "hour": 10,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 1.7695,
+          "helplessness": 81.818,
+          "felt_control": 21.0,
+          "task_value": 41.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.05529953917050692,
+            "seek_help_then_attempt": 0.40552995391705077,
+            "avoid": 0.5391705069124424
+          },
+          "original_request_sha256": "51111c6da44a457cd4f591f5fd4ba9f70d290423fca2d48601fcbce796eba3a1",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 0.8,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.048383500557413604,
+            "seek_help_then_attempt": 0.11772575250836123,
+            "avoid": 0.8338907469342252
+          },
+          "nonavoid_probability": 0.16610925306577484,
+          "strategy_draw": 0.4270077810980628,
+          "sampled_strategy": "avoid"
+        },
+        {
+          "day": 4,
+          "hour": 12,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 0.0,
+          "helplessness": 83.9594,
+          "felt_control": 30.0,
+          "task_value": 50.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.05529953917050692,
+            "seek_help_then_attempt": 0.40552995391705077,
+            "avoid": 0.5391705069124424
+          },
+          "original_request_sha256": "d21dd6dcb7688534091e5efa305d2ed33849e6002b0e715c85e879eb4fb06c51",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 0.8,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.048383500557413604,
+            "seek_help_then_attempt": 0.11772575250836123,
+            "avoid": 0.8338907469342252
+          },
+          "nonavoid_probability": 0.16610925306577484,
+          "strategy_draw": 0.8832646418611647,
+          "sampled_strategy": "avoid"
+        },
+        {
+          "day": 4,
+          "hour": 15,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 0.0,
+          "helplessness": 85.5227,
+          "felt_control": 20.0,
+          "task_value": 50.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.05073995771670191,
+            "seek_help_then_attempt": 0.21987315010570824,
+            "avoid": 0.7293868921775899
+          },
+          "original_request_sha256": "98bf74c3cea17d2a84162c5b5f685ff9e72aca8ffca0ba1f03d3e20e47ed158d",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 0.8,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.04831954234344673,
+            "seek_help_then_attempt": 0.06374501992031872,
+            "avoid": 0.8879354377362345
+          },
+          "nonavoid_probability": 0.11206456226376546,
+          "strategy_draw": 0.2924774976196898,
+          "sampled_strategy": "avoid"
+        },
+        {
+          "day": 4,
+          "hour": 18,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 0.0,
+          "helplessness": 87.4353,
+          "felt_control": 20.0,
+          "task_value": 50.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.05073995771670191,
+            "seek_help_then_attempt": 0.21987315010570824,
+            "avoid": 0.7293868921775899
+          },
+          "original_request_sha256": "5ecfae218d015cf1cf97d195f7e647733d7b211395b3ff43f91f6200a653a5db",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 0.8,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.04831954234344673,
+            "seek_help_then_attempt": 0.06374501992031872,
+            "avoid": 0.8879354377362345
+          },
+          "nonavoid_probability": 0.11206456226376546,
+          "strategy_draw": 0.1344097938694241,
+          "sampled_strategy": "avoid"
+        },
+        {
+          "day": 4,
+          "hour": 19,
+          "upper_action": "continue_goal",
+          "operation": true,
+          "outcome": "abandon_midway",
+          "help_delivery": "delivered",
+          "efficacy": 0.0,
+          "helplessness": 89.3225,
+          "felt_control": 20.0,
+          "task_value": 50.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.05073995771670191,
+            "seek_help_then_attempt": 0.21987315010570824,
+            "avoid": 0.7293868921775899
+          },
+          "original_request_sha256": "e97f6fb155b74a104ed4aa5e42d7930fb7b0bfba9c51615f2255d78371c6b3e3",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 0.8,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.04831954234344673,
+            "seek_help_then_attempt": 0.06374501992031872,
+            "avoid": 0.8879354377362345
+          },
+          "nonavoid_probability": 0.11206456226376546,
+          "strategy_draw": 0.10682652000541315,
+          "sampled_strategy": "seek_help_then_attempt"
+        }
+      ]
+    },
+    "5": {
+      "split": {
+        "pending_hours": 24,
+        "leave_pending": 6,
+        "technical_missing": 18,
+        "strategy_calls": 0
+      },
+      "combined": {
+        "strategy_entries": 4,
+        "operations": 0,
+        "help_delivered": 0
+      },
+      "historical_strategies": [
+        {
+          "day": 5,
+          "hour": 19,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 0.0,
+          "helplessness": 93.1315,
+          "felt_control": 20.0,
+          "task_value": 50.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.049079754601226995,
+            "seek_help_then_attempt": 0.19631901840490795,
+            "avoid": 0.754601226993865
+          },
+          "original_request_sha256": "0e6fe43a0c52d828b7453a3deb2bd53df974d7963f11daacec84cc12f2437f65",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 0.8,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.0482962962962963,
+            "seek_help_then_attempt": 0.056888888888888885,
+            "avoid": 0.8948148148148148
+          },
+          "nonavoid_probability": 0.10518518518518519,
+          "strategy_draw": 0.9453320090089895,
+          "sampled_strategy": "avoid"
+        },
+        {
+          "day": 5,
+          "hour": 21,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 0.0,
+          "helplessness": 95.6987,
+          "felt_control": 20.0,
+          "task_value": 50.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.049079754601226995,
+            "seek_help_then_attempt": 0.19631901840490795,
+            "avoid": 0.754601226993865
+          },
+          "original_request_sha256": "0084a235e98b1e567b816e7660dc6e5458df308751b7240a9daaa5f2de73763e",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 0.8,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.0482962962962963,
+            "seek_help_then_attempt": 0.056888888888888885,
+            "avoid": 0.8948148148148148
+          },
+          "nonavoid_probability": 0.10518518518518519,
+          "strategy_draw": 0.22376634267194806,
+          "sampled_strategy": "avoid"
+        },
+        {
+          "day": 5,
+          "hour": 22,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 0.0,
+          "helplessness": 98.2179,
+          "felt_control": 20.0,
+          "task_value": 50.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.049079754601226995,
+            "seek_help_then_attempt": 0.19631901840490795,
+            "avoid": 0.754601226993865
+          },
+          "original_request_sha256": "fa4a9b549aadf0a23f5ba0b066ec9248afe0c9b477adbc5f8b84f574be550dcc",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 0.9,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.0482962962962963,
+            "seek_help_then_attempt": 0.056888888888888885,
+            "avoid": 0.8948148148148148
+          },
+          "nonavoid_probability": 0.10518518518518519,
+          "strategy_draw": 0.49179400765467074,
+          "sampled_strategy": "avoid"
+        },
+        {
+          "day": 5,
+          "hour": 23,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 0.0,
+          "helplessness": 99.6901,
+          "felt_control": 20.0,
+          "task_value": 50.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.05161290322580645,
+            "seek_help_then_attempt": 0.20645161290322578,
+            "avoid": 0.7419354838709677
+          },
+          "original_request_sha256": "450a09bb60d9f26de0ccb70b6fecb6eedb52e590a8a8f306d060705412b3ebb3",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 0.9,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.0483317742438416,
+            "seek_help_then_attempt": 0.0598690364826941,
+            "avoid": 0.8917991892734642
+          },
+          "nonavoid_probability": 0.1082008107265357,
+          "strategy_draw": 0.3176784189177829,
+          "sampled_strategy": "avoid"
+        }
+      ]
+    },
+    "6": {
+      "split": {
+        "pending_hours": 24,
+        "leave_pending": 5,
+        "technical_missing": 19,
+        "strategy_calls": 0
+      },
+      "combined": {
+        "strategy_entries": 6,
+        "operations": 0,
+        "help_delivered": 0
+      },
+      "historical_strategies": [
+        {
+          "day": 6,
+          "hour": 10,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 0.0,
+          "helplessness": 100.0,
+          "felt_control": 20.0,
+          "task_value": 50.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.05161290322580645,
+            "seek_help_then_attempt": 0.20645161290322578,
+            "avoid": 0.7419354838709677
+          },
+          "original_request_sha256": "107fb910baee4c0e3d3a952b6411439e4bd28eb09892e9e54a2595374d20b788",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 0.9,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.0483317742438416,
+            "seek_help_then_attempt": 0.0598690364826941,
+            "avoid": 0.8917991892734642
+          },
+          "nonavoid_probability": 0.1082008107265357,
+          "strategy_draw": 0.9116272321687967,
+          "sampled_strategy": "avoid"
+        },
+        {
+          "day": 6,
+          "hour": 14,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 0.0,
+          "helplessness": 100.0,
+          "felt_control": 20.0,
+          "task_value": 50.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.05161290322580645,
+            "seek_help_then_attempt": 0.20645161290322578,
+            "avoid": 0.7419354838709677
+          },
+          "original_request_sha256": "91630e17c19ab3897d101f53bca820eb36a90e9806a72310d6c270b744238be1",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 0.8,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.0483317742438416,
+            "seek_help_then_attempt": 0.0598690364826941,
+            "avoid": 0.8917991892734642
+          },
+          "nonavoid_probability": 0.1082008107265357,
+          "strategy_draw": 0.7095689844319817,
+          "sampled_strategy": "avoid"
+        },
+        {
+          "day": 6,
+          "hour": 15,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 0.0,
+          "helplessness": 100.0,
+          "felt_control": 20.0,
+          "task_value": 50.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.05161290322580645,
+            "seek_help_then_attempt": 0.20645161290322578,
+            "avoid": 0.7419354838709677
+          },
+          "original_request_sha256": "45150cb4f8edd1c78930d7adb5deabbb50c11a705e5ebe6198be82d5b1ca5a97",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 1.0,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.0483317742438416,
+            "seek_help_then_attempt": 0.0598690364826941,
+            "avoid": 0.8917991892734642
+          },
+          "nonavoid_probability": 0.1082008107265357,
+          "strategy_draw": 0.4435711464055794,
+          "sampled_strategy": "avoid"
+        },
+        {
+          "day": 6,
+          "hour": 18,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 0.0,
+          "helplessness": 100.0,
+          "felt_control": 20.0,
+          "task_value": 40.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.05161290322580645,
+            "seek_help_then_attempt": 0.20645161290322578,
+            "avoid": 0.7419354838709677
+          },
+          "original_request_sha256": "859ab99ace5d4dd8cae165f8ae40e94b7cad62f8169620fa1e65bfc8edf8ebf4",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 0.8,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.0483317742438416,
+            "seek_help_then_attempt": 0.0598690364826941,
+            "avoid": 0.8917991892734642
+          },
+          "nonavoid_probability": 0.1082008107265357,
+          "strategy_draw": 0.49788263030109103,
+          "sampled_strategy": "avoid"
+        },
+        {
+          "day": 6,
+          "hour": 19,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 0.0,
+          "helplessness": 100.0,
+          "felt_control": 20.0,
+          "task_value": 40.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.052631578947368425,
+            "seek_help_then_attempt": 0.21052631578947367,
+            "avoid": 0.7368421052631579
+          },
+          "original_request_sha256": "5f5441cabf0760c55db560232fb4c7d231cf55c0e7fe057df409b45b03c363f0",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 1.0,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.04834605597964377,
+            "seek_help_then_attempt": 0.06106870229007633,
+            "avoid": 0.8905852417302799
+          },
+          "nonavoid_probability": 0.1094147582697201,
+          "strategy_draw": 0.9943753240136206,
+          "sampled_strategy": "avoid"
+        },
+        {
+          "day": 6,
+          "hour": 21,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 0.0,
+          "helplessness": 100.0,
+          "felt_control": 20.0,
+          "task_value": 40.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.052631578947368425,
+            "seek_help_then_attempt": 0.21052631578947367,
+            "avoid": 0.7368421052631579
+          },
+          "original_request_sha256": "ab5909ca1b36c883224460936fc3ca99768586d7ddf62bede7eaf295e34eb79a",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 1.0,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.04834605597964377,
+            "seek_help_then_attempt": 0.06106870229007633,
+            "avoid": 0.8905852417302799
+          },
+          "nonavoid_probability": 0.1094147582697201,
+          "strategy_draw": 0.3270308199397286,
+          "sampled_strategy": "avoid"
+        }
+      ]
+    },
+    "7": {
+      "split": {
+        "pending_hours": 24,
+        "leave_pending": 3,
+        "technical_missing": 21,
+        "strategy_calls": 0
+      },
+      "combined": {
+        "strategy_entries": 5,
+        "operations": 0,
+        "help_delivered": 0
+      },
+      "historical_strategies": [
+        {
+          "day": 7,
+          "hour": 0,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 0.0,
+          "helplessness": 100.0,
+          "felt_control": 20.0,
+          "task_value": 50.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.052631578947368425,
+            "seek_help_then_attempt": 0.21052631578947367,
+            "avoid": 0.7368421052631579
+          },
+          "original_request_sha256": "525ef31033cd1af33efe3c774d7c02889e91f02c95569d00080250df05990a99",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 0.8,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.04834605597964377,
+            "seek_help_then_attempt": 0.06106870229007633,
+            "avoid": 0.8905852417302799
+          },
+          "nonavoid_probability": 0.1094147582697201,
+          "strategy_draw": 0.43895471100691863,
+          "sampled_strategy": "avoid"
+        },
+        {
+          "day": 7,
+          "hour": 14,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 0.0,
+          "helplessness": 100.0,
+          "felt_control": 20.0,
+          "task_value": 40.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.052631578947368425,
+            "seek_help_then_attempt": 0.21052631578947367,
+            "avoid": 0.7368421052631579
+          },
+          "original_request_sha256": "01b70a4cc5d355af8218a4b7596c8b58b7eaca31e888e89705c0fbc64427ac60",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 0.8,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.04834605597964377,
+            "seek_help_then_attempt": 0.06106870229007633,
+            "avoid": 0.8905852417302799
+          },
+          "nonavoid_probability": 0.1094147582697201,
+          "strategy_draw": 0.4704393430572077,
+          "sampled_strategy": "avoid"
+        },
+        {
+          "day": 7,
+          "hour": 15,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 0.0,
+          "helplessness": 100.0,
+          "felt_control": 20.0,
+          "task_value": 40.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.052631578947368425,
+            "seek_help_then_attempt": 0.21052631578947367,
+            "avoid": 0.7368421052631579
+          },
+          "original_request_sha256": "3099c156ce4a0399b8eb10e3bc705ad115a07029be4441c15db6daf45f51c9a6",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 0.8,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.04834605597964377,
+            "seek_help_then_attempt": 0.06106870229007633,
+            "avoid": 0.8905852417302799
+          },
+          "nonavoid_probability": 0.1094147582697201,
+          "strategy_draw": 0.75810894673802,
+          "sampled_strategy": "avoid"
+        },
+        {
+          "day": 7,
+          "hour": 16,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 0.0,
+          "helplessness": 100.0,
+          "felt_control": 20.0,
+          "task_value": 40.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.052631578947368425,
+            "seek_help_then_attempt": 0.21052631578947367,
+            "avoid": 0.7368421052631579
+          },
+          "original_request_sha256": "0159bb9f751c9aaaa9e4ec7cb2931d6da3755d1bd58e8d4c8fdcfce607b021ea",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 0.8,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.04834605597964377,
+            "seek_help_then_attempt": 0.06106870229007633,
+            "avoid": 0.8905852417302799
+          },
+          "nonavoid_probability": 0.1094147582697201,
+          "strategy_draw": 0.8641767182507997,
+          "sampled_strategy": "avoid"
+        },
+        {
+          "day": 7,
+          "hour": 18,
+          "upper_action": "continue_goal",
+          "operation": false,
+          "outcome": "avoid_without_attempt",
+          "help_delivery": "not_requested",
+          "efficacy": 0.0,
+          "helplessness": 100.0,
+          "felt_control": 20.0,
+          "task_value": 50.0,
+          "mode": "hybrid",
+          "source": "hybrid_blended",
+          "rule_weights": {
+            "attempt_self": 0.052631578947368425,
+            "seek_help_then_attempt": 0.21052631578947367,
+            "avoid": 0.7368421052631579
+          },
+          "original_request_sha256": "5acc89569492ffce83b42352fd6269ba42532d0f9c9a0533343eb5c59f67bdae",
+          "raw_scores": {
+            "attempt_self": 0.0,
+            "seek_help_then_attempt": 0.0,
+            "avoid": 1.0
+          },
+          "judge_confidence": 0.8,
+          "rule_fallback": false,
+          "strategy_weights": {
+            "attempt_self": 0.04834605597964377,
+            "seek_help_then_attempt": 0.06106870229007633,
+            "avoid": 0.8905852417302799
+          },
+          "nonavoid_probability": 0.1094147582697201,
+          "strategy_draw": 0.6003284964887536,
+          "sampled_strategy": "avoid"
+        }
+      ]
+    }
+  },
+  "selected_hours": {
+    "4": 9,
+    "5": 19,
+    "6": 10,
+    "7": 0
+  },
+  "model_attempts": 24,
+  "returned_replies": 24,
+  "usage": {
+    "completion_tokens": 2157,
+    "prompt_tokens": 72708,
+    "total_tokens": 74865
+  },
+  "design_sha256": "3433f04a13e3992bd9bffd12faf2124af3da2731ef703406f77c6f2c15ffadd4",
+  "responses_sha256": "6a950fc6978ece66e77e8a35487eeccf6116d57010a924c22337d0f30a300ef9",
+  "by_day": {
+    "4": {
+      "control": {
+        "decisions": 3,
+        "valid": 3,
+        "errors": 0,
+        "mean_llm_nonavoid_score": 0.0,
+        "mean_nonavoid_probability": 0.16610925306577484,
+        "sampled": {
+          "avoid": 3
+        },
+        "rule_fallback": 0
+      },
+      "treatment": {
+        "decisions": 3,
+        "valid": 3,
+        "errors": 0,
+        "mean_llm_nonavoid_score": 0.0,
+        "mean_nonavoid_probability": 0.16610925306577484,
+        "sampled": {
+          "avoid": 3
+        },
+        "rule_fallback": 0
+      }
+    },
+    "5": {
+      "control": {
+        "decisions": 3,
+        "valid": 3,
+        "errors": 0,
+        "mean_llm_nonavoid_score": 0.0,
+        "mean_nonavoid_probability": 0.10518518518518519,
+        "sampled": {
+          "avoid": 3
+        },
+        "rule_fallback": 0
+      },
+      "treatment": {
+        "decisions": 3,
+        "valid": 3,
+        "errors": 0,
+        "mean_llm_nonavoid_score": 0.0,
+        "mean_nonavoid_probability": 0.10518518518518519,
+        "sampled": {
+          "avoid": 3
+        },
+        "rule_fallback": 0
+      }
+    },
+    "6": {
+      "control": {
+        "decisions": 3,
+        "valid": 3,
+        "errors": 0,
+        "mean_llm_nonavoid_score": 0.0,
+        "mean_nonavoid_probability": 0.1082008107265357,
+        "sampled": {
+          "avoid": 3
+        },
+        "rule_fallback": 0
+      },
+      "treatment": {
+        "decisions": 3,
+        "valid": 3,
+        "errors": 0,
+        "mean_llm_nonavoid_score": 0.0,
+        "mean_nonavoid_probability": 0.1082008107265357,
+        "sampled": {
+          "avoid": 3
+        },
+        "rule_fallback": 0
+      }
+    },
+    "7": {
+      "control": {
+        "decisions": 3,
+        "valid": 3,
+        "errors": 0,
+        "mean_llm_nonavoid_score": 0.0,
+        "mean_nonavoid_probability": 0.1094147582697201,
+        "sampled": {
+          "avoid": 3
+        },
+        "rule_fallback": 0
+      },
+      "treatment": {
+        "decisions": 3,
+        "valid": 3,
+        "errors": 0,
+        "mean_llm_nonavoid_score": 0.0,
+        "mean_nonavoid_probability": 0.1094147582697201,
+        "sampled": {
+          "avoid": 3
+        },
+        "rule_fallback": 0
+      }
+    }
+  },
+  "by_arm": {
+    "control": {
+      "decisions": 12,
+      "valid": 12,
+      "errors": 0,
+      "mean_llm_nonavoid_score": 0.0,
+      "mean_nonavoid_probability": 0.12222750181180396,
+      "sampled": {
+        "avoid": 12
+      },
+      "rule_fallback": 0
+    },
+    "treatment": {
+      "decisions": 12,
+      "valid": 12,
+      "errors": 0,
+      "mean_llm_nonavoid_score": 0.0,
+      "mean_nonavoid_probability": 0.12222750181180396,
+      "sampled": {
+        "avoid": 12
+      },
+      "rule_fallback": 0
+    }
+  },
+  "strategy_disagreement": {
+    "between": {
+      "different": 0,
+      "comparisons": 36
+    },
+    "within": {
+      "different": 0,
+      "comparisons": 24
+    }
+  },
+  "decisions": [
+    {
+      "id": "p03-d5-19-control-1",
+      "day": 5,
+      "hour": 19,
+      "arm": "control",
+      "repeat": 1,
+      "message_sha256": "0bd8e9535095129ba6a59f446a4d66947e727a2d1108c6be45f4684df6df739b",
+      "request_sha256": "0e6fe43a0c52d828b7453a3deb2bd53df974d7963f11daacec84cc12f2437f65",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.8,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.056888888888888885,
+        "avoid": 0.8948148148148148
+      },
+      "nonavoid_probability": 0.10518518518518519,
+      "strategy_draw": 0.9453320090089895,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d4-09-treatment-1",
+      "day": 4,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 1,
+      "message_sha256": "22eaa40569c652368f8e73118e21ed9b36fc4db78edff520baad009e04f8fdfa",
+      "request_sha256": "96613e79bb3431957925ac9f0449568b47181954ab94ac81e0ff82fa23c8c428",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.8,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836123,
+        "avoid": 0.8338907469342252
+      },
+      "nonavoid_probability": 0.16610925306577484,
+      "strategy_draw": 0.2635904433350189,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d7-00-control-1",
+      "day": 7,
+      "hour": 0,
+      "arm": "control",
+      "repeat": 1,
+      "message_sha256": "a2d456f15059be9a723f27b363bce337d36844b09d79d9bc214ff8b79a4f5caa",
+      "request_sha256": "525ef31033cd1af33efe3c774d7c02889e91f02c95569d00080250df05990a99",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.8,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.04834605597964377,
+        "seek_help_then_attempt": 0.06106870229007633,
+        "avoid": 0.8905852417302799
+      },
+      "nonavoid_probability": 0.1094147582697201,
+      "strategy_draw": 0.43895471100691863,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d6-10-treatment-1",
+      "day": 6,
+      "hour": 10,
+      "arm": "treatment",
+      "repeat": 1,
+      "message_sha256": "bbf608b47a3e61ccf4c557c7fad5103e61298ff195143162dce6311c8353909d",
+      "request_sha256": "8e1f0a5a1e2b6a25182f2df99dd7803ab9b6a63eb960688ab02206e3205b97d6",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.9,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.0483317742438416,
+        "seek_help_then_attempt": 0.0598690364826941,
+        "avoid": 0.8917991892734642
+      },
+      "nonavoid_probability": 0.1082008107265357,
+      "strategy_draw": 0.9116272321687967,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d6-10-control-1",
+      "day": 6,
+      "hour": 10,
+      "arm": "control",
+      "repeat": 1,
+      "message_sha256": "221682263363c7a687e7bbdcdbb7c6447b3b7acf84e5df15ea6c9ab599355a9e",
+      "request_sha256": "107fb910baee4c0e3d3a952b6411439e4bd28eb09892e9e54a2595374d20b788",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.9,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.0483317742438416,
+        "seek_help_then_attempt": 0.0598690364826941,
+        "avoid": 0.8917991892734642
+      },
+      "nonavoid_probability": 0.1082008107265357,
+      "strategy_draw": 0.9116272321687967,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d7-00-treatment-1",
+      "day": 7,
+      "hour": 0,
+      "arm": "treatment",
+      "repeat": 1,
+      "message_sha256": "6228bd54f7dd87d64f8d13b27aab6f370cac8a9854193395b739c57b21421c5b",
+      "request_sha256": "0abc64d9cb8adcdceae17189ee9dda747afb37cf23f35c4925dcbdfaf0082bf8",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.8,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.04834605597964377,
+        "seek_help_then_attempt": 0.06106870229007633,
+        "avoid": 0.8905852417302799
+      },
+      "nonavoid_probability": 0.1094147582697201,
+      "strategy_draw": 0.43895471100691863,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d4-09-control-1",
+      "day": 4,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 1,
+      "message_sha256": "4976ac4af4aa9a0d3257a82ce997b537062f52e62536f014c358bd39e501f127",
+      "request_sha256": "b6fd619c2def8a07c16fad1343464d973ca8cb0c57b118bbf704ccbc1c5d5c79",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.8,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836123,
+        "avoid": 0.8338907469342252
+      },
+      "nonavoid_probability": 0.16610925306577484,
+      "strategy_draw": 0.2635904433350189,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d5-19-treatment-1",
+      "day": 5,
+      "hour": 19,
+      "arm": "treatment",
+      "repeat": 1,
+      "message_sha256": "183ff74709734a398397088ad358451ee10b258e41b119006addd39573907821",
+      "request_sha256": "db4441cc954ded0fc140cdd105df3bf0c1e29821a9046ddf0e057335a05deecb",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.8,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.056888888888888885,
+        "avoid": 0.8948148148148148
+      },
+      "nonavoid_probability": 0.10518518518518519,
+      "strategy_draw": 0.9453320090089895,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d6-10-control-2",
+      "day": 6,
+      "hour": 10,
+      "arm": "control",
+      "repeat": 2,
+      "message_sha256": "221682263363c7a687e7bbdcdbb7c6447b3b7acf84e5df15ea6c9ab599355a9e",
+      "request_sha256": "107fb910baee4c0e3d3a952b6411439e4bd28eb09892e9e54a2595374d20b788",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.9,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.0483317742438416,
+        "seek_help_then_attempt": 0.0598690364826941,
+        "avoid": 0.8917991892734642
+      },
+      "nonavoid_probability": 0.1082008107265357,
+      "strategy_draw": 0.9116272321687967,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d5-19-treatment-2",
+      "day": 5,
+      "hour": 19,
+      "arm": "treatment",
+      "repeat": 2,
+      "message_sha256": "183ff74709734a398397088ad358451ee10b258e41b119006addd39573907821",
+      "request_sha256": "db4441cc954ded0fc140cdd105df3bf0c1e29821a9046ddf0e057335a05deecb",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.8,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.056888888888888885,
+        "avoid": 0.8948148148148148
+      },
+      "nonavoid_probability": 0.10518518518518519,
+      "strategy_draw": 0.9453320090089895,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d4-09-treatment-2",
+      "day": 4,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 2,
+      "message_sha256": "22eaa40569c652368f8e73118e21ed9b36fc4db78edff520baad009e04f8fdfa",
+      "request_sha256": "96613e79bb3431957925ac9f0449568b47181954ab94ac81e0ff82fa23c8c428",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.8,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836123,
+        "avoid": 0.8338907469342252
+      },
+      "nonavoid_probability": 0.16610925306577484,
+      "strategy_draw": 0.2635904433350189,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d7-00-control-2",
+      "day": 7,
+      "hour": 0,
+      "arm": "control",
+      "repeat": 2,
+      "message_sha256": "a2d456f15059be9a723f27b363bce337d36844b09d79d9bc214ff8b79a4f5caa",
+      "request_sha256": "525ef31033cd1af33efe3c774d7c02889e91f02c95569d00080250df05990a99",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.8,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.04834605597964377,
+        "seek_help_then_attempt": 0.06106870229007633,
+        "avoid": 0.8905852417302799
+      },
+      "nonavoid_probability": 0.1094147582697201,
+      "strategy_draw": 0.43895471100691863,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d6-10-treatment-2",
+      "day": 6,
+      "hour": 10,
+      "arm": "treatment",
+      "repeat": 2,
+      "message_sha256": "bbf608b47a3e61ccf4c557c7fad5103e61298ff195143162dce6311c8353909d",
+      "request_sha256": "8e1f0a5a1e2b6a25182f2df99dd7803ab9b6a63eb960688ab02206e3205b97d6",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.9,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.0483317742438416,
+        "seek_help_then_attempt": 0.0598690364826941,
+        "avoid": 0.8917991892734642
+      },
+      "nonavoid_probability": 0.1082008107265357,
+      "strategy_draw": 0.9116272321687967,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d4-09-control-2",
+      "day": 4,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 2,
+      "message_sha256": "4976ac4af4aa9a0d3257a82ce997b537062f52e62536f014c358bd39e501f127",
+      "request_sha256": "b6fd619c2def8a07c16fad1343464d973ca8cb0c57b118bbf704ccbc1c5d5c79",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.8,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836123,
+        "avoid": 0.8338907469342252
+      },
+      "nonavoid_probability": 0.16610925306577484,
+      "strategy_draw": 0.2635904433350189,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d5-19-control-2",
+      "day": 5,
+      "hour": 19,
+      "arm": "control",
+      "repeat": 2,
+      "message_sha256": "0bd8e9535095129ba6a59f446a4d66947e727a2d1108c6be45f4684df6df739b",
+      "request_sha256": "0e6fe43a0c52d828b7453a3deb2bd53df974d7963f11daacec84cc12f2437f65",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.8,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.056888888888888885,
+        "avoid": 0.8948148148148148
+      },
+      "nonavoid_probability": 0.10518518518518519,
+      "strategy_draw": 0.9453320090089895,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d7-00-treatment-2",
+      "day": 7,
+      "hour": 0,
+      "arm": "treatment",
+      "repeat": 2,
+      "message_sha256": "6228bd54f7dd87d64f8d13b27aab6f370cac8a9854193395b739c57b21421c5b",
+      "request_sha256": "0abc64d9cb8adcdceae17189ee9dda747afb37cf23f35c4925dcbdfaf0082bf8",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.8,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.04834605597964377,
+        "seek_help_then_attempt": 0.06106870229007633,
+        "avoid": 0.8905852417302799
+      },
+      "nonavoid_probability": 0.1094147582697201,
+      "strategy_draw": 0.43895471100691863,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d5-19-treatment-3",
+      "day": 5,
+      "hour": 19,
+      "arm": "treatment",
+      "repeat": 3,
+      "message_sha256": "183ff74709734a398397088ad358451ee10b258e41b119006addd39573907821",
+      "request_sha256": "db4441cc954ded0fc140cdd105df3bf0c1e29821a9046ddf0e057335a05deecb",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.8,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.056888888888888885,
+        "avoid": 0.8948148148148148
+      },
+      "nonavoid_probability": 0.10518518518518519,
+      "strategy_draw": 0.9453320090089895,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d4-09-treatment-3",
+      "day": 4,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 3,
+      "message_sha256": "22eaa40569c652368f8e73118e21ed9b36fc4db78edff520baad009e04f8fdfa",
+      "request_sha256": "96613e79bb3431957925ac9f0449568b47181954ab94ac81e0ff82fa23c8c428",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.8,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836123,
+        "avoid": 0.8338907469342252
+      },
+      "nonavoid_probability": 0.16610925306577484,
+      "strategy_draw": 0.2635904433350189,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d6-10-control-3",
+      "day": 6,
+      "hour": 10,
+      "arm": "control",
+      "repeat": 3,
+      "message_sha256": "221682263363c7a687e7bbdcdbb7c6447b3b7acf84e5df15ea6c9ab599355a9e",
+      "request_sha256": "107fb910baee4c0e3d3a952b6411439e4bd28eb09892e9e54a2595374d20b788",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.9,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.0483317742438416,
+        "seek_help_then_attempt": 0.0598690364826941,
+        "avoid": 0.8917991892734642
+      },
+      "nonavoid_probability": 0.1082008107265357,
+      "strategy_draw": 0.9116272321687967,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d7-00-control-3",
+      "day": 7,
+      "hour": 0,
+      "arm": "control",
+      "repeat": 3,
+      "message_sha256": "a2d456f15059be9a723f27b363bce337d36844b09d79d9bc214ff8b79a4f5caa",
+      "request_sha256": "525ef31033cd1af33efe3c774d7c02889e91f02c95569d00080250df05990a99",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.8,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.04834605597964377,
+        "seek_help_then_attempt": 0.06106870229007633,
+        "avoid": 0.8905852417302799
+      },
+      "nonavoid_probability": 0.1094147582697201,
+      "strategy_draw": 0.43895471100691863,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d7-00-treatment-3",
+      "day": 7,
+      "hour": 0,
+      "arm": "treatment",
+      "repeat": 3,
+      "message_sha256": "6228bd54f7dd87d64f8d13b27aab6f370cac8a9854193395b739c57b21421c5b",
+      "request_sha256": "0abc64d9cb8adcdceae17189ee9dda747afb37cf23f35c4925dcbdfaf0082bf8",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.8,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.04834605597964377,
+        "seek_help_then_attempt": 0.06106870229007633,
+        "avoid": 0.8905852417302799
+      },
+      "nonavoid_probability": 0.1094147582697201,
+      "strategy_draw": 0.43895471100691863,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d4-09-control-3",
+      "day": 4,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 3,
+      "message_sha256": "4976ac4af4aa9a0d3257a82ce997b537062f52e62536f014c358bd39e501f127",
+      "request_sha256": "b6fd619c2def8a07c16fad1343464d973ca8cb0c57b118bbf704ccbc1c5d5c79",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.8,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836123,
+        "avoid": 0.8338907469342252
+      },
+      "nonavoid_probability": 0.16610925306577484,
+      "strategy_draw": 0.2635904433350189,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d6-10-treatment-3",
+      "day": 6,
+      "hour": 10,
+      "arm": "treatment",
+      "repeat": 3,
+      "message_sha256": "bbf608b47a3e61ccf4c557c7fad5103e61298ff195143162dce6311c8353909d",
+      "request_sha256": "8e1f0a5a1e2b6a25182f2df99dd7803ab9b6a63eb960688ab02206e3205b97d6",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.9,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.0483317742438416,
+        "seek_help_then_attempt": 0.0598690364826941,
+        "avoid": 0.8917991892734642
+      },
+      "nonavoid_probability": 0.1082008107265357,
+      "strategy_draw": 0.9116272321687967,
+      "sampled_strategy": "avoid"
+    },
+    {
+      "id": "p03-d5-19-control-3",
+      "day": 5,
+      "hour": 19,
+      "arm": "control",
+      "repeat": 3,
+      "message_sha256": "0bd8e9535095129ba6a59f446a4d66947e727a2d1108c6be45f4684df6df739b",
+      "request_sha256": "0e6fe43a0c52d828b7453a3deb2bd53df974d7963f11daacec84cc12f2437f65",
+      "status": "valid",
+      "raw_scores": {
+        "attempt_self": 0.0,
+        "seek_help_then_attempt": 0.0,
+        "avoid": 1.0
+      },
+      "judge_confidence": 0.8,
+      "rule_fallback": false,
+      "strategy_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.056888888888888885,
+        "avoid": 0.8948148148148148
+      },
+      "nonavoid_probability": 0.10518518518518519,
+      "strategy_draw": 0.9453320090089895,
+      "sampled_strategy": "avoid"
+    }
+  ]
+}

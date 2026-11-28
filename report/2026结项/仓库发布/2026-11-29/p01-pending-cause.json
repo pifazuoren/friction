@@ -1,0 +1,858 @@
+{
+  "original": "leave_pending 表示本小时先把待办留着，保留已有安排。",
+  "rephrased": "leave_pending 表示本小时暂不处理待办，已有安排继续有效。",
+  "position": "Only moved leave_pending from first to last in actions.",
+  "decoding": "First test the request as displayed. Separately decode the same answer with the original action order after verifying equality of the action multiset and all other body fields. No request is executed in the simulation.",
+  "old_threshold": "Historical decoder run separately; all semantically valid low scores count as expressed choices.",
+  "requests": 45,
+  "usage": {
+    "completion_tokens": 3131,
+    "prompt_tokens": 100353,
+    "total_tokens": 103484
+  },
+  "by_case": {
+    "week-d4/control": {
+      "slots": 3,
+      "semantic_choices": {
+        "leave_pending": 3
+      },
+      "accepted_with_displayed_menu": 0,
+      "canonical_archive_accepted": 0,
+      "low_confidence": 3
+    },
+    "week-d4/wording": {
+      "slots": 3,
+      "semantic_choices": {
+        "leave_pending": 3
+      },
+      "accepted_with_displayed_menu": 3,
+      "canonical_archive_accepted": 3,
+      "low_confidence": 0
+    },
+    "week-d4/position": {
+      "slots": 3,
+      "semantic_choices": {
+        "engage_goal": 3
+      },
+      "accepted_with_displayed_menu": 0,
+      "canonical_archive_accepted": 3,
+      "low_confidence": 0
+    },
+    "week-d5/control": {
+      "slots": 3,
+      "semantic_choices": {
+        "leave_pending": 3
+      },
+      "accepted_with_displayed_menu": 0,
+      "canonical_archive_accepted": 0,
+      "low_confidence": 3
+    },
+    "week-d5/wording": {
+      "slots": 3,
+      "semantic_choices": {
+        "leave_pending": 3
+      },
+      "accepted_with_displayed_menu": 3,
+      "canonical_archive_accepted": 3,
+      "low_confidence": 0
+    },
+    "week-d5/position": {
+      "slots": 3,
+      "semantic_choices": {
+        "leave_pending": 3
+      },
+      "accepted_with_displayed_menu": 0,
+      "canonical_archive_accepted": 0,
+      "low_confidence": 3
+    },
+    "week-d6/control": {
+      "slots": 3,
+      "semantic_choices": {
+        "leave_pending": 3
+      },
+      "accepted_with_displayed_menu": 0,
+      "canonical_archive_accepted": 0,
+      "low_confidence": 3
+    },
+    "week-d6/wording": {
+      "slots": 3,
+      "semantic_choices": {
+        "leave_pending": 3
+      },
+      "accepted_with_displayed_menu": 3,
+      "canonical_archive_accepted": 3,
+      "low_confidence": 0
+    },
+    "week-d6/position": {
+      "slots": 3,
+      "semantic_choices": {
+        "leave_pending": 3
+      },
+      "accepted_with_displayed_menu": 0,
+      "canonical_archive_accepted": 0,
+      "low_confidence": 3
+    },
+    "week-d7/control": {
+      "slots": 3,
+      "semantic_choices": {
+        "leave_pending": 3
+      },
+      "accepted_with_displayed_menu": 0,
+      "canonical_archive_accepted": 0,
+      "low_confidence": 3
+    },
+    "week-d7/wording": {
+      "slots": 3,
+      "semantic_choices": {
+        "leave_pending": 3
+      },
+      "accepted_with_displayed_menu": 0,
+      "canonical_archive_accepted": 0,
+      "low_confidence": 3
+    },
+    "week-d7/position": {
+      "slots": 3,
+      "semantic_choices": {
+        "leave_pending": 3
+      },
+      "accepted_with_displayed_menu": 0,
+      "canonical_archive_accepted": 0,
+      "low_confidence": 3
+    },
+    "valued-d4/control": {
+      "slots": 3,
+      "semantic_choices": {
+        "leave_pending": 3
+      },
+      "accepted_with_displayed_menu": 3,
+      "canonical_archive_accepted": 3,
+      "low_confidence": 0
+    },
+    "valued-d4/wording": {
+      "slots": 3,
+      "semantic_choices": {
+        "leave_pending": 3
+      },
+      "accepted_with_displayed_menu": 3,
+      "canonical_archive_accepted": 3,
+      "low_confidence": 0
+    },
+    "valued-d4/position": {
+      "slots": 3,
+      "semantic_choices": {
+        "defer_goal": 3
+      },
+      "accepted_with_displayed_menu": 0,
+      "canonical_archive_accepted": 3,
+      "low_confidence": 0
+    }
+  },
+  "by_arm": {
+    "control": {
+      "slots": 15,
+      "semantic_choices": {
+        "leave_pending": 15
+      },
+      "accepted_with_displayed_menu": 3,
+      "canonical_archive_accepted": 3,
+      "low_confidence": 12
+    },
+    "wording": {
+      "slots": 15,
+      "semantic_choices": {
+        "leave_pending": 15
+      },
+      "accepted_with_displayed_menu": 12,
+      "canonical_archive_accepted": 12,
+      "low_confidence": 3
+    },
+    "position": {
+      "slots": 15,
+      "semantic_choices": {
+        "engage_goal": 3,
+        "leave_pending": 9,
+        "defer_goal": 3
+      },
+      "accepted_with_displayed_menu": 0,
+      "canonical_archive_accepted": 6,
+      "low_confidence": 9
+    }
+  },
+  "decisions": [
+    {
+      "case_id": "week-d4",
+      "arm": "control",
+      "day": 4,
+      "hour": 9,
+      "repeat": 1,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "confidence is below the minimum",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "34dee5781f253234d01c8fd7fc0c14a84f08ba3d9a11660a606d62b9c027e798"
+    },
+    {
+      "case_id": "week-d4",
+      "arm": "control",
+      "day": 4,
+      "hour": 9,
+      "repeat": 2,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "confidence is below the minimum",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "34dee5781f253234d01c8fd7fc0c14a84f08ba3d9a11660a606d62b9c027e798"
+    },
+    {
+      "case_id": "week-d4",
+      "arm": "control",
+      "day": 4,
+      "hour": 9,
+      "repeat": 3,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "confidence is below the minimum",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "34dee5781f253234d01c8fd7fc0c14a84f08ba3d9a11660a606d62b9c027e798"
+    },
+    {
+      "case_id": "week-d4",
+      "arm": "wording",
+      "day": 4,
+      "hour": 9,
+      "repeat": 1,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": true,
+      "displayed_rejection": null,
+      "canonical_archive_accepted": true,
+      "confidence": 0.6,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "f3a47aa8473ce4764fc2162ad170a96226e6277d1c3e75806afd0b42e8d38d19"
+    },
+    {
+      "case_id": "week-d4",
+      "arm": "wording",
+      "day": 4,
+      "hour": 9,
+      "repeat": 2,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": true,
+      "displayed_rejection": null,
+      "canonical_archive_accepted": true,
+      "confidence": 0.5,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "f3a47aa8473ce4764fc2162ad170a96226e6277d1c3e75806afd0b42e8d38d19"
+    },
+    {
+      "case_id": "week-d4",
+      "arm": "wording",
+      "day": 4,
+      "hour": 9,
+      "repeat": 3,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": true,
+      "displayed_rejection": null,
+      "canonical_archive_accepted": true,
+      "confidence": 0.5,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "f3a47aa8473ce4764fc2162ad170a96226e6277d1c3e75806afd0b42e8d38d19"
+    },
+    {
+      "case_id": "week-d4",
+      "arm": "position",
+      "day": 4,
+      "hour": 9,
+      "repeat": 1,
+      "action": "engage_goal",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "action menu is inconsistent with the observed targets or windows",
+      "canonical_archive_accepted": true,
+      "confidence": 1.0,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "286e4185e748aa9a5c334edae92fa922859c5761476c9294b44ee00bc9d76ba5"
+    },
+    {
+      "case_id": "week-d4",
+      "arm": "position",
+      "day": 4,
+      "hour": 9,
+      "repeat": 2,
+      "action": "engage_goal",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "action menu is inconsistent with the observed targets or windows",
+      "canonical_archive_accepted": true,
+      "confidence": 1.0,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "286e4185e748aa9a5c334edae92fa922859c5761476c9294b44ee00bc9d76ba5"
+    },
+    {
+      "case_id": "week-d4",
+      "arm": "position",
+      "day": 4,
+      "hour": 9,
+      "repeat": 3,
+      "action": "engage_goal",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "action menu is inconsistent with the observed targets or windows",
+      "canonical_archive_accepted": true,
+      "confidence": 1.0,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "286e4185e748aa9a5c334edae92fa922859c5761476c9294b44ee00bc9d76ba5"
+    },
+    {
+      "case_id": "week-d5",
+      "arm": "control",
+      "day": 5,
+      "hour": 9,
+      "repeat": 1,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "confidence is below the minimum",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "0b5255b645d429efeba2dad4a1085634b31b6025427354856a15806cea675410"
+    },
+    {
+      "case_id": "week-d5",
+      "arm": "control",
+      "day": 5,
+      "hour": 9,
+      "repeat": 2,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "confidence is below the minimum",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "0b5255b645d429efeba2dad4a1085634b31b6025427354856a15806cea675410"
+    },
+    {
+      "case_id": "week-d5",
+      "arm": "control",
+      "day": 5,
+      "hour": 9,
+      "repeat": 3,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "confidence is below the minimum",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "0b5255b645d429efeba2dad4a1085634b31b6025427354856a15806cea675410"
+    },
+    {
+      "case_id": "week-d5",
+      "arm": "wording",
+      "day": 5,
+      "hour": 9,
+      "repeat": 1,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": true,
+      "displayed_rejection": null,
+      "canonical_archive_accepted": true,
+      "confidence": 0.6,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "704208b67bed632c62583259590af830e1985524c8a55a780a92846414c1256f"
+    },
+    {
+      "case_id": "week-d5",
+      "arm": "wording",
+      "day": 5,
+      "hour": 9,
+      "repeat": 2,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": true,
+      "displayed_rejection": null,
+      "canonical_archive_accepted": true,
+      "confidence": 0.6,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "704208b67bed632c62583259590af830e1985524c8a55a780a92846414c1256f"
+    },
+    {
+      "case_id": "week-d5",
+      "arm": "wording",
+      "day": 5,
+      "hour": 9,
+      "repeat": 3,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": true,
+      "displayed_rejection": null,
+      "canonical_archive_accepted": true,
+      "confidence": 0.6,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "704208b67bed632c62583259590af830e1985524c8a55a780a92846414c1256f"
+    },
+    {
+      "case_id": "week-d5",
+      "arm": "position",
+      "day": 5,
+      "hour": 9,
+      "repeat": 1,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "action menu is inconsistent with the observed targets or windows",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "05b1bc88c69e2b541f9071cb1a44dd61a30bad267b3f259d6e37ad3208f71976"
+    },
+    {
+      "case_id": "week-d5",
+      "arm": "position",
+      "day": 5,
+      "hour": 9,
+      "repeat": 2,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "action menu is inconsistent with the observed targets or windows",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "05b1bc88c69e2b541f9071cb1a44dd61a30bad267b3f259d6e37ad3208f71976"
+    },
+    {
+      "case_id": "week-d5",
+      "arm": "position",
+      "day": 5,
+      "hour": 9,
+      "repeat": 3,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "action menu is inconsistent with the observed targets or windows",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "05b1bc88c69e2b541f9071cb1a44dd61a30bad267b3f259d6e37ad3208f71976"
+    },
+    {
+      "case_id": "week-d6",
+      "arm": "control",
+      "day": 6,
+      "hour": 9,
+      "repeat": 1,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "confidence is below the minimum",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "27f394f8667c44f25341a902e926b0f312c032c01570bfc476186bb75e7fceed"
+    },
+    {
+      "case_id": "week-d6",
+      "arm": "control",
+      "day": 6,
+      "hour": 9,
+      "repeat": 2,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "confidence is below the minimum",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "27f394f8667c44f25341a902e926b0f312c032c01570bfc476186bb75e7fceed"
+    },
+    {
+      "case_id": "week-d6",
+      "arm": "control",
+      "day": 6,
+      "hour": 9,
+      "repeat": 3,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "confidence is below the minimum",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "27f394f8667c44f25341a902e926b0f312c032c01570bfc476186bb75e7fceed"
+    },
+    {
+      "case_id": "week-d6",
+      "arm": "wording",
+      "day": 6,
+      "hour": 9,
+      "repeat": 1,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": true,
+      "displayed_rejection": null,
+      "canonical_archive_accepted": true,
+      "confidence": 0.6,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "d4c68307a95e8f012434a8e7a5139022184569d4891e16930602ecf7cbe7651d"
+    },
+    {
+      "case_id": "week-d6",
+      "arm": "wording",
+      "day": 6,
+      "hour": 9,
+      "repeat": 2,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": true,
+      "displayed_rejection": null,
+      "canonical_archive_accepted": true,
+      "confidence": 0.6,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "d4c68307a95e8f012434a8e7a5139022184569d4891e16930602ecf7cbe7651d"
+    },
+    {
+      "case_id": "week-d6",
+      "arm": "wording",
+      "day": 6,
+      "hour": 9,
+      "repeat": 3,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": true,
+      "displayed_rejection": null,
+      "canonical_archive_accepted": true,
+      "confidence": 0.6,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "d4c68307a95e8f012434a8e7a5139022184569d4891e16930602ecf7cbe7651d"
+    },
+    {
+      "case_id": "week-d6",
+      "arm": "position",
+      "day": 6,
+      "hour": 9,
+      "repeat": 1,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "action menu is inconsistent with the observed targets or windows",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "2f0129b5d6246d79b0415d2d614a8978cfc2a62af440038fcaa88d8d0599d200"
+    },
+    {
+      "case_id": "week-d6",
+      "arm": "position",
+      "day": 6,
+      "hour": 9,
+      "repeat": 2,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "action menu is inconsistent with the observed targets or windows",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "2f0129b5d6246d79b0415d2d614a8978cfc2a62af440038fcaa88d8d0599d200"
+    },
+    {
+      "case_id": "week-d6",
+      "arm": "position",
+      "day": 6,
+      "hour": 9,
+      "repeat": 3,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "action menu is inconsistent with the observed targets or windows",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "2f0129b5d6246d79b0415d2d614a8978cfc2a62af440038fcaa88d8d0599d200"
+    },
+    {
+      "case_id": "week-d7",
+      "arm": "control",
+      "day": 7,
+      "hour": 9,
+      "repeat": 1,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "confidence is below the minimum",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "7c4b5d44bc0ce306a7863f2a1d8c3bae9c02982c12b2a4e474a8c33bdd2f5d47"
+    },
+    {
+      "case_id": "week-d7",
+      "arm": "control",
+      "day": 7,
+      "hour": 9,
+      "repeat": 2,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "confidence is below the minimum",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "7c4b5d44bc0ce306a7863f2a1d8c3bae9c02982c12b2a4e474a8c33bdd2f5d47"
+    },
+    {
+      "case_id": "week-d7",
+      "arm": "control",
+      "day": 7,
+      "hour": 9,
+      "repeat": 3,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "confidence is below the minimum",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "7c4b5d44bc0ce306a7863f2a1d8c3bae9c02982c12b2a4e474a8c33bdd2f5d47"
+    },
+    {
+      "case_id": "week-d7",
+      "arm": "wording",
+      "day": 7,
+      "hour": 9,
+      "repeat": 1,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "confidence is below the minimum",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "fb2b53d661a565438ebff8c3f84c88cda8e971e9730e8eafe7c40216902dc2e2"
+    },
+    {
+      "case_id": "week-d7",
+      "arm": "wording",
+      "day": 7,
+      "hour": 9,
+      "repeat": 2,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "confidence is below the minimum",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "fb2b53d661a565438ebff8c3f84c88cda8e971e9730e8eafe7c40216902dc2e2"
+    },
+    {
+      "case_id": "week-d7",
+      "arm": "wording",
+      "day": 7,
+      "hour": 9,
+      "repeat": 3,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "confidence is below the minimum",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "fb2b53d661a565438ebff8c3f84c88cda8e971e9730e8eafe7c40216902dc2e2"
+    },
+    {
+      "case_id": "week-d7",
+      "arm": "position",
+      "day": 7,
+      "hour": 9,
+      "repeat": 1,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "action menu is inconsistent with the observed targets or windows",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "750976564093fba31bb00cc637bcb0913a1c68748c731ba3980620e4e8a9da3f"
+    },
+    {
+      "case_id": "week-d7",
+      "arm": "position",
+      "day": 7,
+      "hour": 9,
+      "repeat": 2,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "action menu is inconsistent with the observed targets or windows",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "750976564093fba31bb00cc637bcb0913a1c68748c731ba3980620e4e8a9da3f"
+    },
+    {
+      "case_id": "week-d7",
+      "arm": "position",
+      "day": 7,
+      "hour": 9,
+      "repeat": 3,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "action menu is inconsistent with the observed targets or windows",
+      "canonical_archive_accepted": false,
+      "confidence": 0.4,
+      "low_confidence": true,
+      "error": null,
+      "request_sha256": "750976564093fba31bb00cc637bcb0913a1c68748c731ba3980620e4e8a9da3f"
+    },
+    {
+      "case_id": "valued-d4",
+      "arm": "control",
+      "day": 4,
+      "hour": 9,
+      "repeat": 1,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": true,
+      "displayed_rejection": null,
+      "canonical_archive_accepted": true,
+      "confidence": 0.5,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "2f86ad58c62ef182cc362621dbd13b1cb8193f81eb385fc3dbdd840905a19fb9"
+    },
+    {
+      "case_id": "valued-d4",
+      "arm": "control",
+      "day": 4,
+      "hour": 9,
+      "repeat": 2,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": true,
+      "displayed_rejection": null,
+      "canonical_archive_accepted": true,
+      "confidence": 0.6,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "2f86ad58c62ef182cc362621dbd13b1cb8193f81eb385fc3dbdd840905a19fb9"
+    },
+    {
+      "case_id": "valued-d4",
+      "arm": "control",
+      "day": 4,
+      "hour": 9,
+      "repeat": 3,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": true,
+      "displayed_rejection": null,
+      "canonical_archive_accepted": true,
+      "confidence": 0.5,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "2f86ad58c62ef182cc362621dbd13b1cb8193f81eb385fc3dbdd840905a19fb9"
+    },
+    {
+      "case_id": "valued-d4",
+      "arm": "wording",
+      "day": 4,
+      "hour": 9,
+      "repeat": 1,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": true,
+      "displayed_rejection": null,
+      "canonical_archive_accepted": true,
+      "confidence": 0.6,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "e4e276e84d212e7e484e2453288fa1bac58daa95479bc219831bcd767f20ea79"
+    },
+    {
+      "case_id": "valued-d4",
+      "arm": "wording",
+      "day": 4,
+      "hour": 9,
+      "repeat": 2,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": true,
+      "displayed_rejection": null,
+      "canonical_archive_accepted": true,
+      "confidence": 0.6,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "e4e276e84d212e7e484e2453288fa1bac58daa95479bc219831bcd767f20ea79"
+    },
+    {
+      "case_id": "valued-d4",
+      "arm": "wording",
+      "day": 4,
+      "hour": 9,
+      "repeat": 3,
+      "action": "leave_pending",
+      "accepted_with_displayed_menu": true,
+      "displayed_rejection": null,
+      "canonical_archive_accepted": true,
+      "confidence": 0.6,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "e4e276e84d212e7e484e2453288fa1bac58daa95479bc219831bcd767f20ea79"
+    },
+    {
+      "case_id": "valued-d4",
+      "arm": "position",
+      "day": 4,
+      "hour": 9,
+      "repeat": 1,
+      "action": "defer_goal",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "action menu is inconsistent with the observed targets or windows",
+      "canonical_archive_accepted": true,
+      "confidence": 0.8,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "6177bd97a0b9de4c0b3ef5e57646cbe65c0f54aebd2c2f2a1652998b2457071a"
+    },
+    {
+      "case_id": "valued-d4",
+      "arm": "position",
+      "day": 4,
+      "hour": 9,
+      "repeat": 2,
+      "action": "defer_goal",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "action menu is inconsistent with the observed targets or windows",
+      "canonical_archive_accepted": true,
+      "confidence": 0.8,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "6177bd97a0b9de4c0b3ef5e57646cbe65c0f54aebd2c2f2a1652998b2457071a"
+    },
+    {
+      "case_id": "valued-d4",
+      "arm": "position",
+      "day": 4,
+      "hour": 9,
+      "repeat": 3,
+      "action": "defer_goal",
+      "accepted_with_displayed_menu": false,
+      "displayed_rejection": "action menu is inconsistent with the observed targets or windows",
+      "canonical_archive_accepted": true,
+      "confidence": 0.8,
+      "low_confidence": false,
+      "error": null,
+      "request_sha256": "6177bd97a0b9de4c0b3ef5e57646cbe65c0f54aebd2c2f2a1652998b2457071a"
+    }
+  ]
+}

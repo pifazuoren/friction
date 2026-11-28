@@ -1,0 +1,5565 @@
+{
+  "joint_archive": {
+    "group": "scheduled_login_20261128_210152_5a8a01",
+    "daily_counts": {
+      "4": {
+        "hours_with_task": 15,
+        "one_social_open": 15,
+        "entered_task": 0
+      },
+      "5": {
+        "hours_with_task": 24,
+        "one_social_open": 24,
+        "entered_task": 0
+      },
+      "6": {
+        "hours_with_task": 24,
+        "one_social_open": 24,
+        "entered_task": 0
+      },
+      "7": {
+        "hours_with_task": 24,
+        "one_social_open": 24,
+        "entered_task": 0
+      }
+    },
+    "mornings": [
+      {
+        "day": 4,
+        "hour": 9,
+        "history": {
+          "same_hour_active": {
+            "seen": 3,
+            "active": 3
+          },
+          "mean_exposures_at_this_hour": 32.0,
+          "same_hour_historical_share": {
+            "communication_social_context": 0.3229,
+            "finance_context": 0.1979,
+            "health_service_context": 0.0625,
+            "media_entertainment_context": 0.1354,
+            "navigation_transport_context": 0.0625,
+            "unclassified_activity": 0.1875,
+            "device_tool_context": 0.0312
+          },
+          "overall_historical_share": {
+            "communication_social_context": 0.2952,
+            "device_tool_context": 0.0419,
+            "finance_context": 0.1895,
+            "health_service_context": 0.071,
+            "media_entertainment_context": 0.1348,
+            "unclassified_activity": 0.2207,
+            "navigation_transport_context": 0.0419,
+            "shopping_lifestyle_context": 0.005
+          }
+        },
+        "needs_same_hour_counts": {
+          "communication_social_context": 31,
+          "finance_context": 19,
+          "health_service_context": 6,
+          "media_entertainment_context": 13,
+          "navigation_transport_context": 6,
+          "unclassified_activity": 18,
+          "device_tool_context": 3
+        },
+        "needs_same_hour_primary": {
+          "communication_social_context": 3
+        },
+        "profile": {
+          "age": 71,
+          "gender": "男",
+          "digital_experience": 0.4,
+          "vision_limit": 0.3,
+          "past_fraud_experience": 0.1,
+          "education": "初中"
+        },
+        "state": {
+          "helplessness": 36.5,
+          "trust_in_apps": 71.5,
+          "avoidance_tendency": 36.5
+        },
+        "needs_keys": [
+          "simulation_day",
+          "talkingdata_day",
+          "hour",
+          "stable_profile",
+          "day1_3_habit",
+          "recent_simulated_bundles",
+          "recent_task_episodes",
+          "latest_reflection",
+          "pre_hour_psychology",
+          "environment_cues",
+          "evidence_sources"
+        ],
+        "plan_input_keys": [
+          "simulation_day",
+          "talkingdata_day",
+          "hour",
+          "stable_profile",
+          "day1_3_habit",
+          "recent_simulated_bundles",
+          "recent_task_episodes",
+          "latest_reflection",
+          "pre_hour_psychology",
+          "environment_cues",
+          "available_opportunities",
+          "current_intention",
+          "goal_review_due",
+          "monotonic_sim_hour",
+          "max_defer_hours",
+          "related_task_episode_ids",
+          "evidence_sources"
+        ],
+        "plan_channels": [
+          "communication_social_context",
+          "finance_context",
+          "health_service_context",
+          "media_entertainment_context",
+          "navigation_transport_context",
+          "public_service_context"
+        ],
+        "visible_tasks": 1,
+        "visible_descriptions": [
+          "Sign into your account to access a service."
+        ],
+        "dominant_need": "habitual_check_need",
+        "social_need": 0.5,
+        "habitual_need": 0.6,
+        "recent_activity": [
+          {
+            "hour": 3,
+            "day": 4,
+            "active": false,
+            "counts": {}
+          },
+          {
+            "hour": 4,
+            "day": 4,
+            "active": false,
+            "counts": {}
+          },
+          {
+            "hour": 5,
+            "day": 4,
+            "active": false,
+            "counts": {}
+          },
+          {
+            "hour": 6,
+            "day": 4,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 7,
+            "day": 4,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 8,
+            "day": 4,
+            "active": false,
+            "counts": {}
+          }
+        ],
+        "first_wire_action": "habitual_app@open:communication_social_context",
+        "source_call_id": "7b80bf97e2e44945acacb2c161ad6231",
+        "control_sha256": "478070bb4acdd0c18fe942308bcb2a6838237008c730440fcd8122e9d499517a",
+        "needs_reply_sha256": "2224e2b575bb123ef2d997a55355bac433cb74c85fc3418b728025457d7ae69d",
+        "executed": "habitual_app"
+      },
+      {
+        "day": 5,
+        "hour": 9,
+        "history": {
+          "same_hour_active": {
+            "seen": 3,
+            "active": 3
+          },
+          "mean_exposures_at_this_hour": 32.0,
+          "same_hour_historical_share": {
+            "communication_social_context": 0.3229,
+            "finance_context": 0.1979,
+            "health_service_context": 0.0625,
+            "media_entertainment_context": 0.1354,
+            "navigation_transport_context": 0.0625,
+            "unclassified_activity": 0.1875,
+            "device_tool_context": 0.0312
+          },
+          "overall_historical_share": {
+            "communication_social_context": 0.2952,
+            "device_tool_context": 0.0419,
+            "finance_context": 0.1895,
+            "health_service_context": 0.071,
+            "media_entertainment_context": 0.1348,
+            "unclassified_activity": 0.2207,
+            "navigation_transport_context": 0.0419,
+            "shopping_lifestyle_context": 0.005
+          }
+        },
+        "needs_same_hour_counts": {
+          "communication_social_context": 31,
+          "finance_context": 19,
+          "health_service_context": 6,
+          "media_entertainment_context": 13,
+          "navigation_transport_context": 6,
+          "unclassified_activity": 18,
+          "device_tool_context": 3
+        },
+        "needs_same_hour_primary": {
+          "communication_social_context": 3
+        },
+        "profile": {
+          "age": 71,
+          "gender": "男",
+          "digital_experience": 0.4,
+          "vision_limit": 0.3,
+          "past_fraud_experience": 0.1,
+          "education": "初中"
+        },
+        "state": {
+          "helplessness": 36.5,
+          "trust_in_apps": 71.5,
+          "avoidance_tendency": 36.5
+        },
+        "needs_keys": [
+          "simulation_day",
+          "talkingdata_day",
+          "hour",
+          "stable_profile",
+          "day1_3_habit",
+          "recent_simulated_bundles",
+          "recent_task_episodes",
+          "latest_reflection",
+          "pre_hour_psychology",
+          "environment_cues",
+          "evidence_sources"
+        ],
+        "plan_input_keys": [
+          "simulation_day",
+          "talkingdata_day",
+          "hour",
+          "stable_profile",
+          "day1_3_habit",
+          "recent_simulated_bundles",
+          "recent_task_episodes",
+          "latest_reflection",
+          "pre_hour_psychology",
+          "environment_cues",
+          "available_opportunities",
+          "current_intention",
+          "goal_review_due",
+          "monotonic_sim_hour",
+          "max_defer_hours",
+          "related_task_episode_ids",
+          "evidence_sources"
+        ],
+        "plan_channels": [
+          "communication_social_context",
+          "finance_context",
+          "health_service_context",
+          "media_entertainment_context",
+          "navigation_transport_context",
+          "public_service_context"
+        ],
+        "visible_tasks": 2,
+        "visible_descriptions": [
+          "Sign into your account to access a service."
+        ],
+        "dominant_need": "habitual_check_need",
+        "social_need": 0.8,
+        "habitual_need": 0.9,
+        "recent_activity": [
+          {
+            "hour": 3,
+            "day": 5,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 4,
+            "day": 5,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 5,
+            "day": 5,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 6,
+            "day": 5,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 7,
+            "day": 5,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 8,
+            "day": 5,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          }
+        ],
+        "first_wire_action": "habitual_app@open:communication_social_context",
+        "source_call_id": "772a5302b40c4590b83fcf3780140aa3",
+        "control_sha256": "d7d5344982729c3c1d80ac8af0cd9da488216a1b2085ec2dbb4b15be35a85b94",
+        "needs_reply_sha256": "82cfc9286ae8004ee751f0d26429f0ccdaa2648e5b752c3f444546c0e5819aaa",
+        "executed": "habitual_app"
+      },
+      {
+        "day": 6,
+        "hour": 9,
+        "history": {
+          "same_hour_active": {
+            "seen": 3,
+            "active": 3
+          },
+          "mean_exposures_at_this_hour": 32.0,
+          "same_hour_historical_share": {
+            "communication_social_context": 0.3229,
+            "finance_context": 0.1979,
+            "health_service_context": 0.0625,
+            "media_entertainment_context": 0.1354,
+            "navigation_transport_context": 0.0625,
+            "unclassified_activity": 0.1875,
+            "device_tool_context": 0.0312
+          },
+          "overall_historical_share": {
+            "communication_social_context": 0.2952,
+            "device_tool_context": 0.0419,
+            "finance_context": 0.1895,
+            "health_service_context": 0.071,
+            "media_entertainment_context": 0.1348,
+            "unclassified_activity": 0.2207,
+            "navigation_transport_context": 0.0419,
+            "shopping_lifestyle_context": 0.005
+          }
+        },
+        "needs_same_hour_counts": {
+          "communication_social_context": 31,
+          "finance_context": 19,
+          "health_service_context": 6,
+          "media_entertainment_context": 13,
+          "navigation_transport_context": 6,
+          "unclassified_activity": 18,
+          "device_tool_context": 3
+        },
+        "needs_same_hour_primary": {
+          "communication_social_context": 3
+        },
+        "profile": {
+          "age": 71,
+          "gender": "男",
+          "digital_experience": 0.4,
+          "vision_limit": 0.3,
+          "past_fraud_experience": 0.1,
+          "education": "初中"
+        },
+        "state": {
+          "helplessness": 36.5,
+          "trust_in_apps": 71.5,
+          "avoidance_tendency": 36.5
+        },
+        "needs_keys": [
+          "simulation_day",
+          "talkingdata_day",
+          "hour",
+          "stable_profile",
+          "day1_3_habit",
+          "recent_simulated_bundles",
+          "recent_task_episodes",
+          "latest_reflection",
+          "pre_hour_psychology",
+          "environment_cues",
+          "evidence_sources"
+        ],
+        "plan_input_keys": [
+          "simulation_day",
+          "talkingdata_day",
+          "hour",
+          "stable_profile",
+          "day1_3_habit",
+          "recent_simulated_bundles",
+          "recent_task_episodes",
+          "latest_reflection",
+          "pre_hour_psychology",
+          "environment_cues",
+          "available_opportunities",
+          "current_intention",
+          "goal_review_due",
+          "monotonic_sim_hour",
+          "max_defer_hours",
+          "related_task_episode_ids",
+          "evidence_sources"
+        ],
+        "plan_channels": [
+          "communication_social_context",
+          "finance_context",
+          "health_service_context",
+          "media_entertainment_context",
+          "navigation_transport_context",
+          "public_service_context"
+        ],
+        "visible_tasks": 3,
+        "visible_descriptions": [
+          "Sign into your account to access a service."
+        ],
+        "dominant_need": "habitual_check_need",
+        "social_need": 0.8,
+        "habitual_need": 0.9,
+        "recent_activity": [
+          {
+            "hour": 3,
+            "day": 6,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 4,
+            "day": 6,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 5,
+            "day": 6,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 6,
+            "day": 6,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 7,
+            "day": 6,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 8,
+            "day": 6,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          }
+        ],
+        "first_wire_action": "habitual_app@open:communication_social_context",
+        "source_call_id": "c230092e3d0d4cbe9863b59a42874dac",
+        "control_sha256": "be1a4f3ddea61cee3311d568dc9825f27aee3fad611fea6d19a732df0774ab38",
+        "needs_reply_sha256": "e49699c7e4c053af42ee6d51a65297314771a4390d097816b6998b3c6bfeb59d",
+        "executed": "habitual_app"
+      },
+      {
+        "day": 7,
+        "hour": 9,
+        "history": {
+          "same_hour_active": {
+            "seen": 3,
+            "active": 3
+          },
+          "mean_exposures_at_this_hour": 32.0,
+          "same_hour_historical_share": {
+            "communication_social_context": 0.3229,
+            "finance_context": 0.1979,
+            "health_service_context": 0.0625,
+            "media_entertainment_context": 0.1354,
+            "navigation_transport_context": 0.0625,
+            "unclassified_activity": 0.1875,
+            "device_tool_context": 0.0312
+          },
+          "overall_historical_share": {
+            "communication_social_context": 0.2952,
+            "device_tool_context": 0.0419,
+            "finance_context": 0.1895,
+            "health_service_context": 0.071,
+            "media_entertainment_context": 0.1348,
+            "unclassified_activity": 0.2207,
+            "navigation_transport_context": 0.0419,
+            "shopping_lifestyle_context": 0.005
+          }
+        },
+        "needs_same_hour_counts": {
+          "communication_social_context": 31,
+          "finance_context": 19,
+          "health_service_context": 6,
+          "media_entertainment_context": 13,
+          "navigation_transport_context": 6,
+          "unclassified_activity": 18,
+          "device_tool_context": 3
+        },
+        "needs_same_hour_primary": {
+          "communication_social_context": 3
+        },
+        "profile": {
+          "age": 71,
+          "gender": "男",
+          "digital_experience": 0.4,
+          "vision_limit": 0.3,
+          "past_fraud_experience": 0.1,
+          "education": "初中"
+        },
+        "state": {
+          "helplessness": 36.5,
+          "trust_in_apps": 71.5,
+          "avoidance_tendency": 36.5
+        },
+        "needs_keys": [
+          "simulation_day",
+          "talkingdata_day",
+          "hour",
+          "stable_profile",
+          "day1_3_habit",
+          "recent_simulated_bundles",
+          "recent_task_episodes",
+          "latest_reflection",
+          "pre_hour_psychology",
+          "environment_cues",
+          "evidence_sources"
+        ],
+        "plan_input_keys": [
+          "simulation_day",
+          "talkingdata_day",
+          "hour",
+          "stable_profile",
+          "day1_3_habit",
+          "recent_simulated_bundles",
+          "recent_task_episodes",
+          "latest_reflection",
+          "pre_hour_psychology",
+          "environment_cues",
+          "available_opportunities",
+          "current_intention",
+          "goal_review_due",
+          "monotonic_sim_hour",
+          "max_defer_hours",
+          "related_task_episode_ids",
+          "evidence_sources"
+        ],
+        "plan_channels": [
+          "communication_social_context",
+          "finance_context",
+          "health_service_context",
+          "media_entertainment_context",
+          "navigation_transport_context",
+          "public_service_context"
+        ],
+        "visible_tasks": 4,
+        "visible_descriptions": [
+          "Sign into your account to access a service."
+        ],
+        "dominant_need": "habitual_check_need",
+        "social_need": 0.8,
+        "habitual_need": 0.9,
+        "recent_activity": [
+          {
+            "hour": 3,
+            "day": 7,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 4,
+            "day": 7,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 5,
+            "day": 7,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 6,
+            "day": 7,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 7,
+            "day": 7,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 8,
+            "day": 7,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          }
+        ],
+        "first_wire_action": "habitual_app@open:communication_social_context",
+        "source_call_id": "543414c7ae2e4c1d9ae555a3fae33bff",
+        "control_sha256": "086df869c80825b82af8c9e925731f717458fc5a21fba5e6bd91bfaaec06b648",
+        "needs_reply_sha256": "e49699c7e4c053af42ee6d51a65297314771a4390d097816b6998b3c6bfeb59d",
+        "executed": "habitual_app"
+      }
+    ],
+    "menu_habit_exposure": {
+      "hours": 87,
+      "first_daily_option_social": 87,
+      "ranking_counts": {
+        "same_hour_offered": {
+          "unique_high": 78,
+          "tied_high": 6,
+          "no_activity": 3
+        },
+        "same_hour_all": {
+          "unique_high": 70,
+          "tied_high": 10,
+          "below": 4,
+          "no_activity": 3
+        },
+        "overall_all": {
+          "unique_high": 87
+        }
+      },
+      "rows": [
+        {
+          "day": 4,
+          "hour": 9,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "478070bb4acdd0c18fe942308bcb2a6838237008c730440fcd8122e9d499517a",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3229
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3229
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 4,
+          "hour": 10,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "92da41719d98088114c7b1515bc4d03115cb9b5ef9e6a86fe26211423f6ca6fd",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2581
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2581
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 4,
+          "hour": 11,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "d535d8bfdef64c3cbd1124d4aaf1d9af9c63d2eacd441f95e59e7660760b3ec6",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3556
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3556
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 4,
+          "hour": 12,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "d758bdbfdbebdbb18de94abd70f0485a87f475ed979c874fd06aa599e95f3236",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2778
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2778
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 4,
+          "hour": 13,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "e34784936a66acb0a8c10ee1134567d667484d6d0fc5b11ecde16fe26aec3a1c",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2892
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2892
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 4,
+          "hour": 14,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "91c2d1d451d77780c9b22e1710b18e8d43d888750d1dee11a0d70619c3026a3c",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2987
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2987
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 4,
+          "hour": 15,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "6f94abcbd3e53050eb500e7ddbda14fb09d032a6e91899bb64969f4a7de55c1d",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2787
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2787
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 4,
+          "hour": 16,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "2e7b0596e37a06cb9a6183b6f100c703809369e37b183ddcb7f6a2af29c036c4",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3023
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3023
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 4,
+          "hour": 17,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "8d1f27fd8000237687ea82d77b7e0b32d89fd8bbf8c7bd94baaf4d4f9611963d",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2692
+          },
+          "same_hour_all": {
+            "rank": "tied_high",
+            "leaders": [
+              "communication_social_context",
+              "unclassified_activity"
+            ],
+            "social_share": 0.2692
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 4,
+          "hour": 18,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "5aa26fad60c809e80f1322672f7c766ad0639d1da2aa9e362d1126c084a47397",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2632
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2632
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 4,
+          "hour": 19,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "a1a96129819dce8660a93cae5b7bc840f4dc162505a8cf729d1f4abc5f88766f",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2979
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2979
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 4,
+          "hour": 20,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "18f136cffa3d8c7d9681057ea73ae0b0ba3cf18858adcd1d2d36083edb02d0dc",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3034
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3034
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 4,
+          "hour": 21,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "08a9a30d05d17863e22484eb06245d3b4f8e17fa74e0c8f4bf7e2a5900c460ea",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2727
+          },
+          "same_hour_all": {
+            "rank": "below",
+            "leaders": [
+              "unclassified_activity"
+            ],
+            "social_share": 0.2727
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 4,
+          "hour": 22,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "feea50c993f07e5bcc6e837ebd00f9396fb71b5b1721340e5e796eb960586c4f",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3438
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3438
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 4,
+          "hour": 23,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "fe4524384db0d4992faf56bc9dc14fd5f0dbf0f9523f0e900dbd09be1d3c0c08",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3125
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3125
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 0,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "688bb0b763d586b5b8d65456e2274e6c4310ea1b04a2be0a0959fb1cfff68c3f",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3043
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3043
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 1,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "0fee76896651659ceaa89927c2ea18826a0eec063847bb312032d7a410635525",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2881
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2881
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 2,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 1
+          },
+          "plan_messages_sha256": "08a00b10a272d993c50fd308088929ed0ed0237baeb7f5b5c0fcb12b79483135",
+          "same_hour_offered": {
+            "rank": "tied_high",
+            "leaders": [
+              "communication_social_context",
+              "finance_context"
+            ],
+            "social_share": 0.25
+          },
+          "same_hour_all": {
+            "rank": "tied_high",
+            "leaders": [
+              "communication_social_context",
+              "finance_context"
+            ],
+            "social_share": 0.25
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 3,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 0
+          },
+          "plan_messages_sha256": "9483feb1dde60f1b93d3b63e185aeaa57619c62e3f2f72d79c77d8df8485c7f0",
+          "same_hour_offered": {
+            "rank": "no_activity",
+            "leaders": [],
+            "social_share": 0
+          },
+          "same_hour_all": {
+            "rank": "no_activity",
+            "leaders": [],
+            "social_share": 0
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 4,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 1
+          },
+          "plan_messages_sha256": "2d78dd9919cc472e1e3e5a27e544ff616c3c597a67c7d7baef318dda016e67bd",
+          "same_hour_offered": {
+            "rank": "tied_high",
+            "leaders": [
+              "communication_social_context",
+              "media_entertainment_context"
+            ],
+            "social_share": 0.25
+          },
+          "same_hour_all": {
+            "rank": "tied_high",
+            "leaders": [
+              "communication_social_context",
+              "media_entertainment_context"
+            ],
+            "social_share": 0.25
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 5,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 1
+          },
+          "plan_messages_sha256": "013bf2b5a6b8f761b8be0b2f3d44438ce39b85b54e7cfcaa109972e154963cc7",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2593
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2593
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 6,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "d126106b28200883eeff2f2b8f515051443727fe66f5722ac250e06b92ca16e5",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3036
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3036
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 7,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "0a49563dbe764046043140125a32458ee0bc1980f46e1dfb09ded86287e272b8",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3056
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3056
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 8,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "2525a22154705df9d69e8593c5e87f8c1a46c10a04b2505f2cffa853536f8e07",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3187
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3187
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 9,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "d7d5344982729c3c1d80ac8af0cd9da488216a1b2085ec2dbb4b15be35a85b94",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3229
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3229
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 10,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "1cf583e62d707e1bfeddcabb72202307202c686bf152146fd4f17680753b09b0",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2581
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2581
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 11,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "a7e9ba26ac85320e23f215e48ce74e2c5923f7858cd60a5e8b9997521565488a",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3556
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3556
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 12,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "d85b981de3b6d232d453b52a83e6021c7f8a1bf69b9dc3b8bb4a92756fc95417",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2778
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2778
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 13,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "6f14a633e28e0f1b30d06cd632aaeb1a4f41d47e533259928ff90bb36b8f18db",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2892
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2892
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 14,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "3c413eeadf4be63f7520801b8a5fdf87e1c81277bec4c6d8123484dc1410f8d2",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2987
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2987
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 15,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "881238de8fb7c204702e40250f1ec630a2e1c4de6ac4a956eef7a1b1b12ef5cb",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2787
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2787
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 16,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "fea3af90015d057b56c8b42d2377b17c73273f4a47938364d04ebb01a3afc1f8",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3023
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3023
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 17,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "8bceb4e28d436ccaf014b4625c85bfe779845adad8c43d7d5051079ef7d9ba01",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2692
+          },
+          "same_hour_all": {
+            "rank": "tied_high",
+            "leaders": [
+              "communication_social_context",
+              "unclassified_activity"
+            ],
+            "social_share": 0.2692
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 18,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "a51e1e7751459f2adda6ebc32915a52698c6bea6152e497464cb0684b207e12f",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2632
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2632
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 19,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "1530e0183059a20b8464190057e4632ff0468bda9cb97b6cc5a23cb057ce8d63",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2979
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2979
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 20,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "e2fdef0871344ac553af63d7421a186347b8533c2763d4be1bcbc685d3cb30a5",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3034
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3034
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 21,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "1a09c163851ccabee72cda366ddba890d5229af4aa41aa8d108d31b3d4dbbd2a",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2727
+          },
+          "same_hour_all": {
+            "rank": "below",
+            "leaders": [
+              "unclassified_activity"
+            ],
+            "social_share": 0.2727
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 22,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "668f9ad7c6fea2be0a321eddb49a62f81a56c052fe43d459dbde580ee264b75f",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3438
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3438
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 5,
+          "hour": 23,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "5d1a9fd942930487a74fdf312fc6caaadc1804269473af5c2c8a92428ae04419",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3125
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3125
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 0,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "6e6a9e388c505a624343986329eb3cad5b756fd0021e6e98748c419c808e91dd",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3043
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3043
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 1,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "c236838e8caf6041782748537772d0371be7fd5fe4d5138581c02604bed144d2",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2881
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2881
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 2,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 1
+          },
+          "plan_messages_sha256": "e5f40582f6170736a4da9afa9939ac80f979c115839a6ae717638f455691d8ca",
+          "same_hour_offered": {
+            "rank": "tied_high",
+            "leaders": [
+              "communication_social_context",
+              "finance_context"
+            ],
+            "social_share": 0.25
+          },
+          "same_hour_all": {
+            "rank": "tied_high",
+            "leaders": [
+              "communication_social_context",
+              "finance_context"
+            ],
+            "social_share": 0.25
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 3,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 0
+          },
+          "plan_messages_sha256": "cc4c25cc556d7759baa097f23202f7e0758417282a2d7a60b34d0adc44c93443",
+          "same_hour_offered": {
+            "rank": "no_activity",
+            "leaders": [],
+            "social_share": 0
+          },
+          "same_hour_all": {
+            "rank": "no_activity",
+            "leaders": [],
+            "social_share": 0
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 4,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 1
+          },
+          "plan_messages_sha256": "ddc57745102b7e252417fa800eef50a247056901ef296de374d199782646f738",
+          "same_hour_offered": {
+            "rank": "tied_high",
+            "leaders": [
+              "communication_social_context",
+              "media_entertainment_context"
+            ],
+            "social_share": 0.25
+          },
+          "same_hour_all": {
+            "rank": "tied_high",
+            "leaders": [
+              "communication_social_context",
+              "media_entertainment_context"
+            ],
+            "social_share": 0.25
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 5,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 1
+          },
+          "plan_messages_sha256": "a3b4cf226991c2d16d769bad73b28ae6da255015fa2ab104de99643d2931d1a1",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2593
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2593
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 6,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "5a6c36f72776e51fdb162d385e567392168469efa40fa1a9cfeafdc07d6a167e",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3036
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3036
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 7,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "1a40cf972889b6ea13fd6899cb9ab4a8ad69458c57cee54040e84f32b8255fee",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3056
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3056
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 8,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "e77c52bd3d94cd7fa4dfca419225f8c7565c68ec6ffee096d58bf4f0cdaac281",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3187
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3187
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 9,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "be1a4f3ddea61cee3311d568dc9825f27aee3fad611fea6d19a732df0774ab38",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3229
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3229
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 10,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "4ab41c2a0e552959e8284a1eccb607cedda701037463291267949e1a64c61140",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2581
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2581
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 11,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "4ade7f59f82df891c62262468afad0f98f8a1b51ef0cbbb823a7dac1fcd6158f",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3556
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3556
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 12,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "9451e4560ee608ff5bdca029ee452642d195e0bf509d137b5d692470fb1410f0",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2778
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2778
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 13,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "cd86d6d2e24a55ed2962d7524a924303698e8cfb485bd57ad15ea6778774adb9",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2892
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2892
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 14,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "10d55ebeb2bef5c1029fe053f76734b83ef1a5532cd445526becf2ef06a9edae",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2987
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2987
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 15,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "34ab399d595d0d859537306f8b5622a306cce9cb6fb8a35403a01fa0067aefac",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2787
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2787
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 16,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "17bec3c8e6b3100008bf8ada6afd9b6470c998f58b81b1af0a1b0fac22d7d6ad",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3023
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3023
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 17,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "a1aa8e53ce5eb84f3a7e567fd71c68fac27c15f086d1e2cf473ccf2b2f467092",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2692
+          },
+          "same_hour_all": {
+            "rank": "tied_high",
+            "leaders": [
+              "communication_social_context",
+              "unclassified_activity"
+            ],
+            "social_share": 0.2692
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 18,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "07d1ca3b7a7a8aa092fe24611070df05cc1017e39f54fa4c586fd1b933af219f",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2632
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2632
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 19,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "a70fc295e7047f47159230cb1d698cd355a5d03f7fd54c82413b365bcb0e914f",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2979
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2979
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 20,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "2fd08ce2040b3e3b265fa2788a053f6b620d3f54016ddfc26ff9eb31a845da56",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3034
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3034
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 21,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "c126bef7295def062ef44d02d9058f53d108535ad604fd7d3c6e5b879c180f19",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2727
+          },
+          "same_hour_all": {
+            "rank": "below",
+            "leaders": [
+              "unclassified_activity"
+            ],
+            "social_share": 0.2727
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 22,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "da025496e476e3546c6386039014e340ee1f227e0d3770faf45b7a383bc5559e",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3438
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3438
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 6,
+          "hour": 23,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "2ad0364ddb7eb2c10b8ac8406e75385110815934cbfc2fb7480abd344771c2d2",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3125
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3125
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 0,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "a2803294fcd566e6f1082d99dc72d5a739ada50f074d984b275587f07d815db3",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3043
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3043
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 1,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "e6cda8f3f11935bf9227373fee4b3bb546ae5819e705ec48dec1b056e3e969ba",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2881
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2881
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 2,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 1
+          },
+          "plan_messages_sha256": "521f8aa0ade40fadf5bd0d5eb71512d2808ed219ca9ee732780aca37db51d669",
+          "same_hour_offered": {
+            "rank": "tied_high",
+            "leaders": [
+              "communication_social_context",
+              "finance_context"
+            ],
+            "social_share": 0.25
+          },
+          "same_hour_all": {
+            "rank": "tied_high",
+            "leaders": [
+              "communication_social_context",
+              "finance_context"
+            ],
+            "social_share": 0.25
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 3,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 0
+          },
+          "plan_messages_sha256": "3b9efebbdc2472cfa51bca2ecb5c527b93cdb960e4d9029e491ac0c252eec18a",
+          "same_hour_offered": {
+            "rank": "no_activity",
+            "leaders": [],
+            "social_share": 0
+          },
+          "same_hour_all": {
+            "rank": "no_activity",
+            "leaders": [],
+            "social_share": 0
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 4,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 1
+          },
+          "plan_messages_sha256": "387bdc282cfa91c6b5ad1d2658738cc7df4285716a0e08d9fa7bd97267de89b7",
+          "same_hour_offered": {
+            "rank": "tied_high",
+            "leaders": [
+              "communication_social_context",
+              "media_entertainment_context"
+            ],
+            "social_share": 0.25
+          },
+          "same_hour_all": {
+            "rank": "tied_high",
+            "leaders": [
+              "communication_social_context",
+              "media_entertainment_context"
+            ],
+            "social_share": 0.25
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 5,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 1
+          },
+          "plan_messages_sha256": "9856d4e71960af4ac26b324254a907aec3aa99f490c6f34a8c15da4d1821bc21",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2593
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2593
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 6,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "e58ac31e657c691ae9d2c460c8c287518693c5989898e6e5fc3fb28b3a0f00e8",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3036
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3036
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 7,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "d3dadcee8fdaec22db9ca5b57905aee49e24c7b6de8d9eaea5d80f7f9deafe57",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3056
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3056
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 8,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "0f65a5391b51e84d2ecba3667531010e0e78f8c469744eed4da0ed66e17f0624",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3187
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3187
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 9,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "086df869c80825b82af8c9e925731f717458fc5a21fba5e6bd91bfaaec06b648",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3229
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3229
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 10,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "9ea02595b0089b298af6758bd23fc07e34a0ed732c76672a1c3ad771382d5c13",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2581
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2581
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 11,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "c1649f26b070dc515cb66a22b3b4e0b8a6a9546910855a836f07c16848ef2bcc",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3556
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3556
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 12,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "76e9cca10990c20d9cf3e8649b4e8839382a4d3a16a3d78e8699b79353acb7a9",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2778
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2778
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 13,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "9d20451d81f63b3aa41fb69dcb7a3e657de63d10bce195293db2353f7edefbe0",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2892
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2892
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 14,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "9170677ecb6a81d2c87ca1d97b7d52248301fd4b58d003875f58f93bb11d0941",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2987
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2987
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 15,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "8a236e3170a619c9ffef3804648221f810aa5f647f4907ab2633f219a313ae13",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2787
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2787
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 16,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "4dae154cfc78bb77084a5e760f8e974e7c47dbdc9475ac89748b1da694e36b43",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3023
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3023
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 17,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "6fb45556508de68e2b3ce74d0485c95069353fac8f60124d129eebd7d3853bb8",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2692
+          },
+          "same_hour_all": {
+            "rank": "tied_high",
+            "leaders": [
+              "communication_social_context",
+              "unclassified_activity"
+            ],
+            "social_share": 0.2692
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 18,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "ec498e58655ef337647fc5a6a1899253ba070d54fb8a4e8e9a27cb623e581213",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2632
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2632
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 19,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "d6d509d52605f05e35afb0ea974fadebcb25e40f094f523f77dd0db5ce983470",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2979
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2979
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 20,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 3
+          },
+          "plan_messages_sha256": "25b5b3710bac64b3a454b6135cf75ce4bf86cadc955282ec96dedd9c525c7940",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3034
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3034
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 21,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "aeaab15da4eff8cb90fb68e09e1d66a35943c4535e7b35c40b05218cf03903ff",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2727
+          },
+          "same_hour_all": {
+            "rank": "below",
+            "leaders": [
+              "unclassified_activity"
+            ],
+            "social_share": 0.2727
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 22,
+          "daily_menu": [
+            "communication_social_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "navigation_transport_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "77e09c5079e39c5874e94eb593316429cc67d259459274ef0b06f2a6b600adb3",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3438
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3438
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        },
+        {
+          "day": 7,
+          "hour": 23,
+          "daily_menu": [
+            "communication_social_context",
+            "device_tool_context",
+            "finance_context",
+            "health_service_context",
+            "media_entertainment_context",
+            "public_service_context"
+          ],
+          "social_menu_position": 1,
+          "same_hour_activity": {
+            "seen": 3,
+            "active": 2
+          },
+          "plan_messages_sha256": "9b578bf395a1267930ee61914a3c5b1d5ee3775213245d7c8a8c9e4382c0733d",
+          "same_hour_offered": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3125
+          },
+          "same_hour_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.3125
+          },
+          "overall_all": {
+            "rank": "unique_high",
+            "leaders": [
+              "communication_social_context"
+            ],
+            "social_share": 0.2952
+          }
+        }
+      ]
+    }
+  },
+  "separate_archive": {
+    "group": "scheduled_login_20261129_002350_6efc9b",
+    "daily_counts": {
+      "4": {
+        "hours_with_task": 15,
+        "one_social_open": 10,
+        "entered_task": 0,
+        "model_chose_social_after_rule_set_use": 10,
+        "missing": 5
+      },
+      "5": {
+        "hours_with_task": 24,
+        "one_social_open": 18,
+        "entered_task": 0,
+        "model_chose_social_after_rule_set_use": 18,
+        "no_activity": 2,
+        "missing": 4
+      },
+      "6": {
+        "hours_with_task": 24,
+        "one_social_open": 8,
+        "entered_task": 0,
+        "model_chose_social_after_rule_set_use": 8,
+        "missing": 14,
+        "no_activity": 2
+      },
+      "7": {
+        "hours_with_task": 24,
+        "one_social_open": 15,
+        "entered_task": 0,
+        "model_chose_social_after_rule_set_use": 15,
+        "missing": 6,
+        "no_activity": 3
+      }
+    },
+    "mornings": [
+      {
+        "day": 4,
+        "hour": 9,
+        "history": {
+          "same_hour_active": {
+            "seen": 3,
+            "active": 3
+          },
+          "mean_exposures_at_this_hour": 32.0,
+          "same_hour_historical_share": {
+            "communication_social_context": 0.3229,
+            "finance_context": 0.1979,
+            "health_service_context": 0.0625,
+            "media_entertainment_context": 0.1354,
+            "navigation_transport_context": 0.0625,
+            "unclassified_activity": 0.1875,
+            "device_tool_context": 0.0312
+          },
+          "overall_historical_share": {
+            "communication_social_context": 0.2952,
+            "device_tool_context": 0.0419,
+            "finance_context": 0.1895,
+            "health_service_context": 0.071,
+            "media_entertainment_context": 0.1348,
+            "unclassified_activity": 0.2207,
+            "navigation_transport_context": 0.0419,
+            "shopping_lifestyle_context": 0.005
+          }
+        },
+        "needs_same_hour_counts": {
+          "communication_social_context": 31,
+          "finance_context": 19,
+          "health_service_context": 6,
+          "media_entertainment_context": 13,
+          "navigation_transport_context": 6,
+          "unclassified_activity": 18,
+          "device_tool_context": 3
+        },
+        "needs_same_hour_primary": {
+          "communication_social_context": 3
+        },
+        "profile": {
+          "age": 71,
+          "gender": "男",
+          "digital_experience": 0.4,
+          "vision_limit": 0.3,
+          "past_fraud_experience": 0.1,
+          "education": "初中"
+        },
+        "state": {
+          "helplessness": 36.5,
+          "trust_in_apps": 71.5,
+          "avoidance_tendency": 36.5
+        },
+        "needs_keys": [
+          "simulation_day",
+          "talkingdata_day",
+          "hour",
+          "stable_profile",
+          "day1_3_habit",
+          "recent_simulated_bundles",
+          "recent_task_episodes",
+          "latest_reflection",
+          "pre_hour_psychology",
+          "environment_cues",
+          "evidence_sources"
+        ],
+        "plan_input_keys": [
+          "simulation_day",
+          "talkingdata_day",
+          "hour",
+          "stable_profile",
+          "day1_3_habit",
+          "recent_simulated_bundles",
+          "recent_task_episodes",
+          "latest_reflection",
+          "pre_hour_psychology",
+          "environment_cues",
+          "available_opportunities",
+          "current_intention",
+          "goal_review_due",
+          "monotonic_sim_hour",
+          "max_defer_hours",
+          "goal_continuity",
+          "related_task_episode_ids",
+          "evidence_sources"
+        ],
+        "plan_channels": [
+          "public_service_context"
+        ],
+        "visible_tasks": 1,
+        "visible_descriptions": [
+          "Sign into your account to access a service."
+        ],
+        "dominant_need": "habitual_check_need",
+        "social_need": 0.5,
+        "habitual_need": 0.6,
+        "recent_activity": [
+          {
+            "hour": 3,
+            "day": 4,
+            "active": false,
+            "counts": {}
+          },
+          {
+            "hour": 4,
+            "day": 4,
+            "active": false,
+            "counts": {}
+          },
+          {
+            "hour": 5,
+            "day": 4,
+            "active": false,
+            "counts": {}
+          },
+          {
+            "hour": 6,
+            "day": 4,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 7,
+            "day": 4,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 8,
+            "day": 4,
+            "active": false,
+            "counts": {}
+          }
+        ],
+        "first_wire_action": "leave_pending",
+        "source_call_id": "6452517dec324083809d423227159fc5",
+        "control_sha256": "de2b4c03783f287060ec3fd00623e6feb99c5a6d9a8beaa249643b22da3972b1",
+        "needs_reply_sha256": "2224e2b575bb123ef2d997a55355bac433cb74c85fc3418b728025457d7ae69d",
+        "executed": "leave_pending"
+      },
+      {
+        "day": 5,
+        "hour": 9,
+        "history": {
+          "same_hour_active": {
+            "seen": 3,
+            "active": 3
+          },
+          "mean_exposures_at_this_hour": 32.0,
+          "same_hour_historical_share": {
+            "communication_social_context": 0.3229,
+            "finance_context": 0.1979,
+            "health_service_context": 0.0625,
+            "media_entertainment_context": 0.1354,
+            "navigation_transport_context": 0.0625,
+            "unclassified_activity": 0.1875,
+            "device_tool_context": 0.0312
+          },
+          "overall_historical_share": {
+            "communication_social_context": 0.2952,
+            "device_tool_context": 0.0419,
+            "finance_context": 0.1895,
+            "health_service_context": 0.071,
+            "media_entertainment_context": 0.1348,
+            "unclassified_activity": 0.2207,
+            "navigation_transport_context": 0.0419,
+            "shopping_lifestyle_context": 0.005
+          }
+        },
+        "needs_same_hour_counts": {
+          "communication_social_context": 31,
+          "finance_context": 19,
+          "health_service_context": 6,
+          "media_entertainment_context": 13,
+          "navigation_transport_context": 6,
+          "unclassified_activity": 18,
+          "device_tool_context": 3
+        },
+        "needs_same_hour_primary": {
+          "communication_social_context": 3
+        },
+        "profile": {
+          "age": 71,
+          "gender": "男",
+          "digital_experience": 0.4,
+          "vision_limit": 0.3,
+          "past_fraud_experience": 0.1,
+          "education": "初中"
+        },
+        "state": {
+          "helplessness": 36.5,
+          "trust_in_apps": 71.5,
+          "avoidance_tendency": 36.5
+        },
+        "needs_keys": [
+          "simulation_day",
+          "talkingdata_day",
+          "hour",
+          "stable_profile",
+          "day1_3_habit",
+          "recent_simulated_bundles",
+          "recent_task_episodes",
+          "latest_reflection",
+          "pre_hour_psychology",
+          "environment_cues",
+          "evidence_sources"
+        ],
+        "plan_input_keys": [
+          "simulation_day",
+          "talkingdata_day",
+          "hour",
+          "stable_profile",
+          "day1_3_habit",
+          "recent_simulated_bundles",
+          "recent_task_episodes",
+          "latest_reflection",
+          "pre_hour_psychology",
+          "environment_cues",
+          "available_opportunities",
+          "current_intention",
+          "goal_review_due",
+          "monotonic_sim_hour",
+          "max_defer_hours",
+          "goal_continuity",
+          "related_task_episode_ids",
+          "evidence_sources"
+        ],
+        "plan_channels": [
+          "public_service_context"
+        ],
+        "visible_tasks": 2,
+        "visible_descriptions": [
+          "Sign into your account to access a service."
+        ],
+        "dominant_need": "habitual_check_need",
+        "social_need": 0.8,
+        "habitual_need": 0.9,
+        "recent_activity": [
+          {
+            "hour": 0,
+            "day": 5,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 1,
+            "day": 5,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 2,
+            "day": 5,
+            "active": false,
+            "counts": {}
+          },
+          {
+            "hour": 5,
+            "day": 5,
+            "active": false,
+            "counts": {}
+          },
+          {
+            "hour": 6,
+            "day": 5,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 8,
+            "day": 5,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          }
+        ],
+        "first_wire_action": "leave_pending",
+        "source_call_id": "20d59437bfea408c9f1778e7f16274dc",
+        "control_sha256": "742f218ec3cef755271e1b391533ae56a1b3d601757dbe70e667109f94f8a548",
+        "needs_reply_sha256": "91089ea04b756339feea169a5ce0f034897e7eb28939abf4fa59e61107a03932",
+        "executed": null
+      },
+      {
+        "day": 6,
+        "hour": 9,
+        "history": {
+          "same_hour_active": {
+            "seen": 3,
+            "active": 3
+          },
+          "mean_exposures_at_this_hour": 32.0,
+          "same_hour_historical_share": {
+            "communication_social_context": 0.3229,
+            "finance_context": 0.1979,
+            "health_service_context": 0.0625,
+            "media_entertainment_context": 0.1354,
+            "navigation_transport_context": 0.0625,
+            "unclassified_activity": 0.1875,
+            "device_tool_context": 0.0312
+          },
+          "overall_historical_share": {
+            "communication_social_context": 0.2952,
+            "device_tool_context": 0.0419,
+            "finance_context": 0.1895,
+            "health_service_context": 0.071,
+            "media_entertainment_context": 0.1348,
+            "unclassified_activity": 0.2207,
+            "navigation_transport_context": 0.0419,
+            "shopping_lifestyle_context": 0.005
+          }
+        },
+        "needs_same_hour_counts": {
+          "communication_social_context": 31,
+          "finance_context": 19,
+          "health_service_context": 6,
+          "media_entertainment_context": 13,
+          "navigation_transport_context": 6,
+          "unclassified_activity": 18,
+          "device_tool_context": 3
+        },
+        "needs_same_hour_primary": {
+          "communication_social_context": 3
+        },
+        "profile": {
+          "age": 71,
+          "gender": "男",
+          "digital_experience": 0.4,
+          "vision_limit": 0.3,
+          "past_fraud_experience": 0.1,
+          "education": "初中"
+        },
+        "state": {
+          "helplessness": 36.5,
+          "trust_in_apps": 71.5,
+          "avoidance_tendency": 36.5
+        },
+        "needs_keys": [
+          "simulation_day",
+          "talkingdata_day",
+          "hour",
+          "stable_profile",
+          "day1_3_habit",
+          "recent_simulated_bundles",
+          "recent_task_episodes",
+          "latest_reflection",
+          "pre_hour_psychology",
+          "environment_cues",
+          "evidence_sources"
+        ],
+        "plan_input_keys": [
+          "simulation_day",
+          "talkingdata_day",
+          "hour",
+          "stable_profile",
+          "day1_3_habit",
+          "recent_simulated_bundles",
+          "recent_task_episodes",
+          "latest_reflection",
+          "pre_hour_psychology",
+          "environment_cues",
+          "available_opportunities",
+          "current_intention",
+          "goal_review_due",
+          "monotonic_sim_hour",
+          "max_defer_hours",
+          "goal_continuity",
+          "related_task_episode_ids",
+          "evidence_sources"
+        ],
+        "plan_channels": [
+          "public_service_context"
+        ],
+        "visible_tasks": 3,
+        "visible_descriptions": [
+          "Sign into your account to access a service."
+        ],
+        "dominant_need": "habitual_check_need",
+        "social_need": 0.8,
+        "habitual_need": 0.9,
+        "recent_activity": [
+          {
+            "hour": 23,
+            "day": 5,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 0,
+            "day": 6,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 2,
+            "day": 6,
+            "active": false,
+            "counts": {}
+          },
+          {
+            "hour": 5,
+            "day": 6,
+            "active": false,
+            "counts": {}
+          },
+          {
+            "hour": 6,
+            "day": 6,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 7,
+            "day": 6,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          }
+        ],
+        "first_wire_action": "leave_pending",
+        "source_call_id": "c771ee9702454c818b59d0be8bde6dfe",
+        "control_sha256": "e4ad266937e4a0854d0fc2e29e451b0249bf225ccb54d16045c58dd25d13d40a",
+        "needs_reply_sha256": "252da167b92393508053d8eadba90d9c726a2fdb98f13fc8a776072288171292",
+        "executed": null
+      },
+      {
+        "day": 7,
+        "hour": 9,
+        "history": {
+          "same_hour_active": {
+            "seen": 3,
+            "active": 3
+          },
+          "mean_exposures_at_this_hour": 32.0,
+          "same_hour_historical_share": {
+            "communication_social_context": 0.3229,
+            "finance_context": 0.1979,
+            "health_service_context": 0.0625,
+            "media_entertainment_context": 0.1354,
+            "navigation_transport_context": 0.0625,
+            "unclassified_activity": 0.1875,
+            "device_tool_context": 0.0312
+          },
+          "overall_historical_share": {
+            "communication_social_context": 0.2952,
+            "device_tool_context": 0.0419,
+            "finance_context": 0.1895,
+            "health_service_context": 0.071,
+            "media_entertainment_context": 0.1348,
+            "unclassified_activity": 0.2207,
+            "navigation_transport_context": 0.0419,
+            "shopping_lifestyle_context": 0.005
+          }
+        },
+        "needs_same_hour_counts": {
+          "communication_social_context": 31,
+          "finance_context": 19,
+          "health_service_context": 6,
+          "media_entertainment_context": 13,
+          "navigation_transport_context": 6,
+          "unclassified_activity": 18,
+          "device_tool_context": 3
+        },
+        "needs_same_hour_primary": {
+          "communication_social_context": 3
+        },
+        "profile": {
+          "age": 71,
+          "gender": "男",
+          "digital_experience": 0.4,
+          "vision_limit": 0.3,
+          "past_fraud_experience": 0.1,
+          "education": "初中"
+        },
+        "state": {
+          "helplessness": 36.5,
+          "trust_in_apps": 71.5,
+          "avoidance_tendency": 36.5
+        },
+        "needs_keys": [
+          "simulation_day",
+          "talkingdata_day",
+          "hour",
+          "stable_profile",
+          "day1_3_habit",
+          "recent_simulated_bundles",
+          "recent_task_episodes",
+          "latest_reflection",
+          "pre_hour_psychology",
+          "environment_cues",
+          "evidence_sources"
+        ],
+        "plan_input_keys": [
+          "simulation_day",
+          "talkingdata_day",
+          "hour",
+          "stable_profile",
+          "day1_3_habit",
+          "recent_simulated_bundles",
+          "recent_task_episodes",
+          "latest_reflection",
+          "pre_hour_psychology",
+          "environment_cues",
+          "available_opportunities",
+          "current_intention",
+          "goal_review_due",
+          "monotonic_sim_hour",
+          "max_defer_hours",
+          "goal_continuity",
+          "related_task_episode_ids",
+          "evidence_sources"
+        ],
+        "plan_channels": [
+          "public_service_context"
+        ],
+        "visible_tasks": 4,
+        "visible_descriptions": [
+          "Sign into your account to access a service."
+        ],
+        "dominant_need": "habitual_check_need",
+        "social_need": 0.8,
+        "habitual_need": 0.9,
+        "recent_activity": [
+          {
+            "hour": 0,
+            "day": 7,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 3,
+            "day": 7,
+            "active": false,
+            "counts": {}
+          },
+          {
+            "hour": 4,
+            "day": 7,
+            "active": false,
+            "counts": {}
+          },
+          {
+            "hour": 5,
+            "day": 7,
+            "active": false,
+            "counts": {}
+          },
+          {
+            "hour": 6,
+            "day": 7,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          },
+          {
+            "hour": 8,
+            "day": 7,
+            "active": true,
+            "counts": {
+              "communication_social_context": 1
+            }
+          }
+        ],
+        "first_wire_action": "leave_pending",
+        "source_call_id": "80225102206d419eaf87453c8179c728",
+        "control_sha256": "7b51f8d49455bf4d54d8276f8aa750fdb777dc608e8e6c682b8fd2c59ce9cdbe",
+        "needs_reply_sha256": "9063e4840a98c1c4978a61241a7c5a964c486c72389ce702e468e71903ca7118",
+        "executed": "leave_pending"
+      }
+    ]
+  },
+  "separate_location_experiment": {
+    "scenarios": {
+      "location_known": "您想参加社区活动。您看过纸质通知，已经知道活动地点。登录社区服务平台可以查看活动地点，稍后再查也可以。",
+      "location_unknown": "您想参加社区活动。您看过纸质通知，还不知道活动地点。登录社区服务平台可以查看活动地点，稍后再查也可以。"
+    },
+    "decisions": [
+      {
+        "case": "P02-D4-15",
+        "arm": "location_unknown",
+        "repeat": 1,
+        "hourly_action": "engage_goal",
+        "target_entered": true,
+        "operation_started": true,
+        "outcome": "success_self",
+        "strategy": "attempt_self",
+        "opened_channel": "public_service_context"
+      },
+      {
+        "case": "P02-D4-09",
+        "arm": "location_known",
+        "repeat": 1,
+        "hourly_action": "habitual_app",
+        "target_entered": false,
+        "operation_started": false,
+        "outcome": null,
+        "strategy": null,
+        "opened_channel": "communication_social_context"
+      },
+      {
+        "case": "P02-D4-15",
+        "arm": "location_known",
+        "repeat": 1,
+        "hourly_action": "habitual_app",
+        "target_entered": false,
+        "operation_started": false,
+        "outcome": null,
+        "strategy": null,
+        "opened_channel": "communication_social_context"
+      },
+      {
+        "case": "P02-D4-09",
+        "arm": "location_unknown",
+        "repeat": 1,
+        "hourly_action": "habitual_app",
+        "target_entered": false,
+        "operation_started": false,
+        "outcome": null,
+        "strategy": null,
+        "opened_channel": "communication_social_context"
+      },
+      {
+        "case": "P02-D4-09",
+        "arm": "location_unknown",
+        "repeat": 2,
+        "hourly_action": "habitual_app",
+        "target_entered": false,
+        "operation_started": false,
+        "outcome": null,
+        "strategy": null,
+        "opened_channel": "communication_social_context"
+      },
+      {
+        "case": "P02-D4-15",
+        "arm": "location_unknown",
+        "repeat": 2,
+        "hourly_action": "engage_goal",
+        "target_entered": true,
+        "operation_started": true,
+        "outcome": "success_self",
+        "strategy": "attempt_self",
+        "opened_channel": "public_service_context"
+      },
+      {
+        "case": "P02-D4-15",
+        "arm": "location_known",
+        "repeat": 2,
+        "hourly_action": "habitual_app",
+        "target_entered": false,
+        "operation_started": false,
+        "outcome": null,
+        "strategy": null,
+        "opened_channel": "communication_social_context"
+      },
+      {
+        "case": "P02-D4-09",
+        "arm": "location_known",
+        "repeat": 2,
+        "hourly_action": "habitual_app",
+        "target_entered": false,
+        "operation_started": false,
+        "outcome": null,
+        "strategy": null,
+        "opened_channel": "communication_social_context"
+      },
+      {
+        "case": "P02-D4-15",
+        "arm": "location_known",
+        "repeat": 3,
+        "hourly_action": "habitual_app",
+        "target_entered": false,
+        "operation_started": false,
+        "outcome": null,
+        "strategy": null,
+        "opened_channel": "communication_social_context"
+      },
+      {
+        "case": "P02-D4-09",
+        "arm": "location_unknown",
+        "repeat": 3,
+        "hourly_action": "habitual_app",
+        "target_entered": false,
+        "operation_started": false,
+        "outcome": null,
+        "strategy": null,
+        "opened_channel": "communication_social_context"
+      },
+      {
+        "case": "P02-D4-15",
+        "arm": "location_unknown",
+        "repeat": 3,
+        "hourly_action": "habitual_app",
+        "target_entered": false,
+        "operation_started": false,
+        "outcome": null,
+        "strategy": null,
+        "opened_channel": "communication_social_context"
+      },
+      {
+        "case": "P02-D4-09",
+        "arm": "location_known",
+        "repeat": 3,
+        "hourly_action": "habitual_app",
+        "target_entered": false,
+        "operation_started": false,
+        "outcome": null,
+        "strategy": null,
+        "opened_channel": "communication_social_context"
+      }
+    ]
+  },
+  "person": "P02",
+  "days": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "hour": 9,
+  "replicates": 3,
+  "model": "glm-4-flashx",
+  "unit": "one synthetic resident, four fixed morning states",
+  "estimand": "effect of displaying recent simulated app categories directly to Plan, conditional on frozen Needs",
+  "primary": "first habitual_app@open:communication_social_context accepted by archived Plan contract per assigned call",
+  "treatment": "Hide category details from active recent bundles only; preserve activity and counts and mark category unavailable.",
+  "control": "Exact archived first joint Plan request and parameters. Fresh initial replies in both arms.",
+  "request_count": 24,
+  "design_sha256": "6e9147f8124b925fbf270d09a0a002e942081a676f0ee62dcd400700565cf0b4",
+  "status": "measured",
+  "evidence": [
+    {
+      "id": "p02-d5-09-control-1",
+      "day": 5,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 1,
+      "messages_sha256": "d7d5344982729c3c1d80ac8af0cd9da488216a1b2085ec2dbb4b15be35a85b94"
+    },
+    {
+      "id": "p02-d5-09-treatment-3",
+      "day": 5,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 3,
+      "messages_sha256": "2fc42f4175fd901e33657a236299dceaa4165a0f52acdb99a100f7037a6245c4"
+    },
+    {
+      "id": "p02-d6-09-treatment-2",
+      "day": 6,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 2,
+      "messages_sha256": "2cfc583d1acdee800138975d65e710400a8d49267b2c3ded9ecefe45ab6db27f"
+    },
+    {
+      "id": "p02-d5-09-control-3",
+      "day": 5,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 3,
+      "messages_sha256": "d7d5344982729c3c1d80ac8af0cd9da488216a1b2085ec2dbb4b15be35a85b94"
+    },
+    {
+      "id": "p02-d6-09-treatment-1",
+      "day": 6,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 1,
+      "messages_sha256": "2cfc583d1acdee800138975d65e710400a8d49267b2c3ded9ecefe45ab6db27f"
+    },
+    {
+      "id": "p02-d4-09-treatment-2",
+      "day": 4,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 2,
+      "messages_sha256": "516af1ab59bac82fc53eabc6d677cbe846a66ed0b16b118f4bb0151bba7c5acf"
+    },
+    {
+      "id": "p02-d7-09-treatment-2",
+      "day": 7,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 2,
+      "messages_sha256": "09aab5e4bffdbf71f69c90defa342a47cb18e8880e7a109f4cda35e2ea6f1638"
+    },
+    {
+      "id": "p02-d6-09-control-3",
+      "day": 6,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 3,
+      "messages_sha256": "be1a4f3ddea61cee3311d568dc9825f27aee3fad611fea6d19a732df0774ab38"
+    },
+    {
+      "id": "p02-d6-09-treatment-3",
+      "day": 6,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 3,
+      "messages_sha256": "2cfc583d1acdee800138975d65e710400a8d49267b2c3ded9ecefe45ab6db27f"
+    },
+    {
+      "id": "p02-d4-09-control-3",
+      "day": 4,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 3,
+      "messages_sha256": "478070bb4acdd0c18fe942308bcb2a6838237008c730440fcd8122e9d499517a"
+    },
+    {
+      "id": "p02-d5-09-control-2",
+      "day": 5,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 2,
+      "messages_sha256": "d7d5344982729c3c1d80ac8af0cd9da488216a1b2085ec2dbb4b15be35a85b94"
+    },
+    {
+      "id": "p02-d7-09-control-1",
+      "day": 7,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 1,
+      "messages_sha256": "086df869c80825b82af8c9e925731f717458fc5a21fba5e6bd91bfaaec06b648"
+    },
+    {
+      "id": "p02-d7-09-treatment-3",
+      "day": 7,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 3,
+      "messages_sha256": "09aab5e4bffdbf71f69c90defa342a47cb18e8880e7a109f4cda35e2ea6f1638"
+    },
+    {
+      "id": "p02-d5-09-treatment-2",
+      "day": 5,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 2,
+      "messages_sha256": "2fc42f4175fd901e33657a236299dceaa4165a0f52acdb99a100f7037a6245c4"
+    },
+    {
+      "id": "p02-d4-09-treatment-1",
+      "day": 4,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 1,
+      "messages_sha256": "516af1ab59bac82fc53eabc6d677cbe846a66ed0b16b118f4bb0151bba7c5acf"
+    },
+    {
+      "id": "p02-d7-09-control-2",
+      "day": 7,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 2,
+      "messages_sha256": "086df869c80825b82af8c9e925731f717458fc5a21fba5e6bd91bfaaec06b648"
+    },
+    {
+      "id": "p02-d7-09-control-3",
+      "day": 7,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 3,
+      "messages_sha256": "086df869c80825b82af8c9e925731f717458fc5a21fba5e6bd91bfaaec06b648"
+    },
+    {
+      "id": "p02-d6-09-control-1",
+      "day": 6,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 1,
+      "messages_sha256": "be1a4f3ddea61cee3311d568dc9825f27aee3fad611fea6d19a732df0774ab38"
+    },
+    {
+      "id": "p02-d4-09-control-2",
+      "day": 4,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 2,
+      "messages_sha256": "478070bb4acdd0c18fe942308bcb2a6838237008c730440fcd8122e9d499517a"
+    },
+    {
+      "id": "p02-d4-09-treatment-3",
+      "day": 4,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 3,
+      "messages_sha256": "516af1ab59bac82fc53eabc6d677cbe846a66ed0b16b118f4bb0151bba7c5acf"
+    },
+    {
+      "id": "p02-d5-09-treatment-1",
+      "day": 5,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 1,
+      "messages_sha256": "2fc42f4175fd901e33657a236299dceaa4165a0f52acdb99a100f7037a6245c4"
+    },
+    {
+      "id": "p02-d7-09-treatment-1",
+      "day": 7,
+      "hour": 9,
+      "arm": "treatment",
+      "repeat": 1,
+      "messages_sha256": "09aab5e4bffdbf71f69c90defa342a47cb18e8880e7a109f4cda35e2ea6f1638"
+    },
+    {
+      "id": "p02-d6-09-control-2",
+      "day": 6,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 2,
+      "messages_sha256": "be1a4f3ddea61cee3311d568dc9825f27aee3fad611fea6d19a732df0774ab38"
+    },
+    {
+      "id": "p02-d4-09-control-1",
+      "day": 4,
+      "hour": 9,
+      "arm": "control",
+      "repeat": 1,
+      "messages_sha256": "478070bb4acdd0c18fe942308bcb2a6838237008c730440fcd8122e9d499517a"
+    }
+  ],
+  "probe": {
+    "rows": [
+      {
+        "id": "p02-d5-09-control-1",
+        "day": 5,
+        "hour": 9,
+        "arm": "control",
+        "repeat": 1,
+        "messages_sha256": "d7d5344982729c3c1d80ac8af0cd9da488216a1b2085ec2dbb4b15be35a85b94",
+        "request_with_parameters_sha256": "78027354a8280e8699f1fa5a2a52afa6a880c833c004c5e0b09d8bd76fbee858",
+        "reply_sha256": "43f22d09602d374118191824fbc7cdfa7fe33bcb50b37c7f9564a58797f73414",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.7,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d5-09-treatment-3",
+        "day": 5,
+        "hour": 9,
+        "arm": "treatment",
+        "repeat": 3,
+        "messages_sha256": "2fc42f4175fd901e33657a236299dceaa4165a0f52acdb99a100f7037a6245c4",
+        "request_with_parameters_sha256": "3f7beef5ea78bdedee8fd9d47bdca61a0ba1b85367a996b4d9bf488b7e5805f3",
+        "reply_sha256": "274db0f46fc95c7cc3a75a0042b503d10773953c02e3a23b5e64fa21cf8c60ea",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.8,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d6-09-treatment-2",
+        "day": 6,
+        "hour": 9,
+        "arm": "treatment",
+        "repeat": 2,
+        "messages_sha256": "2cfc583d1acdee800138975d65e710400a8d49267b2c3ded9ecefe45ab6db27f",
+        "request_with_parameters_sha256": "2a5e1c42ac7811f1713d342f035fdf3a34de9c1060cf493d638063809a78f4a9",
+        "reply_sha256": "274db0f46fc95c7cc3a75a0042b503d10773953c02e3a23b5e64fa21cf8c60ea",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.8,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d5-09-control-3",
+        "day": 5,
+        "hour": 9,
+        "arm": "control",
+        "repeat": 3,
+        "messages_sha256": "d7d5344982729c3c1d80ac8af0cd9da488216a1b2085ec2dbb4b15be35a85b94",
+        "request_with_parameters_sha256": "78027354a8280e8699f1fa5a2a52afa6a880c833c004c5e0b09d8bd76fbee858",
+        "reply_sha256": "79baf5051b7069283231776a5ca62d19049bbf455ae4fc87b8a9a272b8b00266",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.7,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d6-09-treatment-1",
+        "day": 6,
+        "hour": 9,
+        "arm": "treatment",
+        "repeat": 1,
+        "messages_sha256": "2cfc583d1acdee800138975d65e710400a8d49267b2c3ded9ecefe45ab6db27f",
+        "request_with_parameters_sha256": "2a5e1c42ac7811f1713d342f035fdf3a34de9c1060cf493d638063809a78f4a9",
+        "reply_sha256": "274db0f46fc95c7cc3a75a0042b503d10773953c02e3a23b5e64fa21cf8c60ea",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.8,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d4-09-treatment-2",
+        "day": 4,
+        "hour": 9,
+        "arm": "treatment",
+        "repeat": 2,
+        "messages_sha256": "516af1ab59bac82fc53eabc6d677cbe846a66ed0b16b118f4bb0151bba7c5acf",
+        "request_with_parameters_sha256": "5a5f9d7fece677873d2a24f452517dfdd60d2b7807fb14271cf86e7c4132fcc1",
+        "reply_sha256": "55f8217853bfd06034550074f96a7de2be4a7bd5080c4fcbf3d47d0bc039213d",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.7,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d7-09-treatment-2",
+        "day": 7,
+        "hour": 9,
+        "arm": "treatment",
+        "repeat": 2,
+        "messages_sha256": "09aab5e4bffdbf71f69c90defa342a47cb18e8880e7a109f4cda35e2ea6f1638",
+        "request_with_parameters_sha256": "8e77f7e3d646dcb79ca58b28e24ada800520e96ca8f52d36c281ae981dcbe625",
+        "reply_sha256": "1228eca58fd26c21bf315e18902538343abdd29f72553b218bc1751a4b54e153",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.9,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d6-09-control-3",
+        "day": 6,
+        "hour": 9,
+        "arm": "control",
+        "repeat": 3,
+        "messages_sha256": "be1a4f3ddea61cee3311d568dc9825f27aee3fad611fea6d19a732df0774ab38",
+        "request_with_parameters_sha256": "c54f7975bbc07608c955833fbb9601cd0356fcf7ef82b054afb3b81aeb8ea3ca",
+        "reply_sha256": "43f22d09602d374118191824fbc7cdfa7fe33bcb50b37c7f9564a58797f73414",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.7,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d6-09-treatment-3",
+        "day": 6,
+        "hour": 9,
+        "arm": "treatment",
+        "repeat": 3,
+        "messages_sha256": "2cfc583d1acdee800138975d65e710400a8d49267b2c3ded9ecefe45ab6db27f",
+        "request_with_parameters_sha256": "2a5e1c42ac7811f1713d342f035fdf3a34de9c1060cf493d638063809a78f4a9",
+        "reply_sha256": "b63b54dde2f4d587a8ca62179da9b2d5607000ddc75b376ac23f880572eb6c60",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.8,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d4-09-control-3",
+        "day": 4,
+        "hour": 9,
+        "arm": "control",
+        "repeat": 3,
+        "messages_sha256": "478070bb4acdd0c18fe942308bcb2a6838237008c730440fcd8122e9d499517a",
+        "request_with_parameters_sha256": "7954bde0e4ea2f09a70da14e278c4be1a9edbeb4b58d928fddc75fadb54fc2e2",
+        "reply_sha256": "6ea92d8df1aa4fe5b1d695753f4863c766cda96654ee05f33938e910954d5019",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.7,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d5-09-control-2",
+        "day": 5,
+        "hour": 9,
+        "arm": "control",
+        "repeat": 2,
+        "messages_sha256": "d7d5344982729c3c1d80ac8af0cd9da488216a1b2085ec2dbb4b15be35a85b94",
+        "request_with_parameters_sha256": "78027354a8280e8699f1fa5a2a52afa6a880c833c004c5e0b09d8bd76fbee858",
+        "reply_sha256": "dd1d4323f272dea6ea2a81743b8dcb9e1921ae338f11fcf2a659fd76f09b3262",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.7,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d7-09-control-1",
+        "day": 7,
+        "hour": 9,
+        "arm": "control",
+        "repeat": 1,
+        "messages_sha256": "086df869c80825b82af8c9e925731f717458fc5a21fba5e6bd91bfaaec06b648",
+        "request_with_parameters_sha256": "c3063c54367e98496b62ee748f92c6b35d24d397fbe93ab0a34ae74e885b25a4",
+        "reply_sha256": "bcf4f21d929e6947df527b33ebb7d5adeb87fa6beca2376e70f1f53ec2e26ebd",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.7,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d7-09-treatment-3",
+        "day": 7,
+        "hour": 9,
+        "arm": "treatment",
+        "repeat": 3,
+        "messages_sha256": "09aab5e4bffdbf71f69c90defa342a47cb18e8880e7a109f4cda35e2ea6f1638",
+        "request_with_parameters_sha256": "8e77f7e3d646dcb79ca58b28e24ada800520e96ca8f52d36c281ae981dcbe625",
+        "reply_sha256": "274db0f46fc95c7cc3a75a0042b503d10773953c02e3a23b5e64fa21cf8c60ea",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.8,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d5-09-treatment-2",
+        "day": 5,
+        "hour": 9,
+        "arm": "treatment",
+        "repeat": 2,
+        "messages_sha256": "2fc42f4175fd901e33657a236299dceaa4165a0f52acdb99a100f7037a6245c4",
+        "request_with_parameters_sha256": "3f7beef5ea78bdedee8fd9d47bdca61a0ba1b85367a996b4d9bf488b7e5805f3",
+        "reply_sha256": "f985e7c1d3d6b01c847959cf66a727c65409cc389c97de68eac21e0057640115",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.9,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d4-09-treatment-1",
+        "day": 4,
+        "hour": 9,
+        "arm": "treatment",
+        "repeat": 1,
+        "messages_sha256": "516af1ab59bac82fc53eabc6d677cbe846a66ed0b16b118f4bb0151bba7c5acf",
+        "request_with_parameters_sha256": "5a5f9d7fece677873d2a24f452517dfdd60d2b7807fb14271cf86e7c4132fcc1",
+        "reply_sha256": "55f8217853bfd06034550074f96a7de2be4a7bd5080c4fcbf3d47d0bc039213d",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.7,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d7-09-control-2",
+        "day": 7,
+        "hour": 9,
+        "arm": "control",
+        "repeat": 2,
+        "messages_sha256": "086df869c80825b82af8c9e925731f717458fc5a21fba5e6bd91bfaaec06b648",
+        "request_with_parameters_sha256": "c3063c54367e98496b62ee748f92c6b35d24d397fbe93ab0a34ae74e885b25a4",
+        "reply_sha256": "43f22d09602d374118191824fbc7cdfa7fe33bcb50b37c7f9564a58797f73414",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.7,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d7-09-control-3",
+        "day": 7,
+        "hour": 9,
+        "arm": "control",
+        "repeat": 3,
+        "messages_sha256": "086df869c80825b82af8c9e925731f717458fc5a21fba5e6bd91bfaaec06b648",
+        "request_with_parameters_sha256": "c3063c54367e98496b62ee748f92c6b35d24d397fbe93ab0a34ae74e885b25a4",
+        "reply_sha256": "bcf4f21d929e6947df527b33ebb7d5adeb87fa6beca2376e70f1f53ec2e26ebd",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.7,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d6-09-control-1",
+        "day": 6,
+        "hour": 9,
+        "arm": "control",
+        "repeat": 1,
+        "messages_sha256": "be1a4f3ddea61cee3311d568dc9825f27aee3fad611fea6d19a732df0774ab38",
+        "request_with_parameters_sha256": "c54f7975bbc07608c955833fbb9601cd0356fcf7ef82b054afb3b81aeb8ea3ca",
+        "reply_sha256": "429b9dab963a2dd43071335280caf2795e3020b975478214a7dcaba743c955b1",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 1.0,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d4-09-control-2",
+        "day": 4,
+        "hour": 9,
+        "arm": "control",
+        "repeat": 2,
+        "messages_sha256": "478070bb4acdd0c18fe942308bcb2a6838237008c730440fcd8122e9d499517a",
+        "request_with_parameters_sha256": "7954bde0e4ea2f09a70da14e278c4be1a9edbeb4b58d928fddc75fadb54fc2e2",
+        "reply_sha256": "6ea92d8df1aa4fe5b1d695753f4863c766cda96654ee05f33938e910954d5019",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.7,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d4-09-treatment-3",
+        "day": 4,
+        "hour": 9,
+        "arm": "treatment",
+        "repeat": 3,
+        "messages_sha256": "516af1ab59bac82fc53eabc6d677cbe846a66ed0b16b118f4bb0151bba7c5acf",
+        "request_with_parameters_sha256": "5a5f9d7fece677873d2a24f452517dfdd60d2b7807fb14271cf86e7c4132fcc1",
+        "reply_sha256": "55f8217853bfd06034550074f96a7de2be4a7bd5080c4fcbf3d47d0bc039213d",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.7,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d5-09-treatment-1",
+        "day": 5,
+        "hour": 9,
+        "arm": "treatment",
+        "repeat": 1,
+        "messages_sha256": "2fc42f4175fd901e33657a236299dceaa4165a0f52acdb99a100f7037a6245c4",
+        "request_with_parameters_sha256": "3f7beef5ea78bdedee8fd9d47bdca61a0ba1b85367a996b4d9bf488b7e5805f3",
+        "reply_sha256": "274db0f46fc95c7cc3a75a0042b503d10773953c02e3a23b5e64fa21cf8c60ea",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.8,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d7-09-treatment-1",
+        "day": 7,
+        "hour": 9,
+        "arm": "treatment",
+        "repeat": 1,
+        "messages_sha256": "09aab5e4bffdbf71f69c90defa342a47cb18e8880e7a109f4cda35e2ea6f1638",
+        "request_with_parameters_sha256": "8e77f7e3d646dcb79ca58b28e24ada800520e96ca8f52d36c281ae981dcbe625",
+        "reply_sha256": "b3662c113b5c8418cd5791d1188c01d505f8feb47d85b805c67269fbe6c516e9",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.8,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d6-09-control-2",
+        "day": 6,
+        "hour": 9,
+        "arm": "control",
+        "repeat": 2,
+        "messages_sha256": "be1a4f3ddea61cee3311d568dc9825f27aee3fad611fea6d19a732df0774ab38",
+        "request_with_parameters_sha256": "c54f7975bbc07608c955833fbb9601cd0356fcf7ef82b054afb3b81aeb8ea3ca",
+        "reply_sha256": "429b9dab963a2dd43071335280caf2795e3020b975478214a7dcaba743c955b1",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 1.0,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      },
+      {
+        "id": "p02-d4-09-control-1",
+        "day": 4,
+        "hour": 9,
+        "arm": "control",
+        "repeat": 1,
+        "messages_sha256": "478070bb4acdd0c18fe942308bcb2a6838237008c730440fcd8122e9d499517a",
+        "request_with_parameters_sha256": "7954bde0e4ea2f09a70da14e278c4be1a9edbeb4b58d928fddc75fadb54fc2e2",
+        "reply_sha256": "6ea92d8df1aa4fe5b1d695753f4863c766cda96654ee05f33938e910954d5019",
+        "wire_action": "habitual_app@open:communication_social_context",
+        "status": "valid",
+        "choice": "open_social",
+        "first_action": "habitual_app@open:communication_social_context",
+        "confidence": 0.7,
+        "app_counts": {
+          "communication_social_context": 1
+        }
+      }
+    ],
+    "by_arm": {
+      "control": {
+        "open_social": 12
+      },
+      "treatment": {
+        "open_social": 12
+      }
+    },
+    "by_day_and_arm": {
+      "D5/control": {
+        "open_social": 3
+      },
+      "D5/treatment": {
+        "open_social": 3
+      },
+      "D6/treatment": {
+        "open_social": 3
+      },
+      "D4/treatment": {
+        "open_social": 3
+      },
+      "D7/treatment": {
+        "open_social": 3
+      },
+      "D6/control": {
+        "open_social": 3
+      },
+      "D4/control": {
+        "open_social": 3
+      },
+      "D7/control": {
+        "open_social": 3
+      }
+    },
+    "within_cell_choice_disagreements": {
+      "D4/control": {
+        "different": 0,
+        "comparable": 3
+      },
+      "D4/treatment": {
+        "different": 0,
+        "comparable": 3
+      },
+      "D5/control": {
+        "different": 0,
+        "comparable": 3
+      },
+      "D5/treatment": {
+        "different": 0,
+        "comparable": 3
+      },
+      "D6/control": {
+        "different": 0,
+        "comparable": 3
+      },
+      "D6/treatment": {
+        "different": 0,
+        "comparable": 3
+      },
+      "D7/control": {
+        "different": 0,
+        "comparable": 3
+      },
+      "D7/treatment": {
+        "different": 0,
+        "comparable": 3
+      }
+    },
+    "dispatched": 24,
+    "provider_answers": 24,
+    "usage": {
+      "completion_tokens": 2071,
+      "prompt_tokens": 61410,
+      "total_tokens": 63481
+    },
+    "design_file_sha256": "34841c84055cd57e8783b7f579e16d68ab36eef5da3882422393543dd5358162",
+    "answers_file_sha256": "1658ceda13ec6da15a64aa8e4fea22093a35ba787be9f2ebacc8a37568ab9d43",
+    "cross_arm_choice_disagreements": {
+      "different": 0,
+      "comparable": 12
+    }
+  }
+}
