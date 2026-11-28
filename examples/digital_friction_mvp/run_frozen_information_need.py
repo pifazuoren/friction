@@ -59,10 +59,10 @@ class FixtureNeeds:
         raise PlanCaptured("Offline Needs fixture complete")
 
 
-def location_hash(value, condition):
+def location_hash(value, condition, arms=ARMS):
     sentence = SCHEDULED_LOGIN_SCENARIOS[condition]
     wire = json.dumps(value, sort_keys=True, ensure_ascii=False)
-    require(sentence in wire and all(SCHEDULED_LOGIN_SCENARIOS[a] not in wire for a in ARMS if a != condition),
+    require(sentence in wire and all(SCHEDULED_LOGIN_SCENARIOS[a] not in wire for a in arms if a != condition),
             "Missing or contradictory treatment in actual messages")
     return fingerprint(wire.replace(sentence, "<assigned location fact>"))
 
@@ -119,7 +119,7 @@ async def preflight(frozen, out):
         offline_needs="Identical synthetic needs solely to exercise the native Plan message renderer."))
 
 
-def assess(slot, case, proof, rows, activity, calls):
+def assess(slot, case, proof, rows, activity, calls, *, arms=ARMS):
     condition = slot["condition"]
     reqs = [r for r in rows if r["kind"] == "request"]
     common = measure(case, "separate", rows, activity, calls)
@@ -129,11 +129,11 @@ def assess(slot, case, proof, rows, activity, calls):
     for r in reqs:
         if r["phase"] != "initial" or r["module"] not in {"app_needs","app_plan","task_appraisal","strategy","retry_review"}:
             continue
-        location_hash(r["messages"], condition)
+        location_hash(r["messages"], condition, arms)
         stages[r["module"]] = True
         if r["module"] == "app_plan":
             packet = request_packet(r)
-            require(location_hash(packet["inputs"],condition) == proof["plan_observations_sha256"]
+            require(location_hash(packet["inputs"],condition,arms) == proof["plan_observations_sha256"]
                     and packet["targets"] == proof["targets"] and packet.get("confidence_contract") == "annotate_v1",
                     "Frozen background, target or protocol changed before live Plan")
     route, = [r for r in rows if r["kind"] == "hourly_intention"]

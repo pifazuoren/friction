@@ -146,7 +146,7 @@ def test_defer_no_app_invalid_and_drop_never_enter_task_or_help(resident, tmp_pa
     assert not any(e["module"] in {"strategy", "helper", "outcome"} for e in events)
 
 
-@pytest.mark.parametrize("scenario", ["location_known", "location_unknown"])
+@pytest.mark.parametrize("scenario", ["location_known", "location_unknown", "urgency_tomorrow", "walk_45min_tomorrow"])
 def test_scheduled_login_fact_reaches_all_five_actual_prompts_on_offer_and_retry(resident, monkeypatch, scenario):
     from proto import agent as agent_module
     from proto.app_entry import RESIDENT_DECISION_PLAN_VERSION

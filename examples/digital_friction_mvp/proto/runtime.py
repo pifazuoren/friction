@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import Any
 
 from .models import DigitalTask
-from .activity_noticeboard import NOTICEBOARD_OFFER, NOTICEBOARD_SOURCE, URGENCY_SCENARIOS
+from .activity_noticeboard import NOTICEBOARD_DESCRIPTIONS, NOTICEBOARD_SOURCE
 from .app_entry.bundle_loader import (
     get_replay_source,
     simulation_day_to_talkingdata_day,
@@ -19,17 +19,11 @@ from .task_assignment import (
 )
 
 _LOCATION_TASK = "您想参加社区活动。您看过纸质通知，{}活动地点。登录社区服务平台可以查看活动地点，稍后再查也可以。"
-_DEPARTURE_TASK = (
-    "您想参加社区活动，还不知道活动地点。{}"
-    "您可以登录社区服务平台查地点，可以请家人帮助操作，也可以稍后再决定。"
-    + NOTICEBOARD_OFFER
-)
 SCHEDULED_LOGIN_SCENARIOS = {
     "original": None,
     "location_known": _LOCATION_TASK.format("已经知道"),
     "location_unknown": _LOCATION_TASK.format("还不知道"),
-    "urgency_tomorrow": _DEPARTURE_TASK.format("您明天出门去参加活动，晚一小时再查仍来得及准备路线。"),
-    "urgency_40min": _DEPARTURE_TASK.format("您将在40分钟后出门去参加活动，晚一小时再查可能来不及准备路线。"),
+    **NOTICEBOARD_DESCRIPTIONS,
 }
 
 
@@ -84,7 +78,7 @@ def scheduled_login_for_day(
     )
     if task is not None:
         task.visible_description = SCHEDULED_LOGIN_SCENARIOS[scenario]
-        if scenario in URGENCY_SCENARIOS:
+        if scenario in NOTICEBOARD_DESCRIPTIONS:
             task.location_information_source = NOTICEBOARD_SOURCE
         if difficulty_arm is not None:
             task.difficulty = min(1.0, task.difficulty + scheduled_login_difficulty_delta(difficulty_arm, talkingdata_day))

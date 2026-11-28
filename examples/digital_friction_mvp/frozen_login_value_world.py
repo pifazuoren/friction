@@ -222,7 +222,7 @@ async def _set_description(actor, case, text, *, location_information_source=Non
 
 async def run_value_case(sim, frozen_dir, case, scenario, transport, trace_dir, *, guidance_condition=None):
     """Run real resident.run()/forward() including downstream help and settlement, without writeback into the next probe."""
-    from proto.activity_noticeboard import NOTICEBOARD_SOURCE, URGENCY_SCENARIOS
+    from proto.activity_noticeboard import NOTICEBOARD_DESCRIPTIONS, NOTICEBOARD_SOURCE
     from proto.branch_replies import _identified
     from proto.runtime import SCHEDULED_LOGIN_SCENARIOS
     from proto.support.guidance import GuidanceOffer, assigned_guidance, guidance_description
@@ -244,7 +244,7 @@ async def run_value_case(sim, frozen_dir, case, scenario, transport, trace_dir, 
     trace_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
     os.environ.update(PROTO_LLM_TRACE_DIR=str(trace_dir), PROTO_SCHEDULED_LOGIN_SCENARIO=scenario,
                       PROTO_NEEDS_SEES_ACTIONABLE_TASKS="true" if text else "false")
-    source = NOTICEBOARD_SOURCE if scenario in URGENCY_SCENARIOS else None
+    source = NOTICEBOARD_SOURCE if scenario in NOTICEBOARD_DESCRIPTIONS else None
     task_id = await _set_description(actor, case, text, location_information_source=source) if text else None
     assignment = nullcontext()
     if guidance_condition is not None:

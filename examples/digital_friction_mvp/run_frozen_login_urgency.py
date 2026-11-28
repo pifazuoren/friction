@@ -1,4 +1,4 @@
-"""Test whether 40 minutes versus a day until departure changes actual behavior in 30 restored hours."""
+"""Compare actual service choices in 30 matched hours, varying departure time or walking duration."""
 import argparse
 import asyncio
 from collections import Counter, defaultdict
@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 from random import Random
+import sys
 from zipfile import ZipFile
 
 from check_social_memory_run import request_packet
@@ -23,13 +24,29 @@ from run_login_value_pairs import MODEL, fingerprint, read_trace, require
 from score_login_information_value import _wire_observation, pair_disagreement
 
 ARMS = ("urgency_tomorrow", "urgency_40min")
+STUDIES = {"urgency": ARMS, "walking_cost": ("urgency_tomorrow", "walk_45min_tomorrow")}
+WALK_MINUTES = {"urgency_tomorrow": 15, "urgency_40min": 15, "walk_45min_tomorrow": 45}
 BUDGET = 210
 SEED = 2026112907
 ENDPOINTS = ("entered", "operation_started", "support_request_sent", "new_plan_appointment", "used_noticeboard")
-DESCRIPTIONS = {arm: SCHEDULED_LOGIN_SCENARIOS[arm] for arm in ARMS}
+
+def descriptions(study):
+    short, other = STUDIES[study]
+    texts = {arm: SCHEDULED_LOGIN_SCENARIOS[arm] for arm in (short, other)}
+    if study == "walking_cost":
+        old, new = (f"往返约{WALK_MINUTES[arm]}分钟" for arm in (short, other))
+        require(texts[short].count(old) == 1 and texts[short].replace(old, new) == texts[other],
+                "Walking scenarios must differ only in the posted round-trip duration")
+    return texts
 
 
-def schedule():
+def study_flags(study):
+    if study == "walking_cost":
+        return {**FLAGS, "PROTO_PENDING_REVIEW_POLICY": "every_hour"}
+    return FLAGS
+
+
+def schedule(arms=ARMS):
     rng = Random(SEED)
     rotations = {}
     for index, case in enumerate(CASES):
@@ -44,7 +61,7 @@ def schedule():
             rng.shuffle(order)
             for index, case in order:
                 rows.append(dict(trial=f"{len(rows)+1:02}", case=case, repeat=repeat,
-                                 condition=ARMS[(repeat+index+phase) % 2], rotation=rotations[case, repeat]))
+                                 condition=arms[(repeat+index+phase) % 2], rotation=rotations[case, repeat]))
     return rows
 
 
@@ -61,16 +78,17 @@ def check_menu(packet, rotation, case):
     return actions
 
 
-async def preflight(frozen, out):
+async def preflight(frozen, out, study="urgency"):
+    arms, texts = STUDIES[study], descriptions(study)
     cases, checks = selected(frozen), {}
     async with open_value_world(frozen, out/"preflight-world") as sim:
-        os.environ.update(FLAGS)
+        os.environ.update(study_flags(study))
         for name, case in cases.items():
             canonical = None
             checks[name] = {}
             for rotation in range(4):
                 pair = {}
-                for arm in ARMS:
+                for arm in arms:
                     cap = FixtureNeeds()
                     path = out/"preflight"/name/str(rotation)/arm
                     try:
@@ -88,23 +106,31 @@ async def preflight(frozen, out):
                     require(actions == canonical[rotation:]+canonical[:rotation],"Unexpected canonical rotation")
                     for request in cap.requests:
                         content = json.dumps(request,ensure_ascii=False)
-                        require(DESCRIPTIONS[arm] in content and DESCRIPTIONS[ARMS[1-ARMS.index(arm)]] not in content,
-                                "Absent or contradictory departure information")
+                        require(texts[arm] in content and texts[arms[1-arms.index(arm)]] not in content,
+                                "Absent or contradictory scenario")
                     write_json(path/"captured.json",cap.requests)
                     pair[arm] = dict(needs_sha256=fingerprint(needs), fixture_plan_sha256=fingerprint(plan),
-                        normalized=[location_hash(r,arm) for r in cap.requests], actions=actions,
+                        normalized=[location_hash(r,arm,arms) for r in cap.requests], actions=actions,
                         targets=pkt["targets"], defer_options=pkt["defer_options"],
-                        plan_observations_sha256=location_hash(pkt["inputs"],arm), frozen_state_sha256=case["state_sha256"])
-                require(pair[ARMS[0]]["normalized"]==pair[ARMS[1]]["normalized"],
-                        "Wire pairs differ beyond the assigned departure and consequences of waiting")
+                        plan_observations_sha256=location_hash(pkt["inputs"],arm,arms), frozen_state_sha256=case["state_sha256"])
+                require(pair[arms[0]]["normalized"]==pair[arms[1]]["normalized"],
+                        "Wire pairs differ beyond the assigned scenario fact")
                 checks[name][str(rotation)] = pair
     archive_source(out)
     with ZipFile(out/"experiment_source.zip", "a") as archive:
-        for path in (Path(__file__), Path(__file__).with_name("run_frozen_information_need.py")):
-            archive.write(path,path.name)
+        base = Path(__file__).resolve().parent
+        sources = {base / name for name in (Path(__file__).name, "run_frozen_information_need.py",
+                                            "score_frozen_login_urgency.py", "check_pending_reconsideration.py")}
+        for module in list(sys.modules.values()):
+            filename = getattr(module, "__file__", None)
+            if filename and Path(filename).suffix == ".py" and Path(filename).resolve().parent == base:
+                sources.add(Path(filename).resolve())
+        for path in sorted(sources):
+            if path.name not in archive.namelist():
+                archive.write(path,path.name)
     verify_source(out/"experiment_source.zip")
-    write_json(out/"preflight.json",dict(model=MODEL, max_http=BUDGET, seed=SEED, order=schedule(), cases=checks,
-        conditions=DESCRIPTIONS, flags=FLAGS, source_sha256=digest(out/"experiment_source.zip"),
+    write_json(out/"preflight.json",dict(study=study, model=MODEL, max_http=BUDGET, seed=SEED, order=schedule(arms), cases=checks,
+        conditions=texts, flags=study_flags(study), source_sha256=digest(out/"experiment_source.zip"),
         manifest_sha256=digest(frozen/"manifest.json"), aa_sha256=digest(frozen/"aa-verified.json"),
         provider_requests=0, stage="Native Need and Plan actual requests; identical fixture Needs for controlled wire comparison."))
     print("Verified 24 native branches (12 paired Needs/Plan inputs), three people and four rotations; 0 provider requests.",flush=True)
@@ -122,9 +148,10 @@ async def export_target(sim, case):
                 review_hour=goal.get("next_review_at_sim_hour"), noticeboard_result=offer.get("noticeboard_result"))
 
 
-def score_trial(slot,case,proof,path):
+def score_trial(slot,case,proof,path,study="urgency"):
+    arms = STUDIES[study]
     rows, activity, calls = read_trace(path/"trace"), _read(path/"export.json"), _read(path/"calls.json")
-    result = assess(slot,case,proof,rows,activity,calls)
+    result = assess(slot,case,proof,rows,activity,calls,arms=arms)
     route, = [r for r in rows if r["kind"]=="hourly_intention"]
     receipt = route.get("noticeboard_result")
     saved_target = _read(path/"target.json")
@@ -139,7 +166,8 @@ def score_trial(slot,case,proof,path):
     if receipt is not None:
         require(observed_choice=="check_noticeboard" and receipt["source"]=="community_noticeboard"
                 and receipt["opportunity_id"]==case["opportunity_id"]
-                and receipt["sim_hour"]==(case["day"]-1)*24+case["hour"] and receipt["round_trip_minutes"]==15
+                and receipt["sim_hour"]==(case["day"]-1)*24+case["hour"]
+                and receipt["round_trip_minutes"]==WALK_MINUTES[slot["condition"]]
                 and receipt["place"] and after["status"]=="resolved_offline" and after["linked_task_id"]==receipt["task_id"]
                 and saved_target["status"]=="resolved_offline" and saved_target["task_id"]==receipt["task_id"]
                 and not route["task_started"] and not result["support_request_sent"], "Unverified noticeboard receipt")
@@ -162,7 +190,7 @@ def score_trial(slot,case,proof,path):
         usage[module].update({k:c["usage"][k] for k in ("prompt_tokens","completion_tokens","total_tokens")})
         if module not in probes or r["phase"] != "initial":
             continue
-        measured = _wire_observation(c,module,dict(arm=slot["condition"],target_opportunity_id=case["opportunity_id"]),DESCRIPTIONS)
+        measured = _wire_observation(c,module,dict(arm=slot["condition"],target_opportunity_id=case["opportunity_id"]),descriptions(study))
         require(measured, "Treatment reached another task")
         if module in {"app_needs","app_plan"}:
             normalized[module] = measured
@@ -190,10 +218,11 @@ def score_trial(slot,case,proof,path):
             "normalized_messages":normalized, "usage_by_module":dict(usage), "calls_sha256":digest(path/"calls.json")}
 
 
-def verify_config(frozen,out,*,check_current):
+def verify_config(frozen,out,study,*,check_current):
     pre = _read(out/"preflight.json")
-    require(pre["source_sha256"]==digest(out/"experiment_source.zip") and pre["order"]==schedule()
-            and pre["conditions"]==DESCRIPTIONS and pre["flags"]==FLAGS and pre["max_http"]==BUDGET
+    require(pre.get("study","urgency")==study and pre["model"]==MODEL and pre["seed"]==SEED
+            and pre["source_sha256"]==digest(out/"experiment_source.zip") and pre["order"]==schedule(STUDIES[study])
+            and pre["conditions"]==descriptions(study) and pre["flags"]==study_flags(study) and pre["max_http"]==BUDGET
             and pre["manifest_sha256"]==digest(frozen/"manifest.json") and pre["aa_sha256"]==digest(frozen/"aa-verified.json"),
             "Sealed design or source changed")
     if check_current:
@@ -205,16 +234,16 @@ def trial_proof(pre,slot):
     return pre["cases"][slot["case"]][str(slot["rotation"])][slot["condition"]]
 
 
-async def online(frozen,out):
+async def online(frozen,out,study="urgency"):
     import httpx
-    pre, cases = verify_config(frozen,out,check_current=True), selected(frozen)
+    pre, cases = verify_config(frozen,out,study,check_current=True), selected(frozen)
     token = getpass("智谱 API Key（本机隐藏输入）：")
     require(bool(token),"Missing provider key")
     spent = sum(c["dispatched"] for f in (out/"trials").glob("*/calls.json") for c in _read(f))
     budget={"remaining":BUDGET-spent}
     scratch = out/f"live-world-{1+len(list(out.glob('live-world-*')))}"
     async with httpx.AsyncClient(trust_env=False,follow_redirects=False) as http, open_value_world(frozen,scratch) as sim:
-        os.environ.update(FLAGS)
+        os.environ.update(study_flags(study))
         for slot in pre["order"]:
             case, arm=cases[slot["case"]],slot["condition"]
             path=out/"trials"/slot["trial"]
@@ -229,14 +258,14 @@ async def online(frozen,out):
                 require(journal.cursor==len(journal.calls),"Unconsumed prior answer in a resumed trial")
                 write_json(path/"export.json",await exports(sim,case))
                 write_json(path/"target.json",await export_target(sim,case))
-            row=score_trial(slot,case,trial_proof(pre,slot),path)
+            row=score_trial(slot,case,trial_proof(pre,slot),path,study)
             if (path/"result.json").exists():
                 require(_read(path/"result.json")==row,"Saved result differs from native completion")
             else:
                 write_json(path/"result.json",row)
             print(slot["trial"],slot["case"],arm,row["task_intent"],"operation",row["operation_started"],"new requests",BUDGET-budget["remaining"],flush=True)
     verify_source(out/"experiment_source.zip")
-    write_json(out/"summary.json",reconcile(frozen,out))
+    write_json(out/"summary.json",reconcile(frozen,out,study))
 
 
 def counts(rows):
@@ -249,12 +278,13 @@ def counts(rows):
                 post_outcome_reviews=dict(Counter(r["post_outcome_review"] for r in rows if r["post_outcome_review"])))
 
 
-def reconcile(frozen,out):
-    pre,cases=verify_config(frozen,out,check_current=False), selected(frozen)
+def reconcile(frozen,out,study="urgency"):
+    arms = STUDIES[study]
+    pre,cases=verify_config(frozen,out,study,check_current=False), selected(frozen)
     rows,ids,usage=[],set(),defaultdict(Counter)
     for slot in pre["order"]:
         path=out/"trials"/slot["trial"]
-        row=score_trial(slot,cases[slot["case"]],trial_proof(pre,slot),path)
+        row=score_trial(slot,cases[slot["case"]],trial_proof(pre,slot),path,study)
         require(row==_read(path/"result.json"), "Archived hourly outcome differs from trace/export")
         for c in _read(path/"calls.json"):
             require(c["response_id"] not in ids,"Unexpected provider answer reuse")
@@ -266,8 +296,8 @@ def reconcile(frozen,out):
     by_case={}
     for name in CASES:
         panel = [r for r in rows if r["case"]==name]
-        groups = {a:sorted([r for r in panel if r["condition"]==a],key=lambda r:r["repeat"]) for a in ARMS}
-        matches=list(zip(groups[ARMS[0]],groups[ARMS[1]],strict=True))
+        groups = {a:sorted([r for r in panel if r["condition"]==a],key=lambda r:r["repeat"]) for a in arms}
+        matches=list(zip(groups[arms[0]],groups[arms[1]],strict=True))
         for a,b in matches:
             require((a["rotation"],a["repeat"],a["displayed_actions"])==(b["rotation"],b["repeat"],b["displayed_actions"]),
                     "Unbalanced executed paired orders")
@@ -283,9 +313,9 @@ def reconcile(frozen,out):
                  ("within_condition_identical_plan",exact))}
         by_case[name]=dict(arms={a:counts(v) for a,v in groups.items()},comparisons=contrasts)
     return dict(people=len(CASES), branches=len(rows), http_requests=len(ids), usage_by_module=dict(usage),
-                total_usage=dict(sum(usage.values(),Counter())), conditions=DESCRIPTIONS, budget=BUDGET,
+                total_usage=dict(sum(usage.values(),Counter())), conditions=descriptions(study), budget=BUDGET,
                 source_sha256=pre["source_sha256"], frozen_manifest_sha256=pre["manifest_sha256"],
-                preflight_sha256=digest(out/"preflight.json"), arms={a:counts([r for r in rows if r["condition"]==a]) for a in ARMS},
+                preflight_sha256=digest(out/"preflight.json"), arms={a:counts([r for r in rows if r["condition"]==a]) for a in arms},
                 cases=by_case, decisions=rows)
 
 
@@ -295,6 +325,7 @@ if __name__=="__main__":
     parser.add_argument("frozen",type=Path)
     parser.add_argument("out",type=Path)
     parser.add_argument("--output",type=Path)
+    parser.add_argument("--study", choices=STUDIES, default="urgency")
     args=parser.parse_args()
     frozen,out=args.frozen.resolve(),args.out.resolve()
     os.umask(0o077)
@@ -303,8 +334,8 @@ if __name__=="__main__":
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         if args.action=="score":
             require(args.output is not None,"score needs --output")
-            result=reconcile(frozen,out)
+            result=reconcile(frozen,out,args.study)
             require(result==_read(out/"summary.json"),"Final summary differs")
             write_json(args.output,result)
         else:
-            asyncio.run((preflight if args.action=="preflight" else online)(frozen,out))
+            asyncio.run((preflight if args.action=="preflight" else online)(frozen,out,args.study))
