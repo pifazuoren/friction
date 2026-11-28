@@ -1308,6 +1308,18 @@ class SimulationEngine:
                 )
         await asyncio.gather(*react_tasks)
 
+    def _collect_llm_log(self) -> list:
+        """Move completed model calls into the experiment totals once and return them to the caller."""
+        llm = self._llm
+        if llm is None:
+            return []
+        entries = llm.get_log_list()
+        llm.clear_log_list()
+        for entry in entries:
+            self._exp_info.input_tokens += entry.get("input_tokens", 0)
+            self._exp_info.output_tokens += entry.get("output_tokens", 0)
+        return entries
+
     async def _save_exp_info(self) -> None:
         """Async save experiment info to YAML file and pgsql"""
         self._exp_info.updated_at = datetime.now(timezone.utc)
@@ -1550,11 +1562,10 @@ class SimulationEngine:
                 + self.environment.economy_client.get_log_list()
             )
             log = Logs(
-                llm_log=self.llm.get_log_list(),
+                llm_log=self._collect_llm_log(),
                 simulator_log=simulator_log,
                 agent_time_log=agent_time_log,
             )
-            self.llm.clear_log_list()
             self.environment.clear_log_list()
             self.environment.economy_client.clear_log_list()
 
@@ -1580,9 +1591,6 @@ class SimulationEngine:
             self._exp_info.status = ExperimentStatus.RUNNING.value
             self._exp_info.cur_day = day
             self._exp_info.cur_t = t
-            for log in all_logs.llm_log:
-                self._exp_info.input_tokens += log.get("input_tokens", 0)
-                self._exp_info.output_tokens += log.get("output_tokens", 0)
             await self._save_exp_info()
             self._save_context()
             # ======================
@@ -1828,11 +1836,14 @@ class SimulationEngine:
             get_logger().error(f"Simulation error: {str(e)}\n{traceback.format_exc()}")
             self._exp_info.status = ExperimentStatus.ERROR.value
             self._exp_info.error = str(e)
+            self._collect_llm_log()
             self._save_context()
             await self._save_exp_info()
 
             raise RuntimeError(str(e)) from e
         self._exp_info.status = ExperimentStatus.FINISHED.value
+        # Surveys, interviews and workflow callbacks can use the model after the final simulation step.
+        logs.llm_log.extend(self._collect_llm_log())
         self._save_context()
         await self._save_exp_info()
         return logs
