@@ -51,8 +51,15 @@ def exchanges(rows, module, route):
     return replies
 
 
-def route_is_free(route):
+def projected_goal(route):
     before = route.get("goal_state_before")
+    if before and route.get("pending_review_policy") == "event_v1" and before["opportunity_id"] in route["suppressed_pending_ids"]:
+        return None
+    return before
+
+
+def route_is_free(route):
+    before = projected_goal(route)
     now = (route["talkingdata_day"] - 1) * 24 + route["hour"]
     if route.get("goal_continuity") == "persistent":
         observation = {"goal_continuity": "persistent", "monotonic_sim_hour": now,
@@ -66,7 +73,7 @@ def route_is_free(route):
 def check_phone_choice(rows, route, plan, *, expected_version=None, replay_habit=None,
                        paired_environment_seed=None, evidence_mode=None):
     # A queued opportunity is not actionable while the current goal awaits its appointment.
-    before = route.get("goal_state_before")
+    before = projected_goal(route)
     now = (route["talkingdata_day"] - 1) * 24 + route["hour"]
     free = route_is_free(route)
     calls = exchanges(rows, "app_needs", route)

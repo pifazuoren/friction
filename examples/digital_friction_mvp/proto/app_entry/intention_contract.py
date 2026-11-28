@@ -101,7 +101,7 @@ def intention_observation(
         deadline = offer.get("known_deadline_sim_hour")
         if deadline is not None and deadline < now:
             continue
-        fields = (*_OFFER_FIELDS, *GOAL_HISTORY_FIELDS, "recall_cues") if persistent else _OFFER_FIELDS
+        fields = (*_OFFER_FIELDS, *GOAL_HISTORY_FIELDS, "recall_cues", "reconsideration_cues") if persistent else _OFFER_FIELDS
         visible.append({key: offer[key] for key in fields if key in offer})
     current = None
     if goal and goal.get("status") not in INACTIVE_GOAL_STATUSES:
@@ -422,6 +422,8 @@ def with_actionable_task_facts(needs_packet: dict, plan_observation: dict) -> di
         deadline = target.get("known_deadline_sim_hour")
         if deadline is not None:
             fact["hours_until_known_deadline"] = deadline - plan_observation["monotonic_sim_hour"]
+        if target.get("reconsideration_cues"):
+            fact["reconsideration_cues"] = target["reconsideration_cues"]
         facts.append(fact)
     if not facts:
         return needs_packet

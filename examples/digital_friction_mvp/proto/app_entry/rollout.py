@@ -197,6 +197,7 @@ def build_rollout_input_packet(
     goal_review_due: bool = True,
     max_defer_hours: int = 24,
     persistent_goals: bool = False,
+    pending_review_policy: str = "every_hour",
 ) -> dict[str, Any]:
     hour_key = str(int(hour))
     active_row = habit_memory.get("active_by_hour", {}).get(hour_key, {})
@@ -250,6 +251,7 @@ def build_rollout_input_packet(
     return _with_plan_opportunities(
         packet, hourly_intention_mode, available_opportunities, current_intention,
         goal_review_due, max_defer_hours, recent_task_episodes, persistent_goals=persistent_goals,
+        pending_review_policy=pending_review_policy,
     )
 
 
@@ -257,6 +259,7 @@ def _with_plan_opportunities(
     base: dict, mode: str, opportunities: list[dict] | None, goal: dict | None,
     review_due: bool, max_defer_hours: int, recent_task_episodes: Any,
     *, plan_event_log: list | None = None, plan_episode_history: dict | None = None, persistent_goals=False,
+    pending_review_policy="every_hour",
 ) -> dict:
     if mode == "legacy":
         return base
@@ -266,6 +269,8 @@ def _with_plan_opportunities(
     observation = intention_observation(
         opportunities, goal, review_due, monotonic_sim_hour(day, tick), max_defer_hours, persistent=persistent_goals,
     )
+    if pending_review_policy == "event_v1":
+        observation["pending_review_policy"] = pending_review_policy
     families = {o["task_family"] for o in observation["available_opportunities"]}
     if observation["current_intention"]:
         families.add(observation["current_intention"]["task_family"])
@@ -384,6 +389,7 @@ async def run_app_entry_rollout_hour(
     current_intention: dict | None = None,
     goal_review_due: bool = True,
     persistent_goals: bool = False,
+    pending_review_policy: str = "every_hour",
     max_defer_hours: int = 24,
     plan_event_log: list | None = None,
     plan_episode_history: dict | None = None,
@@ -431,6 +437,7 @@ async def run_app_entry_rollout_hour(
         needs_packet, hourly_intention_mode, available_opportunities, current_intention,
         goal_review_due, max_defer_hours, recent_task_episodes,
         plan_event_log=plan_event_log, plan_episode_history=plan_episode_history, persistent_goals=persistent_goals,
+        pending_review_policy=pending_review_policy,
     )
     free_hour = (hourly_intention_mode == "opportunity_v1" and plan_prompt_version == RESIDENT_DECISION_PLAN_VERSION
                  and not has_actionable_target(input_packet))

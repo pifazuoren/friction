@@ -152,3 +152,27 @@ def test_confidence_contract_on_shared_or_final_prefix_keeps_other_inputs_identi
                 {**annotated, "runtime": {**annotated["runtime"], "difficulty": 3}}):
         with pytest.raises(ValueError):
             world.continuation_changes(base, bad)
+
+
+def test_pending_policy_defaults_for_new_week_and_for_existing_checkpoint(tmp_path):
+    from argparse import Namespace
+    from run_social_memory_week import pending_review_policy
+
+    args = Namespace(pending_review_policy=None, resume_day3=None, goal_continuity="persistent", task_phone_policy="separate")
+    assert pending_review_policy(args) == "event_v1"
+    for mode, phone in [("single", "separate"), ("persistent", "combined")]:
+        assert pending_review_policy(Namespace(**{**vars(args), "goal_continuity": mode, "task_phone_policy": phone})) == "every_hour"
+    args.resume_day3 = tmp_path / "day3.json"
+    key = "proto_pending_review_policy"
+    old = {"runtime": {"proto_goal_continuity": "persistent", "proto_task_phone_policy": "separate"}}
+    new = {"runtime": {**old["runtime"], key: "event_v1"}}
+    assert world.checkpoint_runtime({**old["runtime"], key: "every_hour"}) == old["runtime"]
+    for saved, value in ((old, "every_hour"), (new, "event_v1")):
+        args.resume_day3.write_text(json.dumps({"data": {"design": saved}}))
+        assert pending_review_policy(args) == value
+    args.pending_review_policy = "every_hour"
+    assert pending_review_policy(args) == "every_hour"
+    for baseline, variant, before, after in ((old, new, "every_hour", "event_v1"), (new, old, "event_v1", "every_hour")):
+        assert world.continuation_changes(baseline, variant) == {key: {"control": before, "treatment": after}}
+        with pytest.raises(ValueError):
+            world.continuation_changes(baseline, {"runtime": {**variant["runtime"], "difficulty": 2}})

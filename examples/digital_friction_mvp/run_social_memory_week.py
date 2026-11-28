@@ -107,6 +107,17 @@ def use_shuffled_reference(settings, directory, seed):
     return config, replay, device
 
 
+def pending_review_policy(args):
+    if args.pending_review_policy is not None:
+        return args.pending_review_policy
+    if args.resume_day3:
+        checkpoint = json.loads(args.resume_day3.read_bytes())
+        return checkpoint["data"]["design"]["runtime"].get("proto_pending_review_policy", "every_hour")
+    if args.goal_continuity == "persistent" and args.task_phone_policy == "separate":
+        return "event_v1"
+    return "every_hour"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Verify local resources without making model requests")
@@ -129,6 +140,9 @@ def main():
                         help="Choose the hourly joint menu or decide ordinary phone use after task disposition")
     parser.add_argument("--goal-continuity", choices=("single", "persistent"), default="single",
                         help="Keep unfinished tasks independently available for later review or recall")
+    parser.add_argument("--pending-review-policy", choices=("every_hour", "event_v1"),
+                        help="When to show work left pending. New persistent/separate runs use observed events. "
+                             "Continuations inherit their checkpoint's policy unless explicitly changed.")
     parser.add_argument("--hourly-confidence-contract", choices=("legacy_gate", "annotate_v1"), default="legacy_gate",
                         help="Reject low-confidence hourly decisions or accept and flag them")
     changes = parser.add_mutually_exclusive_group()
@@ -162,7 +176,9 @@ def main():
     treatment = (args.needs_sees_actionable_tasks or args.optional_retry_reminder or args.optional_retry_reminder_v4
                  or args.task_phone_policy == "separate" or args.goal_continuity == "persistent"
                  or args.hourly_confidence_contract == "annotate_v1")
-    if args.verify_replay_source and (treatment or not args.resume_day3 or not args.replay_branch_replies
+    # A stored control may itself use persistent goals or separate phone decisions.
+    # restore_world checks equality with that checkpoint and enforces the offline reply tape.
+    if args.verify_replay_source and (not args.resume_day3 or not args.replay_branch_replies
                                       or not args.verify_replay_source.is_file()):
         parser.error("Source verification requires an unchanged offline replay from a checkpoint and the old source archive")
     if treatment and args.hourly_intention_mode != "opportunity_v1":
@@ -201,6 +217,9 @@ def main():
         parser.error("use the history-shuffle control in the natural window")
     if args.paired_environment_seed is not None and not args.scheduled_login:
         parser.error("--paired-environment-seed requires --scheduled-login")
+    pending_review = pending_review_policy(args)
+    if pending_review == "event_v1" and (args.goal_continuity != "persistent" or args.task_phone_policy != "separate"):
+        parser.error("event_v1 requires --goal-continuity persistent and --task-phone-policy separate")
     os.chdir(ROOT)
     os.umask(0o077)
     for key in list(os.environ):
@@ -224,6 +243,8 @@ def main():
         settings["PROTO_NEEDS_SEES_ACTIONABLE_TASKS"] = "true"
     if args.goal_continuity == "persistent":
         settings["PROTO_GOAL_CONTINUITY"] = "persistent"
+    if pending_review != "every_hour":
+        settings["PROTO_PENDING_REVIEW_POLICY"] = pending_review
     if args.hourly_confidence_contract == "annotate_v1":
         settings["PROTO_HOURLY_CONFIDENCE_CONTRACT"] = args.hourly_confidence_contract
     if args.task_phone_policy == "separate":
@@ -284,6 +305,8 @@ def main():
           f"{args.agents} 位老人，{days} 个模拟日，模型并发上限 {args.llm_concurrency}。", flush=True)
     print(f"小时决策模式 {config.proto_hourly_intention_mode}，延期窗口 {config.proto_hourly_intention_max_defer_hours} 小时。", flush=True)
     if args.hourly_intention_mode == "opportunity_v1":
+        if args.goal_continuity == "persistent" and args.task_phone_policy == "separate":
+            print(f"暂缓事项的重新呈现规则为 {config.proto_pending_review_policy}。", flush=True)
         print(f"自由时段的用机判断版本为 {config.proto_app_entry_phone_use_needs_version}。", flush=True)
         print(f"小时观察的证据格式为 {config.proto_hourly_evidence_mode}。", flush=True)
     if config.proto_paired_environment_seed is not None:
@@ -330,7 +353,8 @@ def main():
             "main.py", "world_runner.py", "persistence.py", "config_runtime.py",
             "analysis_parallel_worlds.py", "analysis_entry_calibration_comparison.py",
             "run_social_memory_week.py", "check_social_memory_run.py",
-            "check_hourly_intention_run.py", "check_hourly_choice_evidence.py", "analysis_app_entry_validation.py",
+            "check_hourly_intention_run.py", "check_hourly_choice_evidence.py", "check_pending_reconsideration.py",
+            "analysis_app_entry_validation.py",
         )
     ]
     sources.extend((EXAMPLE / "proto").rglob("*.py"))

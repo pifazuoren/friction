@@ -78,7 +78,13 @@ class IntentionLedger:
     """
 
     def __init__(self, raw_state: dict | None = None):
-        self.persistent = os.getenv("PROTO_GOAL_CONTINUITY") == "persistent"
+        self.persistent = os.getenv("PROTO_GOAL_CONTINUITY", "single").strip() == "persistent"
+        policy = os.getenv("PROTO_PENDING_REVIEW_POLICY", "every_hour").strip()
+        if policy not in {"every_hour", "event_v1"}:
+            raise ValueError("Unknown pending review policy")
+        self.event_review = policy == "event_v1"
+        if self.event_review and not self.persistent:
+            raise ValueError("Event-triggered review requires persistent goals")
         self.state = (
             deepcopy(raw_state)
             if raw_state
@@ -140,6 +146,14 @@ class IntentionLedger:
                 saved = self._saved_goal(offer)
                 if saved:
                     public.update({k: saved[k] for k in GOAL_HISTORY_FIELDS if k in saved})
+                if self.event_review:
+                    observed = self.state.get("goal_cues", {})
+                    reasons = [c for c in observed.get("pending_items", []) if c["opportunity_id"] == oid
+                               and observed.get("sim_hour") == sim_hour]
+                    if "left_pending_at_sim_hour" in offer and not reasons:
+                        continue
+                    if reasons:
+                        public["reconsideration_cues"] = deepcopy(reasons)
                 if status == "no_reminder":
                     cues = self.state.get("goal_cues", {})
                     reasons = [cue for cue in cues.get("items", []) if cue["opportunity_id"] == oid]
@@ -178,38 +192,63 @@ class IntentionLedger:
         offers = self.state["opportunities"]
         arrivals = [o for o in offers.values() if o["visible_from_sim_hour"] == sim_hour and o["status"] == "offered"]
         activity = previous_activity or {}
-        ordinary = (activity.get("sim_hour") == sim_hour - 1 and activity.get("choice") in
-                    {"habitual_app", "defer_goal", "drop_goal", "leave_pending", "recall_goal"})
+        ordinary_choices = {"habitual_app", "defer_goal", "drop_goal", "leave_pending", "recall_goal"}
+        if self.event_review:
+            ordinary_choices.add("check_noticeboard")
+        ordinary = activity.get("sim_hour") == sim_hour - 1 and activity.get("choice") in ordinary_choices
         cues = []
+        pending = []
+        unanswered = previous.get("unanswered") and previous["sim_hour"] == sim_hour - 1
         for oid, offer in offers.items():
-            if offer["status"] != "no_reminder" or not self._saved_goal(offer):
+            status = offer["status"]
+            saved = self._saved_goal(offer)
+            parked = status == "no_reminder" and saved is not None
+            waiting = self.event_review and "left_pending_at_sim_hour" in offer and status not in INACTIVE_GOAL_STATUSES
+            due = self.event_review and status == "deferred" and saved and saved.get("next_review_at_sim_hour") == sim_hour
+            retry_appointment = (self.event_review and status == "deferred" and unanswered and any(
+                cue["opportunity_id"] == oid and cue["kind"] == "appointment_due"
+                for cue in previous.get("pending_items", [])
+            ))
+            if not (parked or waiting or due or retry_appointment):
                 continue
             if offer["known_deadline_sim_hour"] is not None and sim_hour > offer["known_deadline_sim_hour"]:
                 continue
-            if previous.get("unanswered") and previous["sim_hour"] == sim_hour - 1:
-                for cue in previous["items"]:
+            target_cues = cues if parked else pending
+            if due and (not waiting or offer["left_pending_at_sim_hour"] < sim_hour):
+                target_cues.append(dict(opportunity_id=oid, kind="appointment_due", sim_hour=sim_hour,
+                                 next_review_at_sim_hour=sim_hour))
+            if waiting and offer.get("known_deadline_sim_hour") == sim_hour and offer["left_pending_at_sim_hour"] < sim_hour:
+                target_cues.append(dict(opportunity_id=oid, kind="known_deadline_reached", sim_hour=sim_hour,
+                                 known_deadline_sim_hour=sim_hour))
+            if unanswered:
+                for cue in previous.get("items" if parked else "pending_items", []):
                     if cue["opportunity_id"] != oid:
                         continue
                     if cue["kind"] == "helper_became_available" and helper_available is not True:
                         continue
-                    cues.append({**cue, "retry_after_unanswered": True})
+                    target_cues.append({**cue, "retry_after_unanswered": True})
+            if not (parked or waiting):
+                continue
             if help_changed:
-                cues.append(dict(opportunity_id=oid, kind="helper_became_available", sim_hour=sim_hour))
-            for incoming in arrivals:
-                if incoming["task_family"] == offer["task_family"] and incoming["opportunity_id"] != oid:
-                    cues.append(dict(opportunity_id=oid, kind="new_related_offer", sim_hour=sim_hour,
-                                     source_opportunity_id=incoming["opportunity_id"]))
+                target_cues.append(dict(opportunity_id=oid, kind="helper_became_available", sim_hour=sim_hour))
+            if parked:
+                for incoming in arrivals:
+                    if incoming["task_family"] == offer["task_family"] and incoming["opportunity_id"] != oid:
+                        target_cues.append(dict(opportunity_id=oid, kind="new_related_offer", sim_hour=sim_hour,
+                                         source_opportunity_id=incoming["opportunity_id"]))
             channel = offer["required_channel"]
             count = (activity.get("app_context_counts") or {}).get(channel, 0)
             if ordinary and type(count) is int and count > 0:
-                cues.append(dict(opportunity_id=oid, kind="own_recent_channel_use", sim_hour=sim_hour,
+                target_cues.append(dict(opportunity_id=oid, kind="own_recent_channel_use", sim_hour=sim_hour,
                                  activity_sim_hour=sim_hour - 1, channel=channel, openings=count))
         self.state["goal_cues"] = dict(sim_hour=sim_hour, helper_available=helper_available, items=cues)
+        if self.event_review:
+            self.state["goal_cues"]["pending_items"] = pending
         return deepcopy(cues)
 
     def mark_cues_unanswered(self) -> None:
         observed = self.state.get("goal_cues")
-        if observed and observed["items"]:
+        if observed and (observed["items"] or observed.get("pending_items")):
             observed["unanswered"] = True
 
     def expire(self, sim_hour: int) -> list[str]:
@@ -225,6 +264,7 @@ class IntentionLedger:
             if self.persistent and offer.get("parked_goal"):
                 offer["parked_goal"]["status"] = "expired"
             offer["status"] = "expired"
+            offer.pop("left_pending_at_sim_hour", None)
             expired.append(oid)
         return expired
 
@@ -302,6 +342,13 @@ class IntentionLedger:
         if kind in {"habitual_app", "no_app", "leave_pending"}:
             if oid or gid or intent.get("next_review_at_sim_hour") is not None:
                 raise ValueError("An untargeted activity cannot name a goal or set a reminder")
+            if self.event_review and kind == "leave_pending":
+                for item in self.visible(sim_hour):
+                    if item["status"] == "no_reminder" or (
+                        item["status"] == "deferred" and item["next_review_at_sim_hour"] > sim_hour
+                    ):
+                        continue
+                    self.state["opportunities"][item["opportunity_id"]]["left_pending_at_sim_hour"] = sim_hour
             return None
         goal = self.goal
         if self.persistent:
@@ -361,6 +408,7 @@ class IntentionLedger:
             raise ValueError("Only a deferral can schedule a review")
         if self.persistent:
             old = self.goal
+            offer.pop("left_pending_at_sim_hour", None)
             if old and old["opportunity_id"] != oid:
                 self.state["opportunities"][old["opportunity_id"]]["parked_goal"] = deepcopy(old)
             if goal:

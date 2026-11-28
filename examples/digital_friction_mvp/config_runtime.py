@@ -188,6 +188,7 @@ class RuntimeConfig:
     proto_task_entry_mode: str
     proto_needs_sees_actionable_tasks: bool
     proto_goal_continuity: str
+    proto_pending_review_policy: str
     proto_hourly_confidence_contract: str
     proto_task_phone_policy: str
     proto_hourly_intention_mode: str
@@ -601,6 +602,11 @@ def load_runtime_config() -> RuntimeConfig:
     ):
         raise ValueError("Persistent goals require the resident opportunity plan")
     task_phone_policy = os.getenv("PROTO_TASK_PHONE_POLICY", "combined").strip()
+    pending_review_policy = os.getenv("PROTO_PENDING_REVIEW_POLICY", "every_hour").strip()
+    if pending_review_policy not in {"every_hour", "event_v1"}:
+        raise ValueError("Unknown PROTO_PENDING_REVIEW_POLICY")
+    if pending_review_policy == "event_v1" and (goal_continuity != "persistent" or task_phone_policy != "separate"):
+        raise ValueError("Event-triggered pending review requires persistent goals and separate task decisions")
     if task_phone_policy not in {"combined", "separate"}:
         raise ValueError("Unknown PROTO_TASK_PHONE_POLICY")
     if task_phone_policy == "separate" and (
@@ -1032,6 +1038,7 @@ def load_runtime_config() -> RuntimeConfig:
         proto_task_entry_mode=proto_task_entry_mode,
         proto_needs_sees_actionable_tasks=_parse_bool_env("PROTO_NEEDS_SEES_ACTIONABLE_TASKS"),
         proto_goal_continuity=goal_continuity,
+        proto_pending_review_policy=pending_review_policy,
         proto_hourly_confidence_contract=confidence_contract,
         proto_task_phone_policy=task_phone_policy,
         proto_hourly_intention_mode=hourly_intention_mode,

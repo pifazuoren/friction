@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 
-from check_hourly_choice_evidence import check_phone_choice, check_retry_review, check_task_phone_stage, request_payload
+from check_hourly_choice_evidence import check_phone_choice, check_retry_review, check_task_phone_stage, projected_goal, request_payload
 from proto.app_entry import PHONE_USE_NEEDS_V5, RESIDENT_DECISION_PLAN_VERSION
 from proto.app_entry.needs import PHONE_USE_NEEDS_VERSION
 from proto.retry_review import RETRY_REVIEW_VERSIONS
@@ -298,7 +298,7 @@ def check_goal_step(route, final_goal, observation, before_expected, check_previ
             or before["status"] != "deferred"
             or now >= before["next_review_at_sim_hour"]
         )
-        public = intention_observation(route.get("visible_opportunities", []), before, due, now,
+        public = intention_observation(route.get("visible_opportunities", []), projected_goal(route), due, now,
                                        observation["max_defer_hours"], **({"persistent": True} if persistent else {}))
         if persistent and (observation.get("goal_continuity") != "persistent"
                            or observation["available_opportunities"] != public["available_opportunities"]):
@@ -312,6 +312,8 @@ def check_goal_step(route, final_goal, observation, before_expected, check_previ
                 "goal observation or review hour differs from persisted state"
             )
     kind = route.get("executed_choice")
+    if "noticeboard_result" in route and kind != "check_noticeboard":
+        raise ValueError("offline lookup receipt without a chosen offline lookup")
     if kind in (None, "habitual_app", "no_app", "leave_pending"):
         if before != after:
             raise ValueError("goal changed without a goal choice")
@@ -419,7 +421,7 @@ def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash,
                 login_hour=9, login_days=(4, 5), require_strategy=False, require_resident_choices=False,
                 phone_use_needs_version=None, replay_habit=None, paired_environment_seed=None, evidence_mode=None,
                 task_phone_policy="combined", task_phone_top_k=None, goal_continuity="single",
-                confidence_contract="legacy_gate", confidence_threshold=None):
+                confidence_contract="legacy_gate", confidence_threshold=None, pending_review_policy="every_hour"):
     hours = defaultdict(list)
     published = {}
     visible_hours = defaultdict(set)
@@ -472,6 +474,8 @@ def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash,
             issues.append(f"{key}: goal continuity differs from the run configuration")
         if route.get("confidence_contract", "legacy_gate") != confidence_contract:
             issues.append(f"{key}: confidence contract differs from the run configuration")
+        if route.get("pending_review_policy", "every_hour") != pending_review_policy:
+            issues.append(f"{key}: pending review policy differs from the run configuration")
         intent = route.get("accepted_choice") or {}
         action = route.get("executed_choice")
         starts = action in {"engage_goal", "continue_goal"}
@@ -521,6 +525,8 @@ def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash,
                 if request_payload(requests[0]).get("low_confidence_threshold") != confidence_threshold:
                     raise ValueError("uncertainty annotation threshold differs from the run configuration")
             packet = check_plan_calls(rows, route)
+            if packet is not None and packet.get("pending_review_policy", "every_hour") != pending_review_policy:
+                raise ValueError("actual Plan input disagrees with the run's pending review policy")
             if require_resident_choices or route.get("retry_review_version") is not None:
                 if route.get("retry_review_version") not in RETRY_REVIEW_VERSIONS:
                     raise ValueError("missing or unknown resident retry review version")
@@ -651,6 +657,9 @@ def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash,
         scheduled_slots = {(day, login_hour): 1 for day in login_days if (day, login_hour) in expected}
         if offered != scheduled_slots:
             issues.append(f"scheduled opportunities must be published exactly once at {sorted(scheduled_slots)}")
+    if pending_review_policy == "event_v1":
+        from check_pending_reconsideration import check_pending_reconsideration
+        check_pending_reconsideration(records, issues)
     if low_level_failures:
         issues.append(
             "technical failure in low-level execution; no behavioral outcome attributed"
@@ -796,6 +805,7 @@ def audit_intention_run(
                        task_phone_policy=runtime.get("proto_task_phone_policy","combined"),
                        task_phone_top_k=runtime.get("proto_app_entry_rollout_top_k"),
                        goal_continuity=runtime.get("proto_goal_continuity", "single"),
+                       pending_review_policy=runtime.get("proto_pending_review_policy", "every_hour"),
                        confidence_contract=runtime.get("proto_hourly_confidence_contract", "legacy_gate"),
                        confidence_threshold=runtime.get("proto_app_entry_rollout_min_confidence"),
                        paired_environment_seed=runtime.get("proto_paired_environment_seed"),
@@ -813,6 +823,9 @@ def audit_intention_run(
             check_stored_confidence(states, records, expected, result["issues"])
         if persistent:
             check_recall_cue_sources(states, records, result["issues"])
+            if runtime.get("proto_pending_review_policy") == "event_v1":
+                from check_pending_reconsideration import check_stored_pending_marks
+                check_stored_pending_marks(states, records, result["issues"])
     return result
 
 
@@ -893,7 +906,8 @@ def check_recall_cue_sources(states, records, issues):
                 source = {k: v for k, v in cue.items() if k != "retry_after_unanswered"}
                 valid = (target.get("status") == "no_reminder"
                          and type(cue.get("sim_hour")) is int and cue["sim_hour"] < hour
-                         and route.get("confidence_contract") == earlier.get("confidence_contract") == "annotate_v1"
+                         and ((route.get("confidence_contract") == earlier.get("confidence_contract") == "annotate_v1")
+                              or (route.get("pending_review_policy") == earlier.get("pending_review_policy") == "event_v1"))
                          and earlier.get("technical_failure") is True and earlier.get("executed_choice") is None
                          and any(item in (source, cue) for item in earlier.get("goal_cues", []))
                          and (cue["kind"] != "helper_became_available" or route.get("helper_available") is True))
@@ -905,7 +919,7 @@ def check_recall_cue_sources(states, records, issues):
             elif cue["kind"] == "own_recent_channel_use":
                 channel = target.get("required_channel")
                 valid = (valid and previous and previous["choice"] in {"habitual_app", "leave_pending", "defer_goal",
-                         "drop_goal", "recall_goal"} and cue.get("activity_sim_hour") == hour - 1
+                         "drop_goal", "recall_goal", "check_noticeboard"} and cue.get("activity_sim_hour") == hour - 1
                          and cue.get("channel") == channel and cue.get("openings", 0) > 0
                          and previous["app_context_counts"].get(channel) == cue["openings"])
             elif cue["kind"] == "helper_became_available":

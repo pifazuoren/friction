@@ -2241,11 +2241,19 @@ class DigitalHelplessnessAgent(SocietyAgent):
                     cues = ledger.observe_cues(sim_hour, helper_available=helper_available, previous_activity=previous_activity)
                 goal_before = deepcopy(ledger.goal)
                 visible = ledger.visible(sim_hour)
+                suppressed = []
+                if ledger.event_review:
+                    visible_ids = {item["opportunity_id"] for item in visible}
+                    suppressed = [oid for oid, offer in ledger.state["opportunities"].items()
+                                  if "left_pending_at_sim_hour" in offer and oid not in visible_ids]
+                decision_goal = None if goal_before and goal_before["opportunity_id"] in suppressed else goal_before
                 intention_args = dict(hourly_intention_mode=mode, available_opportunities=visible,
-                                      current_intention=goal_before, goal_review_due=ledger.review_due(sim_hour),
+                                      current_intention=decision_goal, goal_review_due=ledger.review_due(sim_hour),
                                       max_defer_hours=max_defer_hours)
                 if persistent_goals:
                     intention_args["persistent_goals"] = True
+                if ledger.event_review:
+                    intention_args["pending_review_policy"] = "event_v1"
                 if getattr(runtime_config, "proto_needs_sees_actionable_tasks", False):
                     intention_args["needs_sees_actionable_tasks"] = True
                 intention_audit = {
@@ -2266,6 +2274,9 @@ class DigitalHelplessnessAgent(SocietyAgent):
                     intention_audit.update(goal_continuity="persistent", goal_cues=cues,
                                            previous_activity=previous_activity, helper_available=helper_available,
                                            visible_opportunities=deepcopy(visible), goal_review_due=ledger.review_due(sim_hour))
+                if ledger.event_review:
+                    intention_audit.update(pending_review_policy="event_v1", suppressed_pending_ids=suppressed,
+                                           reconsideration_cues=deepcopy(ledger.state["goal_cues"]["pending_items"]))
             elif runtime_config.proto_scheduled_login_hour is not None:
                 login = scheduled_login_for_day(
                     hour=runtime_config.proto_scheduled_login_hour, agent_id=int(self.id),
@@ -2431,9 +2442,14 @@ class DigitalHelplessnessAgent(SocietyAgent):
                 else:
                     task_updates = {}
             if ledger is not None:
-                if (confidence_contract == "annotate_v1" and rollout_result is None
+                if ((confidence_contract == "annotate_v1" or ledger.event_review) and rollout_result is None
                         and intention_audit["executed_choice"] is None):
                     ledger.mark_cues_unanswered()
+                if ledger.event_review:
+                    intention_audit["left_pending_ids"] = [
+                        oid for oid, offer in ledger.state["opportunities"].items()
+                        if offer.get("left_pending_at_sim_hour") == sim_hour
+                    ]
                 ledger.state["last_decided_hour"] = sim_hour
                 await self.memory.status.update("proto_goal_state_json", ledger.state)
                 target = ledger.state["goal"] if (ledger.goal or intention_audit["executed_choice"] in {"drop_goal", "check_noticeboard"}) else None

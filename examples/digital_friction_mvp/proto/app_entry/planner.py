@@ -572,6 +572,10 @@ def _compact_plan_prompt(
         )
         if any(token.startswith("check_noticeboard@") for token in body["actions"]):
             system += "check_noticeboard 表示现在步行去公告栏查看这项活动的地点。"
+        if observation.get("pending_review_policy") == "event_v1":
+            system += ("先留着会把这次列出的待办暂时收好。到了约定时间或出现相关线索时才会再提。"
+                       "reconsideration_cues 记录本次重新看到事项的缘由，如家人刚有空、"
+                       "刚用过有关频道、到了预约时间或已到最后一个可办理的小时。")
     if decision is not None:
         source = "你刚刚决定"
         if needs.phone_use_resolution is not None:

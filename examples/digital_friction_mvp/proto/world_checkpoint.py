@@ -39,6 +39,8 @@ def checkpoint_runtime(settings):
         runtime.pop("proto_task_phone_policy")
     if runtime.get("proto_goal_continuity") == "single":
         runtime.pop("proto_goal_continuity")
+    if runtime.get("proto_pending_review_policy") == "every_hour":
+        runtime.pop("proto_pending_review_policy")
     if runtime.get("proto_hourly_confidence_contract") == "legacy_gate":
         runtime.pop("proto_hourly_confidence_contract")
     for key in list(runtime):
@@ -98,6 +100,15 @@ def continuation_changes(saved, current):
         adjusted["runtime"].pop(phone)
         changes[phone] = {"control": "combined", "treatment": "separate"}
     goals = "proto_goal_continuity"
+    review = "proto_pending_review_policy"
+    old_review = saved["runtime"].get(review, "every_hour")
+    new_review = current["runtime"].get(review, "every_hour")
+    if {old_review, new_review} == {"every_hour", "event_v1"}:
+        if review in saved["runtime"]:
+            adjusted["runtime"][review] = old_review
+        else:
+            adjusted["runtime"].pop(review)
+        changes[review] = {"control": old_review, "treatment": new_review}
     confidence = "proto_hourly_confidence_contract"
     if confidence not in saved["runtime"] and current["runtime"].get(confidence) == "annotate_v1":
         adjusted["runtime"].pop(confidence)

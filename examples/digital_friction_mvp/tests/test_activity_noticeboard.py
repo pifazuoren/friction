@@ -1,6 +1,5 @@
 """Check the same offline option in both urgency arms, including its actual execution."""
 from copy import deepcopy
-from dataclasses import replace
 import json
 
 import pytest
@@ -27,7 +26,7 @@ def actions(ledger, hour):
 
 
 @pytest.mark.parametrize("scenario", ["urgency_tomorrow", "urgency_40min"])
-def test_noticeboard_resolves_an_existing_goal_without_another_login( monkeypatch, scenario):
+def test_noticeboard_resolves_an_existing_goal_without_another_login(monkeypatch, scenario):
     monkeypatch.setenv("PROTO_GOAL_CONTINUITY", "persistent")
     ledger = IntentionLedger()
     task = scheduled(scenario)
@@ -104,5 +103,33 @@ def test_actual_forward_records_location_even_if_the_later_phone_choice_fails(re
                           task_id=route["goal_state_after"]["linked_task_id"], round_trip_minutes=15, place="社区活动中心一楼大厅")
     assert data["proto_goal_state_json"]["goal"]["noticeboard_result"] == result
     assert check_goal_step(route, route["goal_state_after"], packet["inputs"], None, True) is None
+    forged = {**route, "noticeboard_result": {**result, "task_id": "unrelated"}}
+    with pytest.raises(ValueError, match="receipt"):
+        check_goal_step(forged, route["goal_state_after"], packet["inputs"], None, True)
     assert not data["recent_episode_buffer"] and not helper.requests and data["helplessness_score"] == before
     assert not any(e["module"] in {"strategy","helper","outcome"} for e in events)
+
+
+def test_offline_lookup_token_is_bound_to_its_own_advertised_target(monkeypatch):
+    from dataclasses import replace
+    from test_phone_use_decision import _habit, run_hour, sent
+    from test_task_phone import replies
+
+    monkeypatch.setenv("PROTO_GOAL_CONTINUITY", "persistent")
+    ledger = IntentionLedger()
+    allowed = ledger.publish(scheduled("urgency_tomorrow"), source="scheduled_login", sim_hour=81)
+    other = ledger.publish(replace(scheduled("original"), task_id="unrelated"), source="scheduled_login", sim_hour=81)
+    obs = observation(ledger, 81)
+    menu = compact_menu(obs, TASK_DISPOSITION_VERSION, ["public_service_context"])
+    aliases = {target: alias for alias, target in menu["targets"].items()}
+    token = "check_noticeboard@" + aliases[allowed["opportunity_id"]]
+    wrong = "check_noticeboard@" + aliases[other["opportunity_id"]]
+    assert token in menu["actions"] and wrong not in menu["actions"]
+    llm = replies(token)
+    run_hour(llm, tick_seconds=9*3600+1, available_opportunities=ledger.visible(81), persistent_goals=True,
+             habit_memory={**_habit(), "active_by_hour":{"9":{"seen":3,"active":0}}}, task_phone_policy="separate")
+    body = sent(llm, 1)
+    with pytest.raises(ValueError):
+        decode_received_plan(json.dumps(wire(wrong, [])), None, body, True)
+    with pytest.raises(ValueError):
+        ledger.apply(intent("check_noticeboard", oid=other["opportunity_id"]), sim_hour=81)
