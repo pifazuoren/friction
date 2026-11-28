@@ -129,6 +129,8 @@ def main():
                         help="Choose the hourly joint menu or decide ordinary phone use after task disposition")
     parser.add_argument("--goal-continuity", choices=("single", "persistent"), default="single",
                         help="Keep unfinished tasks independently available for later review or recall")
+    parser.add_argument("--hourly-confidence-contract", choices=("legacy_gate", "annotate_v1"), default="legacy_gate",
+                        help="Reject low-confidence hourly decisions or accept and flag them")
     changes = parser.add_mutually_exclusive_group()
     changes.add_argument("--needs-sees-actionable-tasks", action="store_true",
                          help="Show available task facts to Needs as well as Plan")
@@ -158,7 +160,8 @@ def main():
     if args.scheduled_login_scenario != "original" and not args.scheduled_login:
         parser.error("--scheduled-login-scenario requires --scheduled-login")
     treatment = (args.needs_sees_actionable_tasks or args.optional_retry_reminder or args.optional_retry_reminder_v4
-                 or args.task_phone_policy == "separate" or args.goal_continuity == "persistent")
+                 or args.task_phone_policy == "separate" or args.goal_continuity == "persistent"
+                 or args.hourly_confidence_contract == "annotate_v1")
     if args.verify_replay_source and (treatment or not args.resume_day3 or not args.replay_branch_replies
                                       or not args.verify_replay_source.is_file()):
         parser.error("Source verification requires an unchanged offline replay from a checkpoint and the old source archive")
@@ -221,6 +224,8 @@ def main():
         settings["PROTO_NEEDS_SEES_ACTIONABLE_TASKS"] = "true"
     if args.goal_continuity == "persistent":
         settings["PROTO_GOAL_CONTINUITY"] = "persistent"
+    if args.hourly_confidence_contract == "annotate_v1":
+        settings["PROTO_HOURLY_CONFIDENCE_CONTRACT"] = args.hourly_confidence_contract
     if args.task_phone_policy == "separate":
         settings["PROTO_TASK_PHONE_POLICY"] = args.task_phone_policy
     if args.optional_retry_reminder:

@@ -188,6 +188,7 @@ class RuntimeConfig:
     proto_task_entry_mode: str
     proto_needs_sees_actionable_tasks: bool
     proto_goal_continuity: str
+    proto_hourly_confidence_contract: str
     proto_task_phone_policy: str
     proto_hourly_intention_mode: str
     proto_hourly_intention_max_defer_hours: int
@@ -582,6 +583,13 @@ def load_runtime_config() -> RuntimeConfig:
         RESIDENT_DECISION_PLAN_VERSION if hourly_intention_mode == "opportunity_v1" else "app_entry_plan_v3",
     ).strip()
     goal_continuity = os.getenv("PROTO_GOAL_CONTINUITY", "single").strip()
+    confidence_contract = os.getenv("PROTO_HOURLY_CONFIDENCE_CONTRACT", "legacy_gate").strip()
+    if confidence_contract not in {"legacy_gate", "annotate_v1"}:
+        raise ValueError("Unknown PROTO_HOURLY_CONFIDENCE_CONTRACT")
+    if confidence_contract == "annotate_v1" and (
+        hourly_intention_mode != "opportunity_v1" or proto_app_entry_plan_prompt_version != RESIDENT_DECISION_PLAN_VERSION
+    ):
+        raise ValueError("Annotated confidence requires the resident opportunity plan")
     if retry_review_version == PERSISTENT_RETRY_REVIEW_VERSION and goal_continuity != "persistent":
         raise ValueError("The persistent review requires persistent goals")
     if goal_continuity == "persistent" and retry_review_version not in {RETRY_REVIEW_VERSION, PERSISTENT_RETRY_REVIEW_VERSION}:
@@ -1024,6 +1032,7 @@ def load_runtime_config() -> RuntimeConfig:
         proto_task_entry_mode=proto_task_entry_mode,
         proto_needs_sees_actionable_tasks=_parse_bool_env("PROTO_NEEDS_SEES_ACTIONABLE_TASKS"),
         proto_goal_continuity=goal_continuity,
+        proto_hourly_confidence_contract=confidence_contract,
         proto_task_phone_policy=task_phone_policy,
         proto_hourly_intention_mode=hourly_intention_mode,
         proto_hourly_intention_max_defer_hours=max_defer_hours,

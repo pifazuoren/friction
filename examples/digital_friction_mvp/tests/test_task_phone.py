@@ -131,3 +131,55 @@ def test_optional_task_schema_and_social_norm_preserve_the_model_answer():
         decode_received_plan(json.dumps({**answer, "social_norm": 0.1}), incomplete, payload, True)
     with pytest.raises(ValueError, match="repair changed"):
         decode_received_plan(json.dumps({**answer, "action": "drop_goal@o1"}), incomplete, payload, True)
+
+
+@pytest.mark.parametrize("action", [
+    "leave_pending", "engage_goal@o1@open:" + OFFER["required_channel"], "defer_goal@o1@85",
+])
+def test_annotated_low_confidence_dispositions_are_accepted_on_first_reply(action):
+    answer = {**wire(action, []), "confidence": 0.4, "perceived_control": 0.2}
+    llm = FakeLLM([json.dumps(_payload()), json.dumps(answer)])
+    idle = {**_habit(), "active_by_hour": {"9": {"seen": 3, "active": 0}}}
+    result = run_task(llm, habit_memory=idle, confidence_contract="annotate_v1")
+    assert len(llm.requests) == 2
+    body = sent(llm, 1)
+    assert body["confidence_contract"] == "annotate_v1" and body["low_confidence_threshold"] == .5
+    assert "minimum_confidence" not in body
+    assert result.plan.intent["kind"] == action.split("@")[0]
+    assert result.plan.confidence == .4 and result.plan.perceived_control == .2
+    assert result.plan.to_dict(include_audit=False)["low_confidence"] is True
+    assert result.plan.audit["plan_confidence"] == .4 and result.plan.audit["repair_requests"] == 0
+    for changed in [
+        {**answer, "confidence": 1.1}, {**answer, "confidence": True},
+        {**answer, "action": "drop_goal@o99"}, {**answer, "action": "defer_goal@o1@99999"},
+    ]:
+        with pytest.raises(ValueError):
+            decode_received_plan(json.dumps(changed), None, body, True)
+    with pytest.raises(ValueError):
+        decode_received_plan("???", None, body, True)
+    broken = json.dumps({k: v for k, v in answer.items() if k != "reason"})
+    for changed in [{**answer, "confidence": .8}, {**answer, "action": "drop_goal@o1"}]:
+        with pytest.raises(ValueError, match="repair changed"):
+            decode_received_plan(json.dumps(changed), broken, body, True)
+
+
+def test_low_confidence_deferral_survives_unknown_ordinary_activity():
+    answer = {**wire("defer_goal@o1@85", []), "confidence": .4}
+    llm = FakeLLM([json.dumps(_payload()), json.dumps(answer), json.dumps(ordinary("open:invented"))])
+    with pytest.raises(HourlyIntentionPlanError) as error:
+        run_task(llm, confidence_contract="annotate_v1")
+    audit = error.value.audit
+    assert audit["validated_task_intent"]["next_review_at_sim_hour"] == 85
+    assert audit["low_confidence"] is True and audit["plan_confidence"] == .4
+    assert audit["task_phone_resolution"]["status"] == "technical_failure"
+
+
+@pytest.mark.parametrize("confidence", [.5, .8])
+def test_confident_resident_executes_the_same_action_with_both_contracts(confidence):
+    answer = {**wire("engage_goal@o1@open:" + OFFER["required_channel"], []), "confidence": confidence}
+    clients = [FakeLLM([json.dumps(_payload()), json.dumps(answer)]) for _ in range(2)]
+    old = run_task(clients[0])
+    new = run_task(clients[1], confidence_contract="annotate_v1")
+    assert new.plan.intent == old.plan.intent and new.bundle == old.bundle
+    assert old.plan.confidence == new.plan.confidence == confidence and not new.plan.audit["low_confidence"]
+    assert clients[0].calls == clients[1].calls == 2

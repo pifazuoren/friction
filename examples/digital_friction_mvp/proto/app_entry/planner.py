@@ -274,6 +274,9 @@ class AppEntryPlanResult:
         }
         if self.intent is not None:
             payload["intent"] = dict(self.intent)
+        if "confidence_contract" in self.audit:
+            payload["confidence_contract"] = self.audit["confidence_contract"]
+            payload["low_confidence"] = self.audit["low_confidence"]
         if include_audit:
             payload["audit"] = dict(self.audit)
         return payload
@@ -494,8 +497,17 @@ def decode_compact_plan(raw: dict, request_body: dict) -> dict:
         active_exposure_cap=cap,
         calibrated=calibrated,
     )
-    if plan["confidence"] < request_body["minimum_confidence"]:
-        raise ValueError("confidence is below the minimum")
+    contract = request_body.get("confidence_contract", "legacy_gate")
+    if contract == "annotate_v1":
+        if version not in (COMPACT_PLAN_V9, TASK_DISPOSITION_VERSION) or "minimum_confidence" in request_body:
+            raise ValueError("invalid annotated confidence contract")
+        threshold = _score(request_body.get("low_confidence_threshold"), "low_confidence_threshold")
+        plan.update(confidence_contract=contract, low_confidence=plan["confidence"] < threshold)
+    elif contract == "legacy_gate":
+        if plan["confidence"] < request_body["minimum_confidence"]:
+            raise ValueError("confidence is below the minimum")
+    else:
+        raise ValueError("unknown hourly confidence contract")
     plan["intent"] = validate_intent(intent, plan, request_body["inputs"],
                                      allow_leave_pending=version == TASK_DISPOSITION_VERSION)
     return plan
@@ -503,7 +515,7 @@ def decode_compact_plan(raw: dict, request_body: dict) -> dict:
 
 def _compact_plan_prompt(
     input_payload, needs, candidates, cap, confidence_floor, calibrated, version,
-    include_pending_review_notice, pending_review_notice_version,
+    include_pending_review_notice, pending_review_notice_version, confidence_contract="legacy_gate",
 ):
     observation = compact_observation(input_payload)
     channels = sorted(candidates)
@@ -581,6 +593,11 @@ def _compact_plan_prompt(
         if any(a.startswith("recall_goal@") for a in body["actions"]):
             system += ("recall_goal 表示此刻因眼前线索自己想起一件曾搁下的事，想把它放回待办。"
                        "这一步只恢复待办；是否办理以后另行决定。")
+    if confidence_contract == "annotate_v1":
+        body["confidence_contract"] = confidence_contract
+        body["low_confidence_threshold"] = body.pop("minimum_confidence")
+        system += ("confidence 表示你对刚才选择这个行动有多确定；perceived_control 表示你感觉自己有多大把握办成眼前的事。"
+                   "两项都按实际感受填写。信心较低的选择同样有效。")
     return system, body, keys, ""
 
 
@@ -609,6 +626,7 @@ class DigitalAppEntryPlanBlock:
         compact_schema_version: str | None = None,
         include_pending_review_notice: bool = True,
         pending_review_notice_version: str = PENDING_REVIEW_NOTICE_VERSION,
+        confidence_contract: str = "legacy_gate",
     ) -> AppEntryPlanResult:
         if not isinstance(needs, DigitalNeedsResult):
             raise ValueError("needs must be a DigitalNeedsResult")
@@ -641,6 +659,13 @@ class DigitalAppEntryPlanBlock:
             if not with_intent or compact_schema_version not in supported:
                 raise ValueError("compact schema version is incompatible with the selected Plan mode")
             version = compact_schema_version
+        if confidence_contract not in {"legacy_gate", "annotate_v1"}:
+            raise ValueError("unknown hourly confidence contract")
+        if confidence_contract == "annotate_v1" and (
+            prompt_version != RESIDENT_DECISION_PLAN_VERSION or not with_intent
+            or version not in {COMPACT_PLAN_V9, TASK_DISPOSITION_VERSION}
+        ):
+            raise ValueError("annotated confidence requires the resident opportunity Plan")
         if with_intent:
             if version in ACTIONABLE_CHANNEL_VERSIONS:
                 normalized_candidates = {
@@ -691,6 +716,7 @@ class DigitalAppEntryPlanBlock:
                     version,
                     include_pending_review_notice,
                     pending_review_notice_version,
+                    confidence_contract,
                 )
             )
         else:
@@ -724,6 +750,8 @@ class DigitalAppEntryPlanBlock:
         }
 
         statements = {}
+        if confidence_contract == "annotate_v1":
+            audit.update(confidence_contract=confidence_contract, low_confidence_threshold=confidence_floor)
 
         def observe_choice(phase: str, raw: str) -> None:
             statement = read_compact_statement(raw, user_payload)
@@ -755,7 +783,8 @@ class DigitalAppEntryPlanBlock:
                 "defer_options": user_payload["defer_options"],
                 "channels": user_payload["channels"],
                 "exposures_if_active" if calibrated else "exposure_cap": cap,
-                "minimum_confidence": confidence_floor,
+                **({"confidence_contract": confidence_contract, "low_confidence_threshold": confidence_floor}
+                   if confidence_contract == "annotate_v1" else {"minimum_confidence": confidence_floor}),
             }
             instruction = "修正上次输出的格式。保留已经表达的选择、目标、复查时间、实际使用量和已给评分。"
             if repair_field:
@@ -824,6 +853,8 @@ class DigitalAppEntryPlanBlock:
                     )
                 if version in OPENING_TOKEN_VERSIONS:
                     audit["accepted_opened_channel"] = stated_open_channel(raw["action"], user_payload)
+                if confidence_contract == "annotate_v1":
+                    audit.update(plan_confidence=decoded["confidence"], low_confidence=decoded["low_confidence"])
                 return decoded, "ok"
             return sanitize_app_entry_plan_payload(
                 raw,

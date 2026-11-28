@@ -376,6 +376,7 @@ async def run_app_entry_rollout_hour(
     hourly_intention_mode: str = "legacy",
     phone_use_needs_version: str = DEFAULT_PHONE_USE_NEEDS_VERSION,
     task_phone_policy: str = "combined",
+    confidence_contract: str = "legacy_gate",
     needs_sees_actionable_tasks: bool = False,
     hourly_evidence_mode: str = "archived",
     paired_environment_seed: int | None = None,
@@ -496,6 +497,7 @@ async def run_app_entry_rollout_hour(
             retries=int(retries),
             json_attempts=int(json_attempts),
             **({"compact_schema_version": TASK_DISPOSITION_VERSION} if separate else {}),
+            confidence_contract=confidence_contract,
         )
     except HourlyIntentionPlanError:
         raise

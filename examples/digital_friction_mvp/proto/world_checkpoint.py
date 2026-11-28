@@ -39,6 +39,8 @@ def checkpoint_runtime(settings):
         runtime.pop("proto_task_phone_policy")
     if runtime.get("proto_goal_continuity") == "single":
         runtime.pop("proto_goal_continuity")
+    if runtime.get("proto_hourly_confidence_contract") == "legacy_gate":
+        runtime.pop("proto_hourly_confidence_contract")
     for key in list(runtime):
         if key.endswith("_path") and runtime[key] and Path(runtime[key]).is_file():
             runtime[key] = _file_digest(runtime[key])
@@ -96,6 +98,10 @@ def continuation_changes(saved, current):
         adjusted["runtime"].pop(phone)
         changes[phone] = {"control": "combined", "treatment": "separate"}
     goals = "proto_goal_continuity"
+    confidence = "proto_hourly_confidence_contract"
+    if confidence not in saved["runtime"] and current["runtime"].get(confidence) == "annotate_v1":
+        adjusted["runtime"].pop(confidence)
+        changes[confidence] = {"control": "legacy_gate", "treatment": "annotate_v1"}
     if goals not in saved["runtime"] and current["runtime"].get(goals) == "persistent":
         adjusted["runtime"].pop(goals)
         changes[goals] = {"control": "single", "treatment": "persistent"}
@@ -107,7 +113,7 @@ def continuation_changes(saved, current):
         else:
             adjusted["runtime"].pop(scenario, None)
         changes[scenario] = {"control": before, "treatment": after}
-    permitted = len(changes) == 1 or set(changes) == {phone, goals}
+    permitted = len(changes) == 1 or set(changes) in ({phone, goals}, {phone, goals, confidence})
     if not permitted or _digest(saved) != _digest(adjusted):
         raise ValueError("D3 checkpoint sources, inputs or decision settings changed beyond one designated treatment")
     return changes

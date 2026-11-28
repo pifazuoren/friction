@@ -884,6 +884,9 @@ class DigitalHelplessnessAgent(SocietyAgent):
         if "accepted_opened_channel" in rollout_result.plan.audit:
             # The most frequent App can differ from the one the resident chose to open first.
             row["opened_channel"] = rollout_result.plan.audit["accepted_opened_channel"]
+        if "confidence_contract" in rollout_result.plan.audit:
+            row.update(confidence_contract=rollout_result.plan.audit["confidence_contract"],
+                       low_confidence=rollout_result.plan.audit["low_confidence"])
         if "task_phone_resolution" in audit:
             row["task_phone_resolution"] = audit["task_phone_resolution"]
         raw_rows = await self.memory.status.get(
@@ -925,6 +928,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
             "error_hash": str(audit.get("error_hash", "")),
             "uses_validation_data": False,
         }
+        row.update({k: audit[k] for k in ("confidence_contract", "plan_confidence", "low_confidence") if k in audit})
         if "task_phone_resolution" in audit:
             row["task_phone_resolution"] = audit["task_phone_resolution"]
         raw_rows = await self.memory.status.get(
@@ -2198,6 +2202,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
         intention_args = {}
         sim_hour = monotonic_sim_hour(current_day, float(t))
         persistent_goals = getattr(runtime_config, "proto_goal_continuity", "single") == "persistent"
+        confidence_contract = getattr(runtime_config, "proto_hourly_confidence_contract", "legacy_gate")
         max_defer_hours = getattr(runtime_config, "proto_hourly_intention_max_defer_hours", 24)
         if (
             runtime_config.proto_task_entry_mode
@@ -2255,6 +2260,8 @@ class DigitalHelplessnessAgent(SocietyAgent):
                 if runtime_config.proto_app_entry_plan_prompt_version == RESIDENT_DECISION_PLAN_VERSION:
                     intention_audit["retry_review_version"] = (PERSISTENT_RETRY_REVIEW_VERSION if persistent_goals
                                                               else runtime_config.proto_retry_review_version)
+                if confidence_contract == "annotate_v1":
+                    intention_audit["confidence_contract"] = confidence_contract
                 if persistent_goals:
                     intention_audit.update(goal_continuity="persistent", goal_cues=cues,
                                            previous_activity=previous_activity, helper_available=helper_available,
@@ -2342,6 +2349,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
                     ),
                     existing_task_pending=task is not None,
                     task_phone_policy=getattr(runtime_config, "proto_task_phone_policy", "combined"),
+                    confidence_contract=confidence_contract,
                     **intention_args,
                 )
                 if ledger is not None:
@@ -2360,6 +2368,8 @@ class DigitalHelplessnessAgent(SocietyAgent):
                     ledger = routed_ledger
                     intention_audit.update(accepted_choice=plan.intent, executed_choice=plan.intent["kind"],
                                            task_started=task is not None)
+                    if confidence_contract == "annotate_v1":
+                        intention_audit.update(plan_confidence=plan.confidence, low_confidence=plan.audit["low_confidence"])
                     if "task_phone_resolution" in rollout_result.decision.audit:
                         intention_audit["task_phone_resolution"] = rollout_result.decision.audit["task_phone_resolution"]
             except (LLMRunInterrupted, TraceWriteError):
@@ -2385,6 +2395,9 @@ class DigitalHelplessnessAgent(SocietyAgent):
                         ledger.apply(disposition, sim_hour=sim_hour, max_defer_hours=max_defer_hours)
                         intention_audit.update(accepted_choice=disposition, executed_choice=disposition["kind"],
                                                task_phone_resolution=failed_audit["task_phone_resolution"])
+                        if confidence_contract == "annotate_v1":
+                            intention_audit.update(plan_confidence=failed_audit["plan_confidence"],
+                                                   low_confidence=failed_audit["low_confidence"])
                 entry_decision = failed_rollout_entry_decision(
                     agent_id=int(self.id),
                     device_id=replay_device_id,
@@ -2396,6 +2409,9 @@ class DigitalHelplessnessAgent(SocietyAgent):
                 )
                 if ledger is not None and "task_phone_resolution" in intention_audit:
                     entry_decision.audit["task_phone_resolution"] = intention_audit["task_phone_resolution"]
+                if ledger is not None and confidence_contract == "annotate_v1":
+                    entry_decision.audit.update({k: intention_audit[k] for k in
+                                                 ("confidence_contract", "plan_confidence", "low_confidence") if k in intention_audit})
                 task_updates = {}
             else:
                 entry_decision = rollout_result.decision

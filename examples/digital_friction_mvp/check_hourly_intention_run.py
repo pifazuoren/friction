@@ -129,7 +129,7 @@ def check_compact_repair_request(call, original, initial_payload):
         if "exposures_if_active" in initial_payload
         else "exposure_cap"
     )
-    constraint_keys = ["actions", "channels", volume, "minimum_confidence"]
+    constraint_keys = ["actions", "channels", volume, "minimum_confidence", "confidence_contract", "low_confidence_threshold"]
     version = initial_payload["schema_version"]
     if version in COMPACT_PLAN_VERSIONS and version != COMPACT_PLAN_V2:
         constraint_keys.extend(("schema_version", "targets", "defer_options"))
@@ -197,6 +197,9 @@ def check_plan_calls(rows, route):
     ):
         raise ValueError("unlinked Plan response or parse")
     payload = request_payload(calls[0])
+    contract = payload.get("confidence_contract", "legacy_gate")
+    if route.get("confidence_contract", "legacy_gate") != contract:
+        raise ValueError("hourly confidence contract in the actual request differs from routing")
     compact = payload.get("schema_version") in COMPACT_PLAN_VERSIONS
     if not compact and not str(payload.get("schema_version", "")).endswith(
         "_with_intent_v1"
@@ -245,7 +248,15 @@ def check_plan_calls(rows, route):
             raise ValueError("invalid accepted Plan phase")
         if parses[0].get("parsed") != decoded:
             raise ValueError("accepted parse does not match the raw reply")
+        if contract == "annotate_v1" and (
+            route.get("low_confidence") is not decoded["low_confidence"]
+            or type(route.get("plan_confidence")) not in (int, float)
+            or route["plan_confidence"] != decoded["confidence"]
+        ):
+            raise ValueError("recorded confidence or uncertainty flag differs from the accepted reply")
         accepted = decoded["intent"]
+    if contract == "annotate_v1" and accepted is None and any(k in route for k in ("low_confidence", "plan_confidence")):
+        raise ValueError("a rejected decision was assigned an accepted confidence score")
     choices = []
     for raw in originals:
         if raw is None:
@@ -397,7 +408,8 @@ def memory_window(source_day, target_day, persisted, valid_plans):
 def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash, *,
                 login_hour=9, login_days=(4, 5), require_strategy=False, require_resident_choices=False,
                 phone_use_needs_version=None, replay_habit=None, paired_environment_seed=None, evidence_mode=None,
-                task_phone_policy="combined", task_phone_top_k=None, goal_continuity="single"):
+                task_phone_policy="combined", task_phone_top_k=None, goal_continuity="single",
+                confidence_contract="legacy_gate", confidence_threshold=None):
     hours = defaultdict(list)
     published = {}
     visible_hours = defaultdict(set)
@@ -448,6 +460,8 @@ def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash,
             issues.append(f"{key}: routing record disagrees with archived version")
         if route.get("goal_continuity", "single") != goal_continuity:
             issues.append(f"{key}: goal continuity differs from the run configuration")
+        if route.get("confidence_contract", "legacy_gate") != confidence_contract:
+            issues.append(f"{key}: confidence contract differs from the run configuration")
         intent = route.get("accepted_choice") or {}
         action = route.get("executed_choice")
         starts = action in {"engage_goal", "continue_goal"}
@@ -493,6 +507,9 @@ def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash,
         ]
         oid = route.get("opportunity_id")
         try:
+            if confidence_contract == "annotate_v1" and requests:
+                if request_payload(requests[0]).get("low_confidence_threshold") != confidence_threshold:
+                    raise ValueError("uncertainty annotation threshold differs from the run configuration")
             packet = check_plan_calls(rows, route)
             if require_resident_choices or route.get("retry_review_version") is not None:
                 if route.get("retry_review_version") not in RETRY_REVIEW_VERSIONS:
@@ -768,19 +785,44 @@ def audit_intention_run(
                        task_phone_policy=runtime.get("proto_task_phone_policy","combined"),
                        task_phone_top_k=runtime.get("proto_app_entry_rollout_top_k"),
                        goal_continuity=runtime.get("proto_goal_continuity", "single"),
+                       confidence_contract=runtime.get("proto_hourly_confidence_contract", "legacy_gate"),
+                       confidence_threshold=runtime.get("proto_app_entry_rollout_min_confidence"),
                        paired_environment_seed=runtime.get("proto_paired_environment_seed"),
                        require_resident_choices=runtime.get("proto_app_entry_plan_prompt_version") == RESIDENT_DECISION_PLAN_VERSION,
                        require_strategy=bool(runtime.get("proto_llm_strategy_deliberation_enabled")))
 
     persistent = runtime.get("proto_goal_continuity") == "persistent"
-    if runtime.get("proto_task_phone_policy") == "separate" or persistent:
+    annotated = runtime.get("proto_hourly_confidence_contract") == "annotate_v1"
+    if runtime.get("proto_task_phone_policy") == "separate" or persistent or annotated:
         rows = conn.execute(f"SELECT status_json FROM {status_table} WHERE agent_id=? ORDER BY day,t", (agent,))
         states = [json.loads(r[0]) for r in rows]
         if runtime.get("proto_task_phone_policy") == "separate":
             check_stored_task_phone(states, records, expected, result["issues"])
+        if annotated:
+            check_stored_confidence(states, records, expected, result["issues"])
         if persistent:
             check_recall_cue_sources(states, records, result["issues"])
     return result
+
+
+def check_stored_confidence(status_rows, records, expected, issues):
+    """Verify that SQLite preserved the original score even if ordinary phone use later failed."""
+    fields = ("confidence_contract", "plan_confidence", "low_confidence")
+    receipts = {
+        (r["talkingdata_day"], r["hour"]): {k: r[k] for k in fields if k in r}
+        for r in records if (r["module"], r["kind"]) == ("hourly_intention", "hourly_intention")
+    }
+    seen = set()
+    for state in status_rows:
+        for table in ("proto_app_entry_rollout_rows_json", "proto_app_entry_rollout_error_rows_json"):
+            for row in state.get(table, []):
+                key = row["talkingdata_day"], row["hour"]
+                if key in expected:
+                    if receipts.get(key) != {k: row[k] for k in fields if k in row}:
+                        issues.append(f"{key}: stored confidence fields disagree with routing")
+                    seen.add(key)
+    if seen != expected:
+        issues.append("stored resident hours are missing confidence evidence")
 
 
 def check_stored_task_phone(status_rows, records, expected, issues):

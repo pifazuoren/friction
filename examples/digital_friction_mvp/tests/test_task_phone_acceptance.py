@@ -5,7 +5,7 @@ import json
 
 import pytest
 from check_hourly_choice_evidence import check_task_phone_stage, request_payload
-from check_hourly_intention_run import audit_hours, check_stored_task_phone
+from check_hourly_intention_run import audit_hours, check_stored_confidence, check_stored_task_phone
 from check_social_memory_run import app_activity_flow
 from proto.app_entry import PHONE_USE_NEEDS_V5, RESIDENT_DECISION_PLAN_VERSION
 from proto.app_entry.intention_contract import TASK_DISPOSITION_VERSION
@@ -37,14 +37,16 @@ def exported(row):
         (1, "drop_goal", "leave_phone", "ordinary_idle", False),
     ],
 )
+@pytest.mark.parametrize("contract", ["legacy_gate", "annotate_v1"])
 def test_weekly_audit_follows_disposition_then_observed_activity(
-    resident, monkeypatch, tmp_path, active, action, second, expected, failed
+    resident, monkeypatch, tmp_path, active, action, second, expected, failed, contract
 ):
     step, data, llm, _ = resident
     old = llm.atext_request
     monkeypatch.setenv("PROTO_APP_ENTRY_PLAN_PROMPT_VERSION", RESIDENT_DECISION_PLAN_VERSION)
     monkeypatch.setenv("PROTO_APP_ENTRY_PHONE_USE_NEEDS_VERSION", PHONE_USE_NEEDS_V5)
     monkeypatch.setenv("PROTO_TASK_PHONE_POLICY", "separate")
+    monkeypatch.setenv("PROTO_HOURLY_CONFIDENCE_CONTRACT", contract)
     code_hash = "controlled-code"
     monkeypatch.setenv("PROTO_RUN_SOURCE_SHA256", code_hash)
     habit = data["proto_app_entry_habit_memory"]
@@ -65,7 +67,7 @@ def test_weekly_audit_follows_disposition_then_observed_activity(
                     attitude=0.7,
                     subjective_norm=0.7,
                     perceived_control=0.7,
-                    confidence=0.8,
+                    confidence=0.4 if contract == "annotate_v1" else 0.8,
                 )
             )
         if body.get("schema_version") == "ordinary_activity_after_task_v1":
@@ -98,10 +100,21 @@ def test_weekly_audit_follows_disposition_then_observed_activity(
             phone_use_needs_version=PHONE_USE_NEEDS_V5,
             replay_habit=habit,
             task_phone_policy="separate",
+            confidence_contract=contract, confidence_threshold=0.5,
         )
 
     report = audit(rows)
     assert report["issues"] == []
+    if contract == "annotate_v1":
+        assert route["low_confidence"] is True and route["plan_confidence"] == .4
+        issues = []
+        check_stored_confidence([data], rows, {(4, 9)}, issues)
+        assert not issues
+        forged = deepcopy(rows)
+        next(r for r in forged if r["kind"] == "hourly_intention")["plan_confidence"] = .8
+        assert audit(forged)["issues"]
+        check_stored_confidence([data], forged, {(4, 9)}, issues)
+        assert issues
     assert report["task_disposition_counts"] == {action: 1}
     assert report["after_task_activity_status_counts"] == {expected: 1}
     marker = next(x for x in rows if x["module"] == "task_phone")
@@ -154,3 +167,20 @@ def test_engagement_keeps_the_required_channel_and_next_memory(resident, monkeyp
     body["inputs"]["recent_simulated_bundles"][0]["app_context_counts"] = {}
     nxt["messages"][1]["content"] = json.dumps(body)
     assert app_activity_flow(rows, out, {(4, 9), (4, 10)})["issues"]
+
+
+def test_invalid_target_cannot_generate_frustration_when_confidence_is_annotated(resident, monkeypatch, tmp_path):
+    step, data, llm, helper = resident
+    monkeypatch.setenv("PROTO_APP_ENTRY_PLAN_PROMPT_VERSION", RESIDENT_DECISION_PLAN_VERSION)
+    monkeypatch.setenv("PROTO_HOURLY_CONFIDENCE_CONTRACT", "annotate_v1")
+    before = data["helplessness_score"]
+    step(3, 9, "bad_id")
+    rows = [json.loads(line) for file in tmp_path.glob("*.jsonl") for line in file.read_text().splitlines()]
+    route, = [r for r in rows if r["kind"] == "hourly_intention"]
+    assert route["status"] == "technical_failure" and route["accepted_choice"] is None
+    assert "plan_confidence" not in route and "low_confidence" not in route
+    assert not data["recent_episode_buffer"] and not helper.requests and data["helplessness_score"] == before
+    assert not any(r["module"] in {"strategy", "helper", "outcome"} for r in rows)
+    issues = []
+    check_stored_confidence([data], rows, {(4, 9)}, issues)
+    assert not issues

@@ -138,3 +138,17 @@ def test_final_combination_preserves_all_other_checkpoint_controls():
     for other in ({"difficulty": 2}, {"proto_scheduled_login_scenario": "location_known"}):
         with pytest.raises(ValueError):
             world.continuation_changes(base, {**base, "runtime": {**treatment, **other}})
+
+
+def test_confidence_contract_on_shared_or_final_prefix_keeps_other_inputs_identical():
+    key = "proto_hourly_confidence_contract"
+    base = {"runtime": world.checkpoint_runtime({key: "legacy_gate"}), "source_sha256": "same"}
+    assert base["runtime"] == {}
+    final = {"proto_task_phone_policy": "separate", "proto_goal_continuity": "persistent"}
+    annotated = {**base, "runtime": {**final, key: "annotate_v1"}}
+    assert set(world.continuation_changes(base, annotated)) == set(annotated["runtime"])
+    assert set(world.continuation_changes({**base, "runtime": final}, annotated)) == {key}
+    for bad in ({**annotated, "source_sha256": "different"},
+                {**annotated, "runtime": {**annotated["runtime"], "difficulty": 3}}):
+        with pytest.raises(ValueError):
+            world.continuation_changes(base, bad)
