@@ -11,6 +11,7 @@ from certify_day3_decoder import certify
 from check_social_memory_run import load_rows, request_packet
 from proto.app_entry.intention_contract import with_actionable_task_facts
 from proto.app_entry.wire import parse_compact_reply
+from proto.world_checkpoint import checkpoint_runtime
 
 
 ARMS = {
@@ -112,12 +113,7 @@ def verify_sources(folders, *, certificate=None, database=None):
             require(current["runtime"][name] == expected and cfg["runtime"][name] == change["control"],
                     f"{role}: recorded runtime treatment differs")
         if repaired:
-            normalized = dict(current["runtime"])
-            normalized.pop("parallel_group_name")
-            # The checkpoint identifies frozen inputs by bytes; their per-run paths naturally differ.
-            for name, value in normalized.items():
-                if name.endswith("_path") and value and Path(value).is_file():
-                    normalized[name] = sha256(Path(value).read_bytes()).hexdigest()
+            normalized = checkpoint_runtime(current["runtime"])
             normalized["proto_retry_review_version"] = REPAIRED["proto_retry_review_version"]["control"]
             require(normalized == checkpoint["data"]["design"]["runtime"],
                     "Repaired reminder runtime or frozen inputs changed beyond the certified decoder treatment")

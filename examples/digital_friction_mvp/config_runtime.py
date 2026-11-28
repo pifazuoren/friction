@@ -5,12 +5,14 @@ from dataclasses import dataclass
 from datetime import datetime
 
 if __package__:
+    from .proto.runtime import SCHEDULED_LOGIN_SCENARIOS
     from .proto.retry_review import OPTIONAL_RETRY_REVIEW_VERSIONS, RETRY_REVIEW_VERSION
     from .proto.app_entry import (
         DEFAULT_PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V3, PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V5,
         RESIDENT_DECISION_PLAN_VERSION,
     )
 else:
+    from proto.runtime import SCHEDULED_LOGIN_SCENARIOS
     from proto.retry_review import OPTIONAL_RETRY_REVIEW_VERSIONS, RETRY_REVIEW_VERSION
     from proto.app_entry import (
         DEFAULT_PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V3, PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V5,
@@ -243,6 +245,7 @@ class RuntimeConfig:
     proto_huys_dayan_lite_low_c_threshold: float
     proto_huys_dayan_lite_high_c_threshold: float
     proto_support_ecology_mode: str
+    proto_scheduled_login_scenario: str = "original"
 
 
 def load_runtime_config() -> RuntimeConfig:
@@ -544,6 +547,11 @@ def load_runtime_config() -> RuntimeConfig:
         raise ValueError("PROTO_HOURLY_INTENTION_MAX_DEFER_HOURS must be positive")
     login_hour_setting = os.getenv("PROTO_SCHEDULED_LOGIN_HOUR", "").strip()
     proto_scheduled_login_hour = int(login_hour_setting) if login_hour_setting else None
+    login_scenario = os.getenv("PROTO_SCHEDULED_LOGIN_SCENARIO", "original").strip()
+    if login_scenario not in SCHEDULED_LOGIN_SCENARIOS:
+        raise ValueError(f"Unknown PROTO_SCHEDULED_LOGIN_SCENARIO: {login_scenario}")
+    if login_scenario != "original" and proto_scheduled_login_hour is None:
+        raise ValueError("A scheduled login scenario requires PROTO_SCHEDULED_LOGIN_HOUR")
     if proto_scheduled_login_hour is not None:
         if not 0 <= proto_scheduled_login_hour <= 23:
             raise ValueError("PROTO_SCHEDULED_LOGIN_HOUR must be an hour from 0 to 23")
@@ -1000,6 +1008,7 @@ def load_runtime_config() -> RuntimeConfig:
         proto_retry_review_version=retry_review_version,
         proto_paired_environment_seed=paired_seed,
         proto_scheduled_login_hour=proto_scheduled_login_hour,
+        proto_scheduled_login_scenario=login_scenario,
         proto_login_difficulty_arm=login_difficulty_arm,
         proto_app_entry_replay_bundle_path=proto_app_entry_replay_bundle_path,
         proto_app_entry_replay_device_path=proto_app_entry_replay_device_path,

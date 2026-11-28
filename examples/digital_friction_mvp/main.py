@@ -2831,6 +2831,7 @@ def _write_run_metadata(
         "proto_paired_environment_seed": RUNTIME_CONFIG.proto_paired_environment_seed,
         "proto_hourly_intention_max_defer_hours": RUNTIME_CONFIG.proto_hourly_intention_max_defer_hours,
         "proto_retry_review_version": RUNTIME_CONFIG.proto_retry_review_version,
+        "proto_scheduled_login_scenario": RUNTIME_CONFIG.proto_scheduled_login_scenario,
         "entry_path_family": entry_path_family,
         "legacy_entry_path": not uses_replay_bundle,
         "uses_hourly_bundle": bool(uses_replay_bundle),

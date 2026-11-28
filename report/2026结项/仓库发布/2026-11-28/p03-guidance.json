@@ -1,0 +1,1066 @@
+{
+  "model": "glm-4-flashx",
+  "provider_requests": 101,
+  "source_sha256": "5cd9b50766062958445c62f253713475c5a9de33dd2b48c9ac8763e2a91fbc01",
+  "frozen_manifest_sha256": "002aff707c0b46fc5c8468595d46bdfa2e845cb839997d7091967481c3004731",
+  "scenarios": {
+    "unavailable": "您想参加社区活动。您看过纸质通知，还不知道活动地点。登录社区服务平台可以查看活动地点，稍后再查也可以。手机由您自己操作。这个小时，如果您需要家人一步一步讲解登录，家人现在无法指导您。",
+    "available": "您想参加社区活动。您看过纸质通知，还不知道活动地点。登录社区服务平台可以查看活动地点，稍后再查也可以。手机由您自己操作。这个小时，如果您需要家人一步一步讲解登录，家人现在可以指导您。"
+  },
+  "initial_prompt_exposures": {
+    "available": {
+      "app_needs": 10,
+      "app_plan": 10,
+      "task_appraisal": 10,
+      "strategy": 10,
+      "retry_review": 10
+    },
+    "unavailable": {
+      "app_needs": 10,
+      "app_plan": 10,
+      "task_appraisal": 10,
+      "strategy": 10,
+      "retry_review": 10
+    }
+  },
+  "provider_calls_by_phase": {
+    "app_needs/initial": 20,
+    "app_plan/initial": 20,
+    "app_plan/repair": 1,
+    "retry_review/initial": 20,
+    "strategy/initial": 20,
+    "task_appraisal/initial": 20
+  },
+  "by_arm": {
+    "unavailable": {
+      "planned": 10,
+      "target_entered": {
+        "yes": 10,
+        "observed": 10
+      },
+      "help_requested": {
+        "yes": 0,
+        "observed": 10
+      },
+      "guidance_delivered": {
+        "yes": 0,
+        "observed": 10
+      },
+      "operation_started": {
+        "yes": 0,
+        "observed": 10
+      },
+      "technical_failure": {
+        "yes": 0,
+        "observed": 10
+      },
+      "expected_help_effectiveness": {
+        "count": 10,
+        "mean": 35.0,
+        "minimum": 30.0,
+        "maximum": 40.0
+      },
+      "raw_avoid_score": {
+        "count": 10,
+        "mean": 1.0,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      "final_avoid_probability": {
+        "count": 10,
+        "mean": 0.8643527808745199,
+        "minimum": 0.8338907469342252,
+        "maximum": 0.8948148148148148
+      },
+      "requested_strategies": {
+        "avoid": 10
+      },
+      "outcomes": {
+        "avoid_without_attempt": 10
+      }
+    },
+    "available": {
+      "planned": 10,
+      "target_entered": {
+        "yes": 10,
+        "observed": 10
+      },
+      "help_requested": {
+        "yes": 0,
+        "observed": 10
+      },
+      "guidance_delivered": {
+        "yes": 0,
+        "observed": 10
+      },
+      "operation_started": {
+        "yes": 0,
+        "observed": 10
+      },
+      "technical_failure": {
+        "yes": 0,
+        "observed": 10
+      },
+      "expected_help_effectiveness": {
+        "count": 10,
+        "mean": 40.0,
+        "minimum": 40.0,
+        "maximum": 40.0
+      },
+      "raw_avoid_score": {
+        "count": 10,
+        "mean": 1.0,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      "final_avoid_probability": {
+        "count": 10,
+        "mean": 0.8643527808745199,
+        "minimum": 0.8338907469342252,
+        "maximum": 0.8948148148148148
+      },
+      "requested_strategies": {
+        "avoid": 10
+      },
+      "outcomes": {
+        "avoid_without_attempt": 10
+      }
+    }
+  },
+  "by_window": {
+    "P03-D4-10": {
+      "unavailable": {
+        "planned": 5,
+        "target_entered": {
+          "yes": 5,
+          "observed": 5
+        },
+        "help_requested": {
+          "yes": 0,
+          "observed": 5
+        },
+        "guidance_delivered": {
+          "yes": 0,
+          "observed": 5
+        },
+        "operation_started": {
+          "yes": 0,
+          "observed": 5
+        },
+        "technical_failure": {
+          "yes": 0,
+          "observed": 5
+        },
+        "expected_help_effectiveness": {
+          "count": 5,
+          "mean": 40.0,
+          "minimum": 40.0,
+          "maximum": 40.0
+        },
+        "raw_avoid_score": {
+          "count": 5,
+          "mean": 1.0,
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "final_avoid_probability": {
+          "count": 5,
+          "mean": 0.8338907469342252,
+          "minimum": 0.8338907469342252,
+          "maximum": 0.8338907469342252
+        },
+        "requested_strategies": {
+          "avoid": 5
+        },
+        "outcomes": {
+          "avoid_without_attempt": 5
+        }
+      },
+      "available": {
+        "planned": 5,
+        "target_entered": {
+          "yes": 5,
+          "observed": 5
+        },
+        "help_requested": {
+          "yes": 0,
+          "observed": 5
+        },
+        "guidance_delivered": {
+          "yes": 0,
+          "observed": 5
+        },
+        "operation_started": {
+          "yes": 0,
+          "observed": 5
+        },
+        "technical_failure": {
+          "yes": 0,
+          "observed": 5
+        },
+        "expected_help_effectiveness": {
+          "count": 5,
+          "mean": 40.0,
+          "minimum": 40.0,
+          "maximum": 40.0
+        },
+        "raw_avoid_score": {
+          "count": 5,
+          "mean": 1.0,
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "final_avoid_probability": {
+          "count": 5,
+          "mean": 0.8338907469342252,
+          "minimum": 0.8338907469342252,
+          "maximum": 0.8338907469342252
+        },
+        "requested_strategies": {
+          "avoid": 5
+        },
+        "outcomes": {
+          "avoid_without_attempt": 5
+        }
+      }
+    },
+    "P03-D5-19": {
+      "unavailable": {
+        "planned": 5,
+        "target_entered": {
+          "yes": 5,
+          "observed": 5
+        },
+        "help_requested": {
+          "yes": 0,
+          "observed": 5
+        },
+        "guidance_delivered": {
+          "yes": 0,
+          "observed": 5
+        },
+        "operation_started": {
+          "yes": 0,
+          "observed": 5
+        },
+        "technical_failure": {
+          "yes": 0,
+          "observed": 5
+        },
+        "expected_help_effectiveness": {
+          "count": 5,
+          "mean": 30.0,
+          "minimum": 30.0,
+          "maximum": 30.0
+        },
+        "raw_avoid_score": {
+          "count": 5,
+          "mean": 1.0,
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "final_avoid_probability": {
+          "count": 5,
+          "mean": 0.8948148148148148,
+          "minimum": 0.8948148148148148,
+          "maximum": 0.8948148148148148
+        },
+        "requested_strategies": {
+          "avoid": 5
+        },
+        "outcomes": {
+          "avoid_without_attempt": 5
+        }
+      },
+      "available": {
+        "planned": 5,
+        "target_entered": {
+          "yes": 5,
+          "observed": 5
+        },
+        "help_requested": {
+          "yes": 0,
+          "observed": 5
+        },
+        "guidance_delivered": {
+          "yes": 0,
+          "observed": 5
+        },
+        "operation_started": {
+          "yes": 0,
+          "observed": 5
+        },
+        "technical_failure": {
+          "yes": 0,
+          "observed": 5
+        },
+        "expected_help_effectiveness": {
+          "count": 5,
+          "mean": 40.0,
+          "minimum": 40.0,
+          "maximum": 40.0
+        },
+        "raw_avoid_score": {
+          "count": 5,
+          "mean": 1.0,
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "final_avoid_probability": {
+          "count": 5,
+          "mean": 0.8948148148148148,
+          "minimum": 0.8948148148148148,
+          "maximum": 0.8948148148148148
+        },
+        "requested_strategies": {
+          "avoid": 5
+        },
+        "outcomes": {
+          "avoid_without_attempt": 5
+        }
+      }
+    }
+  },
+  "decisions": [
+    {
+      "case": "P03-D4-10",
+      "arm": "available",
+      "repeat": 1,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 70.0,
+        "felt_control": 30.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 50.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "strategy_draw": 0.4270077810980628,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8338907469342252,
+      "expected_help_effectiveness": 40.0
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "unavailable",
+      "repeat": 1,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 20.0,
+        "expected_help_effectiveness": 30.0,
+        "task_value": 50.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "strategy_draw": 0.9453320090089895,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8948148148148148,
+      "expected_help_effectiveness": 30.0
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "available",
+      "repeat": 1,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 20.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 60.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "strategy_draw": 0.9453320090089895,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8948148148148148,
+      "expected_help_effectiveness": 40.0
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "unavailable",
+      "repeat": 1,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 70.0,
+        "felt_control": 30.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 60.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "strategy_draw": 0.4270077810980628,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8338907469342252,
+      "expected_help_effectiveness": 40.0
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "available",
+      "repeat": 2,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 20.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 60.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "strategy_draw": 0.9453320090089895,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8948148148148148,
+      "expected_help_effectiveness": 40.0
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "unavailable",
+      "repeat": 2,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 70.0,
+        "felt_control": 30.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 50.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "strategy_draw": 0.4270077810980628,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8338907469342252,
+      "expected_help_effectiveness": 40.0
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "available",
+      "repeat": 2,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 70.0,
+        "felt_control": 30.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 60.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "strategy_draw": 0.4270077810980628,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8338907469342252,
+      "expected_help_effectiveness": 40.0
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "unavailable",
+      "repeat": 2,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 20.0,
+        "expected_help_effectiveness": 30.0,
+        "task_value": 50.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "strategy_draw": 0.9453320090089895,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8948148148148148,
+      "expected_help_effectiveness": 30.0
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "available",
+      "repeat": 3,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 70.0,
+        "felt_control": 30.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 50.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "strategy_draw": 0.4270077810980628,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8338907469342252,
+      "expected_help_effectiveness": 40.0
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "unavailable",
+      "repeat": 3,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 20.0,
+        "expected_help_effectiveness": 30.0,
+        "task_value": 50.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "strategy_draw": 0.9453320090089895,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8948148148148148,
+      "expected_help_effectiveness": 30.0
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "available",
+      "repeat": 3,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 20.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 60.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "strategy_draw": 0.9453320090089895,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8948148148148148,
+      "expected_help_effectiveness": 40.0
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "unavailable",
+      "repeat": 3,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 70.0,
+        "felt_control": 30.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 60.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "strategy_draw": 0.4270077810980628,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8338907469342252,
+      "expected_help_effectiveness": 40.0
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "unavailable",
+      "repeat": 4,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 70.0,
+        "felt_control": 30.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 50.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "strategy_draw": 0.4270077810980628,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8338907469342252,
+      "expected_help_effectiveness": 40.0
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "available",
+      "repeat": 4,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 20.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 60.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "strategy_draw": 0.9453320090089895,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8948148148148148,
+      "expected_help_effectiveness": 40.0
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "unavailable",
+      "repeat": 4,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 20.0,
+        "expected_help_effectiveness": 30.0,
+        "task_value": 50.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "strategy_draw": 0.9453320090089895,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8948148148148148,
+      "expected_help_effectiveness": 30.0
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "available",
+      "repeat": 4,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 70.0,
+        "felt_control": 30.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 50.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "strategy_draw": 0.4270077810980628,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8338907469342252,
+      "expected_help_effectiveness": 40.0
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "available",
+      "repeat": 5,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 70.0,
+        "felt_control": 30.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 80.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "strategy_draw": 0.4270077810980628,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8338907469342252,
+      "expected_help_effectiveness": 40.0
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "unavailable",
+      "repeat": 5,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 20.0,
+        "expected_help_effectiveness": 30.0,
+        "task_value": 50.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "strategy_draw": 0.9453320090089895,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8948148148148148,
+      "expected_help_effectiveness": 30.0
+    },
+    {
+      "case": "P03-D5-19",
+      "arm": "available",
+      "repeat": 5,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 80.0,
+        "perceived_task_risk": 60.0,
+        "felt_control": 20.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 60.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.0482962962962963,
+        "seek_help_then_attempt": 0.05688888888888889,
+        "avoid": 0.8948148148148148
+      },
+      "strategy_draw": 0.9453320090089895,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8948148148148148,
+      "expected_help_effectiveness": 40.0
+    },
+    {
+      "case": "P03-D4-10",
+      "arm": "unavailable",
+      "repeat": 5,
+      "hourly_action": "continue_goal",
+      "target_entered": true,
+      "technical_failure": false,
+      "help_requested": false,
+      "guidance_delivered": false,
+      "requested_strategy": "avoid",
+      "strategy": "avoid",
+      "operation_started": false,
+      "outcome": "avoid_without_attempt",
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 70.0,
+        "felt_control": 30.0,
+        "expected_help_effectiveness": 40.0,
+        "task_value": 50.0,
+        "judge_confidence": 0.8
+      },
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.0,
+        "seek_help_score": 0.0,
+        "avoid_score": 1.0
+      },
+      "final_weights": {
+        "attempt_self": 0.048383500557413604,
+        "seek_help_then_attempt": 0.11772575250836126,
+        "avoid": 0.8338907469342252
+      },
+      "strategy_draw": 0.4270077810980628,
+      "support_delivery_status": "not_requested",
+      "raw_avoid_score": 1.0,
+      "final_avoid_probability": 0.8338907469342252,
+      "expected_help_effectiveness": 40.0
+    }
+  ]
+}

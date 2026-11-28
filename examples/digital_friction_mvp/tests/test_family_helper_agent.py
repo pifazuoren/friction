@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import ast
 import asyncio
+from dataclasses import replace
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -11,7 +12,8 @@ import pytest
 from proto.family_helper_agent import FamilyHelperAgent
 from proto.llm_trace import LLMRunInterrupted
 from proto.support.routing import dispatch_family_support_request
-from proto.support_protocol import SupportRequest, SupportResponse
+from proto.support.guidance import GuidanceOffer, assigned_guidance, guidance_description
+from proto.support_protocol import SupportRequest, SupportResponse, classify_support_delivery
 
 
 class _Status:
@@ -125,6 +127,30 @@ def test_provide_support_returns_structured_response_and_updates_history() -> No
     assert "outcome_type" not in histories["10"][0]["response"]
     chat = asyncio.run(agent.memory.status.get("chat_histories"))["10"][0]
     assert (chat["requested_support_style"], chat["support_style"]) == ("proxy", "enabling")
+
+
+@pytest.mark.parametrize("condition, delivery", [("unavailable", "not_delivered"), ("available", "delivered")])
+def test_current_guidance_is_honoured_only_for_the_matched_request(condition, delivery):
+    helper = _agent()
+    request = replace(_request(), task_family="account_login_verification",
+                      requested_support_style="proxy", requested_support_style_source="llm")
+    offer = GuidanceOffer(condition, request.requester_agent_id, helper.id, request.task_id, request.day, 0)
+    with assigned_guidance(offer):
+        assert helper.memory.status.data["support_histories"] == {}
+        response = asyncio.run(helper.provide_support(request))
+        assert classify_support_delivery(response) == delivery
+        assert response.source == "assigned_family_guidance"
+        assert response.responded == (condition == "available")
+        assert response.proxy_completion_level == ("none" if condition == "available" else "not_applicable")
+        for other in (replace(request, task_id="another-login"), replace(request, tick=3601),
+                      replace(request, requester_agent_id=2), replace(request, helper_agent_id=21)):
+            assert asyncio.run(helper.provide_support(other)).source == "llm_family_helper"
+    first = helper.memory.status.data["support_histories"]["10"][0]
+    assert first["request"]["requested_support_style"] == "proxy"
+    assert first["response"] == response.to_dict()
+    assert asyncio.run(helper.provide_support(request)).source == "llm_family_helper"
+    base = "登录可查询活动地点。"
+    assert guidance_description(base, "available").replace("现在可以指导", "现在无法指导") == guidance_description(base, "unavailable")
 
 
 def test_technical_error_is_returned_without_becoming_a_family_exchange(monkeypatch):

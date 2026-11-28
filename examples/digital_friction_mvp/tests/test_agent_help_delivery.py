@@ -149,6 +149,8 @@ def test_technical_failure_does_not_complete_the_attempt(run_task, reply):
     ("enabling", "delivered", "seek_help_then_attempt"),
 ])
 def test_forward_records_requested_and_effective_help_separately(run_task, reply, delivery, effective):
+    from proto.llm_psychology import maybe_generate_daily_reflection
+
     agent, data = run_task
     helper = FamilyHelper(reply)
     agent.set_support_helper_registry({20: helper})
@@ -169,6 +171,16 @@ def test_forward_records_requested_and_effective_help_separately(run_task, reply
     assert help_memory["help_attempt_count"] == int(delivered)
     assert help_memory["help_success_count"] + help_memory["help_failure_count"] == int(delivered)
     assert data["help_request_count"] == 1
+    reflection_updates, _ = asyncio.run(maybe_generate_daily_reflection(
+        llm=None, current_day=1, last_reflection_day=-1, event_log=data["event_log"],
+        digital_emotion_state=data["digital_emotion_state"], task_domain_memory=data["task_domain_memory"],
+        help_effect_memory=data["help_effect_memory"], reflection_history=[],
+    ))
+    counts = reflection_updates["proto_daily_reflection"]["event_counts"]
+    assert counts["help_request_count"] == 1
+    assert counts["help_delivered_count"] == int(delivered)
+    assert counts["help_failure_count"] == help_memory["help_failure_count"]
+    assert counts["success_with_help_count"] == help_memory["help_success_count"]
     if not delivered:
         assert row["outcome_type"] not in {"success_with_help", "failure_even_with_help"}
 

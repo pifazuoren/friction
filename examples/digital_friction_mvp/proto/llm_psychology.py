@@ -23,6 +23,7 @@ from .models import (
     TaskAppraisalResult,
 )
 from .profile_buckets import age_bucket, persona_bucket
+from .support_protocol import classify_support_delivery
 
 _TASK_FAMILIES = {
     "navigation_service_location",
@@ -2030,6 +2031,43 @@ def _extract_reflection_day_events(
     ]
 
 
+def _reflection_help_evidence(decision: dict[str, Any]) -> tuple[bool, bool, str]:
+    """Return the selected help action, evidence of a request, and its delivery status."""
+    request = decision.get("support_request") or {}
+    response = decision.get("support_response") or {}
+    delivery = decision.get("support_delivery_status")
+    if response:
+        actual = classify_support_delivery(response)
+        # Some old implementations treated a failed helper call as usable help.
+        # The returned exchange takes precedence over outcome labels in such logs.
+        if actual == "technical_failure" or not delivery:
+            delivery = actual
+        elif delivery != actual:
+            delivery = "unknown"
+        if (request and isinstance(request, dict) and isinstance(response, dict)
+                and any(request.get(k) != response.get(k)
+                        for k in ("request_id", "requester_agent_id", "helper_agent_id"))):
+            delivery = "technical_failure"
+        if (decision.get("support_request_id") and isinstance(response, dict)
+                and response.get("request_id") != decision["support_request_id"]):
+            delivery = "technical_failure"
+    requested = bool(decision.get("support_request_id") or request or response
+                     or delivery in {"delivered", "not_delivered", "technical_failure"})
+    strategy = decision.get("requested_strategy_type") or decision.get("strategy_type")
+    selected = requested or strategy == "seek_help_then_attempt" or delivery == "generic"
+    if delivery in {"delivered", "not_delivered", "not_requested", "generic", "technical_failure"}:
+        return selected, requested, delivery
+    if not delivery and (decision.get("help_used") is False or
+                         (decision.get("strategy_type") == "attempt_self" and decision.get("help_used") is not True)):
+        return selected, requested, "unassisted"
+    return selected, requested, "unknown"
+
+
+def reflection_for_decision(stored: Any) -> dict[str, Any]:
+    """Return the existing resident-facing fields; event_counts is provenance for the stored reflection."""
+    return {k: v for k, v in stored.items() if k != "event_counts"} if isinstance(stored, dict) else {}
+
+
 def _build_reflection_summary(
     *,
     target_day: int,
@@ -2039,49 +2077,88 @@ def _build_reflection_summary(
     success_self_count = 0
     success_with_help_count = 0
     help_failure_count = 0
+    self_failure_count = 0
+    self_chosen_failure_count = 0
+    self_failure_after_request_count = 0
+    unknown_failure_count = 0
+    unknown_success_count = 0
+    help_choice_count = 0
+    help_request_count = 0
+    help_delivered_count = 0
+    help_not_delivered_count = 0
+    help_technical_failure_count = 0
+    generic_help_count = 0
     avoid_count = 0
     low_value_avoid_count = 0
     negative_count = 0
     last_outcome = ""
 
     for item in day_events:
+        decision = item.get("decision") if isinstance(item.get("decision"), dict) else {}
+        outcome_type = str(decision.get("primary_reason") or item.get("message") or "").rsplit(":", 1)[-1].strip()
+        selected, requested, delivery = _reflection_help_evidence(decision)
+        help_choice_count += int(selected)
+        help_request_count += int(requested)
+        help_delivered_count += int(delivery == "delivered")
+        help_not_delivered_count += int(delivery == "not_delivered")
+        generic_help_count += int(delivery == "generic")
+        # Production records technical interruptions outside the completed task log.
+        # A merged historical source may contain one; it is not a behavioral outcome.
+        if delivery == "technical_failure":
+            help_technical_failure_count += 1
+            continue
         task_family = str(
             item.get("scenario")
-            or item.get("decision", {}).get("task_family")
+            or decision.get("task_family")
             or ""
         ).strip()
         if task_family:
             task_counts[task_family] = task_counts.get(task_family, 0) + 1
-        outcome_type = str(
-            item.get("decision", {}).get("primary_reason")
-            or item.get("message", "")
-        ).strip()
-        if ":" in outcome_type:
-            outcome_type = outcome_type.split(":")[-1]
         last_outcome = outcome_type or last_outcome
-        if outcome_type == "success_self":
-            success_self_count += 1
-        elif outcome_type == "success_with_help":
-            success_with_help_count += 1
-        elif outcome_type in {"failure_even_with_help", "abandon_midway"}:
-            help_failure_count += 1
+        # An unavailable helper can lead to an actual solo operation. Old records
+        # without evidence of delivery must not make "requested help" mean "got help".
+        assisted = delivery == "delivered" and decision.get("help_used") is not False
+        unassisted = (delivery in {"not_delivered", "not_requested", "unassisted"}
+                      and decision.get("help_used") is not True)
+        if outcome_type in {"success_with_help", "failure_even_with_help"}:
+            # A contradictory old outcome label alone does not prove solo execution.
+            unassisted = unassisted and (decision.get("strategy_type") == "attempt_self"
+                                         or decision.get("help_used") is False)
+        if outcome_type in {"success_self", "success_with_help"}:
+            if assisted:
+                success_with_help_count += 1
+            elif unassisted or (delivery == "unknown" and outcome_type == "success_self"
+                                and decision.get("help_used") is not True):
+                success_self_count += 1
+            else:
+                unknown_success_count += 1
         elif outcome_type == "avoid_without_attempt":
             avoid_count += 1
-            if item.get("decision", {}).get("avoid_reason") == "low_value_avoid":
+            if decision.get("avoid_reason") == "low_value_avoid":
                 low_value_avoid_count += 1
-        if outcome_type in {
+        elif outcome_type in {
             "failure_after_attempt",
             "failure_even_with_help",
             "abandon_midway",
         }:
             negative_count += 1
+            if assisted:
+                help_failure_count += 1
+            elif unassisted:
+                self_failure_count += 1
+                if requested:
+                    self_failure_after_request_count += 1
+                elif decision.get("requested_strategy_type") == "attempt_self" or delivery == "not_requested":
+                    self_chosen_failure_count += 1
+            else:
+                unknown_failure_count += 1
 
     dominant_task_family = (
         max(task_counts.items(), key=lambda item: (item[1], item[0]))[0]
         if task_counts
         else ""
     )
-    success_count = success_self_count + success_with_help_count
+    success_count = success_self_count + success_with_help_count + unknown_success_count
     help_effective = success_with_help_count > help_failure_count
     other_avoid_count = avoid_count - low_value_avoid_count
     if other_avoid_count > 0 and other_avoid_count >= max(success_count, negative_count):
@@ -2094,12 +2171,23 @@ def _build_reflection_summary(
         mastery_signal = "mixed"
     return {
         "day": int(target_day),
-        "event_count": len(day_events),
+        "event_count": len(day_events) - help_technical_failure_count,
         "dominant_task_family": dominant_task_family,
         "task_counts": task_counts,
         "success_self_count": success_self_count,
         "success_with_help_count": success_with_help_count,
+        "unknown_success_count": unknown_success_count,
         "help_failure_count": help_failure_count,
+        "self_failure_count": self_failure_count,
+        "self_chosen_failure_count": self_chosen_failure_count,
+        "self_failure_after_request_count": self_failure_after_request_count,
+        "unknown_failure_count": unknown_failure_count,
+        "help_choice_count": help_choice_count,
+        "help_request_count": help_request_count,
+        "help_delivered_count": help_delivered_count,
+        "help_not_delivered_count": help_not_delivered_count,
+        "help_technical_failure_count": help_technical_failure_count,
+        "generic_help_count": generic_help_count,
         "avoid_count": avoid_count,
         **({"low_value_avoid_count": low_value_avoid_count} if low_value_avoid_count else {}),
         "negative_count": negative_count,
@@ -2139,7 +2227,8 @@ async def maybe_generate_daily_reflection(
         return {}, None
 
     history = [
-        DailyReflection.from_dict(item).to_dict()
+        {**DailyReflection.from_dict(item).to_dict(),
+         **({"event_counts": copy.deepcopy(item["event_counts"])} if "event_counts" in item else {})}
         for item in (reflection_history if isinstance(reflection_history, list) else [])
         if isinstance(item, dict)
     ][-7:]
@@ -2148,6 +2237,8 @@ async def maybe_generate_daily_reflection(
         return {"proto_last_reflection_day": target_day}, None
 
     summary = _build_reflection_summary(target_day=target_day, day_events=day_events)
+    if not summary["event_count"]:
+        return {"proto_last_reflection_day": target_day}, None
     current_emotion = normalize_digital_emotion_state(digital_emotion_state)
     mode = str(load_runtime_config().proto_llm_psychology_mode)
     config = load_runtime_config()
@@ -2230,11 +2321,13 @@ async def maybe_generate_daily_reflection(
                 status=status,
             )
 
-    history.append(reflection.to_dict())
+    stored = reflection.to_dict()
+    stored["event_counts"] = {k: v for k, v in summary.items() if k.endswith("_count")}
+    history.append(copy.deepcopy(stored))
     return (
         {
             "proto_last_reflection_day": target_day,
-            "proto_daily_reflection": reflection.to_dict(),
+            "proto_daily_reflection": stored,
             "proto_daily_reflection_history": history[-7:],
         },
         reflection,

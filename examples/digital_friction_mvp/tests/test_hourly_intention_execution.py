@@ -146,6 +146,59 @@ def test_defer_no_app_invalid_and_drop_never_enter_task_or_help(resident, tmp_pa
     assert not any(e["module"] in {"strategy", "helper", "outcome"} for e in events)
 
 
+@pytest.mark.parametrize("scenario", ["location_known", "location_unknown"])
+def test_scheduled_login_fact_reaches_all_five_actual_prompts_on_offer_and_retry(resident, monkeypatch, scenario):
+    from proto import agent as agent_module
+    from proto.app_entry import RESIDENT_DECISION_PLAN_VERSION
+    from proto.runtime import SCHEDULED_LOGIN_SCENARIOS
+    from test_hourly_strategy_probe import APPRAISAL, STRATEGY
+
+    step, data, llm, _ = resident
+    expected = SCHEDULED_LOGIN_SCENARIOS[scenario]
+    for key, value in {
+        "PROTO_SCHEDULED_LOGIN_SCENARIO": scenario,
+        "PROTO_APP_ENTRY_PLAN_PROMPT_VERSION": RESIDENT_DECISION_PLAN_VERSION,
+        "PROTO_NEEDS_SEES_ACTIONABLE_TASKS": "true",
+        "PROTO_LLM_PSYCHOLOGY_MODE": "hybrid",
+        "PROTO_LLM_TASK_APPRAISAL_ENABLED": "true",
+        "PROTO_LLM_STRATEGY_DELIBERATION_ENABLED": "true",
+        "PROTO_LLM_STRATEGY_PROMPT_FORMAT": "field_rules_no_priors",
+        "PROTO_LLM_PSYCHOLOGY_CACHE_ENABLED": "false",
+        "PROTO_LLM_EVENT_APPRAISAL_ENABLED": "false",
+        "PROTO_LLM_DAILY_REFLECTION_ENABLED": "false",
+    }.items():
+        monkeypatch.setenv(key, value)
+    # Fix the sampled action only to reach the conditional retry prompt in each arm.
+    monkeypatch.setattr(agent_module, "choose_attempt_strategy", lambda **_: AttemptStrategy("avoid"))
+    ordinary_request = llm.atext_request
+    appraisals, strategies, reviews = [], [], []
+
+    async def respond(*, dialog, **kwargs):
+        content = dialog[1]["content"]
+        packet = json.loads(content[content.index("{"):])
+        if "Current Task" in packet:
+            appraisals.append(packet["Current Task"])
+            return json.dumps(APPRAISAL)
+        if "task_appraisal" in packet and "task" in packet:
+            strategies.append(packet["task"])
+            return json.dumps(STRATEGY)
+        if "earliest" in packet and "latest" in packet:
+            reviews.append(packet["task"])
+            return json.dumps({"review_day": packet["earliest"]["day"], "review_hour": packet["earliest"]["hour"]})
+        return await ordinary_request(dialog=dialog, **kwargs)
+
+    monkeypatch.setattr(llm, "atext_request", respond)
+    step(3, 9, "engage_goal")
+    step(3, 10, "continue_goal")
+    assert [p["actionable_task_facts"][0]["visible_description"] for p in llm.needs] == [expected] * 2
+    offer, retry = [p["inputs"] for p in llm.plans]
+    assert offer["available_opportunities"][0]["visible_description"] == retry["current_intention"]["visible_description"] == expected
+    assert [t["visible_description"] for t in appraisals] == [expected] * 2
+    assert [t["visible_description"] for t in strategies] == [expected] * 2
+    assert [t["description"] for t in reviews] == [expected] * 2
+    assert {t["task_id"] for t in appraisals + strategies + reviews} == {data["recent_episode_buffer"][0]["task_id"]}
+
+
 def test_real_episode_reaches_d5_after_avoid_and_only_a_new_choice_can_retry(
     resident, monkeypatch, tmp_path
 ):

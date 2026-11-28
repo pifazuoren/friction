@@ -26,6 +26,23 @@ def test_allow_single_predefined_post_boundary_change_only():
     assert list(world.continuation_changes(base, changed)) == ["proto_retry_review_version"]
 
 
+def test_login_scenario_shares_legacy_default_checkpoint_and_branches_on_text_only(tmp_path):
+    scenario = "proto_scheduled_login_scenario"
+    asset = tmp_path / "device_data"
+    asset.write_bytes(b"same observations")
+    raw = {"device_path": str(asset), "parallel_group_name": "control", "proto_needs_sees_actionable_tasks": True}
+    baseline = {"runtime": world.checkpoint_runtime(raw), "source_sha256": "same"}
+    assert baseline["runtime"] == {"device_path": world._file_digest(asset), "proto_needs_sees_actionable_tasks": True}
+    assert world.checkpoint_runtime({**raw, scenario: "original"}) == baseline["runtime"]
+    known = {**baseline, "runtime": world.checkpoint_runtime({**raw, scenario: "location_known"})}
+    unknown = {**baseline, "runtime": world.checkpoint_runtime({**raw, scenario: "location_unknown"})}
+    assert world.continuation_changes(baseline, known) == {scenario: {"control": "original", "treatment": "location_known"}}
+    assert world.continuation_changes(known, unknown) == {scenario: {"control": "location_known", "treatment": "location_unknown"}}
+    for override in ({"device_path": "different"}, {"proto_needs_sees_actionable_tasks": False}, {scenario: "other"}):
+        with pytest.raises(ValueError, match="one designated treatment"):
+            world.continuation_changes(known, {**unknown, "runtime": {**unknown["runtime"], **override}})
+
+
 class LogicalClock:
     def __init__(self, tick):
         self._tick = tick

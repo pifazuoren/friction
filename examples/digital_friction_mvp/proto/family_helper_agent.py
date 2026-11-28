@@ -54,6 +54,8 @@ except Exception:  # pragma: no cover - lightweight local-test fallback
             return None
 
 from .support_protocol import SupportRequest, SupportResponse, classify_support_delivery
+from .support.guidance import assigned_guidance_response
+from .llm_trace import trace_record
 from .support_response_block import SupportResponseBlock
 
 
@@ -95,8 +97,12 @@ class FamilyHelperAgent(CitizenAgentBase):
         return 0.0
 
     async def provide_support(self, request: SupportRequest) -> SupportResponse:
-        response_block = self._support_response_block()
-        response = await response_block.generate_response(request)
+        response = assigned_guidance_response(request)
+        if response is None:
+            response_block = self._support_response_block()
+            response = await response_block.generate_response(request)
+        else:
+            trace_record("assigned_guidance", module="helper", request=request.to_dict(), response=response.to_dict())
         if classify_support_delivery(response) != "technical_failure":
             await self._record_support_exchange(request=request, response=response)
         return response

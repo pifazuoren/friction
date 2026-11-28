@@ -16,6 +16,7 @@ from uuid import uuid4
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from config_runtime import load_runtime_config
+from proto.runtime import SCHEDULED_LOGIN_SCENARIOS
 from proto.app_entry import (
     DEFAULT_PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V3, PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V5,
     RESIDENT_DECISION_PLAN_VERSION,
@@ -111,6 +112,8 @@ def main():
     parser.add_argument("--check", action="store_true", help="Verify local resources without making model requests")
     parser.add_argument("--scheduled-login", action="store_true",
                         help="Offer a login daily from 09:00 on day four through the final day")
+    parser.add_argument("--scheduled-login-scenario", choices=SCHEDULED_LOGIN_SCENARIOS, default="original",
+                        help="Choose whether the resident knows the activity location; original keeps the generic login")
     parser.add_argument("--days", type=int, choices=(5, 7),
                         help="Total simulation days (default: five with scheduled login, otherwise seven)")
     parser.add_argument("--agents", type=int, choices=range(1, 11), default=1,
@@ -146,13 +149,16 @@ def main():
     parser.add_argument("--verify-replay-source", type=Path,
                         help="Verify the old source archive in an offline unchanged replay before certifying a new decoder")
     args = parser.parse_args()
+    if args.scheduled_login_scenario != "original" and not args.scheduled_login:
+        parser.error("--scheduled-login-scenario requires --scheduled-login")
     treatment = args.needs_sees_actionable_tasks or args.optional_retry_reminder or args.optional_retry_reminder_v4
     if args.verify_replay_source and (treatment or not args.resume_day3 or not args.replay_branch_replies
                                       or not args.verify_replay_source.is_file()):
         parser.error("Source verification requires an unchanged offline replay from a checkpoint and the old source archive")
     if treatment and args.hourly_intention_mode != "opportunity_v1":
         parser.error("The two hourly interventions require opportunity_v1")
-    if args.match_branch_replies and not (args.resume_day3 and treatment and not args.replay_branch_replies
+    has_branch_option = treatment or args.scheduled_login_scenario != "original"
+    if args.match_branch_replies and not (args.resume_day3 and has_branch_option and not args.replay_branch_replies
                                           and args.match_branch_replies.is_file()):
         parser.error("Matched replies require a control recording, --resume-day3 and one treatment")
     if args.record_branch_replies and not args.capture_day3 or args.replay_branch_replies and not args.resume_day3:
@@ -224,6 +230,8 @@ def main():
         settings["PROTO_PAIRED_ENVIRONMENT_SEED"] = str(args.paired_environment_seed)
     if args.scheduled_login:
         settings.update(PROTO_SCHEDULED_LOGIN_HOUR="9", PROTO_LLM_STRATEGY_PROMPT_FORMAT="field_rules_no_priors")
+        if args.scheduled_login_scenario != "original":
+            settings["PROTO_SCHEDULED_LOGIN_SCENARIO"] = args.scheduled_login_scenario
         if days == 7:
             settings["PROTO_LOGIN_DIFFICULTY_ARM"] = "standard"
     os.environ.update(settings)
@@ -264,6 +272,8 @@ def main():
         print(f"策略与结果的配对环境抽样种子为 {config.proto_paired_environment_seed}。", flush=True)
     if args.scheduled_login:
         print(f"第 4 至 {days} 天每天从 09:00 起安排一次普通难度登录机会，求助和办理结果按模拟流程执行。", flush=True)
+        if config.proto_scheduled_login_scenario != "original":
+            print(SCHEDULED_LOGIN_SCENARIOS[config.proto_scheduled_login_scenario], flush=True)
     if args.check:
         if args.history_shuffle_seed is not None:
             with TemporaryDirectory() as temp:

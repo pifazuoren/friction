@@ -14,6 +14,7 @@ from tempfile import NamedTemporaryFile
 
 from .agent_checkpoint import capture_agent, capture_worker_state, restore_agent, restore_worker_state
 from .logical_clock import is_proto_logical_clock_enabled
+from .runtime import SCHEDULED_LOGIN_SCENARIOS
 
 FORMAT = "scheduled_digital_world_d3_v1"
 
@@ -28,14 +29,22 @@ def _file_digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def _design():
-    from config_runtime import load_runtime_config
-
-    runtime = asdict(load_runtime_config())
-    runtime.pop("parallel_group_name")
+def checkpoint_runtime(settings):
+    """Identify frozen inputs by bytes and preserve the legacy representation of the default login."""
+    runtime = dict(settings)
+    runtime.pop("parallel_group_name", None)
+    if runtime.get("proto_scheduled_login_scenario") == "original":
+        runtime.pop("proto_scheduled_login_scenario")
     for key in list(runtime):
         if key.endswith("_path") and runtime[key] and Path(runtime[key]).is_file():
             runtime[key] = _file_digest(runtime[key])
+    return runtime
+
+
+def _design():
+    from config_runtime import load_runtime_config
+
+    runtime = checkpoint_runtime(asdict(load_runtime_config()))
     settings = {k: os.environ[k] for k in (
         "AGENT_COUNT", "WORLD_NAME", "EXP_SEED", "STAGE_DAYS", "STAGE_MODE", "STAGE_SINGLE_NAME",
         "PROTO_LOGICAL_CLOCK_ENABLED", "ECONOMY_BLOCK_ENABLED", "EVENT_DECISION_INTERVAL_MINUTES",
@@ -77,6 +86,15 @@ def continuation_changes(saved, current):
         if before == control and after == treatment:
             adjusted["runtime"][key] = before
             changes[key] = {"control": before, "treatment": after}
+    scenario = "proto_scheduled_login_scenario"
+    before = saved.get("runtime", {}).get(scenario, "original")
+    after = current.get("runtime", {}).get(scenario, "original")
+    if before != after and before in SCHEDULED_LOGIN_SCENARIOS and after in SCHEDULED_LOGIN_SCENARIOS:
+        if scenario in saved["runtime"]:
+            adjusted["runtime"][scenario] = before
+        else:
+            adjusted["runtime"].pop(scenario, None)
+        changes[scenario] = {"control": before, "treatment": after}
     if len(changes) != 1 or _digest(saved) != _digest(adjusted):
         raise ValueError("D3 checkpoint sources, inputs or decision settings changed beyond one designated treatment")
     return changes

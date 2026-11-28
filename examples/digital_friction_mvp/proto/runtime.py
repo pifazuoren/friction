@@ -17,6 +17,13 @@ from .task_assignment import (
     select_task_for_agent,
 )
 
+_LOCATION_TASK = "您想参加社区活动。您看过纸质通知，{}活动地点。登录社区服务平台可以查看活动地点，稍后再查也可以。"
+SCHEDULED_LOGIN_SCENARIOS = {
+    "original": None,
+    "location_known": _LOCATION_TASK.format("已经知道"),
+    "location_unknown": _LOCATION_TASK.format("还不知道"),
+}
+
 
 def build_task_surface_updates(
     *,
@@ -53,8 +60,11 @@ def scheduled_login_difficulty_delta(difficulty_arm: str | None, talkingdata_day
 def scheduled_login_for_day(
     *, hour: int, agent_id: int, day: int, tick_seconds: float, env: dict[str, Any],
     existing_task: DigitalTask | None, last_scheduled_day: int, difficulty_arm: str | None = None,
+    scenario: str = "original",
 ) -> DigitalTask | None:
     """Offer the first free slot after the scheduled hour; the two-arm study runs through day 7."""
+    if scenario not in SCHEDULED_LOGIN_SCENARIOS:
+        raise ValueError(f"Unknown scheduled login scenario: {scenario}")
     talkingdata_day = simulation_day_to_talkingdata_day(day)
     scheduled_days = (4, 5) if difficulty_arm is None else (4, 5, 6, 7)
     if (talkingdata_day not in scheduled_days or _hour_for_tick(tick_seconds) < hour
@@ -64,8 +74,10 @@ def scheduled_login_for_day(
         normalized_mode="scheduled_login", mapped_task_family="account_login_verification",
         agent_id=agent_id, day=day, tick_seconds=tick_seconds, env=env,
     )
-    if task is not None and difficulty_arm is not None:
-        task.difficulty = min(1.0, task.difficulty + scheduled_login_difficulty_delta(difficulty_arm, talkingdata_day))
+    if task is not None:
+        task.visible_description = SCHEDULED_LOGIN_SCENARIOS[scenario]
+        if difficulty_arm is not None:
+            task.difficulty = min(1.0, task.difficulty + scheduled_login_difficulty_delta(difficulty_arm, talkingdata_day))
     return task
 
 

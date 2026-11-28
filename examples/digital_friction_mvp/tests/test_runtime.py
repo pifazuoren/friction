@@ -55,6 +55,47 @@ def test_scheduled_login_is_opt_in_and_only_uses_rollout(monkeypatch):
     assert load_runtime_config().proto_scheduled_login_hour == 9
 
 
+def test_scheduled_login_location_changes_only_the_residents_information():
+    from proto.hourly_intention import IntentionLedger
+    from proto.runtime import SCHEDULED_LOGIN_SCENARIOS
+
+    args = dict(hour=9, agent_id=1, day=3, tick_seconds=9 * 3600 + 1, env={}, existing_task=None, last_scheduled_day=-1)
+    original = scheduled_login_for_day(**args)
+    assert "visible_description" not in original.to_dict()
+    assert scheduled_login_for_day(**args, scenario="original").to_dict() == original.to_dict()
+    for scenario in ("location_known", "location_unknown"):
+        task = scheduled_login_for_day(**args, scenario=scenario)
+        description = SCHEDULED_LOGIN_SCENARIOS[scenario]
+        assert task.to_dict() == {**original.to_dict(), "visible_description": description}
+        ledger = IntentionLedger()
+        ledger.publish(task, source="scheduled_login", sim_hour=81)
+        offer, = ledger.visible(81)
+        assert offer["visible_description"] == description
+        assert offer["known_deadline_sim_hour"] is None
+        admitted = ledger.apply({"kind": "engage_goal", "opportunity_id": offer["opportunity_id"]}, sim_hour=81)
+        assert admitted.to_dict() == task.to_dict()
+        assert ledger.goal["visible_description"] == description
+    assert SCHEDULED_LOGIN_SCENARIOS["location_known"].replace("已经知道", "还不知道") == SCHEDULED_LOGIN_SCENARIOS["location_unknown"]
+    with pytest.raises(ValueError, match="scenario"):
+        scheduled_login_for_day(**args, scenario="typo")
+
+
+def test_scheduled_login_location_configuration(monkeypatch):
+    monkeypatch.setenv("STAGE_MODE", "single")
+    monkeypatch.delenv("PROTO_SCHEDULED_LOGIN_HOUR", raising=False)
+    monkeypatch.delenv("PROTO_SCHEDULED_LOGIN_SCENARIO", raising=False)
+    assert load_runtime_config().proto_scheduled_login_scenario == "original"
+    monkeypatch.setenv("PROTO_SCHEDULED_LOGIN_SCENARIO", "location_known")
+    with pytest.raises(ValueError, match="PROTO_SCHEDULED_LOGIN_HOUR"):
+        load_runtime_config()
+    monkeypatch.setenv("PROTO_TASK_ENTRY_MODE", "app_context_replay_then_llm_rollout")
+    monkeypatch.setenv("PROTO_SCHEDULED_LOGIN_HOUR", "9")
+    assert load_runtime_config().proto_scheduled_login_scenario == "location_known"
+    monkeypatch.setenv("PROTO_SCHEDULED_LOGIN_SCENARIO", "typo")
+    with pytest.raises(ValueError, match="PROTO_SCHEDULED_LOGIN_SCENARIO"):
+        load_runtime_config()
+
+
 def test_matched_login_difficulty_changes_only_on_exposure_days():
     env = {"friction_level": 1, "malicious_friction_level": 1, "accessibility_level": 1}
     for day in range(7):

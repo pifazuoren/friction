@@ -50,6 +50,7 @@ from .llm_psychology import (
     _extract_json_object,
     _query_json_payload,
     maybe_generate_daily_reflection,
+    reflection_for_decision,
     prepare_digital_emotion_state_for_day,
     resolve_event_appraisal,
     resolve_final_interview,
@@ -807,6 +808,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
                 hour=config.proto_scheduled_login_hour, agent_id=int(self.id), day=day, tick_seconds=tick,
                 env=env, existing_task=None, last_scheduled_day=await status.get("proto_last_scheduled_login_day", -1),
                 difficulty_arm=config.proto_login_difficulty_arm,
+                scenario=getattr(config, "proto_scheduled_login_scenario", "original"),
             )
             if login is not None:
                 self._publish_hourly_offer(ledger, login, source="scheduled_login", sim_hour=sim_hour)
@@ -1986,7 +1988,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
                 survey_summary=survey_summary,
                 latest_task_appraisal=latest_task_appraisal,
                 latest_digital_emotion=latest_digital_emotion,
-                latest_daily_reflection=latest_daily_reflection,
+                latest_daily_reflection=reflection_for_decision(latest_daily_reflection),
                 latest_event_attribution=latest_event_attribution,
                 event_log_summary=_summarize_event_log_for_interview(event_log),
             )
@@ -2011,7 +2013,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
                 llm=getattr(self, "llm", None),
                 stage_interview_history=stage_interview_history,
                 latest_digital_emotion=latest_digital_emotion,
-                latest_daily_reflection=latest_daily_reflection,
+                latest_daily_reflection=reflection_for_decision(latest_daily_reflection),
                 latest_event_attribution=latest_event_attribution,
                 survey_summary=survey_summary,
                 event_log_summary=_summarize_event_log_for_interview(event_log),
@@ -2145,7 +2147,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
         for key, value in reflection_updates.items():
             await self.memory.status.update(key, value)
         await self.memory.status.update("proto_last_housekeeping_day", current_day)
-        current_daily_reflection = (
+        current_daily_reflection = reflection_for_decision(
             reflection_updates.get("proto_daily_reflection")
             if reflection_updates.get("proto_daily_reflection") is not None
             else await self.memory.status.get("proto_daily_reflection", {})
@@ -2236,6 +2238,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
                     day=current_day, tick_seconds=float(t), env=env, existing_task=task,
                     last_scheduled_day=await self.memory.status.get("proto_last_scheduled_login_day", -1),
                     difficulty_arm=runtime_config.proto_login_difficulty_arm,
+                    scenario=getattr(runtime_config, "proto_scheduled_login_scenario", "original"),
                 )
                 if login is not None:
                     task = login
