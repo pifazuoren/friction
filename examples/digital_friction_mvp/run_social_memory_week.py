@@ -127,6 +127,8 @@ def main():
     parser.add_argument("--max-defer-hours", type=int, default=24, help="Maximum future review interval")
     parser.add_argument("--task-phone-policy", choices=("combined", "separate"), default="combined",
                         help="Choose the hourly joint menu or decide ordinary phone use after task disposition")
+    parser.add_argument("--goal-continuity", choices=("single", "persistent"), default="single",
+                        help="Keep unfinished tasks independently available for later review or recall")
     changes = parser.add_mutually_exclusive_group()
     changes.add_argument("--needs-sees-actionable-tasks", action="store_true",
                          help="Show available task facts to Needs as well as Plan")
@@ -156,16 +158,16 @@ def main():
     if args.scheduled_login_scenario != "original" and not args.scheduled_login:
         parser.error("--scheduled-login-scenario requires --scheduled-login")
     treatment = (args.needs_sees_actionable_tasks or args.optional_retry_reminder or args.optional_retry_reminder_v4
-                 or args.task_phone_policy == "separate")
+                 or args.task_phone_policy == "separate" or args.goal_continuity == "persistent")
     if args.verify_replay_source and (treatment or not args.resume_day3 or not args.replay_branch_replies
                                       or not args.verify_replay_source.is_file()):
         parser.error("Source verification requires an unchanged offline replay from a checkpoint and the old source archive")
     if treatment and args.hourly_intention_mode != "opportunity_v1":
-        parser.error("The two hourly interventions require opportunity_v1")
+        parser.error("The hourly interventions require opportunity_v1")
     has_branch_option = treatment or args.scheduled_login_scenario != "original"
     if args.match_branch_replies and not (args.resume_day3 and has_branch_option and not args.replay_branch_replies
                                           and args.match_branch_replies.is_file()):
-        parser.error("Matched replies require a control recording, --resume-day3 and one treatment")
+        parser.error("Matched replies require a control recording, --resume-day3 and a designated treatment configuration")
     if args.record_branch_replies and not args.capture_day3 or args.replay_branch_replies and not args.resume_day3:
         parser.error("Reply recording requires --capture-day3; reply replay requires --resume-day3")
     if args.capture_day3 or args.resume_day3:
@@ -217,6 +219,8 @@ def main():
         settings["PROTO_HOURLY_EVIDENCE_MODE"] = args.hourly_evidence
     if args.needs_sees_actionable_tasks:
         settings["PROTO_NEEDS_SEES_ACTIONABLE_TASKS"] = "true"
+    if args.goal_continuity == "persistent":
+        settings["PROTO_GOAL_CONTINUITY"] = "persistent"
     if args.task_phone_policy == "separate":
         settings["PROTO_TASK_PHONE_POLICY"] = args.task_phone_policy
     if args.optional_retry_reminder:

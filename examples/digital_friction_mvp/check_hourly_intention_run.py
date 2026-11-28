@@ -268,7 +268,7 @@ def check_plan_calls(rows, route):
     return observation
 
 
-def check_goal_step(route, final_goal, observation, before_expected, check_previous):
+def check_goal_step(route, final_goal, observation, before_expected, check_previous, prior_goals=None):
     before, after = route.get("goal_state_before"), route.get("goal_state_after")
     now = (route["talkingdata_day"] - 1) * 24 + route["hour"]
     if (
@@ -279,15 +279,18 @@ def check_goal_step(route, final_goal, observation, before_expected, check_previ
         before_expected = None
     if check_previous and before != before_expected:
         raise ValueError("unfinished goal did not carry over from the previous hour")
+    persistent = route.get("goal_continuity") == "persistent"
     if observation is not None:
         due = (
             not before
             or before["status"] != "deferred"
             or now >= before["next_review_at_sim_hour"]
         )
-        public = intention_observation(
-            [], before, due, now, observation["max_defer_hours"]
-        )
+        public = intention_observation(route.get("visible_opportunities", []), before, due, now,
+                                       observation["max_defer_hours"], **({"persistent": True} if persistent else {}))
+        if persistent and (observation.get("goal_continuity") != "persistent"
+                           or observation["available_opportunities"] != public["available_opportunities"]):
+            raise ValueError("persistent menu disagrees with saved visible opportunities")
         if (
             observation["monotonic_sim_hour"] != now
             or observation["current_intention"] != public["current_intention"]
@@ -302,9 +305,27 @@ def check_goal_step(route, final_goal, observation, before_expected, check_previ
             raise ValueError("goal changed without a goal choice")
     else:
         intent = route["accepted_choice"]
-        if not after or (before and after["goal_id"] != before["goal_id"]):
+        if not after or (not persistent and before and after["goal_id"] != before["goal_id"]):
             raise ValueError("missing or overwritten goal")
         oid = intent["opportunity_id"] or (before or {}).get("opportunity_id")
+        if persistent:
+            if intent.get("goal_id"):
+                if after["goal_id"] != intent["goal_id"]:
+                    raise ValueError("resident resumed a different goal")
+                oid = after["opportunity_id"]
+            prior = before if before and before["opportunity_id"] == oid else (prior_goals or {}).get(oid)
+            if prior and prior["status"] in {"completed", "expired", "dropped"}:
+                raise ValueError("closed task reappeared as a selectable goal")
+            if prior:
+                if (prior["goal_id"] != after["goal_id"] or prior["linked_task_id"] != after["linked_task_id"]
+                        or prior["last_episode_ids"] != after["last_episode_ids"]
+                        or prior["operation_attempt_count"] != after["operation_attempt_count"]
+                        or prior["decision_index"] + int(kind in {"continue_goal", "engage_goal"}) != after["decision_index"]):
+                    raise ValueError("resumed goal lost its task identity, operations or episodes")
+            if kind == "recall_goal" and not any(o.get("opportunity_id") == oid and o.get("recall_cues")
+                                                for o in route["visible_opportunities"]):
+                raise ValueError("a parked goal was recalled without an observed cue")
+
         if route.get("opportunity_id") != oid or after["opportunity_id"] != oid:
             raise ValueError("executed opportunity differs from chosen target")
         status = {
@@ -312,6 +333,7 @@ def check_goal_step(route, final_goal, observation, before_expected, check_previ
             "continue_goal": "engaged",
             "defer_goal": "deferred",
             "drop_goal": "dropped",
+            "recall_goal": "needs_review",
         }[kind]
         if (
             after["status"] != status
@@ -322,6 +344,7 @@ def check_goal_step(route, final_goal, observation, before_expected, check_previ
             )
         if (
             before
+            and before["opportunity_id"] == oid
             and before["status"] == "deferred"
             and now < before["next_review_at_sim_hour"]
         ):
@@ -374,7 +397,7 @@ def memory_window(source_day, target_day, persisted, valid_plans):
 def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash, *,
                 login_hour=9, login_days=(4, 5), require_strategy=False, require_resident_choices=False,
                 phone_use_needs_version=None, replay_habit=None, paired_environment_seed=None, evidence_mode=None,
-                task_phone_policy="combined", task_phone_top_k=None):
+                task_phone_policy="combined", task_phone_top_k=None, goal_continuity="single"):
     hours = defaultdict(list)
     published = {}
     visible_hours = defaultdict(set)
@@ -423,12 +446,14 @@ def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash,
             or route.get("hourly_intention_mode") != "opportunity_v1"
         ):
             issues.append(f"{key}: routing record disagrees with archived version")
+        if route.get("goal_continuity", "single") != goal_continuity:
+            issues.append(f"{key}: goal continuity differs from the run configuration")
         intent = route.get("accepted_choice") or {}
         action = route.get("executed_choice")
         starts = action in {"engage_goal", "continue_goal"}
         technical = route["status"] == "technical_failure"
         separate_failed = (route.get("task_phone_resolution") or {}).get("status") == "technical_failure"
-        measured_task = separate_failed and action in ("leave_pending", "drop_goal", "defer_goal") and action == intent.get("kind")
+        measured_task = separate_failed and action in ("leave_pending", "drop_goal", "defer_goal", "recall_goal") and action == intent.get("kind")
         if (
             not technical
             and route["status"] != "accepted"
@@ -499,7 +524,7 @@ def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash,
                 "goal_state_after"
             )
             previous_goal = check_goal_step(
-                route, final_goal, packet, previous_goal, previous_key is not None
+                route, final_goal, packet, previous_goal, previous_key is not None, last_goal_state
             )
         except (KeyError, TypeError, ValueError, StopIteration) as exc:
             issues.append(f"{key}: {exc}")
@@ -541,6 +566,7 @@ def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash,
                 "continue_goal",
                 "defer_goal",
                 "drop_goal",
+                "recall_goal",
             } and (not oid or oid not in visible and oid != goal.get("opportunity_id")):
                 issues.append(
                     f"{key}: task started without an observed opportunity or goal"
@@ -699,7 +725,7 @@ def audit_intention_run(
                     if (row.get("group_id"), row.get("world"), str(row.get("agent_id"))) == (group, world, agent):
                         records.append(row)
     audited_modules = {"hourly_intention", "app_plan", "strategy", "helper", "task_appraisal", "outcome",
-                       "app_needs", "retry_review", "hourly_evidence"}
+                       "app_needs", "retry_review", "hourly_evidence", "task_phone", "task_phone_activity"}
     records = [row for row in records if row["module"] in audited_modules]
     table = attempt_rows_table_name(exp_id)
     attempts = defaultdict(list)
@@ -725,9 +751,9 @@ def audit_intention_run(
     runtime = snapshot["runtime"]
     phone_version = runtime.get("proto_app_entry_phone_use_needs_version")
     replay_habit = None
+    status_table = f"as_{exp_id.replace('-', '_')}_mvp_status"
     if ((phone_version in (PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V5) or runtime.get("proto_task_phone_policy") == "separate")
             and runtime.get("proto_app_entry_plan_prompt_version") == RESIDENT_DECISION_PLAN_VERSION):
-        status_table = f"as_{exp_id.replace('-', '_')}_mvp_status"
         handoff = conn.execute(f"SELECT status_json FROM {status_table} WHERE agent_id=? AND day=3 ORDER BY t DESC LIMIT 1",
                                (agent,)).fetchone()
         if not handoff:
@@ -741,13 +767,19 @@ def audit_intention_run(
                        evidence_mode=runtime.get("proto_hourly_evidence_mode"),
                        task_phone_policy=runtime.get("proto_task_phone_policy","combined"),
                        task_phone_top_k=runtime.get("proto_app_entry_rollout_top_k"),
+                       goal_continuity=runtime.get("proto_goal_continuity", "single"),
                        paired_environment_seed=runtime.get("proto_paired_environment_seed"),
                        require_resident_choices=runtime.get("proto_app_entry_plan_prompt_version") == RESIDENT_DECISION_PLAN_VERSION,
                        require_strategy=bool(runtime.get("proto_llm_strategy_deliberation_enabled")))
 
-    if runtime.get("proto_task_phone_policy") == "separate":
+    persistent = runtime.get("proto_goal_continuity") == "persistent"
+    if runtime.get("proto_task_phone_policy") == "separate" or persistent:
         rows = conn.execute(f"SELECT status_json FROM {status_table} WHERE agent_id=? ORDER BY day,t", (agent,))
-        check_stored_task_phone((json.loads(r[0]) for r in rows), records, expected, result["issues"])
+        states = [json.loads(r[0]) for r in rows]
+        if runtime.get("proto_task_phone_policy") == "separate":
+            check_stored_task_phone(states, records, expected, result["issues"])
+        if persistent:
+            check_recall_cue_sources(states, records, result["issues"])
     return result
 
 
@@ -777,3 +809,45 @@ def check_stored_task_phone(status_rows, records, expected, issues):
                 recovered.add(key)
     if recovered != set(receipts):
         issues.append("separate activity receipt is missing from the stored resident hour")
+
+def check_recall_cue_sources(states, records, issues):
+    """Verify each claimed reminder-free memory cue against its original hour or service notice."""
+    activity = {}
+    for state in states:
+        for row in state.get("proto_app_entry_rollout_rows_json", []):
+            hour = (row["talkingdata_day"] - 1) * 24 + row["hour"]
+            activity[hour] = {"choice": row["entry_status"].removeprefix("intention_"), "sim_hour": hour,
+                              "app_context_counts": row["app_context_counts"]}
+    routes = {(r["talkingdata_day"] - 1) * 24 + r["hour"]: r for r in records
+              if (r["module"], r["kind"]) == ("hourly_intention", "hourly_intention")}
+    published = {r["opportunity_id"]: r for r in records
+                 if (r["module"], r["kind"]) == ("hourly_intention", "opportunity_published")}
+    for hour, route in routes.items():
+        previous = activity.get(hour - 1)
+        if route.get("previous_activity") != previous:
+            issues.append(f"{hour}: previous activity differs from the resident's saved phone record")
+        offers = {o["opportunity_id"]: o for o in route["visible_opportunities"]}
+        visible_cues = [cue for offer in offers.values() for cue in offer.get("recall_cues", [])]
+        if visible_cues != route["goal_cues"]:
+            issues.append(f"{hour}: displayed recall cues differ from observed cues")
+        for cue in route["goal_cues"]:
+            target = offers.get(cue["opportunity_id"], {})
+            valid = target.get("status") == "no_reminder" and cue.get("sim_hour") == hour
+            if cue["kind"] == "new_related_offer":
+                incoming = published.get(cue.get("source_opportunity_id"), {})
+                valid = (valid and incoming.get("opportunity_id") != target.get("opportunity_id")
+                         and incoming.get("task_family") == target.get("task_family")
+                         and incoming.get("visible_from_sim_hour") == hour)
+            elif cue["kind"] == "own_recent_channel_use":
+                channel = target.get("required_channel")
+                valid = (valid and previous and previous["choice"] in {"habitual_app", "leave_pending", "defer_goal",
+                         "drop_goal", "recall_goal"} and cue.get("activity_sim_hour") == hour - 1
+                         and cue.get("channel") == channel and cue.get("openings", 0) > 0
+                         and previous["app_context_counts"].get(channel) == cue["openings"])
+            elif cue["kind"] == "helper_became_available":
+                valid = (valid and routes.get(hour - 1, {}).get("helper_available") is False
+                         and route.get("helper_available") is True)
+            else:
+                valid = False
+            if not valid:
+                issues.append(f"{hour}: recall cue lacks a matching source for this task")

@@ -87,7 +87,7 @@ from .task_flow.outcome import (
     support_quality_from_env,
 )
 from .profile_buckets import age_bucket, persona_bucket
-from .retry_review import choose_retry_review
+from .retry_review import PERSISTENT_RETRY_REVIEW_VERSION, choose_retry_review
 from .runtime import (
     assign_task_with_entry_decision,
     build_stage_transition_updates,
@@ -776,7 +776,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
         offer = ledger.publish(task, source=source, sim_hour=sim_hour, required_channel=channel)
         if new:
             trace_record("opportunity_published", module="hourly_intention", **offer,
-                         task_id=task.task_id, queued_behind_goal=bool(ledger.goal))
+                         task_id=task.task_id, queued_behind_goal=bool(ledger.goal) and not ledger.persistent)
 
     async def _prepare_hourly_offers(
         self, ledger: IntentionLedger, *, task: DigitalTask | None, day: int, tick: float,
@@ -2197,6 +2197,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
         ledger = None
         intention_args = {}
         sim_hour = monotonic_sim_hour(current_day, float(t))
+        persistent_goals = getattr(runtime_config, "proto_goal_continuity", "single") == "persistent"
         max_defer_hours = getattr(runtime_config, "proto_hourly_intention_max_defer_hours", 24)
         if (
             runtime_config.proto_task_entry_mode
@@ -2218,11 +2219,28 @@ class DigitalHelplessnessAgent(SocietyAgent):
                 for expired_id in ledger.expire(sim_hour):
                     trace_record("opportunity_expired", module="hourly_intention", opportunity_id=expired_id)
                 task = None
+                if persistent_goals:
+                    history = await self.memory.status.get("proto_app_entry_rollout_rows_json", [])
+                    prior = history[-1] if history else {}
+                    previous_activity = None
+                    if prior and (prior["talkingdata_day"] - 1) * 24 + prior["hour"] == sim_hour - 1:
+                        previous_activity = {
+                            "sim_hour": sim_hour - 1,
+                            "choice": prior["entry_status"].removeprefix("intention_"),
+                            "app_context_counts": prior["app_context_counts"],
+                        }
+                    # Only an explicit current notice can establish a helper's availability.
+                    # Background support intensity does not say whether a family member is present.
+                    helper_notice = env.get("family_help_available")
+                    helper_available = helper_notice if type(helper_notice) is bool else None
+                    cues = ledger.observe_cues(sim_hour, helper_available=helper_available, previous_activity=previous_activity)
                 goal_before = deepcopy(ledger.goal)
                 visible = ledger.visible(sim_hour)
                 intention_args = dict(hourly_intention_mode=mode, available_opportunities=visible,
                                       current_intention=goal_before, goal_review_due=ledger.review_due(sim_hour),
                                       max_defer_hours=max_defer_hours)
+                if persistent_goals:
+                    intention_args["persistent_goals"] = True
                 if getattr(runtime_config, "proto_needs_sees_actionable_tasks", False):
                     intention_args["needs_sees_actionable_tasks"] = True
                 intention_audit = {
@@ -2235,7 +2253,12 @@ class DigitalHelplessnessAgent(SocietyAgent):
                     ).hexdigest()[:16],
                 }
                 if runtime_config.proto_app_entry_plan_prompt_version == RESIDENT_DECISION_PLAN_VERSION:
-                    intention_audit["retry_review_version"] = runtime_config.proto_retry_review_version
+                    intention_audit["retry_review_version"] = (PERSISTENT_RETRY_REVIEW_VERSION if persistent_goals
+                                                              else runtime_config.proto_retry_review_version)
+                if persistent_goals:
+                    intention_audit.update(goal_continuity="persistent", goal_cues=cues,
+                                           previous_activity=previous_activity, helper_available=helper_available,
+                                           visible_opportunities=deepcopy(visible), goal_review_due=ledger.review_due(sim_hour))
             elif runtime_config.proto_scheduled_login_hour is not None:
                 login = scheduled_login_for_day(
                     hour=runtime_config.proto_scheduled_login_hour, agent_id=int(self.id),
@@ -2357,7 +2380,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
                     # A failed ordinary activity still leaves an independently accepted task disposition in force.
                     disposition = failed_audit.get("validated_task_intent")
                     if disposition is not None:
-                        if disposition["kind"] not in {"leave_pending", "defer_goal", "drop_goal"}:
+                        if disposition["kind"] not in {"leave_pending", "defer_goal", "drop_goal", "recall_goal"}:
                             raise ValueError("Unexpected task disposition on ordinary phone failure") from exc
                         ledger.apply(disposition, sim_hour=sim_hour, max_defer_hours=max_defer_hours)
                         intention_audit.update(accepted_choice=disposition, executed_choice=disposition["kind"],
@@ -3883,16 +3906,26 @@ class DigitalHelplessnessAgent(SocietyAgent):
             await self.memory.status.update("proto_goal_state_json", ledger.state)
             if runtime_config.proto_app_entry_plan_prompt_version == RESIDENT_DECISION_PLAN_VERSION:
                 # The completed outcome and episode are durable before asking for an appointment.
+                review_options = {}
+                if persistent_goals:
+                    prior_goal = next((offer for offer in intention_audit["visible_opportunities"]
+                                       if offer.get("goal_id") == goal_after["goal_id"]), None)
+                    review_options["prior_goal"] = prior_goal
                 review = await choose_retry_review(
                     llm=getattr(self, "llm", None), goal=goal_after, episode=episode, resident=profile_summary,
                     sim_hour=sim_hour, max_defer_hours=max_defer_hours, timeout=runtime_config.proto_llm_psychology_timeout,
-                    version=runtime_config.proto_retry_review_version,
+                    version=intention_audit["retry_review_version"],
+                    **review_options,
                 )
                 if review["status"] == "scheduled":
-                    ledger.schedule_retry(review["next_review_at_sim_hour"], sim_hour=sim_hour, max_defer_hours=max_defer_hours)
+                    ledger.schedule_retry(review["next_review_at_sim_hour"], sim_hour=sim_hour, max_defer_hours=max_defer_hours,
+                                          **({"next_step": review["next_step"]} if persistent_goals else {}))
                 elif review["status"] == "no_reminder":
                     ledger.decline_reminder()
-                if review["status"] in {"scheduled", "no_reminder"}:
+                elif review["status"] == "dropped":
+                    ledger.apply({"kind": "drop_goal", "goal_id": goal_after["goal_id"]},
+                                 sim_hour=sim_hour, max_defer_hours=max_defer_hours)
+                if review["status"] in {"scheduled", "no_reminder", "dropped"}:
                     await self.memory.status.update("proto_goal_state_json", ledger.state)
                 episode_trace["retry_review"] = review
                 attempt_payload = json.loads(attempt_row["payload_json"])

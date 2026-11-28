@@ -37,6 +37,8 @@ def checkpoint_runtime(settings):
         runtime.pop("proto_scheduled_login_scenario")
     if runtime.get("proto_task_phone_policy") == "combined":
         runtime.pop("proto_task_phone_policy")
+    if runtime.get("proto_goal_continuity") == "single":
+        runtime.pop("proto_goal_continuity")
     for key in list(runtime):
         if key.endswith("_path") and runtime[key] and Path(runtime[key]).is_file():
             runtime[key] = _file_digest(runtime[key])
@@ -73,7 +75,7 @@ def _write_new(path, data):
 
 
 def continuation_changes(saved, current):
-    """Allow one post-boundary treatment on a matched control; retain strict source and input checks."""
+    """Allow a designated comparison or the prespecified phone-and-goal final validation."""
     if _digest(saved) == _digest(current):
         return {}
     adjusted = deepcopy(current)
@@ -93,6 +95,10 @@ def continuation_changes(saved, current):
     if phone not in saved["runtime"] and current["runtime"].get(phone) == "separate":
         adjusted["runtime"].pop(phone)
         changes[phone] = {"control": "combined", "treatment": "separate"}
+    goals = "proto_goal_continuity"
+    if goals not in saved["runtime"] and current["runtime"].get(goals) == "persistent":
+        adjusted["runtime"].pop(goals)
+        changes[goals] = {"control": "single", "treatment": "persistent"}
     before = saved.get("runtime", {}).get(scenario, "original")
     after = current.get("runtime", {}).get(scenario, "original")
     if before != after and before in SCHEDULED_LOGIN_SCENARIOS and after in SCHEDULED_LOGIN_SCENARIOS:
@@ -101,7 +107,8 @@ def continuation_changes(saved, current):
         else:
             adjusted["runtime"].pop(scenario, None)
         changes[scenario] = {"control": before, "treatment": after}
-    if len(changes) != 1 or _digest(saved) != _digest(adjusted):
+    permitted = len(changes) == 1 or set(changes) == {phone, goals}
+    if not permitted or _digest(saved) != _digest(adjusted):
         raise ValueError("D3 checkpoint sources, inputs or decision settings changed beyond one designated treatment")
     return changes
 

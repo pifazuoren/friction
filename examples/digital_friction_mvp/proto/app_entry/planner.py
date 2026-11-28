@@ -575,6 +575,12 @@ def _compact_plan_prompt(
             body["pending_review_notice"]["message"] = (
                 f"你已约好第{review // 24 + 1}天{review % 24:02d}:00再看这项待办。本小时保留预约。"
             )
+    if observation.get("goal_continuity") == "persistent" and body.get("targets"):
+        system += ("已有预约保留到约定时刻。每个目标有自己的经历，选择一项不会清除另一项的预约。"
+                   "继续处理表示现在准备办理，实际是否开始操作会另外记录。")
+        if any(a.startswith("recall_goal@") for a in body["actions"]):
+            system += ("recall_goal 表示此刻因眼前线索自己想起一件曾搁下的事，想把它放回待办。"
+                       "这一步只恢复待办；是否办理以后另行决定。")
     return system, body, keys, ""
 
 

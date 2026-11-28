@@ -7,7 +7,7 @@ import re
 from collections import Counter
 from typing import Any
 
-from ..hourly_intention import INACTIVE_GOAL_STATUSES
+from ..hourly_intention import GOAL_HISTORY_FIELDS, INACTIVE_GOAL_STATUSES
 from .needs import strongest_need
 from .wire import parse_compact_reply, response_fields as _response_fields
 from .types import ACTIONABLE_APP_CONTEXTS, APP_CONTEXT_SET
@@ -82,29 +82,34 @@ def intention_observation(
     review_due: bool,
     now: int,
     max_defer: int,
+    *, persistent: bool = False,
 ) -> dict:
     """Expose only observable fields; environment-side templates, arm and random draws stay private."""
     if type(max_defer) is not int or max_defer < 1:
         raise ValueError("max_defer_hours must be a positive integer")
     visible = []
     for offer in offers or []:
-        if offer.get("status") in INACTIVE_GOAL_STATUSES:
+        recalled = persistent and offer.get("status") == "no_reminder" and offer.get("recall_cues")
+        if offer.get("status") in INACTIVE_GOAL_STATUSES and not recalled:
             continue
         if offer.get("visible_from_sim_hour", now) > now:
             continue
         deadline = offer.get("known_deadline_sim_hour")
         if deadline is not None and deadline < now:
             continue
-        visible.append({key: offer[key] for key in _OFFER_FIELDS if key in offer})
+        fields = (*_OFFER_FIELDS, *GOAL_HISTORY_FIELDS, "recall_cues") if persistent else _OFFER_FIELDS
+        visible.append({key: offer[key] for key in fields if key in offer})
     current = None
     if goal and goal.get("status") not in INACTIVE_GOAL_STATUSES:
-        current = {key: goal[key] for key in _GOAL_FIELDS if key in goal}
+        fields = (*_GOAL_FIELDS, "review_next_step") if persistent else _GOAL_FIELDS
+        current = {key: goal[key] for key in fields if key in goal}
     return {
         "available_opportunities": visible,
         "current_intention": current,
         "goal_review_due": review_due,
         "monotonic_sim_hour": now,
         "max_defer_hours": max_defer,
+        **({"goal_continuity": "persistent"} if persistent else {}),
     }
 
 
@@ -113,6 +118,14 @@ def include_required_channels(
 ) -> dict[str, float]:
     """Keep historical weights intact. Zero denotes an allowed channel added by an explicit offer."""
     allowed = dict(candidates)
+    if packet.get("goal_continuity") == "persistent":
+        for _, _, target in _actionable_targets(packet):
+            if not target.get("recall_cues"):
+                channel = target.get("required_channel")
+                if channel not in APP_CONTEXT_SET:
+                    raise ValueError("actionable opportunity or goal has no valid required_channel")
+                allowed.setdefault(channel, 0.0)
+        return allowed
     targets = list(packet["available_opportunities"])
     goal = packet.get("current_intention")
     if goal and (
@@ -183,7 +196,7 @@ def stated_channels(text: str, field: str) -> list[str] | None:
 
 
 def changed_by_repair(original: dict | None, repaired: dict | None) -> bool:
-    if not original or not repaired or original.get("kind") not in KINDS:
+    if not original or not repaired or original.get("kind") not in (*KINDS, "recall_goal"):
         return False
     if original["kind"] != repaired.get("kind"):
         return True
@@ -198,7 +211,8 @@ def validate_intent(value: Any, plan: dict, observation: dict, *, allow_leave_pe
     if not isinstance(value, dict) or set(value) != set(INTENT_SCHEMA["required"]):
         raise ValueError("intent fields do not match the schema")
     kind = value["kind"]
-    if kind not in KINDS and not (allow_leave_pending and kind == "leave_pending"):
+    persistent = observation.get("goal_continuity") == "persistent"
+    if kind not in KINDS and not (allow_leave_pending and kind == "leave_pending") and not (persistent and kind == "recall_goal"):
         raise ValueError("unknown intent kind")
     if (
         not isinstance(value["reason"], str)
@@ -230,7 +244,14 @@ def validate_intent(value: Any, plan: dict, observation: dict, *, allow_leave_pe
 
     offers = {o["opportunity_id"]: o for o in observation["available_opportunities"]}
     current = observation.get("current_intention")
-    if current:
+    if persistent:
+        target = next((row for alias, target_id, row in _actionable_targets(observation)
+                       if target_id == (goal_id if alias.startswith("g") else opp_id)), None)
+        if (not target or goal_id != target.get("goal_id") or opp_id not in (None, target["opportunity_id"])
+                or (kind == "recall_goal") != (target["status"] == "no_reminder")
+                or kind == "engage_goal" and goal_id or kind == "continue_goal" and not goal_id):
+            raise ValueError("intent does not reference an available goal action")
+    elif current:
         if (
             kind == "engage_goal"
             or goal_id != current["goal_id"]
@@ -349,7 +370,24 @@ def _v2_actions(observation: dict) -> list[str]:
 def _actionable_targets(observation: dict):
     offers = {o["opportunity_id"]: o for o in observation["available_opportunities"]}
     goal = observation.get("current_intention")
-    if goal:
+    if observation.get("goal_continuity") == "persistent":
+        if goal:
+            oid = goal["opportunity_id"]
+            offers[oid] = {**offers.get(oid, {}), **goal}
+        targets = []
+        numbers = {"o": 0, "g": 0}
+        now = observation["monotonic_sim_hour"]
+        for oid in sorted(offers, key=lambda key: (key != (goal or {}).get("opportunity_id"), key)):
+            target = offers[oid]
+            if target.get("status") == "deferred" and now < target["next_review_at_sim_hour"]:
+                continue
+            if target.get("status") in INACTIVE_GOAL_STATUSES and not (
+                    target.get("status") == "no_reminder" and target.get("recall_cues")):
+                continue
+            prefix = "g" if target.get("goal_id") else "o"
+            numbers[prefix] += 1
+            targets.append((prefix + str(numbers[prefix]), target.get("goal_id", oid), target))
+    elif goal:
         if not observation["goal_review_due"]:
             return []
         target = {**offers.get(goal["opportunity_id"], {}), **goal}
@@ -363,6 +401,10 @@ def _actionable_targets(observation: dict):
 
 def has_actionable_target(observation: dict) -> bool:
     return bool(_actionable_targets(observation))
+
+
+def actionable_task_families(observation: dict) -> set[str]:
+    return {target["task_family"] for _, _, target in _actionable_targets(observation)}
 
 
 def with_actionable_task_facts(needs_packet: dict, plan_observation: dict) -> dict:
@@ -405,7 +447,6 @@ def compact_menu(
         actions = [f"habitual_app@open:{channel}" for channel in sorted(channels)]
         actions.append("no_app")
     windows = {}
-    current = observation.get("current_intention")
     eligible = _actionable_targets(observation)
     if schema_version == TASK_DISPOSITION_VERSION:
         if not eligible or phone_use_decision is not None:
@@ -424,7 +465,10 @@ def compact_menu(
     for alias, target_id, target in eligible:
         deadline = target.get("known_deadline_sim_hour")
         targets[alias] = target_id
-        handle = ("continue_goal@" if current else "engage_goal@") + alias
+        if target.get("status") == "no_reminder" and target.get("recall_cues"):
+            actions.append("recall_goal@" + alias)
+            continue
+        handle = ("continue_goal@" if alias.startswith("g") else "engage_goal@") + alias
         if schema_version in OPENING_TOKEN_VERSIONS:
             channel = target.get("required_channel")
             if channel not in APP_CONTEXT_SET or (
@@ -474,7 +518,8 @@ def _v3_action_fields(token: Any, body: dict) -> dict | None:
     if not isinstance(token, str):
         return None
     kind, *parts = token.split("@")
-    if kind not in KINDS and not (body["schema_version"] == TASK_DISPOSITION_VERSION and kind == "leave_pending"):
+    recall = kind == "recall_goal" and body.get("inputs", {}).get("goal_continuity") == "persistent"
+    if kind not in KINDS and not (body["schema_version"] == TASK_DISPOSITION_VERSION and kind == "leave_pending") and not recall:
         return None
     fields = {
         "kind": kind,

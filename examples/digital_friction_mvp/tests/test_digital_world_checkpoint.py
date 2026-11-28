@@ -128,3 +128,13 @@ def test_separate_phone_can_branch_from_historical_joint_menu():
     assert world.continuation_changes(original, treatment) == {field: {"control": "combined", "treatment": "separate"}}
     with pytest.raises(ValueError):
         world.continuation_changes(original, {**treatment, "runtime": {field: "separate", "unrelated": True}})
+
+
+def test_final_combination_preserves_all_other_checkpoint_controls():
+    base = {"runtime": world.checkpoint_runtime({"proto_goal_continuity": "single"}), "source_sha256": "same"}
+    assert base["runtime"] == {}
+    treatment = {"proto_task_phone_policy": "separate", "proto_goal_continuity": "persistent"}
+    assert set(world.continuation_changes(base, {**base, "runtime": treatment})) == set(treatment)
+    for other in ({"difficulty": 2}, {"proto_scheduled_login_scenario": "location_known"}):
+        with pytest.raises(ValueError):
+            world.continuation_changes(base, {**base, "runtime": {**treatment, **other}})

@@ -53,7 +53,7 @@ def scores(rows):
         }
     out["simulated_categories_and_exposures"] = dict(sum((Counter(r["counts"]) for r in eligible), Counter()))
     out["hour_actions"] = dict(Counter(r["choice"] for r in eligible))
-    routine = [r for r in eligible if r["choice"] in {"habitual_app", "no_app", "defer_goal", "drop_goal", "leave_pending"}]
+    routine = [r for r in eligible if r["choice"] in {"habitual_app", "no_app", "defer_goal", "drop_goal", "leave_pending", "recall_goal"}]
     out["valid_non_processing_hours"] = len(routine)
     out["active_non_processing_hours"] = sum(r["simulated"] > 0 for r in routine)
     out["phone_resolution_sources"] = dict(Counter(r["phone_resolution"] for r in eligible if r["phone_resolution"]))

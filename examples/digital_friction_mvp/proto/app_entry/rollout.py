@@ -13,7 +13,10 @@ from .candidate import build_rollout_app_context_candidates
 from .evidence import hourly_evidence_view
 from .evaluator import evaluate_selected_app_context_bundle_for_agent
 from .habit_memory import build_calibrated_intensity_profile, build_rollout_intensity_profile
-from .intention_contract import TASK_DISPOSITION_VERSION, has_actionable_target, intention_observation, with_actionable_task_facts
+from .intention_contract import (
+    TASK_DISPOSITION_VERSION, actionable_task_families, has_actionable_target,
+    intention_observation, with_actionable_task_facts,
+)
 from .needs import (
     DIGITAL_NEED_TO_APP_CONTEXTS,
     PHONE_USE_NEEDS_V3,
@@ -193,6 +196,7 @@ def build_rollout_input_packet(
     current_intention: dict | None = None,
     goal_review_due: bool = True,
     max_defer_hours: int = 24,
+    persistent_goals: bool = False,
 ) -> dict[str, Any]:
     hour_key = str(int(hour))
     active_row = habit_memory.get("active_by_hour", {}).get(hour_key, {})
@@ -245,14 +249,14 @@ def build_rollout_input_packet(
     _assert_no_forbidden_evidence(packet)
     return _with_plan_opportunities(
         packet, hourly_intention_mode, available_opportunities, current_intention,
-        goal_review_due, max_defer_hours, recent_task_episodes,
+        goal_review_due, max_defer_hours, recent_task_episodes, persistent_goals=persistent_goals,
     )
 
 
 def _with_plan_opportunities(
     base: dict, mode: str, opportunities: list[dict] | None, goal: dict | None,
     review_due: bool, max_defer_hours: int, recent_task_episodes: Any,
-    *, plan_event_log: list | None = None, plan_episode_history: dict | None = None,
+    *, plan_event_log: list | None = None, plan_episode_history: dict | None = None, persistent_goals=False,
 ) -> dict:
     if mode == "legacy":
         return base
@@ -260,11 +264,13 @@ def _with_plan_opportunities(
         raise ValueError(f"unsupported hourly_intention_mode: {mode}")
     day, tick = base["simulation_day"], base["hour"] * 3600
     observation = intention_observation(
-        opportunities, goal, review_due, monotonic_sim_hour(day, tick), max_defer_hours,
+        opportunities, goal, review_due, monotonic_sim_hour(day, tick), max_defer_hours, persistent=persistent_goals,
     )
     families = {o["task_family"] for o in observation["available_opportunities"]}
     if observation["current_intention"]:
         families.add(observation["current_intention"]["task_family"])
+    if persistent_goals:
+        families = actionable_task_families(observation)
     episodes = recent_task_episodes if isinstance(recent_task_episodes, list) else []
     recent = base["recent_task_episodes"]
     if plan_event_log is None and plan_episode_history is None:
@@ -278,7 +284,7 @@ def _with_plan_opportunities(
         # A deferred goal occupies the ledger until its review: ordinary phone use
         # during the wait should not trigger an extra recall of past task failures.
         actionable = families if has_actionable_target(observation) else set()
-        if actionable and observation["current_intention"]:
+        if not persistent_goals and actionable and observation["current_intention"]:
             actionable = {observation["current_intention"]["task_family"]}
         related = recall_plan_episodes(
             families=actionable, recent=episodes, event_log=plan_event_log, history=plan_episode_history,
@@ -376,6 +382,7 @@ async def run_app_entry_rollout_hour(
     available_opportunities: list[dict] | None = None,
     current_intention: dict | None = None,
     goal_review_due: bool = True,
+    persistent_goals: bool = False,
     max_defer_hours: int = 24,
     plan_event_log: list | None = None,
     plan_episode_history: dict | None = None,
@@ -422,7 +429,7 @@ async def run_app_entry_rollout_hour(
     input_packet = _with_plan_opportunities(
         needs_packet, hourly_intention_mode, available_opportunities, current_intention,
         goal_review_due, max_defer_hours, recent_task_episodes,
-        plan_event_log=plan_event_log, plan_episode_history=plan_episode_history,
+        plan_event_log=plan_event_log, plan_episode_history=plan_episode_history, persistent_goals=persistent_goals,
     )
     free_hour = (hourly_intention_mode == "opportunity_v1" and plan_prompt_version == RESIDENT_DECISION_PLAN_VERSION
                  and not has_actionable_target(input_packet))

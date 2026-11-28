@@ -4,7 +4,7 @@ import json
 
 from proto.app_entry.wire import parse_compact_reply
 from proto.app_entry import PHONE_USE_NEEDS_V5
-from proto.app_entry.intention_contract import COMPACT_PLAN_V9, TASK_DISPOSITION_VERSION
+from proto.app_entry.intention_contract import COMPACT_PLAN_V9, TASK_DISPOSITION_VERSION, has_actionable_target
 from proto.app_entry.phone_policy import replay_activity_counts, resolve_phone_use
 from proto.app_entry.needs import (
     DIGITAL_NEED_LABELS, HABIT_KEY, OBSERVED_HABIT_KEY, PHONE_RECOMMENDATIONS, PHONE_USE_OPTIONS,
@@ -12,7 +12,10 @@ from proto.app_entry.needs import (
     sanitize_phone_needs, stated_phone_use_decision,
 )
 from proto.app_entry.rollout import phone_use_habit_fact
-from proto.retry_review import OPTIONAL_RETRY_REVIEW_VERSIONS, RETRY_REVIEW_VERSIONS, parse_review_time, retry_review_dialog
+from proto.retry_review import (
+    OPTIONAL_RETRY_REVIEW_VERSIONS, PERSISTENT_RETRY_REVIEW_VERSION, RETRY_REVIEW_VERSIONS,
+    parse_review_time, persistent_review_context, retry_review_dialog,
+)
 
 
 def request_payload(request):
@@ -48,13 +51,24 @@ def exchanges(rows, module, route):
     return replies
 
 
+def route_is_free(route):
+    before = route.get("goal_state_before")
+    now = (route["talkingdata_day"] - 1) * 24 + route["hour"]
+    if route.get("goal_continuity") == "persistent":
+        observation = {"goal_continuity": "persistent", "monotonic_sim_hour": now,
+                       "available_opportunities": route["visible_opportunities"],
+                       "current_intention": before, "goal_review_due": route["goal_review_due"]}
+        return not has_actionable_target(observation)
+    return (before["status"] == "deferred" and now < before["next_review_at_sim_hour"]
+            if before else not route["opportunity_ids"])
+
+
 def check_phone_choice(rows, route, plan, *, expected_version=None, replay_habit=None,
                        paired_environment_seed=None, evidence_mode=None):
     # A queued opportunity is not actionable while the current goal awaits its appointment.
     before = route.get("goal_state_before")
     now = (route["talkingdata_day"] - 1) * 24 + route["hour"]
-    free = (before["status"] == "deferred" and now < before["next_review_at_sim_hour"]
-            if before else not route["opportunity_ids"])
+    free = route_is_free(route)
     calls = exchanges(rows, "app_needs", route)
     if not calls:
         raise ValueError("missing actual Needs request")
@@ -265,6 +279,12 @@ def check_retry_review(rows, route, goal_outcomes, attempts, observation):
         body = request_payload(call)
         if version in OPTIONAL_RETRY_REVIEW_VERSIONS and call["messages"] != retry_review_dialog(body, version=version):
             raise ValueError("optional retry prompt differs from the registered choice menu")
+        if version == PERSISTENT_RETRY_REVIEW_VERSION:
+            prior = next((o for o in observation["available_opportunities"] if o.get("goal_id") == before["goal_id"]),
+                         observation.get("current_intention"))
+            observed = persistent_review_context(before, attempt, prior, now)
+            if any(key not in body or body[key] != value for key, value in observed.items()):
+                raise ValueError("persistent retry context disagrees with the actual appointment or observed outcome")
         task = body["task"]
         facts = body["outcome"]
         if (rows.index(reply if parsed is None else parsed) >= rows.index(outcome)
@@ -290,8 +310,13 @@ def check_retry_review(rows, route, goal_outcomes, attempts, observation):
                 raw, choice = decision
                 if parsed.get("parsed") != raw or parsed["status"] != "ok":
                     raise ValueError("accepted retry time differs from model reply")
-                status = "no_reminder" if choice is None else "scheduled"
-    final_status = {"not_needed": "completed", "scheduled": "deferred", "no_reminder": "no_reminder"}.get(
+                status = "scheduled" if choice is not None else (
+                    "dropped" if raw.get("reminder") == "drop" else "no_reminder"
+                )
+                if version == PERSISTENT_RETRY_REVIEW_VERSION and status == "scheduled":
+                    if record.get("next_step") != raw["next_step"].strip() or after.get("review_next_step") != record.get("next_step"):
+                        raise ValueError("the appointment lost the resident's intended next step")
+    final_status = {"not_needed": "completed", "scheduled": "deferred", "no_reminder": "no_reminder", "dropped": "dropped"}.get(
         status, "needs_review"
     )
     if (record.get("status") != status or "next_review_at_sim_hour" not in record
@@ -312,10 +337,7 @@ def check_task_phone_stage(rows, route, plan, *, replay_habit, policy, top_k=Non
         if markers or activity_calls or resolution is not None:
             raise ValueError("ordinary activity evaluated without its first-stage task menu")
         if policy == "separate" and plan is not None:
-            before = route.get("goal_state_before") or {}
-            now = (route["talkingdata_day"] - 1) * 24 + route["hour"]
-            waiting = before and before["status"] == "deferred" and now < before["next_review_at_sim_hour"]
-            if (before or route["opportunity_ids"]) and not waiting:
+            if not route_is_free(route):
                 raise ValueError("actionable task bypassed the separate task decision")
         return None
     if policy != "separate":
@@ -362,7 +384,7 @@ def check_task_phone_stage(rows, route, plan, *, replay_habit, policy, top_k=Non
         ):
             raise ValueError("ordinary phone policy ran during task handling")
         return resolution
-    if action not in ("leave_pending", "drop_goal", "defer_goal"):
+    if action not in ("leave_pending", "drop_goal", "defer_goal", "recall_goal"):
         raise ValueError("Unexpected independent task disposition")
     history = first["inputs"]["day1_3_habit"].get("same_hour_active")
     if replay_habit is not None and history != replay_habit["active_by_hour"].get(str(route["hour"]), {}):

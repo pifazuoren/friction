@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 from hashlib import sha256
+import os
 
 from .models import DigitalTask
 
@@ -48,6 +49,9 @@ _PUBLIC_FIELDS = (
     "status",
 )
 
+GOAL_HISTORY_FIELDS = ("goal_id", "created_at_sim_hour", "accepted_at_sim_hour", "decision_index",
+                       "operation_attempt_count", "last_episode_ids", "next_review_at_sim_hour", "review_next_step")
+
 
 def visible_task_description(task: DigitalTask) -> str:
     """Public wording shared by the opportunity menu and the admitted-task probe."""
@@ -72,6 +76,7 @@ class IntentionLedger:
     """
 
     def __init__(self, raw_state: dict | None = None):
+        self.persistent = os.getenv("PROTO_GOAL_CONTINUITY") == "persistent"
         self.state = (
             deepcopy(raw_state)
             if raw_state
@@ -120,6 +125,25 @@ class IntentionLedger:
         return {k: stored[k] for k in _PUBLIC_FIELDS}
 
     def visible(self, sim_hour: int) -> list[dict]:
+        if self.persistent:
+            visible = []
+            for oid, offer in self.state["opportunities"].items():
+                status, deadline = offer["status"], offer["known_deadline_sim_hour"]
+                if (status in {"completed", "dropped", "expired"} or offer["visible_from_sim_hour"] > sim_hour
+                        or deadline is not None and deadline < sim_hour):
+                    continue
+                public = {k: offer[k] for k in _PUBLIC_FIELDS}
+                saved = self._saved_goal(offer)
+                if saved:
+                    public.update({k: saved[k] for k in GOAL_HISTORY_FIELDS if k in saved})
+                if status == "no_reminder":
+                    cues = self.state.get("goal_cues", {})
+                    reasons = [cue for cue in cues.get("items", []) if cue["opportunity_id"] == oid]
+                    if cues.get("sim_hour") != sim_hour or not reasons or not saved:
+                        continue
+                    public["recall_cues"] = deepcopy(reasons)
+                visible.append(public)
+            return visible
         return [
             {k: offer[k] for k in _PUBLIC_FIELDS}
             for offer in self.state["opportunities"].values()
@@ -131,14 +155,57 @@ class IntentionLedger:
             )
         ]
 
+    def _saved_goal(self, offer: dict) -> dict | None:
+        current = self.state["goal"]
+        if current and current["opportunity_id"] == offer["opportunity_id"]:
+            return current
+        return offer.get("parked_goal")
+
+    def observe_cues(self, sim_hour: int, *, helper_available: bool | None = None,
+                     previous_activity: dict | None = None) -> list[dict]:
+        """Expose a memory cue for one hour. Remembering the goal requires an explicit Plan action."""
+        if not self.persistent:
+            return []
+        previous = self.state.get("goal_cues", {})
+        if previous.get("sim_hour") == sim_hour:
+            return deepcopy(previous["items"])
+        help_changed = (previous.get("sim_hour") == sim_hour - 1 and previous.get("helper_available") is False
+                        and helper_available is True)
+        offers = self.state["opportunities"]
+        arrivals = [o for o in offers.values() if o["visible_from_sim_hour"] == sim_hour and o["status"] == "offered"]
+        activity = previous_activity or {}
+        ordinary = (activity.get("sim_hour") == sim_hour - 1 and activity.get("choice") in
+                    {"habitual_app", "defer_goal", "drop_goal", "leave_pending", "recall_goal"})
+        cues = []
+        for oid, offer in offers.items():
+            if offer["status"] != "no_reminder" or not self._saved_goal(offer):
+                continue
+            if help_changed:
+                cues.append(dict(opportunity_id=oid, kind="helper_became_available", sim_hour=sim_hour))
+            for incoming in arrivals:
+                if incoming["task_family"] == offer["task_family"] and incoming["opportunity_id"] != oid:
+                    cues.append(dict(opportunity_id=oid, kind="new_related_offer", sim_hour=sim_hour,
+                                     source_opportunity_id=incoming["opportunity_id"]))
+            channel = offer["required_channel"]
+            count = (activity.get("app_context_counts") or {}).get(channel, 0)
+            if ordinary and type(count) is int and count > 0:
+                cues.append(dict(opportunity_id=oid, kind="own_recent_channel_use", sim_hour=sim_hour,
+                                 activity_sim_hour=sim_hour - 1, channel=channel, openings=count))
+        self.state["goal_cues"] = dict(sim_hour=sim_hour, helper_available=helper_available, items=cues)
+        return deepcopy(cues)
+
     def expire(self, sim_hour: int) -> list[str]:
         expired = []
         for oid, offer in self.state["opportunities"].items():
             deadline = offer["known_deadline_sim_hour"]
-            if offer["status"] in INACTIVE_GOAL_STATUSES or deadline is None or sim_hour <= deadline:
+            still_parked = self.persistent and offer["status"] == "no_reminder"
+            if (offer["status"] in INACTIVE_GOAL_STATUSES and not still_parked) or deadline is None or sim_hour <= deadline:
                 continue
-            if self.goal and self.goal["opportunity_id"] == oid:
-                self.goal["status"] = "expired"
+            saved = self._saved_goal(offer)
+            if saved and (self.persistent or self.goal):
+                saved["status"] = "expired"
+            if self.persistent and offer.get("parked_goal"):
+                offer["parked_goal"]["status"] = "expired"
             offer["status"] = "expired"
             expired.append(oid)
         return expired
@@ -180,7 +247,7 @@ class IntentionLedger:
         oid = opportunity_id_for_task(task.task_id)
         if oid in self.state["opportunities"]:
             return
-        if self.goal is not None:
+        if self.goal is not None and not self.persistent:
             raise ValueError(
                 "An untracked pending task conflicts with an existing goal"
             )
@@ -191,6 +258,8 @@ class IntentionLedger:
             required_channel=required_channel,
         )
         offer = self.state["opportunities"][oid]
+        if self.persistent and self.goal is not None:
+            self.state["opportunities"][self.goal["opportunity_id"]]["parked_goal"] = deepcopy(self.goal)
         goal = self._create_goal(offer, sim_hour)
         recorded = [e for e in episodes if e.get("task_id") == task.task_id]
         goal.update(
@@ -215,7 +284,24 @@ class IntentionLedger:
                 raise ValueError("An untargeted activity cannot name a goal or set a reminder")
             return None
         goal = self.goal
-        if goal:
+        if self.persistent:
+            candidates = self.visible(sim_hour)
+            if gid:
+                found = next((o for o in candidates if o.get("goal_id") == gid), None)
+                if not found or oid not in (None, found["opportunity_id"]):
+                    raise ValueError("Unknown or invisible goal")
+                oid = found["opportunity_id"]
+            else:
+                found = next((o for o in candidates if o["opportunity_id"] == oid), None)
+            if not found:
+                raise ValueError("Unknown or invisible opportunity")
+            goal = self._saved_goal(self.state["opportunities"][oid])
+            if (found["status"] == "deferred" and sim_hour < found["next_review_at_sim_hour"]
+                    or bool(goal) != bool(gid)
+                    or (kind == "recall_goal") != (found["status"] == "no_reminder")
+                    or kind == "continue_goal" and not goal or kind == "engage_goal" and goal):
+                raise ValueError("Action does not match this goal's current availability")
+        elif goal:
             if (
                 kind == "engage_goal"
                 or gid != goal["goal_id"]
@@ -236,6 +322,8 @@ class IntentionLedger:
             "defer_goal": "deferred",
             "drop_goal": "dropped",
         }
+        if self.persistent:
+            kind_to_status["recall_goal"] = "needs_review"
         if kind not in kind_to_status:
             raise ValueError("Unknown goal action")
         next_review = intent.get("next_review_at_sim_hour")
@@ -249,6 +337,14 @@ class IntentionLedger:
                 raise ValueError("Invalid future review hour")
         elif next_review is not None:
             raise ValueError("Only a deferral can schedule a review")
+        if self.persistent:
+            old = self.goal
+            if old and old["opportunity_id"] != oid:
+                self.state["opportunities"][old["opportunity_id"]]["parked_goal"] = deepcopy(old)
+            if goal:
+                self.state["goal"] = goal
+                offer.pop("parked_goal", None)
+                goal.pop("review_next_step", None)
         goal = goal or self._create_goal(offer, sim_hour)
         goal["status"] = offer["status"] = kind_to_status[kind]
         goal["next_review_at_sim_hour"] = next_review
@@ -274,7 +370,8 @@ class IntentionLedger:
         goal["status"] = status
         self.state["opportunities"][goal["opportunity_id"]]["status"] = status
 
-    def schedule_retry(self, review_hour: int, *, sim_hour: int, max_defer_hours: int) -> None:
+    def schedule_retry(self, review_hour: int, *, sim_hour: int, max_defer_hours: int,
+                       next_step: str | None = None) -> None:
         """Set a reminder for a settled goal without re-entering it or counting an attempt."""
         goal = self.goal
         if not goal or goal["status"] != "needs_review":
@@ -283,6 +380,8 @@ class IntentionLedger:
             {"kind": "defer_goal", "goal_id": goal["goal_id"], "next_review_at_sim_hour": review_hour},
             sim_hour=sim_hour, max_defer_hours=max_defer_hours,
         )
+        if self.persistent and next_step:
+            goal["review_next_step"] = next_step
 
     def decline_reminder(self) -> None:
         """Keep the settled facts and release the active slot without reopening the offer."""
