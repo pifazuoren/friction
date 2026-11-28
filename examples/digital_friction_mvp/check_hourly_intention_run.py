@@ -875,7 +875,18 @@ def check_recall_cue_sources(states, records, issues):
         for cue in route["goal_cues"]:
             target = offers.get(cue["opportunity_id"], {})
             valid = target.get("status") == "no_reminder" and cue.get("sim_hour") == hour
-            if cue["kind"] == "new_related_offer":
+            if cue.get("retry_after_unanswered") is True:
+                # Each link must match the preceding observed cue exactly. Its first
+                # appearance is independently checked against the source below.
+                earlier = routes.get(hour - 1, {})
+                source = {k: v for k, v in cue.items() if k != "retry_after_unanswered"}
+                valid = (target.get("status") == "no_reminder"
+                         and type(cue.get("sim_hour")) is int and cue["sim_hour"] < hour
+                         and route.get("confidence_contract") == earlier.get("confidence_contract") == "annotate_v1"
+                         and earlier.get("technical_failure") is True and earlier.get("executed_choice") is None
+                         and any(item in (source, cue) for item in earlier.get("goal_cues", []))
+                         and (cue["kind"] != "helper_became_available" or route.get("helper_available") is True))
+            elif cue["kind"] == "new_related_offer":
                 incoming = published.get(cue.get("source_opportunity_id"), {})
                 valid = (valid and incoming.get("opportunity_id") != target.get("opportunity_id")
                          and incoming.get("task_family") == target.get("task_family")

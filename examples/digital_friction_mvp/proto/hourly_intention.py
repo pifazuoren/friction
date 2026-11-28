@@ -163,7 +163,7 @@ class IntentionLedger:
 
     def observe_cues(self, sim_hour: int, *, helper_available: bool | None = None,
                      previous_activity: dict | None = None) -> list[dict]:
-        """Expose a memory cue for one hour. Remembering the goal requires an explicit Plan action."""
+        """Expose observed facts for a decision. Recalling a goal requires an explicit Plan action."""
         if not self.persistent:
             return []
         previous = self.state.get("goal_cues", {})
@@ -180,6 +180,15 @@ class IntentionLedger:
         for oid, offer in offers.items():
             if offer["status"] != "no_reminder" or not self._saved_goal(offer):
                 continue
+            if offer["known_deadline_sim_hour"] is not None and sim_hour > offer["known_deadline_sim_hour"]:
+                continue
+            if previous.get("unanswered") and previous["sim_hour"] == sim_hour - 1:
+                for cue in previous["items"]:
+                    if cue["opportunity_id"] != oid:
+                        continue
+                    if cue["kind"] == "helper_became_available" and helper_available is not True:
+                        continue
+                    cues.append({**cue, "retry_after_unanswered": True})
             if help_changed:
                 cues.append(dict(opportunity_id=oid, kind="helper_became_available", sim_hour=sim_hour))
             for incoming in arrivals:
@@ -193,6 +202,11 @@ class IntentionLedger:
                                  activity_sim_hour=sim_hour - 1, channel=channel, openings=count))
         self.state["goal_cues"] = dict(sim_hour=sim_hour, helper_available=helper_available, items=cues)
         return deepcopy(cues)
+
+    def mark_cues_unanswered(self) -> None:
+        observed = self.state.get("goal_cues")
+        if observed and observed["items"]:
+            observed["unanswered"] = True
 
     def expire(self, sim_hour: int) -> list[str]:
         expired = []

@@ -2431,6 +2431,9 @@ class DigitalHelplessnessAgent(SocietyAgent):
                 else:
                     task_updates = {}
             if ledger is not None:
+                if (confidence_contract == "annotate_v1" and rollout_result is None
+                        and intention_audit["executed_choice"] is None):
+                    ledger.mark_cues_unanswered()
                 ledger.state["last_decided_hour"] = sim_hour
                 await self.memory.status.update("proto_goal_state_json", ledger.state)
                 target = ledger.state["goal"] if (ledger.goal or intention_audit["executed_choice"] == "drop_goal") else None
