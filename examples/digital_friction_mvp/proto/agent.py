@@ -66,6 +66,7 @@ from .memory.packet import (
     extract_cross_task_event_tail as _extract_cross_task_event_tail,
     extract_event_log_episodes,
     extract_same_task_event_tail as _extract_same_task_event_tail,
+    remember_plan_episode,
     support_snapshot_for_task as _support_snapshot_for_task,
 )
 from .psychology.helplessness import apply_helplessness_update
@@ -85,7 +86,7 @@ from .task_flow.outcome import (
     support_quality_from_env,
 )
 from .profile_buckets import age_bucket, persona_bucket
-from .retry_review import RETRY_REVIEW_VERSION, choose_retry_review
+from .retry_review import choose_retry_review
 from .runtime import (
     assign_task_with_entry_decision,
     build_stage_transition_updates,
@@ -1639,7 +1640,10 @@ class DigitalHelplessnessAgent(SocietyAgent):
             if _safe_int(getattr(outcome, "event_level_uncontrollability", 0)) > 0
             else "The experience still felt manageable."
         )
-        if episode and episode.get("support_delivery_status") == "delivered":
+        if outcome.outcome_type == "avoid_without_attempt":
+            description_text = f"I did not start {task_label}."
+            control_text = ""
+        elif episode and episode.get("support_delivery_status") == "delivered":
             task_result = "was completed" if outcome.success else "was not completed"
             description_text = f"I received family help with {task_label}. The task {task_result}."
         else:
@@ -1653,7 +1657,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
             f"[help={_stream_bool(getattr(outcome, 'help_used', False))}]"
             f"[negative={_stream_bool(getattr(outcome, 'negative_feedback', False))}]"
             f"[uncontrollability={_stream_uncontrollability(getattr(outcome, 'event_level_uncontrollability', 0))}] "
-            f"{description_text} {control_text}"
+            f"{description_text} {control_text}".rstrip()
         )
         memory_id = await self.memory.stream.add(
             topic="digital_task_episode",
@@ -1727,9 +1731,9 @@ class DigitalHelplessnessAgent(SocietyAgent):
             return None
         task_label = _stream_task_label(getattr(task, "task_family", ""))
         recovery_text = (
-            "After earlier failures, I completed it by myself and felt this task could still be learned."
+            "After earlier failures, the resident completed the task independently."
             if self_recovery
-            else "After earlier failures, useful guidance helped me complete it and regain some confidence."
+            else "After earlier failures, the task was completed with guidance."
         )
         if help_recovery and episode and episode.get("support_request_id"):
             recovery_text = (
@@ -1742,7 +1746,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
             f"[outcome={_stream_text(getattr(outcome, 'outcome_type', 'unknown'))}]"
             f"[strategy={_stream_text(getattr(strategy, 'strategy_type', 'unknown'))}]"
             f"[support_mode={_stream_text(getattr(outcome, 'support_mode', 'not_applicable'))}] "
-            f"I recovered in {task_label}. {recovery_text}"
+            f"[source=simulated_task_outcome] Task: {task_label}. {recovery_text}"
         )
         memory_id = await self.memory.stream.add(
             topic="digital_recovery_episode",
@@ -2213,6 +2217,8 @@ class DigitalHelplessnessAgent(SocietyAgent):
                 intention_args = dict(hourly_intention_mode=mode, available_opportunities=visible,
                                       current_intention=goal_before, goal_review_due=ledger.review_due(sim_hour),
                                       max_defer_hours=max_defer_hours)
+                if getattr(runtime_config, "proto_needs_sees_actionable_tasks", False):
+                    intention_args["needs_sees_actionable_tasks"] = True
                 intention_audit = {
                     "opportunity_ids": [item["opportunity_id"] for item in visible],
                     "goal_state_before": goal_before, "raw_choice": None, "accepted_choice": None,
@@ -2223,7 +2229,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
                     ).hexdigest()[:16],
                 }
                 if runtime_config.proto_app_entry_plan_prompt_version == RESIDENT_DECISION_PLAN_VERSION:
-                    intention_audit["retry_review_version"] = RETRY_REVIEW_VERSION
+                    intention_audit["retry_review_version"] = runtime_config.proto_retry_review_version
             elif runtime_config.proto_scheduled_login_hour is not None:
                 login = scheduled_login_for_day(
                     hour=runtime_config.proto_scheduled_login_hour, agent_id=int(self.id),
@@ -2264,6 +2270,9 @@ class DigitalHelplessnessAgent(SocietyAgent):
                         "proto_app_entry_rollout_rows_json", []
                     ),
                     recent_task_episodes=hourly_episodes,
+                    plan_event_log=event_log if ledger is not None else None,
+                    plan_episode_history=(await self.memory.status.get("proto_plan_episode_history", {})
+                                          if ledger is not None else None),
                     latest_reflection=current_daily_reflection,
                     helplessness=helplessness,
                     trust=trust,
@@ -2272,6 +2281,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
                         runtime_config.proto_app_entry_needs_prompt_version
                     ),
                     phone_use_needs_version=runtime_config.proto_app_entry_phone_use_needs_version,
+                    hourly_evidence_mode=runtime_config.proto_hourly_evidence_mode,
                     paired_environment_seed=runtime_config.proto_paired_environment_seed,
                     plan_prompt_version=(
                         runtime_config.proto_app_entry_plan_prompt_version
@@ -3267,6 +3277,14 @@ class DigitalHelplessnessAgent(SocietyAgent):
         )
         stage_name = str(env.get("digital_stage") or env.get("stage_name") or "stage")
         positive_event = outcome.outcome_type in {"success_self", "success_with_help"}
+        if positive_event:
+            reason_tag = "success_experience"
+        elif outcome.negative_feedback:
+            reason_tag = "negative_feedback"
+        elif outcome.avoid_reason == "low_value_avoid":
+            reason_tag = "low_value_avoid"
+        else:
+            reason_tag = "avoidance"
         episode_trace = {
             "episode_id": episode["episode_id"],
             "requested_strategy_type": requested_strategy.strategy_type,
@@ -3281,13 +3299,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
         decision = {
             **episode_trace,
             "primary_reason": outcome.outcome_type,
-            "reason_tags": (
-                ["success_experience"]
-                if positive_event
-                else ["negative_feedback"]
-                if outcome.negative_feedback
-                else ["avoidance"]
-            ),
+            "reason_tags": [reason_tag],
             "task_family": task.task_family,
             "friction_type": task.friction_type,
             "strategy_type": strategy.strategy_type,
@@ -3808,6 +3820,9 @@ class DigitalHelplessnessAgent(SocietyAgent):
         await self.memory.status.update(
             "recent_episode_buffer", memory_update["recent_episode_buffer"]
         )
+        if mode == "opportunity_v1":
+            plan_history = await self.memory.status.get("proto_plan_episode_history", {})
+            await self.memory.status.update("proto_plan_episode_history", remember_plan_episode(plan_history, episode))
         await self.memory.status.update(
             "rationale_memory", memory_update["rationale_memory"]
         )
@@ -3851,9 +3866,13 @@ class DigitalHelplessnessAgent(SocietyAgent):
                 review = await choose_retry_review(
                     llm=getattr(self, "llm", None), goal=goal_after, episode=episode, resident=profile_summary,
                     sim_hour=sim_hour, max_defer_hours=max_defer_hours, timeout=runtime_config.proto_llm_psychology_timeout,
+                    version=runtime_config.proto_retry_review_version,
                 )
                 if review["status"] == "scheduled":
                     ledger.schedule_retry(review["next_review_at_sim_hour"], sim_hour=sim_hour, max_defer_hours=max_defer_hours)
+                elif review["status"] == "no_reminder":
+                    ledger.decline_reminder()
+                if review["status"] in {"scheduled", "no_reminder"}:
                     await self.memory.status.update("proto_goal_state_json", ledger.state)
                 episode_trace["retry_review"] = review
                 attempt_payload = json.loads(attempt_row["payload_json"])

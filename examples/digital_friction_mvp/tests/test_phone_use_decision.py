@@ -151,6 +151,48 @@ def test_reachable_daytime_task_still_allows_freely_choosing_no_phone():
     assert result.plan.intent["kind"] == "no_app"
 
 
+def test_needs_visibility_changes_only_actionable_task_facts_in_the_actual_request():
+    replies = [json.dumps(_payload()), json.dumps(wire("no_app", []))]
+    control, visible = FakeLLM(list(replies)), FakeLLM(list(replies))
+    offers = [dict(OFFER, opportunity_id="offer-1", known_deadline_sim_hour=None, template={"hidden": True}),
+              dict(OFFER, opportunity_id="offer-2", visible_description="Check this appointment."),
+              dict(OFFER, opportunity_id="later", visible_from_sim_hour=82),
+              dict(OFFER, opportunity_id="expired", known_deadline_sim_hour=80),
+              dict(OFFER, opportunity_id="completed", status="completed")]
+    kwargs = dict(tick_seconds=9 * 3600 + 1, available_opportunities=offers)
+    run_hour(control, **kwargs)
+    result = run_hour(visible, needs_sees_actionable_tasks=True, **kwargs)
+    old, new = sent(control, 0), sent(visible, 0)
+    assert new["inputs"].pop("actionable_task_facts") == [
+        {"visible_description": "A login is available.", "required_channel": OFFER["required_channel"]},
+        {"visible_description": "Check this appointment.", "required_channel": OFFER["required_channel"],
+         "hours_until_known_deadline": 24},
+    ]
+    assert old == new and control.requests[0]["dialog"][0] == visible.requests[0]["dialog"][0]
+    assert control.requests[1]["dialog"] == visible.requests[1]["dialog"]
+    assert result.plan.intent["kind"] == "no_app"
+
+
+@pytest.mark.parametrize("review_due", [False, True])
+def test_needs_visibility_respects_waiting_and_queued_tasks(review_due):
+    current = dict(OFFER, status="deferred", goal_id="g1", next_review_at_sim_hour=81 if review_due else 90)
+    queued = dict(OFFER, opportunity_id="offer-2", visible_description="Queued task.")
+    needs = _payload() if review_due else _payload(phone_use_decision="leave_phone")
+    replies = [json.dumps(needs), json.dumps(wire("no_app", []))]
+    control, visible = FakeLLM(list(replies)), FakeLLM(list(replies))
+    kwargs = dict(tick_seconds=9 * 3600 + 1, current_intention=current,
+                  available_opportunities=[OFFER, queued], goal_review_due=review_due)
+    run_hour(control, **kwargs)
+    run_hour(visible, needs_sees_actionable_tasks=True, **kwargs)
+    if review_due:
+        assert sent(visible, 0)["inputs"]["actionable_task_facts"] == [
+            {"visible_description": OFFER["visible_description"], "required_channel": OFFER["required_channel"],
+             "hours_until_known_deadline": 24}]
+    else:
+        assert control.requests[0]["dialog"] == visible.requests[0]["dialog"]
+    assert control.requests[1]["dialog"] == visible.requests[1]["dialog"]
+
+
 def test_explicit_v3_free_hour_remains_replayable_without_a_phone_commitment():
     llm = FakeLLM([json.dumps(_payload()), json.dumps(wire("no_app", []))])
     run_hour(llm, plan_prompt_version="app_entry_plan_v3")

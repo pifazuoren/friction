@@ -57,6 +57,8 @@ friction worlds 负责研究“无助感怎么形成”。
 - Day 4-7 baseline 必须由 agent 自己滚动生成 hourly app entry bundle。
 - Day 4-7 真实数据只能用于最终验证，不能在 rollout 时提供给 agent。
 - 1 小时仿真步长不等于 1 小时只能有 1 个 app context；完整 bundle 保留多 context，任务链只消费 primary_context。
+- TalkingData 真实数据本身没有 need 标签。Day 1-3 replay 只能说明“这一小时观察到了哪些 app context”，不能反推出“老人当时一定是什么 digital need”。
+- `primary_context` 不是用户这一小时唯一的 need，也不是唯一 app 场景；它只是从 hourly bundle 中派生出来、供 task occurrence gate 使用的主 context。
 - App entry 是 observable behavior，helplessness 是 latent state。
 - Helplessness 必须影响后续 app entry，否则它只是结果曲线，不是 learned helplessness 机制。
 - 当前小时的 outcome 只能影响下一小时及之后，不能回流影响当前小时 app entry。
@@ -215,13 +217,23 @@ no_app_need
 - need_confidence
 - need_reasoning
 
+边界：
+
+- Digital Needs Layer 对应 AgentSociety 原生 NeedsBlock，职责是判断“当前数字需求是什么”，不是直接决定最终 app entry 行为。
+- `current_digital_need` 是主导需求 / 动机状态，例如 `finance_need`、`social_need`、`avoidance_need`、`no_app_need`。
+- Digital Needs Layer 不直接输出 `primary_context`，也不直接输出完整 `app_context_counts`。
+- 它给 Candidate App Context Layer 和 TPB Decision Layer 提供输入：哪些 context 应进入候选池、是否大概率 active、预期使用强度大概多高。
+- `need_reasoning` 是解释为什么出现这个 digital need，不等于最终行为本身。
+- Digital Needs 是 Day 4-7 自主生成 app entry 时的 latent motivation layer，不是 TalkingData 中可观测到的标签。
+- Day 1-3 replay 不给每个 bundle 标注真实 need，也不把 `primary_context` 反推成 `current_digital_need`；Day 1-3 只沉淀 habit / exposure / intensity / task experience。
+
 Todo：
 
 - [ ] 设计 digital needs schema
 - [ ] 明确每类 need 与 app context 的候选映射
 - [ ] 决定 needs 是 rule-first、LLM-first 还是 hybrid
 - [ ] 增加 no_app / avoidance 作为合法 need
-- [ ] 让 needs 不只决定 primary_context，也影响 active_or_not 与 intensity
+- [ ] 确保 needs 不直接决定 `primary_context`；needs 只提供数字需求、active 倾向、intensity hint 和候选 context 权重提示
 
 ### 3. Candidate App Context Layer
 
@@ -239,6 +251,8 @@ Todo：
 - 强习惯 app context 要保留惯性。
 - 不能因为一次任务失败就让所有 app context 都消失。
 - 高 helplessness 主要影响高任务压力、高摩擦 app context，不应过度影响娱乐、社交等普通使用。
+- Candidate layer 是 Digital Needs 到 bundle 的中间层：同一个 `finance_need` 也可以保留 communication / device tool / habit contexts，因为真实一小时可能包含多个 app context。
+- Candidate layer 输出的是候选 context pool 和权重提示，不是最终单选结果。
 
 Todo：
 
@@ -251,6 +265,14 @@ Todo：
 ### 4. TPB Decision Layer
 
 目标：借用 AgentSociety 原生 PlanBlock 的 Theory of Planned Behavior 思路，让 hourly app entry bundle 的生成有心理解释。
+
+边界：
+
+- TPB Decision Layer 对应 AgentSociety 原生 PlanBlock：在已有 digital need 和候选 contexts 的基础上，决定这一小时具体如何使用手机。
+- 这一层输出的是完整 hourly app entry bundle，而不是只输出 `primary_context`。
+- `primary_context` 是从 `app_context_counts` 中派生出来给 task occurrence gate 使用的主 context；完整 `app_context_counts` 仍然进入 app exposure / habit memory 和 Day 4-7 validation。
+- 因此流程是 `digital need -> candidate context pool -> TPB decision -> hourly bundle -> primary_context -> task gate`，不能退回 `digital need -> primary_context` 的单 context 旧路径。
+- 即使当前 digital need 是 `finance_need`，最终 bundle 仍可包含 communication、device tool、media 等其他 context；这表示“主导动机偏金融”，不表示这一小时只有金融需求或只使用金融 app。
 
 三个核心评分：
 
@@ -296,6 +318,7 @@ Todo：
 - [ ] 约束 active_event_app_exposures 的范围来自 Day 1-3 个体强度分布
 - [ ] 约束 app_context_counts 的总和等于 active_event_app_exposures
 - [ ] 约束 primary_context 必须来自 app_context_counts 中出现的 context
+- [ ] 明确 `primary_context` 只服务于 task gate；完整 `app_context_counts` 必须保留给 memory / validation
 - [ ] 把 helplessness / controllability / recent memory 作为输入
 - [ ] 记录 TPB 分数，方便后续分析和消融
 
@@ -533,59 +556,259 @@ friction effect = friction world - baseline world
 
 ## 推荐实现顺序
 
-### Phase 0: 固化当前可跑 baseline
+建议不要直接从 helplessness feedback 开始做。更稳的顺序是：先固化当前可跑版本，再把 app entry 从单个 context 升级成 hourly bundle，然后做 Day 1-3 replay、Day 4-7 baseline rollout，等 baseline app entry 能和 held-out TalkingData 对上以后，再接入 helplessness feedback 和 friction worlds。
 
-- [ ] 保存当前 occurrence gate 版本结果
-- [ ] 记录 task density、helplessness_delta、app context 分布
-- [ ] 确保所有关键中间变量进入 summary
+```text
+Phase 0 当前 baseline 固化
+-> Phase 1 bundle type / loader / validator
+-> Phase 2 Day 1-3 replay calibration
+-> Phase 3 Day 4-7 memory-driven baseline rollout
+-> Phase 4 helplessness feedback to app entry
+-> Phase 5 friction worlds counterfactual
+-> Phase 6 validation / ablation / report
+```
 
-### Phase 1: Day 1-3 Replay Calibration
+### Phase 0: 固化当前可跑 Baseline
 
-- [ ] 为选出的 device_id 读取 Day 1-3 真实 hourly app entry bundle
-- [ ] 将 Day 1-3 bundle 作为 forced exposure 输入 agent
-- [ ] 将 bundle 中所有 context counts 写入 habit memory
-- [ ] 从 bundle 中选择 primary_context 进入 gate
-- [ ] 在 forced exposure 后运行 task occurrence gate
-- [ ] gate fail 时记录 context-only app use
-- [ ] gate pass 时按 baseline 正常流程运行 strategy / outcome / helplessness update
-- [ ] 每天结束运行 daily reflection
-- [ ] 生成 per-device habit memory
-- [ ] 生成 per-device hourly app context summary
-- [ ] 生成 initial digital confidence / friction sensitivity
-- [ ] 保存 Day 4 开始时的 memory / state snapshot
-- [ ] 检查 Day 1-3 replay 后 helplessness 是否异常飙升
+目标：在改 app entry 之前，先保存当前 single-context app entry + occurrence gate 版本，作为后续回归对照。
 
-### Phase 2: Memory-Driven Day 4-7 App Entry
+要做：
 
-- [ ] Day 4-7 不直接读取 validation prior
-- [ ] Day 4-7 app entry 不再 forced by TalkingData
-- [ ] 每小时根据 Day 1-3 memory / needs / TPB 生成 hourly app entry bundle
-- [ ] 决定 active_or_not
-- [ ] 决定 active_event_app_exposures
-- [ ] 决定 app_context_counts
-- [ ] 决定 primary_context
-- [ ] 输出 app entry decision audit
-- [ ] 与真实 Day 4-7 做 held-out validation
+- [ ] 固定当前代码 commit / branch。
+- [ ] 保存当前能跑通的 config、seed、world batch。
+- [ ] 保存当前 occurrence gate 版本结果。
+- [ ] 记录 task density、task_generated_rate、task_occurrence_gate_pass_rate。
+- [ ] 记录 selected_app_context / primary_context 分布。
+- [ ] 记录 helplessness_delta、negative_feedback_rate、avoid / abandon / help-seeking。
+- [ ] 确保所有关键中间变量进入 summary 或 artifact。
+- [ ] 确认当前 gate prior 只来自 reference，不读取 Day 4-7 validation 数据。
 
-### Phase 3: Helplessness Feedback
+产出：
 
-- [ ] 将 helplessness / controllability / frustration 接入 app entry decision
-- [ ] 检查 feedback 是否只影响 t+1 及以后
-- [ ] 进行 no-feedback 消融
+- 当前 baseline snapshot。
+- 当前实验指标表。
+- 后续重构的回归对照。
 
-### Phase 4: Friction Worlds Counterfactual
+验收：
 
-- [ ] 固定同一批 agent 与 seed
-- [ ] 跑 baseline / high friction low assist / high friction high assist / low friction high assist
-- [ ] 输出 paired diffs
-- [ ] 解释 friction effect
+- [ ] 当前实验能稳定跑通。
+- [ ] 后续每次改造都能和这个 snapshot 做对比。
 
-### Phase 5: Paper/Report 写法
+### Phase 1: 建立 Hourly App Entry Bundle 数据入口
 
-- [ ] 明确 app entry 是 observable validation layer
-- [ ] 明确 helplessness 是 latent mechanism
-- [ ] 明确 TalkingData 不能验证 helplessness，只验证 baseline behavior
-- [ ] 把结论写成 counterfactual simulation，而不是真实心理状态预测
+目标：先把 app entry 的数据单位从单个 app context 升级为 hourly app entry bundle，但暂时不接入 agent 主流程。
+
+要做：
+
+- [ ] 新增 `HourlyAppEntryBundle` 类型。
+- [ ] 字段包含 `device_id`、`day`、`hour`、`active`、`active_event_app_exposures`、`app_context_counts`、`primary_context`、`source`。
+- [ ] 实现 bundle loader，读取清洗好的 Day 1-3 reference hourly bundle。
+- [ ] 实现 bundle schema validator。
+- [ ] 校验 `sum(app_context_counts) == active_event_app_exposures`。
+- [ ] 校验 inactive hour 必须满足 `active=false`、exposures 为 0、`primary_context=no_app_context`。
+- [ ] 校验 active hour 的 `primary_context` 必须来自 `app_context_counts`，或有明确 fallback 规则。
+- [ ] 加 validation leakage guard，runtime 阶段禁止读取 Day 4-7 validation bundle。
+
+建议文件：
+
+```text
+examples/digital_friction_mvp/proto/app_entry/bundle.py
+examples/digital_friction_mvp/proto/app_entry/bundle_loader.py
+examples/digital_friction_mvp/tests/test_app_entry_bundle.py
+```
+
+产出：
+
+- 可复用的 hourly bundle 类型。
+- Day 1-3 reference bundle loader。
+- schema validation 测试。
+
+验收：
+
+- [ ] 能读取 10 人 x Day 1-3 x 24 小时 bundle。
+- [ ] bundle schema 全部通过。
+- [ ] 这一阶段不改变 agent 行为，不影响当前实验可跑性。
+
+### Phase 2: Day 1-3 Replay Calibration
+
+目标：用 Day 1-3 TalkingData replay 形成每个 agent 的初始 habit memory / episodic memory / structured state。
+
+要做：
+
+- [ ] 为选出的 agent 绑定对应 `device_id`。
+- [ ] 为每个 `device_id` 读取 Day 1-3 真实 hourly app entry bundle。
+- [ ] 将 Day 1-3 bundle 作为 forced exposure 输入 agent，app entry 不由 agent 自主选择。
+- [ ] 将 bundle 中所有 app_context_counts 写入 habit memory。
+- [ ] 更新 hourly activity rhythm、hourly intensity memory、context preference memory。
+- [ ] 从 bundle 中选择 `primary_context` 进入 task occurrence gate。
+- [ ] 在 forced exposure 后运行 task occurrence gate。
+- [ ] gate fail 时记录 context-only app use。
+- [ ] gate pass 时按 baseline 正常流程运行 strategy / outcome / helplessness update。
+- [ ] 确保非 primary context 只进入 exposure / memory，不直接进入 task chain。
+- [ ] 确保一个小时最多生成一个 DigitalTask。
+- [ ] 每天结束运行 daily reflection。
+- [ ] 生成 per-device habit memory。
+- [ ] 生成 per-device hourly app context summary。
+- [ ] 生成 initial digital confidence / friction sensitivity proxy。
+- [ ] 保存 Day 4 开始时的 memory / state snapshot。
+- [ ] 检查 Day 1-3 replay 后 helplessness 是否异常飙升。
+
+注意：
+
+- Day 1-3 的真实数据只提供 app exposure，不提供真实 task outcome。
+- Day 1-3 的 task / outcome / helplessness 是模型机制生成的 latent state，不是 TalkingData 观测标签。
+- Day 1-3 是 habit source，不是 Day 4-7 prediction template。
+- 不应只沉淀 top context，也要沉淀 context counts 和 intensity。
+
+产出：
+
+- Day 4 初始 memory / state snapshot。
+- per-device habit memory。
+- replay audit。
+
+验收：
+
+- [ ] Day 1-3 replay 能完整跑完。
+- [ ] 非任务型 app use 不直接触发 helplessness update。
+- [ ] task density 仍受 occurrence gate 控制。
+- [ ] replay 后 helplessness 不应异常塌陷或飙升。
+
+### Phase 3: Memory-Driven Day 4-7 App Entry
+
+目标：Day 4-7 baseline 不再 forced by TalkingData，而是由 agent 根据 Day 1-3 memory / needs / TPB 自主生成 hourly app entry bundle。
+
+要做：
+
+- [ ] Day 4-7 rollout 不直接读取 validation prior。
+- [ ] Day 4-7 app entry 不再 forced by TalkingData。
+- [ ] 实现 digital needs layer。
+- [ ] 支持 `social_need`、`entertainment_need`、`finance_need`、`tool_need`、`health_need`、`habitual_check_need`、`idle_browse_need`、`avoidance_need`、`no_app_need`。
+- [ ] Digital needs layer 只判断当前数字需求、active 倾向、intensity hint 和 reasoning，不直接决定 `primary_context`。
+- [ ] 实现 candidate app context pool。
+- [ ] candidate 来源包括个体 Day 1-3 使用过的 contexts、老年群体 common contexts、当前 need 对应 contexts、`no_app_context`。
+- [ ] 给每个 candidate 标注 task pressure / friction sensitivity。
+- [ ] 实现 TPB-style app entry decision。
+- [ ] 输出 `attitude`、`subjective_norm`、`perceived_control`、`confidence`、`reasoning`。
+- [ ] 决定 active_or_not。
+- [ ] 决定 active_event_app_exposures。
+- [ ] 决定 app_context_counts。
+- [ ] 从 app_context_counts 中派生 primary_context，供 task gate 使用；完整 bundle 仍保留给 memory / validation。
+- [ ] 输出 app entry decision audit。
+- [ ] 限制 LLM 只能从候选 app contexts 中选择。
+- [ ] 约束 active_event_app_exposures 的范围来自 Day 1-3 个体强度分布。
+- [ ] 约束 app_context_counts 的总和等于 active_event_app_exposures。
+- [ ] 约束 primary_context 必须来自 app_context_counts 中出现的 context。
+- [ ] 与真实 Day 4-7 做 held-out validation。
+
+产出：
+
+- Day 4-7 simulated hourly app entry bundle。
+- app entry decision audit。
+- baseline vs held-out validation 指标。
+
+验收：
+
+- [ ] Day 4-7 baseline rollout 不读取 validation。
+- [ ] 能生成 10 人 x Day 4-7 x 24 小时 bundle。
+- [ ] bundle 结构合法。
+- [ ] baseline 的 active pattern、intensity、app_context distribution、primary_context distribution 与 held-out validation 在合理范围内。
+- [ ] 个体层面 app context 偏好有一定保留。
+
+### Phase 4: Helplessness Feedback to App Entry
+
+目标：让 helplessness 从结果曲线变成真正影响后续行为的 latent mechanism，形成 learned helplessness 闭环。
+
+要做：
+
+- [ ] 将 helplessness_score 接入 app entry decision。
+- [ ] 将 perceived_controllability / frustration / avoidance_tendency 接入 app entry decision。
+- [ ] 将 controllable_success_memory / task-family memory 接入 app entry decision。
+- [ ] 设计 helplessness 对 app context 的 penalty 函数。
+- [ ] 区分强习惯 app 与高任务压力 app。
+- [ ] 高 helplessness 主要降低高摩擦、高任务压力 app context 的进入概率。
+- [ ] 避免 helplessness 过度影响娱乐、社交等低任务压力 context。
+- [ ] 避免一次失败导致全局 app 使用崩塌。
+- [ ] 检查 feedback 是否只影响 t+1 及以后，不能回流影响当前小时 app entry。
+- [ ] 进行 no-feedback 消融。
+
+产出：
+
+- helplessness -> app entry feedback 函数。
+- no-feedback ablation 配置。
+- feedback audit 字段。
+
+验收：
+
+- [ ] high friction world 中，helplessness 上升后，高任务压力 app context 进入概率下降。
+- [ ] 低任务压力 context 不应全部消失。
+- [ ] no-feedback ablation 中，上述变化应明显减弱。
+
+### Phase 5: Friction Worlds Counterfactual
+
+目标：在同一 agent 底座上加入不同 friction / support 条件，分析相对 baseline 的反事实变化。
+
+要做：
+
+- [ ] 固定同一批 agent、device_id 与 seed。
+- [ ] 确保各 world 从同一个 Day 4 初始 memory / state snapshot 开始。
+- [ ] 跑 baseline_low_friction。
+- [ ] 跑 high_friction_low_assist。
+- [ ] 跑 high_friction_high_assist。
+- [ ] 跑 low_friction_high_assist。
+- [ ] 输出 paired diffs。
+- [ ] 解释 friction effect。
+- [ ] 比较 task completion、failure、abandon、avoid、seek-help。
+- [ ] 比较 helplessness_delta、high-pressure context exposure、task persistence。
+
+注意：
+
+- friction worlds 不和真实 Day 4-7 做绝对准确率比较。
+- 真实 Day 4-7 只用于校验 baseline app entry 行为底座。
+
+验收：
+
+- [ ] high friction low assist 最差。
+- [ ] high friction high assist 比 high friction low assist 有缓冲。
+- [ ] low friction high assist 更接近低伤害或恢复。
+- [ ] friction effect 能用 paired diff 解释。
+
+### Phase 6: Validation / Ablation / Report
+
+目标：完成 app entry validation、机制验证、消融实验和论文/汇报口径整理。
+
+App Entry Validation：
+
+- [ ] Day 4-7 baseline app-context bundle 分布接近真实 validation。
+- [ ] 小时级 active_or_not 接近真实 validation。
+- [ ] 小时级 active_event_app_exposures 强度接近真实 validation。
+- [ ] 小时级 app_context_counts 接近真实 validation。
+- [ ] primary_context 分布接近真实 validation。
+- [ ] 个体层面 app context 偏好有一定保留。
+- [ ] no_app / context_only / task_episode 比例合理。
+
+Mechanism Validation：
+
+- [ ] baseline helplessness_delta 不应过大。
+- [ ] high friction low assist 的 helplessness_delta 高于 baseline。
+- [ ] high friction high assist 的上升被 support 缓冲。
+- [ ] low friction high assist 应更接近恢复或低伤害。
+- [ ] helplessness 上升能影响后续 app entry / avoid / seek-help。
+
+Ablation：
+
+- [ ] No occurrence gate。
+- [ ] No memory feedback。
+- [ ] No helplessness feedback to app entry。
+- [ ] No controllability。
+- [ ] No helper support。
+- [ ] Rule-only app entry vs LLM/TPB app entry。
+
+Report 写法：
+
+- [ ] 明确 app entry 是 observable validation layer。
+- [ ] 明确 helplessness 是 latent mechanism。
+- [ ] 明确 TalkingData 不能验证 helplessness，只验证 baseline behavior。
+- [ ] 把结论写成 counterfactual simulation，而不是真实心理状态预测。
 
 ## 论文表述建议
 

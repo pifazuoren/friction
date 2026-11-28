@@ -316,6 +316,33 @@ def test_event_appraisal_parses_json_and_caps_shift(monkeypatch) -> None:
         assert abs(result.final_after[field] - result.rule_after[field]) <= 2.0001
 
 
+def test_optional_emotion_judgment_distinguishes_reasons_for_not_starting(monkeypatch):
+    clear_llm_psychology_caches()
+    _set_hybrid_env(monkeypatch)
+    monkeypatch.setenv("PROTO_LLM_PSYCHOLOGY_CACHE_ENABLED", "true")
+    reply = json.dumps(dict(anxiety=6, frustration=4, relief=2, confidence=4,
+                            judge_confidence=0.9, reason="concern about the task"))
+    llm = _DummyLLM([reply, reply])
+    emotion = dict(anxiety=4, frustration=3, relief=2, confidence=5, last_updated_day=0)
+    for reason in ("risk_avoid", "low_value_avoid"):
+        outcome = _make_outcome("avoid_without_attempt")
+        outcome.avoid_reason, outcome.avoid_reason_source = reason, "rule_task_appraisal"
+        result = asyncio.run(resolve_event_appraisal(
+            llm=llm, task=_make_task(), strategy=AttemptStrategy(strategy_type="avoid"),
+            outcome=outcome, helplessness_now=50, consecutive_failures_before=0,
+            digital_emotion_state=emotion, task_domain_snapshot={}, help_effect_snapshot={},
+            recent_episode_summary={}, day=0,
+        ))
+        assert not result.cache_hit and result.source == "hybrid_shifted"
+        event = _extract_last_user_payload(llm)["current_event"]
+        assert (event["avoid_reason"], event["avoid_reason_source"]) == (reason, "rule_task_appraisal")
+        if reason == "low_value_avoid":
+            assert result.rule_after == result.emotion_before
+            assert result.final_after["anxiety"] == 6
+        else:
+            assert result.rule_after["anxiety"] > result.emotion_before["anxiety"]
+
+
 def test_event_appraisal_falls_back_for_low_confidence(monkeypatch) -> None:
     clear_llm_psychology_caches()
     _set_hybrid_env(monkeypatch)

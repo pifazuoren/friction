@@ -180,6 +180,85 @@ def test_legacy_observation_and_plan_do_not_expose_new_choices():
     assert "intent_contract" not in llm.requests[0]["dialog"][1]["content"]
 
 
+def test_only_actionable_families_recall_recent_dated_facts_without_duplicate_attempts():
+    from proto.app_entry.rollout import _with_plan_opportunities
+    from proto.memory.packet import remember_plan_episode
+
+    offers = [
+        OFFER, {**OFFER, "opportunity_id": "pay:1", "task_family": "payment"},
+        {**OFFER, "opportunity_id": "later:1", "task_family": "later", "visible_from_sim_hour": 82},
+    ]
+    recent = []
+    history = {}
+    event_log = []
+    for family in ("login", "payment", "later"):
+        for h in range(3):
+            fact = {"task_family": family, "day": 2, "tick_seconds": h * 3600, "task_id": family,
+                    "episode_id": f"{family}-{h}", "outcome_type": "success_self", "strategy_type": "attempt_self"}
+            event_log.append({"scenario": family, "day": 2, "t": h * 3600, "attempt_uid": family,
+                              "decision": fact})
+            history = remember_plan_episode(history, fact)
+        assert [r["episode_id"] for r in history[family]] == [f"{family}-1", f"{family}-2"]
+        if family == "login":
+            # An old cache row with a known attempt time but no ID can be matched to the recorded ID.
+            recent.append({k: v for k, v in fact.items() if k != "episode_id"})
+    event_log.append({"scenario": "login", "decision": {"episode_id": "undated"}})
+    base = {**packet(), "recent_task_episodes": recent}
+
+    def plan_for(goal, due):
+        return _with_plan_opportunities(
+            base, "opportunity_v1", offers, goal, due, 24, recent,
+            plan_event_log=event_log, plan_episode_history=history,
+        )
+
+    observed = plan_for(None, True)
+    expected = {"login-1", "login-2", "payment-1", "payment-2"}
+    assert set(observed["related_task_episode_ids"]) == expected
+    assert len(observed["recent_task_episodes"]) == 4
+    assert {r["episode_id"] for r in observed["recent_task_episodes"]} == expected
+    assert all(r["outcome_type"] == "success_self" for r in observed["recent_task_episodes"])
+    goal = {**OFFER, "goal_id": "g-login", "status": "deferred", "next_review_at_sim_hour": 90}
+    assert plan_for(goal, True)["related_task_episode_ids"] == ["login-1", "login-2"]
+    waiting = plan_for(goal, False)
+    assert waiting["related_task_episode_ids"] == [] and waiting["recent_task_episodes"] == recent
+
+
+def test_old_logs_with_partial_clocks_filter_equal_and_future_events():
+    from proto.memory.packet import recall_plan_episodes
+
+    def log(episode_id, clock, detail):
+        return {"scenario": "login", **clock, "decision": {"episode_id": episode_id, **detail}}
+
+    logs = [
+        log("yesterday", {}, {"day": 2}),
+        log("earlier-today", {"day": 3, "hour": 8, "t": None}, {}),
+        log("same-hour", {"day": 3, "hour": 9}, {}),
+        log("later-today", {"day": 3, "hour": 11}, {}),
+        log("exact-tick", {"day": 3, "t": None}, {"tick_seconds": 9 * 3600}),
+        log("tomorrow", {"day": None}, {"day": 4, "tick_seconds": 100}),
+        log("unknown-day", {"hour": 3}, {}),
+    ]
+    facts = recall_plan_episodes(
+        families={"login"}, recent=[], history=None, event_log=logs, simulation_day=3, tick_seconds=9 * 3600,
+    )
+    assert [r["episode_id"] for r in facts] == ["yesterday", "earlier-today"]
+    assert "hour" not in facts[0] and "tick_seconds" not in facts[0]
+    assert facts[1]["hour"] == 8 and "tick_seconds" not in facts[1]
+
+
+def test_sparse_persisted_family_does_not_abort_otherwise_valid_plan_or_task():
+    from proto.memory.packet import recall_plan_episodes, remember_plan_episode
+
+    episode = {"task_family": "login", "episode_id": "valid", "day": 2, "outcome_type": "success_self"}
+    for history in ({"login": None}, {"login": [None, {}, {"task_family": "other"}]}):
+        assert remember_plan_episode(history, {}) == history
+        assert remember_plan_episode(history, episode)["login"] == [episode]
+        assert recall_plan_episodes(
+            families={"login"}, recent=[None, {}, episode], history=history,
+            event_log=[None], simulation_day=3, tick_seconds=9 * 3600,
+        ) == [episode]
+
+
 @pytest.mark.parametrize(
     "action,fields",
     [

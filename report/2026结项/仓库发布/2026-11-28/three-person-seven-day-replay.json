@@ -1,0 +1,23 @@
+{
+  "original_run": "scheduled_login_20261128_202850_cf302d",
+  "restored_run": "scheduled_login_20261128_204614_de48e7",
+  "independent_trajectories": 1,
+  "comparison": {
+    "residents": 3,
+    "matched_hours": 288,
+    "verified_model_exchanges": 785,
+    "event_counts": {
+      "app_entry/entry": 288,
+      "app_needs/phone_use_resolution": 81,
+      "hourly_intention/goal_outcome": 27,
+      "hourly_intention/hourly_intention": 288,
+      "hourly_intention/opportunity_published": 12,
+      "outcome/sample": 10,
+      "strategy/sample": 27,
+      "task/decision": 27
+    },
+    "model_replay": "all recorded exchanges consumed without a new model call",
+    "scope": "unchanged digital decision workflow, days 4 through 7",
+    "matched_daily_status_rows": 15
+  }
+}

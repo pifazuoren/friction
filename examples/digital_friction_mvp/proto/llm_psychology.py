@@ -840,7 +840,9 @@ def _dominant_strategy_from_weights(weights: dict[str, float]) -> str:
     )[0]
 
 
-def _rule_emotion_deltas(outcome_type: str) -> dict[str, float]:
+def _rule_emotion_deltas(outcome_type: str, avoid_reason: str = "not_applicable") -> dict[str, float]:
+    if outcome_type == "avoid_without_attempt" and avoid_reason == "low_value_avoid":
+        return {}
     mapping = {
         "success_self": {
             "anxiety": -1.0,
@@ -886,9 +888,10 @@ def _apply_rule_emotion_update(
     *,
     state: DigitalEmotionState,
     outcome_type: str,
+    avoid_reason: str = "not_applicable",
     day: int,
 ) -> DigitalEmotionState:
-    deltas = _rule_emotion_deltas(outcome_type)
+    deltas = _rule_emotion_deltas(outcome_type, avoid_reason)
     return DigitalEmotionState(
         anxiety=_clamp(state.anxiety + deltas.get("anxiety", 0.0), 0.0, 10.0),
         frustration=_clamp(
@@ -1359,6 +1362,8 @@ def _build_event_appraisal_cache_key(
         _difficulty_bucket(float(task.difficulty)),
         str(strategy.strategy_type),
         str(outcome.outcome_type),
+        str(outcome.avoid_reason),
+        str(outcome.avoid_reason_source),
         int(outcome.support_quality),
         _helplessness_bucket(float(helplessness_now)),
         _emotion_bucket(float(emotion_before.anxiety)),
@@ -1843,6 +1848,7 @@ async def resolve_event_appraisal(
     rule_after_state = _apply_rule_emotion_update(
         state=decayed_state,
         outcome_type=outcome.outcome_type,
+        avoid_reason=outcome.avoid_reason,
         day=int(day),
     )
     emotion_before = _emotion_dict(decayed_state)
@@ -1898,6 +1904,8 @@ async def resolve_event_appraisal(
                     "difficulty": round(float(task.difficulty), 4),
                     "strategy_type": strategy.strategy_type,
                     "outcome_type": outcome.outcome_type,
+                    **({"avoid_reason": outcome.avoid_reason, "avoid_reason_source": outcome.avoid_reason_source}
+                       if outcome.outcome_type == "avoid_without_attempt" else {}),
                     "support_quality": int(outcome.support_quality),
                     "friction_tier": int(outcome.friction_tier),
                 },
@@ -2032,6 +2040,7 @@ def _build_reflection_summary(
     success_with_help_count = 0
     help_failure_count = 0
     avoid_count = 0
+    low_value_avoid_count = 0
     negative_count = 0
     last_outcome = ""
 
@@ -2058,6 +2067,8 @@ def _build_reflection_summary(
             help_failure_count += 1
         elif outcome_type == "avoid_without_attempt":
             avoid_count += 1
+            if item.get("decision", {}).get("avoid_reason") == "low_value_avoid":
+                low_value_avoid_count += 1
         if outcome_type in {
             "failure_after_attempt",
             "failure_even_with_help",
@@ -2072,9 +2083,10 @@ def _build_reflection_summary(
     )
     success_count = success_self_count + success_with_help_count
     help_effective = success_with_help_count > help_failure_count
-    if avoid_count > 0 and avoid_count >= max(success_count, negative_count):
+    other_avoid_count = avoid_count - low_value_avoid_count
+    if other_avoid_count > 0 and other_avoid_count >= max(success_count, negative_count):
         mastery_signal = "avoidance"
-    elif success_self_count > 0 and negative_count == 0 and avoid_count == 0:
+    elif success_self_count > 0 and negative_count == 0 and other_avoid_count == 0:
         mastery_signal = "success"
     elif negative_count > success_count:
         mastery_signal = "struggle"
@@ -2089,6 +2101,7 @@ def _build_reflection_summary(
         "success_with_help_count": success_with_help_count,
         "help_failure_count": help_failure_count,
         "avoid_count": avoid_count,
+        **({"low_value_avoid_count": low_value_avoid_count} if low_value_avoid_count else {}),
         "negative_count": negative_count,
         "help_effective": help_effective,
         "mastery_signal": mastery_signal,
@@ -2097,6 +2110,8 @@ def _build_reflection_summary(
 
 
 def _fallback_reflection_text(summary: dict[str, Any]) -> str:
+    if summary.get("low_value_avoid_count", 0) > 0 and summary["low_value_avoid_count"] == summary["event_count"]:
+        return "昨天有事情没有开始办理"
     if int(summary.get("help_failure_count", 0)) > 0:
         return "昨天有人帮也没做成，我还是没底"
     if str(summary.get("mastery_signal")) == "success":

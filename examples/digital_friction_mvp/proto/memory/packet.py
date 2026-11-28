@@ -146,6 +146,7 @@ def support_snapshot_for_task(
 def extract_event_log_episodes(
     event_log: Any, *, task_family: str | None = None, limit: int = 5,
     simulation_day: int | None = None, tick_seconds: float | None = None,
+    require_known_day: bool = False,
 ) -> list[dict[str, Any]]:
     """Recover documented fields from completed legacy log events without inferring outcomes."""
     if not isinstance(event_log, list) or limit <= 0:
@@ -162,10 +163,16 @@ def extract_event_log_episodes(
             continue
         row = {
             **decision, "task_id": item.get("attempt_uid") or decision.get("task_id"),
-            "task_family": family, "day": item.get("day"),
-            "tick_seconds": item.get("t", decision.get("tick_seconds")),
+            "task_family": family,
         }
-        if row["tick_seconds"] is not None:
+        # Historical records may carry a day/hour without an exact tick, or
+        # place the clock in the decision. Only copy explicitly recorded values.
+        row.update({k: item[k] for k in ("day", "hour", "tick_seconds") if item.get(k) is not None})
+        if item.get("t") is not None:
+            row["tick_seconds"] = item["t"]
+        if require_known_day and _known_number(row.get("day")) is None:
+            continue
+        if row.get("tick_seconds") is not None:
             tick = _known_number(row["tick_seconds"])
             if tick is None:
                 continue
@@ -187,6 +194,103 @@ def extract_event_log_episodes(
         if len(tail) >= limit:
             break
     return compact_recent_episodes(list(reversed(tail)), limit=limit)
+
+
+# Operational facts in the simulated world. A helper's recorded response describes
+# the interaction; it does not measure what the resident learned or felt.
+TASK_FACT_FIELDS = frozenset({
+    "episode_id", "task_id", "day", "tick_seconds", "hour", "task_family",
+    "requested_strategy_type", "strategy_type", "outcome_type", "help_used",
+    "help_source", "support_request_id", "support_delivery_status", "support_mode",
+    "requested_support_style", "requested_support_style_source", "support_style",
+    "autonomy_preservation", "proxy_completion_level", "completion_action", "instruction_quality",
+})
+PLAN_EPISODES_PER_FAMILY = 2
+
+
+def _same_episode(first: dict, second: dict) -> bool:
+    if first.get("episode_id") and second.get("episode_id"):
+        return first["episode_id"] == second["episode_id"]
+    # Some older events omitted the episode ID. A task ID alone is shared by retries.
+    key = ("task_family", "task_id", "day", "tick_seconds")
+    if all(first.get(k) is not None for k in key) and first["task_id"]:
+        return all(first[k] == second.get(k) for k in key)
+    return first == second
+
+
+def _episode_time(row: dict) -> tuple[float, float]:
+    day = _known_number(row.get("day"))
+    tick = _known_number(row.get("tick_seconds"))
+    hour = _known_number(row.get("hour"))
+    return (day if day is not None else -1,
+            tick if tick is not None else (hour * 3600 if hour is not None else -1))
+
+
+def _plan_episode_fact(episode: dict) -> dict:
+    # The hourly packet supplies psychological state separately.
+    records = compact_recent_episodes([episode])
+    return {key: value for key, value in records[0].items() if key in TASK_FACT_FIELDS} if records else {}
+
+
+def _retained_family_facts(history: dict | None, family: str) -> list[dict]:
+    rows = history.get(family) if isinstance(history, dict) else None
+    if not isinstance(rows, list):
+        return []
+    return [row for row in rows if isinstance(row, dict) and row.get("task_family") == family]
+
+
+def remember_plan_episode(history: dict | None, episode: dict) -> dict:
+    """Retain completed facts per family across stage-local event-log resets."""
+    history = dict(history) if isinstance(history, dict) else {}
+    fact = _plan_episode_fact(episode)
+    family = fact.get("task_family")
+    if not isinstance(family, str) or not family.strip() or _known_number(fact.get("day")) is None:
+        return history
+    prior = [r for r in _retained_family_facts(history, family) if not _same_episode(r, fact)]
+    history[family] = sorted([*prior, fact], key=_episode_time)[-PLAN_EPISODES_PER_FAMILY:]
+    return history
+
+
+def recall_plan_episodes(
+    *, families: set[str], recent: list[dict], event_log: list | None,
+    history: dict | None, simulation_day: int, tick_seconds: float,
+) -> list[dict]:
+    """Select dated facts for each actionable family; tolerate histories predating the per-family store."""
+    related = []
+    for family in sorted(families):
+        logged = extract_event_log_episodes(
+            event_log, task_family=family, limit=PLAN_EPISODES_PER_FAMILY,
+            simulation_day=simulation_day, tick_seconds=tick_seconds, require_known_day=True,
+        )
+        retained = _retained_family_facts(history, family)
+        candidates = [
+            r for r in [*logged, *retained, *recent]
+            if isinstance(r, dict) and r.get("task_family") == family and _known_number(r.get("day")) is not None
+            and is_prior_episode(r, simulation_day, tick_seconds)
+        ]
+        unique = []
+        for row in candidates:
+            fact = _plan_episode_fact(row)
+            matching = next((r for r in unique if _same_episode(r, fact)), None)
+            if matching is None:
+                unique.append(fact)
+            else:
+                matching.update(fact)
+        related.extend(sorted(unique, key=_episode_time)[-PLAN_EPISODES_PER_FAMILY:])
+    return sorted(related, key=_episode_time)
+
+
+def merge_plan_episodes(related: list[dict], recent: list[dict]) -> list[dict]:
+    earlier = []
+    recent = list(recent)
+    for fact in related:
+        for i, row in enumerate(recent):
+            if _same_episode(fact, row):
+                recent[i] = {**fact, **row}
+                break
+        else:
+            earlier.append(fact)
+    return earlier + recent
 
 
 def extract_same_task_event_tail(*, task_family: str, event_log: Any, limit: int = 3) -> list[dict[str, Any]]:

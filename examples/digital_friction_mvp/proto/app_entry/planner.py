@@ -36,7 +36,7 @@ from .intention_contract import (
     validate_intent,
 )
 from .needs import DigitalNeedsResult
-from .types import ACTIONABLE_APP_CONTEXTS, APP_CONTEXT_SET, HISTORICAL_CATEGORY_GUIDANCE, _stable_hash
+from .types import ACTIONABLE_APP_CONTEXTS, APP_CONTEXT_SET, _stable_hash, historical_category_guidance
 
 
 APP_ENTRY_PLAN_SCHEMA_VERSION = "app_entry_plan_v2"
@@ -389,7 +389,8 @@ def _legacy_plan_prompt(
     return system_prompt, user_payload, output_keys, repair_text
 
 
-def _compact_system_prompt(calibrated: bool, version: str, *, waiting_actions: list[str] | None = None) -> str:
+def _compact_system_prompt(calibrated: bool, version: str, *, category_guidance: str,
+                           waiting_actions: list[str] | None = None) -> str:
     action_guidance = (
         "action 只写一个完整行动，从 actions 或 defer_options 中选取。targets 将选项里的代号对应到真实机会或待办。"
         "engage_goal 接受机会，continue_goal 继续待办，两者须实际使用该目标的 required_channel。"
@@ -429,7 +430,7 @@ def _compact_system_prompt(calibrated: bool, version: str, *, waiting_actions: l
         "只输出决策 JSON。先决定行为种类；各类同等可选，清单顺序和时点个数不代表偏好或概率。"
         + action_guidance
         + activity
-        + (HISTORICAL_CATEGORY_GUIDANCE if version in ACTIONABLE_CHANNEL_VERSIONS else "")
+        + (category_guidance if version in ACTIONABLE_CHANNEL_VERSIONS else "")
         + "频道只能来自 channels。历史频率仅描述过去。attitude 是本人意愿，subjective_norm 是感到的社会期待，"
         "perceived_control 是自觉把握，confidence 是判断信心，分别给 0 到 1 的数字。reason 写一句本人的原因。"
         "不预设任务结果或帮助。只给下列字段：action、"
@@ -535,7 +536,8 @@ def _compact_plan_prompt(
             ),
         }
     keys = {"action", "weights" if calibrated else "additional_apps", "reason", *COMPACT_SCORES}
-    system = _compact_system_prompt(calibrated, version, waiting_actions=waiting_actions)
+    system = _compact_system_prompt(calibrated, version, category_guidance=historical_category_guidance(observation),
+                                    waiting_actions=waiting_actions)
     if decision is not None:
         source = "你刚刚决定"
         if needs.phone_use_resolution is not None:

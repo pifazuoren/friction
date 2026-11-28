@@ -8,6 +8,7 @@ from check_hourly_choice_evidence import check_phone_choice, check_retry_review,
 from proto.app_entry import PHONE_USE_NEEDS_V5, RESIDENT_DECISION_PLAN_VERSION
 from proto.app_entry.needs import PHONE_USE_NEEDS_VERSION
 from proto.retry_review import RETRY_REVIEW_VERSIONS
+from proto.hourly_intention import INACTIVE_GOAL_STATUSES
 from proto.metrics import attempt_rows_table_name
 from proto.app_entry.types import _stable_hash
 from proto.app_entry.intention_contract import (
@@ -325,7 +326,7 @@ def check_goal_step(route, final_goal, observation, before_expected, check_previ
     return (
         final_goal
         if final_goal
-        and final_goal.get("status") not in {"completed", "dropped", "expired"}
+        and final_goal.get("status") not in INACTIVE_GOAL_STATUSES
         else None
     )
 
@@ -369,7 +370,7 @@ def memory_window(source_day, target_day, persisted, valid_plans):
 
 def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash, *,
                 login_hour=9, login_days=(4, 5), require_strategy=False, require_resident_choices=False,
-                phone_use_needs_version=None, replay_habit=None, paired_environment_seed=None):
+                phone_use_needs_version=None, replay_habit=None, paired_environment_seed=None, evidence_mode=None):
     hours = defaultdict(list)
     published = {}
     visible_hours = defaultdict(set)
@@ -466,7 +467,7 @@ def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash,
                     raise ValueError("missing or unknown resident retry review version")
                 phone, resolution = check_phone_choice(
                     rows, route, requests[0] if requests else None, expected_version=phone_use_needs_version,
-                    replay_habit=replay_habit, paired_environment_seed=paired_environment_seed,
+                    replay_habit=replay_habit, paired_environment_seed=paired_environment_seed, evidence_mode=evidence_mode,
                 )
                 if phone is not None:
                     phone_choices[phone] += 1
@@ -684,7 +685,7 @@ def audit_intention_run(
                     if (row.get("group_id"), row.get("world"), str(row.get("agent_id"))) == (group, world, agent):
                         records.append(row)
     audited_modules = {"hourly_intention", "app_plan", "strategy", "helper", "task_appraisal", "outcome",
-                       "app_needs", "retry_review"}
+                       "app_needs", "retry_review", "hourly_evidence"}
     records = [row for row in records if row["module"] in audited_modules]
     table = attempt_rows_table_name(exp_id)
     attempts = defaultdict(list)
@@ -723,6 +724,7 @@ def audit_intention_run(
     return audit_hours(records, attempts, expected, errors, login_hour is not None, code_hash,
                        login_hour=login_hour, login_days=login_days,
                        phone_use_needs_version=phone_version, replay_habit=replay_habit,
+                       evidence_mode=runtime.get("proto_hourly_evidence_mode"),
                        paired_environment_seed=runtime.get("proto_paired_environment_seed"),
                        require_resident_choices=runtime.get("proto_app_entry_plan_prompt_version") == RESIDENT_DECISION_PLAN_VERSION,
                        require_strategy=bool(runtime.get("proto_llm_strategy_deliberation_enabled")))

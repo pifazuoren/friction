@@ -7,7 +7,8 @@ from hashlib import sha256
 
 from .models import DigitalTask
 
-_TERMINAL = {"completed", "dropped", "expired"}
+# These states do not occupy the active slot or appear in the hourly action menu.
+INACTIVE_GOAL_STATUSES = frozenset({"completed", "dropped", "expired", "no_reminder"})
 # Descriptions specify a visible need, without revealing the experiment's difficulty.
 _FAMILIES = {
     "account_login_verification": (
@@ -84,7 +85,7 @@ class IntentionLedger:
     @property
     def goal(self) -> dict | None:
         goal = self.state["goal"]
-        return goal if goal and goal["status"] not in _TERMINAL else None
+        return goal if goal and goal["status"] not in INACTIVE_GOAL_STATUSES else None
 
     def publish(
         self,
@@ -122,7 +123,7 @@ class IntentionLedger:
         return [
             {k: offer[k] for k in _PUBLIC_FIELDS}
             for offer in self.state["opportunities"].values()
-            if offer["status"] not in _TERMINAL
+            if offer["status"] not in INACTIVE_GOAL_STATUSES
             and offer["visible_from_sim_hour"] <= sim_hour
             and (
                 offer["known_deadline_sim_hour"] is None
@@ -134,7 +135,7 @@ class IntentionLedger:
         expired = []
         for oid, offer in self.state["opportunities"].items():
             deadline = offer["known_deadline_sim_hour"]
-            if offer["status"] in _TERMINAL or deadline is None or sim_hour <= deadline:
+            if offer["status"] in INACTIVE_GOAL_STATUSES or deadline is None or sim_hour <= deadline:
                 continue
             if self.goal and self.goal["opportunity_id"] == oid:
                 self.goal["status"] = "expired"
@@ -282,3 +283,14 @@ class IntentionLedger:
             {"kind": "defer_goal", "goal_id": goal["goal_id"], "next_review_at_sim_hour": review_hour},
             sim_hour=sim_hour, max_defer_hours=max_defer_hours,
         )
+
+    def decline_reminder(self) -> None:
+        """Keep the settled facts and release the active slot without reopening the offer."""
+        goal = self.goal
+        if not goal or goal["status"] != "needs_review":
+            raise ValueError("Only a settled unfinished goal can decline a reminder")
+        goal["status"] = "no_reminder"
+        goal["next_review_at_sim_hour"] = None
+        offer = self.state["opportunities"][goal["opportunity_id"]]
+        offer["status"] = "no_reminder"
+        offer["parked_goal"] = deepcopy(goal)

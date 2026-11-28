@@ -28,19 +28,40 @@ def _digest(value):
 
 
 def _baseline(conn, exp, agent, device):
-    audit = check_replay(conn, exp, str(agent), device)
+    table = f"as_{exp.replace('-', '_')}_mvp_status"
+    tick, raw = one(conn.execute(f"SELECT t,status_json FROM {table} WHERE agent_id=? AND day=3 AND t>=0 AND t<3600",
+                                 (agent,)), "day-3 boundary status")
+    audit = check_replay(conn, exp, str(agent), device, through=(3, tick))
     if audit["verified_hours"] != 72 or not audit["day3_snapshot_ok"]:
         raise ValueError("incomplete day 1–3 replay or missing handoff snapshot")
-    table = f"as_{exp.replace('-', '_')}_mvp_status"
-    for raw, in conn.execute(f"SELECT status_json FROM {table} WHERE agent_id=? ORDER BY day,t", (agent,)):
-        snapshot = json.loads(raw).get("proto_day4_replay_snapshot") or {}
-        if snapshot.get("created_at_talkingdata_day") == 3:
-            return {
-                "baseline_hash": _digest(snapshot), "habit_hash": _digest(snapshot["app_entry_habit_memory"]),
-                "helplessness": snapshot["helplessness_score"], "avoidance": snapshot["avoidance_tendency"],
-                "trust": snapshot["trust_in_apps"], "rank": snapshot["selected_rank"],
-            }
-    raise ValueError("missing actual end-of-day-three state")
+    state = json.loads(raw)
+    snapshot = state["proto_day4_replay_snapshot"]
+    if (snapshot.get("app_entry_habit_memory") != state.get("proto_app_entry_habit_memory")
+            or state.get("proto_app_entry_rollout_rows_json") or state.get("proto_app_entry_rollout_error_rows_json")):
+        raise ValueError("status is not the end of replay before the first generated hour")
+    episodes = []
+    attempts = attempt_rows_table_name(exp)
+    for day, t, task, family, strategy, outcome, payload in conn.execute(
+        f"SELECT day,t,task_id,task_family,strategy_type,outcome_type,payload_json FROM {attempts} "
+        "WHERE agent_id=? AND day BETWEEN 0 AND 2 ORDER BY day,t,id", (agent,),
+    ):
+        event = json.loads(payload)
+        request = event.get("support_request") or {}
+        reply = event.get("support_response") or {}
+        episodes.append((day, t, task, family, strategy, outcome, event["episode_id"],
+                         event.get("requested_strategy_type"), event.get("support_delivery_status"),
+                         (event.get("outcome") or {}).get("help_used"), event.get("support_request_id"),
+                         request.get("requested_support_style"), request.get("requested_support_style_source"),
+                         reply.get("support_style"), reply.get("autonomy_preservation"),
+                         reply.get("instruction_quality"), reply.get("proxy_completion_level")))
+    event_hash = _digest(episodes)
+    return {
+        "baseline_hash": _digest(snapshot), "habit_hash": _digest(snapshot["app_entry_habit_memory"]),
+        "recorded_handoff_hash": _digest([tick, state, event_hash]),
+        "settled_episode_hash": event_hash, "settled_episodes": len(episodes),
+        "helplessness": snapshot["helplessness_score"], "avoidance": snapshot["avoidance_tendency"],
+        "trust": snapshot["trust_in_apps"], "rank": snapshot["selected_rank"],
+    }
 
 
 def _load_traces(folder, group):
@@ -224,9 +245,10 @@ def _contrasts(design, observations, baselines, days, issues):
         for device in design["devices"]:
             rank = device["rank"]
             b = [baselines.get((seed, a, rank)) for a in ARMS]
-            baseline_match = all(b) and b[0]["baseline_hash"] == b[1]["baseline_hash"]
+            baseline_match = (b[0]["recorded_handoff_hash"] == b[1]["recorded_handoff_hash"]
+                              if all(b) else None)
             if all(b) and not baseline_match:
-                issues.append(f"seed {seed}/rank {rank}: actual pre-treatment snapshots differ")
+                issues.append(f"seed {seed}/rank {rank}: recorded pre-treatment state or settled history differs")
             for day in days:
                 arms = {a: observations.get((seed, a, rank, day)) for a in ARMS}
                 lo, hi = (arms[a] for a in ARMS)
@@ -249,13 +271,16 @@ def _contrasts(design, observations, baselines, days, issues):
 def daily_summary(rows):
     """Only executed opportunities contribute; a missing partner never becomes 'did not avoid'."""
     paired = [p for p in rows if all(p[a] is not None for a in ARMS)]
+    matched = [p for p in paired if p["baseline_match"] is True]
+    controlled = [p for p in matched if p["paired_difficulty_ok"] is True and p["same_profile"] is True
+                  and (not p["same_tick"] or p["common_draw"] is True)]
     metrics = {}
     for name in ("avoid", "llm_p_avoid", "rule_p_avoid", "final_p_avoid"):
         valid = [p for p in paired if all(p[a][name] is not None for a in ARMS)]
         means = {a: fmean(p[a][name] for p in valid) if valid else None for a in ARMS}
         diff = fmean(p["elevated"][name] - p["standard"][name] for p in valid) if valid else None
         metrics[name] = dict(paired_n=len(valid), paired_arm_means=means, observed_elevated_minus_standard=diff,
-                             planned_sample_difference=diff if len(valid) == len(rows) else None)
+                             planned_sample_difference=diff if len(valid) == len(controlled) == len(rows) else None)
     arms = {}
     for arm in ARMS:
         available = [p[arm] for p in rows if p[arm] is not None]
@@ -270,7 +295,8 @@ def daily_summary(rows):
             "retry_n": len(retries), "retry_choices": dict(Counter(r["action"] for r in retries)),
             "retry_help_delivery": dict(Counter(r["delivery"] for r in retries if r["help_requested"])),
         }
-    return {"planned_pairs": len(rows), "observed_pairs": len(paired), "paired_metrics": metrics, "arm_totals": arms,
+    return {"planned_pairs": len(rows), "observed_pairs": len(paired), "recorded_baseline_matched_pairs": len(matched),
+            "paired_metrics": metrics, "arm_totals": arms,
             "different_execution_times": sum(p["same_tick"] is False for p in paired)}
 
 

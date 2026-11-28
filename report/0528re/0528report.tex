@@ -1,0 +1,331 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{beaver}
+
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{ragged2e}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta}
+
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+
+\title[0528report]{0528report}
+\subtitle{}
+\date{2026-05-28}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}[t]{当前主流程}
+\centering
+\vspace{0.05cm}
+\includegraphics[width=0.98\linewidth,height=0.82\textheight,keepaspectratio]{figures/system_flow_0528.png}
+\end{frame}
+
+% ============================================================
+\section{当前结论}
+% ============================================================
+
+\begin{frame}[t]{App Entry 修改原因}
+\small
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{旧问题}
+\begin{itemize}
+    \item TalkingData 只有 app 使用记录，不能强行对应我们的 DigitalTask
+    \item baseline 7-day / 10-agent 中 DigitalTask 过密
+    \item 负向事件密度过高，导致 helplessness 容易过快上升
+    \item 因此需要把 ``使用了某类 app'' 和 ``遇到困难数字任务'' 分开
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{解决办法}
+\begin{itemize}
+    \item 每次 active app 使用先记为 app-context exposure
+    \item 社交、娱乐、工具、画像标签等只作为 context-only 记录
+    \item 金融、政务、医疗、购物、出行、教育工作只是 task-eligible，表示有可能出现任务
+    \item 看到这些 app 场景不等于一定遇到困难任务；只有 gate 判定这次使用真的触发办事、登录、支付等任务时，才生成 DigitalTask
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{7-day / 4-world 初步结果}
+\scriptsize
+\begin{itemize}
+    \item 实验设置：10 agents, 7 days, single seed 101, 4 worlds.
+    \item Gate 后 baseline 任务密度从上一版约 13.83 降到 3.86 tasks / agent / day。
+\end{itemize}
+
+\vspace{0.03cm}
+\centering
+\includegraphics[width=0.98\linewidth]{figures/fig_7d_4world_facets.pdf}
+\end{frame}
+
+\begin{frame}[t]{Paired Effects vs Baseline}
+\centering
+\vspace{0.18cm}
+\includegraphics[width=0.98\linewidth]{figures/world_paired_effects_0528.pdf}
+\end{frame}
+
+% ============================================================
+\section{系统流程}
+% ============================================================
+
+% ============================================================
+\section{TalkingData 与入口层}
+% ============================================================
+
+\begin{frame}[t]{为什么要重新清洗 TalkingData}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{旧清洗的问题}
+\begin{itemize}
+    \item 原始数据是 app 使用事件，不是任务完成过程
+    \item 旧 mobile-intention prior 中 \texttt{unknown\_or\_unmapped} 占比过高
+    \item 一个 app 可能挂多个 label，按 label 行统计会重复放大某些类别
+    \item 例如画像、行业、属性类 label 容易被误看成真实 app 场景
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{重新清洗的目标}
+\begin{itemize}
+    \item 回到 Kaggle 原始文件，而不是继续修补旧中间表
+    \item 以 \texttt{event\_id + app\_id} 作为一次 active app exposure
+    \item 把 app 使用先归入 app context，而不是直接归入 DigitalTask
+    \item 保留 May 1--3 reference 与 May 4--7 validation，用于 exposure 层验证
+\end{itemize}
+\end{column}
+\end{columns}
+
+\end{frame}
+
+\begin{frame}[t]{TalkingData 清洗}
+\small
+\begin{itemize}
+    \item 使用 Kaggle 原始数据。
+    \item 统计单位从 category row 改为 \textbf{event-id + app-id}，避免一个 app 多个 label 被重复计数。
+    \item 继续沿用 older adult 筛选与时间切分：
+    \begin{itemize}
+        \item age $>45$
+        \item May 1--3 作为 reference
+        \item May 4--7 作为 validation
+    \end{itemize}
+    \item 输出 reference / validation app-context prior 与 cleaning manifest。
+\end{itemize}
+
+\vspace{0.2cm}
+\centering
+\scriptsize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+输出 & 行数 / 数量 & 说明 \\
+\midrule
+eligible devices & 1270 & 老年用户设备 \\
+reference event-app rows & 229204 & May 1--3 app exposure \\
+validation event-app rows & 312019 & May 4--7 app exposure \\
+app-context classes & 12 & finance / social / media / taxonomy / unknown 等 \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}[t]{May 1--3 vs May 4--7 手机使用比例}
+\scriptsize
+\begin{itemize}
+    \item May 1--3 reference 与 May 4--7 validation 的总体 app-context exposure 很接近。
+\end{itemize}
+
+\vspace{-0.03cm}
+\centering
+\includegraphics[width=0.94\linewidth]{figures/fig_may13_may47_app_context_dumbbell.pdf}
+\end{frame}
+
+\begin{frame}[t]{App Entry 后续修改方向}
+\small
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{目前发现}
+\begin{itemize}
+    \item May 1--3 与 May 4--7 的 TalkingData app-context exposure 很稳定
+    \item 因此继续用 May 1--3 prior 跑 May 4--7，只能说明入口分布稳定
+    \item 更有说服力的做法是：Day 4--7 不再直接读取 prior，而是检验 baseline world 能否复现 held-out TalkingData validation
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{计划改法}
+\begin{itemize}
+    \item Day 1--3：继续用 TalkingData prior 做 empirical grounding
+    \item Day 4--7：改为 memory-driven app entry rollout
+    \item 让 LLM 基于 helplessness、trust、avoidance、recent memory、controllability belief 决定是否进入手机场景
+    \item LLM 只决定 \texttt{mobile\_entry} 和合法 app context；DigitalTask 仍由 gate 与 mapping 生成
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.2cm}
+\begin{center}
+\textbf{如果 baseline world 在 May 4--7 app-context 分布上拟合 TalkingData validation，说明它可以作为经验校准过的 normal-world control。}
+\end{center}
+\end{frame}
+
+\begin{frame}[t]{12 类 App Context}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}L{0.23\linewidth}L{0.43\linewidth}cc@{}}
+\toprule
+App context & 含义 & May 1--3 & Task-eligible \\
+\midrule
+\texttt{finance} & 明确金融 / 支付 / 银行场景 & 25.69\% & Yes \\
+\texttt{public service} & 政务 / 公共服务场景 & 0.09\% & Yes \\
+\texttt{health service} & 医疗健康服务场景 & 2.22\% & Yes \\
+\texttt{shopping lifestyle} & 电商 / 生活服务场景 & 5.38\% & Yes \\
+\texttt{navigation transport} & 出行 / 地图 / 交通场景 & 4.33\% & Yes \\
+\texttt{education work} & 学习 / 工作相关场景 & 4.40\% & Yes \\
+\texttt{communication social} & 社交 / 通讯使用 & 15.46\% & No \\
+\texttt{media entertainment} & 娱乐 / 内容消费 & 6.56\% & No \\
+\texttt{device tool} & 工具 / 系统功能 & 1.64\% & No \\
+\texttt{finance candidate review} & 金融风险候选，但需要人工确认 & 4.21\% & No \\
+\texttt{taxonomy profile only} & 画像标签，不是 app 场景 & 23.86\% & No \\
+\texttt{unknown / unmapped} & 无法可靠映射 & 6.17\% & No \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}[t]{Task Occurrence Gate 与 DigitalTask 映射}
+\scriptsize
+\begin{itemize}
+    \item Gate pass 后，系统才会从该 context 对应的 DigitalTask 分布中抽取一个任务。
+    \item Gate fail 时，只记录为 app-context exposure，不生成困难数字任务。
+\end{itemize}
+
+\vspace{0.08cm}
+\textbf{DigitalTask 记号：}
+A 入口导航与服务定位；
+B 账号登录与身份验证；
+C 信息查询与可信判断；
+D 资料填写与材料上传；
+E 服务申请与流程提交；
+F 支付结算与风险确认。
+
+\vspace{0.12cm}
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{0.24\linewidth}cL{0.42\linewidth}@{}}
+\toprule
+App context & P(task) & DigitalTask distribution \\
+\midrule
+finance & 0.25 & F .40; B .25; C .20; E .15 \\
+public service & 0.25 & E .30; A .25; D .25; B .20 \\
+health service & 0.22 & E .25; A .20; D .20; C .20; B .15 \\
+shopping / lifestyle & 0.18 & F .30; E .20; C .20; A .15; B .15 \\
+navigation / transport & 0.18 & A .55; C .20; F .15; B .10 \\
+education / work & 0.15 & C .50; A .15; D .15; B .10; E .10 \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+% ============================================================
+\section{机制更新}
+% ============================================================
+
+\begin{frame}[t]{Bounded Outcome Realization}
+\small
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{输入}
+\begin{itemize}
+    \item DigitalTask difficulty / friction tier
+    \item attempt strategy
+    \item task appraisal 与 recent memory
+    \item support response signals
+    \item current helplessness / trust / avoidance
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{输出}
+\begin{itemize}
+    \item \texttt{success\_self}
+    \item \texttt{success\_with\_help}
+    \item \texttt{failure\_after\_attempt}
+    \item \texttt{failure\_even\_with\_help}
+    \item \texttt{abandon\_midway} / \texttt{avoid\_without\_attempt}
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.18cm}
+\begin{block}{实现方式}
+\scriptsize
+规则模型先给出 outcome distribution；LLM trajectory appraisal 只允许在有限幅度内调整这个分布，调整受 \texttt{max\_outcome\_shift} 与 \texttt{max\_TVD} 约束。最后从 bounded distribution 中采样 realized outcome。
+\end{block}
+
+\end{frame}
+
+\begin{frame}[t]{Helplessness update v2}
+\small
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{负向事件如何增加 H}
+\begin{itemize}
+    \item 先看 outcome 类型：失败、放弃、求助后失败等
+    \item 加上 event-level uncontrollability 带来的伤害
+    \item 加上低 task self-efficacy 带来的伤害
+    \item attribution multiplier 调整伤害强度
+    \item avoid 事件还会看 avoid reason
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{保护与校准}
+\begin{itemize}
+    \item 过去的可控成功记忆会提供保护
+    \item 成功 outcome 会触发恢复
+    \item \texttt{scaled\_nonlinear} 缩放负向 delta
+    \item H 越高，nonlinear damping 越强
+    \item optional daily cap 只作为上限保护
+\end{itemize}
+\end{column}
+\end{columns}
+
+\end{frame}
+
+\begin{frame}[t]{FamilyHelperAgent Support Loop}
+\small
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{SupportResponse 输出信号}
+\begin{itemize}
+    \item 老年 agent 与 helper agent 一一映射
+    \item 仅在 \texttt{seek\_help\_then\_attempt} 时调用
+    \item \texttt{support\_style}: 引导式帮助 / 代办式帮助 / 敷衍式帮助 / 无法提供帮助
+    \item \texttt{instruction\_quality}: 无 / 低 / 中 / 高
+    \item \texttt{autonomy\_preservation} 与 \texttt{proxy\_completion\_level}
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{如何影响 outcome}
+\begin{itemize}
+    \item 先转成 \texttt{effective\_support\_quality}
+    \item 高质量支持提高 \texttt{success\_with\_help} 概率
+    \item 支持不可用提高 \texttt{abandon\_midway} 概率
+    \item 代办式支持会增加 \texttt{substitution\_pressure}
+    \item 只影响求助策略下的 outcome 分布
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}

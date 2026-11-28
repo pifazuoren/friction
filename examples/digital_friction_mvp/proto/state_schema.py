@@ -488,6 +488,12 @@ def build_proto_status_attributes() -> list[MemoryAttribute]:
             description="help effectiveness memory",
         ),
         MemoryAttribute(
+            name="proto_plan_episode_history",
+            type=dict,
+            default_or_value={},
+            description="Recent completed facts per task family for planning across stage boundaries",
+        ),
+        MemoryAttribute(
             name="recent_episode_buffer",
             type=list,
             default_or_value=[],
@@ -700,6 +706,7 @@ def build_initial_proto_status(
         ),
         "help_effect_memory": build_initial_help_effect_memory(),
         "recent_episode_buffer": build_initial_recent_episode_buffer(),
+        "proto_plan_episode_history": {},
         "rationale_memory": build_initial_rationale_memory(),
         "digital_emotion_state": digital_emotion_state,
         "proto_daily_reflection": {},

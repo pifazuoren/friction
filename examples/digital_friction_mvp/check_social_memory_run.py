@@ -36,14 +36,19 @@ def load_rows(folder, prefix, group):
         return list(reader)
 
 
-def check_replay(conn, exp_id, agent, device):
+def check_replay(conn, exp_id, agent, device, *, through=None):
     # The experiment normally exports one status per day at the next midnight.
     # Compare successive daily counts for every hour to distinguish 72 unique
     # reference hours from repeated observations in a single day.
     table = f"as_{exp_id.replace('-', '_')}_mvp_status"
     daily = {}
     snapshot = {}
-    for raw, in conn.execute(f"SELECT status_json FROM {table} WHERE agent_id=? ORDER BY day,t", (agent,)):
+    query = f"SELECT status_json FROM {table} WHERE agent_id=?"
+    params = [agent]
+    if through is not None:
+        query += " AND (day,t) <= (?,?)"
+        params.extend(through)
+    for raw, in conn.execute(query + " ORDER BY day,t", params):
         state = json.loads(raw)
         habit = state.get("proto_app_entry_habit_memory") or {}
         day = habit.get("last_updated_day")

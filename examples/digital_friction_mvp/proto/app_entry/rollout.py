@@ -5,14 +5,15 @@ from typing import Any
 
 from ..llm_trace import trace_record
 from ..logical_clock import monotonic_sim_hour
-from ..memory.packet import compact_recent_episodes, is_prior_episode
+from ..memory.packet import compact_recent_episodes, is_prior_episode, merge_plan_episodes, recall_plan_episodes
 from . import DEFAULT_PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V5, RESIDENT_DECISION_PLAN_VERSION
 from .bundle import HourlyAppEntryBundle
 from .bundle_loader import simulation_day_to_talkingdata_day
 from .candidate import build_rollout_app_context_candidates
+from .evidence import hourly_evidence_view
 from .evaluator import evaluate_selected_app_context_bundle_for_agent
 from .habit_memory import build_calibrated_intensity_profile, build_rollout_intensity_profile
-from .intention_contract import has_actionable_target, intention_observation
+from .intention_contract import has_actionable_target, intention_observation, with_actionable_task_facts
 from .needs import (
     DIGITAL_NEED_TO_APP_CONTEXTS,
     PHONE_USE_NEEDS_V3,
@@ -250,6 +251,7 @@ def build_rollout_input_packet(
 def _with_plan_opportunities(
     base: dict, mode: str, opportunities: list[dict] | None, goal: dict | None,
     review_due: bool, max_defer_hours: int, recent_task_episodes: Any,
+    *, plan_event_log: list | None = None, plan_episode_history: dict | None = None,
 ) -> dict:
     if mode == "legacy":
         return base
@@ -263,15 +265,28 @@ def _with_plan_opportunities(
     if observation["current_intention"]:
         families.add(observation["current_intention"]["task_family"])
     episodes = recent_task_episodes if isinstance(recent_task_episodes, list) else []
-    related = compact_recent_episodes(
-        [row for row in episodes if isinstance(row, dict) and row.get("task_family") in families],
-        simulation_day=day, tick_seconds=tick,
-    )
-    # Include older task-specific evidence without showing a recent experience twice.
     recent = base["recent_task_episodes"]
+    if plan_event_log is None and plan_episode_history is None:
+        # Frozen probes can replay their original observation without a live history.
+        related = compact_recent_episodes(
+            [row for row in episodes if isinstance(row, dict) and row.get("task_family") in families],
+            simulation_day=day, tick_seconds=tick,
+        )
+        combined = [row for row in related if row not in recent] + recent
+    else:
+        # A deferred goal occupies the ledger until its review: ordinary phone use
+        # during the wait should not trigger an extra recall of past task failures.
+        actionable = families if has_actionable_target(observation) else set()
+        if actionable and observation["current_intention"]:
+            actionable = {observation["current_intention"]["task_family"]}
+        related = recall_plan_episodes(
+            families=actionable, recent=episodes, event_log=plan_event_log, history=plan_episode_history,
+            simulation_day=day, tick_seconds=tick,
+        )
+        combined = merge_plan_episodes(related, recent)
     packet = {
         **base, **observation,
-        "recent_task_episodes": [row for row in related if row not in recent] + recent,
+        "recent_task_episodes": combined,
         "related_task_episode_ids": [row["episode_id"] for row in related if row.get("episode_id")],
     }
     _assert_no_forbidden_evidence(packet)
@@ -353,11 +368,15 @@ async def run_app_entry_rollout_hour(
     existing_task_pending: bool = False,
     hourly_intention_mode: str = "legacy",
     phone_use_needs_version: str = DEFAULT_PHONE_USE_NEEDS_VERSION,
+    needs_sees_actionable_tasks: bool = False,
+    hourly_evidence_mode: str = "archived",
     paired_environment_seed: int | None = None,
     available_opportunities: list[dict] | None = None,
     current_intention: dict | None = None,
     goal_review_due: bool = True,
     max_defer_hours: int = 24,
+    plan_event_log: list | None = None,
+    plan_episode_history: dict | None = None,
 ) -> AppEntryRolloutResult:
     if llm is None:
         raise ValueError("Day 4-7 app-entry rollout requires an LLM client")
@@ -395,12 +414,21 @@ async def run_app_entry_rollout_hour(
     input_packet = _with_plan_opportunities(
         needs_packet, hourly_intention_mode, available_opportunities, current_intention,
         goal_review_due, max_defer_hours, recent_task_episodes,
+        plan_event_log=plan_event_log, plan_episode_history=plan_episode_history,
     )
     free_hour = (hourly_intention_mode == "opportunity_v1" and plan_prompt_version == RESIDENT_DECISION_PLAN_VERSION
                  and not has_actionable_target(input_packet))
     if free_hour:
         needs_packet = phone_use_observation(needs_packet, input_packet, version=phone_use_needs_version)
         needs_prompt_version = phone_use_needs_version
+    elif needs_sees_actionable_tasks and hourly_intention_mode == "opportunity_v1":
+        needs_packet = with_actionable_task_facts(needs_packet, input_packet)
+
+    input_packet = hourly_evidence_view(input_packet, hourly_evidence_mode, latest_reflection)
+    needs_packet = hourly_evidence_view(needs_packet, hourly_evidence_mode, latest_reflection)
+    if hourly_evidence_mode != "archived":
+        trace_record("sources", module="hourly_evidence", mode=hourly_evidence_mode,
+                     reflection=needs_packet["latest_reflection"], sources=needs_packet["evidence_sources"])
 
     failure_identity = f"agent_id={int(agent_id)}, "
     if hourly_intention_mode == "legacy":
@@ -467,6 +495,8 @@ async def run_app_entry_rollout_hour(
         source=ROLLOUT_SOURCE,
     )
     rollout_audit = {
+        **({"hourly_evidence_mode": hourly_evidence_mode} if hourly_evidence_mode != "archived" else {}),
+        **({"needs_sees_actionable_tasks": True} if needs_sees_actionable_tasks else {}),
         "rollout_audit_schema_version": ROLLOUT_AUDIT_SCHEMA_VERSION,
         "entry_mode": ROLLOUT_ENTRY_MODE,
         "entry_phase": "llm_rollout",

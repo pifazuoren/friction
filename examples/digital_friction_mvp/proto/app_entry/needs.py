@@ -11,7 +11,7 @@ from ..llm_psychology import _extract_json_object, _query_json_payload
 from ..llm_trace import trace_record
 from . import PHONE_USE_NEEDS_V3, PHONE_USE_NEEDS_V5, PHONE_USE_NEEDS_VERSION
 from .phone_policy import replay_activity_counts
-from .types import HISTORICAL_CATEGORY_GUIDANCE, _stable_hash
+from .types import _stable_hash, historical_category_guidance
 from .wire import parse_compact_reply, response_fields
 
 
@@ -272,7 +272,7 @@ def _hash_payload(payload: Any) -> str:
     return _stable_hash(payload)[:16]
 
 
-def _needs_system_prompt(prompt_version: str) -> str:
+def _needs_system_prompt(prompt_version: str, observation: dict) -> str:
     if prompt_version == PHONE_USE_NEEDS_V5:
         return (
             "你是资料中的居民。前三天同一钟点的设备活动将用于估计本小时日常用手机的概率。"
@@ -320,7 +320,7 @@ def _needs_system_prompt(prompt_version: str) -> str:
             + "），active_intent（现在使用手机的意愿），intensity_hint（若使用时的使用强度），"
             "confidence（评估把握），reasoning（一句自己的理由）。"
             "所有评分独立取 0 到 1 的数值。历史使用或没有使用手机都是参考，当前可以有不同判断。"
-            + HISTORICAL_CATEGORY_GUIDANCE
+            + historical_category_guidance(observation)
         )
     return (
         "You are the DigitalNeedsBlock in a simulated older-adult mobile-use model. "
@@ -348,7 +348,7 @@ class DigitalNeedsBlock:
     ) -> DigitalNeedsResult:
         if not isinstance(input_payload, dict):
             raise ValueError("DigitalNeedsBlock input_payload must be a dictionary")
-        system_prompt = _needs_system_prompt(str(prompt_version))
+        system_prompt = _needs_system_prompt(str(prompt_version), input_payload)
         user_payload = {
             "prompt_version": str(prompt_version),
             "schema_version": DIGITAL_NEEDS_SCHEMA_VERSION,

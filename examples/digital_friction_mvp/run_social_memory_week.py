@@ -120,14 +120,59 @@ def main():
     parser.add_argument("--hourly-intention-mode", choices=("legacy", "opportunity_v1"), default="legacy",
                         help="Select the legacy policy or give the hourly plan control of visible opportunities")
     parser.add_argument("--max-defer-hours", type=int, default=24, help="Maximum future review interval")
+    changes = parser.add_mutually_exclusive_group()
+    changes.add_argument("--needs-sees-actionable-tasks", action="store_true",
+                         help="Show available task facts to Needs as well as Plan")
+    changes.add_argument("--optional-retry-reminder", action="store_true",
+                         help="Let residents leave a settled, unfinished goal without a new reminder")
+    changes.add_argument("--optional-retry-reminder-v4", action="store_true",
+                         help="Use the optional reminder with the nested-time decoder")
     parser.add_argument("--free-hour-history", choices=("hybrid", "counts", "description"),
                         help="Opportunity mode: sample from personal device history and the LLM recommendation "
                              "(hybrid, default), or reproduce the older counts/description prompts")
+    parser.add_argument("--hourly-evidence", choices=("full", "archived"),
+                        help="Label hourly evidence sources, or replay the original observation format")
     parser.add_argument("--history-shuffle-seed", type=int,
                         help="Permute day 1–3 hours within each device-day in the natural window")
     parser.add_argument("--paired-environment-seed", type=int,
                         help="Use matching opportunity/decision-keyed environment draws in the scheduled A/B study")
+    checkpoints = parser.add_mutually_exclusive_group()
+    checkpoints.add_argument("--capture-day3", type=Path, help="Save the digital world's common D3 boundary and continue")
+    checkpoints.add_argument("--resume-day3", type=Path, help="Restore the saved digital world and execute D4 onward")
+    parser.add_argument("--record-branch-replies", type=Path, help="Record post-boundary replies on the capture arm")
+    parser.add_argument("--replay-branch-replies", type=Path, help="Replay recorded replies on the continuation arm")
+    parser.add_argument("--match-branch-replies", type=Path,
+                        help="Reuse identical control requests on a treatment arm and send changed requests to the model")
+    parser.add_argument("--verify-replay-source", type=Path,
+                        help="Verify the old source archive in an offline unchanged replay before certifying a new decoder")
     args = parser.parse_args()
+    treatment = args.needs_sees_actionable_tasks or args.optional_retry_reminder or args.optional_retry_reminder_v4
+    if args.verify_replay_source and (treatment or not args.resume_day3 or not args.replay_branch_replies
+                                      or not args.verify_replay_source.is_file()):
+        parser.error("Source verification requires an unchanged offline replay from a checkpoint and the old source archive")
+    if treatment and args.hourly_intention_mode != "opportunity_v1":
+        parser.error("The two hourly interventions require opportunity_v1")
+    if args.match_branch_replies and not (args.resume_day3 and treatment and not args.replay_branch_replies
+                                          and args.match_branch_replies.is_file()):
+        parser.error("Matched replies require a control recording, --resume-day3 and one treatment")
+    if args.record_branch_replies and not args.capture_day3 or args.replay_branch_replies and not args.resume_day3:
+        parser.error("Reply recording requires --capture-day3; reply replay requires --resume-day3")
+    if args.capture_day3 or args.resume_day3:
+        if not (args.scheduled_login and args.hourly_intention_mode == "opportunity_v1"
+                and args.paired_environment_seed is not None):
+            parser.error("Day-3 forks require scheduled login, opportunity_v1 and a paired environment seed")
+        if args.resume_day3 and not args.resume_day3.is_file():
+            parser.error("Missing day-3 checkpoint")
+        if args.capture_day3 and args.capture_day3.exists():
+            parser.error("The capture path must be new")
+        if args.replay_branch_replies and not args.replay_branch_replies.is_file():
+            parser.error("Missing reply tape")
+        if args.record_branch_replies and args.record_branch_replies.exists():
+            parser.error("Recording requires a new reply tape path")
+        for field in ("resume_day3", "capture_day3", "replay_branch_replies", "record_branch_replies", "match_branch_replies",
+                      "verify_replay_source"):
+            if getattr(args, field):
+                setattr(args, field, getattr(args, field).resolve())
     if args.llm_concurrency < 1:
         parser.error("--llm-concurrency must be positive")
     if args.free_hour_history and args.hourly_intention_mode != "opportunity_v1":
@@ -147,6 +192,24 @@ def main():
             del os.environ[key]
     days = args.days or (5 if args.scheduled_login else 7)
     settings = SETTINGS.copy()
+    if args.capture_day3 or args.resume_day3:
+        settings["ECONOMY_BLOCK_ENABLED"] = "0"
+        for value, key in ((args.capture_day3, "PROTO_CAPTURE_DAY3"), (args.resume_day3, "PROTO_RESUME_DAY3"),
+                           (args.record_branch_replies, "PROTO_BRANCH_RECORD_REPLIES"),
+                           (args.replay_branch_replies, "PROTO_BRANCH_REPLAY_REPLIES"),
+                           (args.match_branch_replies, "PROTO_BRANCH_MATCH_REPLIES"),
+                           (args.verify_replay_source, "PROTO_VERIFY_REPLAY_SOURCE")):
+            if value:
+                settings[key] = str(value)
+        print("共同起点模式仅运行数字办事与家庭帮助，使用逻辑时钟和第 3 天末的静态城市位置。", flush=True)
+    if args.hourly_evidence:
+        settings["PROTO_HOURLY_EVIDENCE_MODE"] = args.hourly_evidence
+    if args.needs_sees_actionable_tasks:
+        settings["PROTO_NEEDS_SEES_ACTIONABLE_TASKS"] = "true"
+    if args.optional_retry_reminder:
+        settings["PROTO_RETRY_REVIEW_VERSION"] = "retry_review_v3_optional"
+    if args.optional_retry_reminder_v4:
+        settings["PROTO_RETRY_REVIEW_VERSION"] = "retry_review_v4_optional"
     if args.hourly_intention_mode == "opportunity_v1":
         settings["PROTO_APP_ENTRY_PLAN_PROMPT_VERSION"] = RESIDENT_DECISION_PLAN_VERSION
         settings["PROTO_APP_ENTRY_PHONE_USE_NEEDS_VERSION"] = {
@@ -196,6 +259,7 @@ def main():
     print(f"小时决策模式 {config.proto_hourly_intention_mode}，延期窗口 {config.proto_hourly_intention_max_defer_hours} 小时。", flush=True)
     if args.hourly_intention_mode == "opportunity_v1":
         print(f"自由时段的用机判断版本为 {config.proto_app_entry_phone_use_needs_version}。", flush=True)
+        print(f"小时观察的证据格式为 {config.proto_hourly_evidence_mode}。", flush=True)
     if config.proto_paired_environment_seed is not None:
         print(f"策略与结果的配对环境抽样种子为 {config.proto_paired_environment_seed}。", flush=True)
     if args.scheduled_login:
@@ -206,7 +270,8 @@ def main():
                 use_shuffled_reference(settings, Path(temp), args.history_shuffle_seed)
             print(f"已核对前三天的时段置乱对照，种子 {args.history_shuffle_seed}。")
         return
-    key = os.environ.get("LLM_API_KEY") or os.environ.get("ZHIPUAI_API_KEY")
+    key = ("local-reply-tape" if args.replay_branch_replies else
+           os.environ.get("LLM_API_KEY") or os.environ.get("ZHIPUAI_API_KEY"))
     if not key or not key.strip() or key.strip() == "<YOUR-API-KEY>":
         key = getpass("智谱 API Key（输入隐藏，回车开始实验）：").strip()
     if not key or key == "<YOUR-API-KEY>":

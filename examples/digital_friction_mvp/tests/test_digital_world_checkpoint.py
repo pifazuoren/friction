@@ -1,0 +1,103 @@
+import asyncio
+from copy import deepcopy
+import json
+import random
+import sqlite3
+from types import SimpleNamespace
+
+import pytest
+
+from proto import world_checkpoint as world
+
+
+def test_allow_single_predefined_post_boundary_change_only():
+    base = {"runtime": {"proto_needs_sees_actionable_tasks": False, "proto_retry_review_version": "retry_review_v2"},
+            "source_sha256": "same", "settings": {"STAGE_DAYS": "7"}}
+    assert world.continuation_changes(base, deepcopy(base)) == {}
+    changed = deepcopy(base)
+    changed["runtime"]["proto_needs_sees_actionable_tasks"] = True
+    assert list(world.continuation_changes(base, changed)) == ["proto_needs_sees_actionable_tasks"]
+    with pytest.raises(ValueError):
+        world.continuation_changes(base, {**changed, "source_sha256": "different"})
+    changed["runtime"]["proto_retry_review_version"] = "retry_review_v3_optional"
+    with pytest.raises(ValueError):
+        world.continuation_changes(base, changed)
+    changed["runtime"]["proto_needs_sees_actionable_tasks"] = False
+    assert list(world.continuation_changes(base, changed)) == ["proto_retry_review_version"]
+
+
+class LogicalClock:
+    def __init__(self, tick):
+        self._tick = tick
+        self._proto_logical_clock_enabled = True
+        self.environment = {"day_cue": "Tuesday"}
+        self._aoi_message = {2: {3: ["a pending notice"]}}
+
+    def get_datetime(self):
+        return divmod(self._tick, 86400)
+
+    def set_environment(self, fields):
+        self.environment = fields
+
+    async def get_person(self, person_id):
+        return {"person": {"id": person_id, "motion": {"position": "original"}}}
+
+
+def fake_engine(tick):
+    residents = {i: type(role, (), {})() for i, role in enumerate(("DigitalHelplessnessAgent", "FamilyHelperAgent"), 1)}
+    for i, actor in residents.items():
+        actor.id = i
+        actor.status = ["earlier successful help"] if tick > 1 else []
+    return SimpleNamespace(_id2agent=residents, environment=LogicalClock(tick),
+        _message_interceptor=None, messager=SimpleNamespace(_pending_messages=[], _received_messages=[]),
+        context={"pending": "check tomorrow"}, _total_steps=72 if tick > 1 else 0, exp_id="exp1")
+
+
+def test_boundary_equality_fresh_world_and_corrupt_archive(tmp_path, monkeypatch):
+    import sys
+    # Message conversion is exercised by AgentSociety. Other legacy tests in this
+    # example patch its package modules; an empty mailbox needs no message class.
+    module = SimpleNamespace(Message=object)
+    monkeypatch.setitem(sys.modules, "agentsociety.message.messager", module)
+    monkeypatch.setenv("AGENT_COUNT", "1")
+    monkeypatch.setenv("PARALLEL_GROUP_NAME", "capture")
+    monkeypatch.setenv("PROTO_LLM_TRACE_DIR", str(tmp_path / "trace"))
+    monkeypatch.setattr(world, "_design", lambda: {"replay_days": (1, 2, 3)})
+    async def capture(actor):
+        return {"id": actor.id, "status": deepcopy(actor.status)}
+    async def restore(actor, record):
+        actor.status = deepcopy(record["status"])
+    monkeypatch.setattr(world, "capture_agent", capture)
+    monkeypatch.setattr(world, "restore_agent", restore)
+    monkeypatch.setattr(world, "capture_worker_state", lambda: {"test": "rng"})
+    monkeypatch.setattr(world, "restore_worker_state", lambda _record: None)
+    group_db = tmp_path / "sqlite.db"
+    with sqlite3.connect(group_db) as db:
+        db.execute("CREATE TABLE capture(agent_id,day,t)")
+        db.executemany("INSERT INTO capture VALUES (1,?,1)", [(1,), (2,), (3,)])
+        db.execute("CREATE TABLE resume(agent_id,day,t)")
+    file = tmp_path / "d3.json"
+    a, b = fake_engine(259201), fake_engine(1)
+    original_rng, restored_rng = random.Random(198), random.Random(222)
+    async def exercise():
+        await world.capture_world(a, file, original_rng, group_db, "capture", dict(survey=[0,1,1], interview=None))
+        with pytest.raises(FileExistsError):
+            await world.capture_world(a, file, original_rng, group_db, "capture", {})
+        returned = await world.restore_world(b, file, restored_rng, group_db, "resume")
+        assert returned["survey"] == [0, 1, 1]
+        assert b.environment.get_datetime() == (3, 1) and b._total_steps == 72
+        assert b.environment._aoi_message == a.environment._aoi_message
+        assert b._id2agent[1].status == ["earlier successful help"]
+        assert original_rng.random() == restored_rng.random()
+        (await b.environment.get_person(1))["person"]["motion"].clear()
+        assert await a.environment.get_person(1) == await b.environment.get_person(1)
+        assert (tmp_path / "branch_origin.json").is_file()
+        with sqlite3.connect(group_db) as db:
+            assert db.execute("SELECT * FROM resume EXCEPT SELECT * FROM capture").fetchall() == []
+            assert db.execute("SELECT count(*) FROM resume").fetchone() == (3,)
+        saved = json.loads(file.read_bytes())
+        saved["data"]["engine"]["tick"] += 3600
+        file.write_text(json.dumps(saved))
+        with pytest.raises(ValueError, match="changed"):
+            await world.restore_world(fake_engine(1), file, restored_rng, group_db, "resume")
+    asyncio.run(exercise())

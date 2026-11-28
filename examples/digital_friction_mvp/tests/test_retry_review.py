@@ -92,6 +92,96 @@ def test_no_invented_appointment(success, deadline, reply, status, calls):
     assert ledger.state["goal"]["status"] == ("completed" if success else "needs_review")
 
 
+def test_no_reminder_is_explicit_versioned_and_distinct_from_invalid_reply():
+    from proto.retry_review import OPTIONAL_RETRY_REVIEW_VERSION
+
+    choice = '{"reminder":"none"}'
+    assert parse_review_time(choice, 96, 105) is None
+    assert parse_review_time(choice, 96, 105, version=OPTIONAL_RETRY_REVIEW_VERSION) == ({"reminder": "none"}, None)
+    for bad in ('{}', '{"reminder":null}', '{"reminder":"none","review_hour":9}',
+                '{"reminder":"none","reminder":"none"}', '{"review_day":null,"review_hour":null}'):
+        assert parse_review_time(bad, 96, 105, version=OPTIONAL_RETRY_REVIEW_VERSION) is None
+
+
+def test_v4_reads_only_unambiguous_wrapped_dates_without_changing_optional_prompt():
+    from proto.retry_review import OPTIONAL_RETRY_REVIEW_VERSION, OPTIONAL_RETRY_REVIEW_V4, retry_review_dialog
+
+    before = retry_review_dialog({"task": "unmodified"}, version=OPTIONAL_RETRY_REVIEW_VERSION)
+    after = retry_review_dialog({"task": "unmodified"}, version=OPTIONAL_RETRY_REVIEW_V4)
+    assert before[0] == after[0]
+    assert json.loads(after[1]["content"]) == {**json.loads(before[1]["content"]), "schema_version": OPTIONAL_RETRY_REVIEW_V4}
+    for date in ({"day": 5, "hour": 9}, {"review_day": 5, "review_hour": 9}):
+        payload = {"reminder": date}
+        raw = json.dumps(payload)
+        assert parse_review_time(raw, 96, 105, version=OPTIONAL_RETRY_REVIEW_V4) == (payload, 105)
+        for version in (LEGACY_RETRY_REVIEW_VERSION, RETRY_REVIEW_VERSION, OPTIONAL_RETRY_REVIEW_VERSION):
+            assert parse_review_time(raw, 96, 105, version=version) is None
+    for bad in ('{"reminder":{"day":5,"hour":10}}', '{"reminder":{"day":true,"hour":9}}',
+                '{"reminder":{"day":"5","hour":9}}', '{"reminder":{"day":5,"hour":9,"review_hour":8}}',
+                '{"reminder":{"day":5,"hour":9,"hour":10}}', '{"day":5,"hour":9}',
+                '{"reminder":{"day":5,"hour":9},"review_day":5}', '{"reminder":null}',
+                '{"reminder":"none","review_hour":9}', '{"reminder":{"review_day":5,"hour":9}}'):
+        assert parse_review_time(bad, 96, 105, version=OPTIONAL_RETRY_REVIEW_V4) is None
+    for obj, chosen in (({"reminder": "none"}, None), ({"review_day": 5, "review_hour": 9}, 105)):
+        assert parse_review_time(json.dumps(obj), 96, 105, version=OPTIONAL_RETRY_REVIEW_V4) == (obj, chosen)
+
+
+def test_no_reminder_preserves_episode_and_releases_goal_across_hours(resident, monkeypatch, tmp_path):
+    from check_hourly_choice_evidence import check_retry_review, request_payload
+    from proto import agent as agent_module
+    from proto.app_entry import DEFAULT_PHONE_USE_NEEDS_VERSION, RESIDENT_DECISION_PLAN_VERSION
+    from proto.retry_review import OPTIONAL_RETRY_REVIEW_VERSION
+
+    step, data, llm, _ = resident
+    ordinary_request = llm.atext_request
+    replies = Reply('{"reminder":"none"}')
+
+    async def respond(*, dialog, **kwargs):
+        if OPTIONAL_RETRY_REVIEW_VERSION in dialog[1]["content"]:
+            return await replies.atext_request(dialog=dialog, **kwargs)
+        ordinary = await ordinary_request(dialog=dialog, **kwargs)
+        if json.dumps(DEFAULT_PHONE_USE_NEEDS_VERSION) in dialog[1]["content"]:
+            return json.dumps({**json.loads(ordinary), "phone_use_decision": "leave_phone"})
+        return ordinary
+
+    monkeypatch.setenv("PROTO_APP_ENTRY_PLAN_PROMPT_VERSION", RESIDENT_DECISION_PLAN_VERSION)
+    monkeypatch.setenv("PROTO_RETRY_REVIEW_VERSION", OPTIONAL_RETRY_REVIEW_VERSION)
+    monkeypatch.setattr(llm, "atext_request", respond)
+    monkeypatch.setattr(agent_module, "choose_attempt_strategy", lambda **_: AttemptStrategy("avoid"))
+    step(3, 9, "engage_goal")
+    ledger = IntentionLedger(data["proto_goal_state_json"])
+    parked = ledger.state["goal"]
+    assert parked["status"] == "no_reminder" and parked["next_review_at_sim_hour"] is None
+    assert parked["operation_attempt_count"] == 0 and parked["decision_index"] == 1
+    assert ledger.goal is None and len(replies.packets) == 1
+    episode, = data["recent_episode_buffer"]
+    row, = json.loads(data["proto_stage_attempt_rows_json"])
+    assert row["outcome_type"] == episode["outcome_type"] == "avoid_without_attempt"
+    assert json.loads(row["payload_json"])["retry_review"]["status"] == "no_reminder"
+    events = [json.loads(line) for path in tmp_path.glob("*.jsonl") for line in path.read_text().splitlines()]
+    route, = (r for r in events if r["kind"] == "hourly_intention")
+    outcome, = (r for r in events if r["kind"] == "goal_outcome")
+    plan = next(r for r in events if r["kind"] == "request" and r["module"] == "app_plan")
+    attempt = {**episode, "retry_review": json.loads(row["payload_json"])["retry_review"]}
+    def check_choice():
+        return check_retry_review(events, route, [outcome], [attempt], request_payload(plan)["inputs"])
+    assert check_choice() == "no_reminder"
+    reply = next(r for r in events if r["kind"] == "response" and r["module"] == "retry_review")
+    reply["raw"] = "{}"
+    with pytest.raises(ValueError, match="invalid retry"):
+        check_choice()
+    for day, hour in ((3, 9), (3, 10), (4, 0)):
+        step(day, hour, "no_app")
+    assert len(replies.packets) == len(data["recent_episode_buffer"]) == 1
+    assert not llm.plans[-1]["inputs"]["available_opportunities"]
+    step(4, 9, "engage_goal")
+    ledger = IntentionLedger(data["proto_goal_state_json"])
+    new = ledger.state["goal"]
+    assert new["opportunity_id"] != parked["opportunity_id"] and new["decision_index"] == 1
+    assert ledger.state["opportunities"][parked["opportunity_id"]]["parked_goal"] == parked
+    assert len(replies.packets) == len(data["recent_episode_buffer"]) == 2
+
+
 @pytest.mark.parametrize("raw,status,time", [
     ('{"review_day":5,"review_hour":9}', "scheduled", 105),
     ('{"review_day":5,"review_hour":10}', "invalid_response", None),

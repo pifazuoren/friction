@@ -7,6 +7,7 @@ import re
 from collections import Counter
 from typing import Any
 
+from ..hourly_intention import INACTIVE_GOAL_STATUSES
 from .needs import strongest_need
 from .wire import parse_compact_reply, response_fields as _response_fields
 from .types import ACTIONABLE_APP_CONTEXTS, APP_CONTEXT_SET
@@ -87,7 +88,7 @@ def intention_observation(
         raise ValueError("max_defer_hours must be a positive integer")
     visible = []
     for offer in offers or []:
-        if offer.get("status") in {"dropped", "completed", "expired"}:
+        if offer.get("status") in INACTIVE_GOAL_STATUSES:
             continue
         if offer.get("visible_from_sim_hour", now) > now:
             continue
@@ -96,7 +97,7 @@ def intention_observation(
             continue
         visible.append({key: offer[key] for key in _OFFER_FIELDS if key in offer})
     current = None
-    if goal and goal.get("status") not in {"completed", "dropped", "expired"}:
+    if goal and goal.get("status") not in INACTIVE_GOAL_STATUSES:
         current = {key: goal[key] for key in _GOAL_FIELDS if key in goal}
     return {
         "available_opportunities": visible,
@@ -357,6 +358,20 @@ def _actionable_targets(observation: dict):
 
 def has_actionable_target(observation: dict) -> bool:
     return bool(_actionable_targets(observation))
+
+
+def with_actionable_task_facts(needs_packet: dict, plan_observation: dict) -> dict:
+    """Give Needs only the resident-visible facts of targets the current Plan menu can act on."""
+    facts = []
+    for _, _, target in _actionable_targets(plan_observation):
+        fact = {key: target[key] for key in ("visible_description", "required_channel") if key in target}
+        deadline = target.get("known_deadline_sim_hour")
+        if deadline is not None:
+            fact["hours_until_known_deadline"] = deadline - plan_observation["monotonic_sim_hour"]
+        facts.append(fact)
+    if not facts:
+        return needs_packet
+    return {**needs_packet, "actionable_task_facts": facts}
 
 
 def compact_menu(

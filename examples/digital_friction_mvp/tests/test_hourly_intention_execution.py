@@ -220,6 +220,62 @@ def test_natural_opportunity_reaches_next_plan_then_executes_same_task(
     )
 
 
+def test_plan_remembers_delivered_login_help_displaced_by_eight_unrelated_events(resident):
+    step, data, llm, _ = resident
+    data["proto_active_stage_key"] = "steady"
+    login = "account_login_verification"
+    help_facts = {
+        "episode_id": "prior-login", "requested_strategy_type": "seek_help_then_attempt",
+        "strategy_type": "seek_help_then_attempt", "primary_reason": "success_with_help",
+        "help_used": True, "support_request_id": "request-1", "support_delivery_status": "delivered",
+        "requested_support_style": "guidance", "requested_support_style_source": "llm",
+        "support_style": "substituting", "proxy_completion_level": "full",
+    }
+    recent = [
+        {"episode_id": f"other-{h}", "task_family": "payment_risk_confirmation",
+         "task_id": f"payment-{h}", "day": 3, "tick_seconds": h * 3600,
+         "strategy_type": "attempt_self", "outcome_type": "success_self"}
+        for h in range(10, 18)
+    ]
+    data["recent_episode_buffer"] = recent
+    data["event_log"] = [
+        {"day": 3, "t": 9 * 3600, "attempt_uid": "login-1", "scenario": login, "decision": help_facts},
+        *[{"day": r["day"], "t": r["tick_seconds"], "scenario": r["task_family"],
+           "attempt_uid": r["task_id"], "decision": r} for r in recent],
+        *[{"day": day, "t": 9 * 3600, "scenario": login,
+           "decision": {**help_facts, "episode_id": invalid}} for day, invalid in [(4, "same-hour"), (5, "future")]],
+    ]
+    step(4, 8, "no_app")
+    step(4, 9, "no_app")
+    assert len(llm.plans) == 2 and len(llm.needs) == 2
+    quiet, offer = [p["inputs"] for p in llm.plans]
+    assert quiet["related_task_episode_ids"] == []
+    assert offer["related_task_episode_ids"] == ["prior-login"]
+    (recalled,) = [r for r in offer["recent_task_episodes"] if r["task_family"] == login]
+    assert recalled["task_id"] == "login-1" and recalled["outcome_type"] == "success_with_help"
+    for key in help_facts.keys() - {"primary_reason"}:
+        assert recalled[key] == help_facts[key]
+    assert "prior-login" not in json.dumps([quiet, *llm.needs])
+
+
+def test_completed_task_fact_reaches_next_stage_after_stage_log_reset(resident, monkeypatch):
+    import proto.agent as agent_module
+
+    step, data, llm, _ = resident
+    monkeypatch.setattr(agent_module, "choose_attempt_strategy", lambda **kwargs: AttemptStrategy("avoid"))
+    step(3, 9, "engage_goal")
+    (attempt,) = data["recent_episode_buffer"]
+    (fact,) = data["proto_plan_episode_history"][attempt["task_family"]]
+    assert fact["episode_id"] == attempt["episode_id"] and fact["outcome_type"] == "avoid_without_attempt"
+    assert not {"helplessness_delta", "event_level_uncontrollability"} & fact.keys()
+    data["recent_episode_buffer"] = []
+    data["proto_active_stage_key"] = "previous_stage"
+    step(4, 9, "no_app")
+    assert not data["event_log"]
+    assert llm.plans[-1]["inputs"]["recent_task_episodes"] == [fact]
+    assert llm.plans[-1]["inputs"]["related_task_episode_ids"] == [attempt["episode_id"]]
+
+
 def test_first_app_in_an_hour_survives_later_openings_idle_and_failed_hours(resident, monkeypatch):
     step, data, llm, _ = resident
     monkeypatch.delenv("PROTO_SCHEDULED_LOGIN_HOUR")

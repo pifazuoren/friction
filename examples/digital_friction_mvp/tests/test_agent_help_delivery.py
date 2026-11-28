@@ -75,6 +75,55 @@ def run_task(monkeypatch):
     return agent, agent.memory.status.data
 
 
+@pytest.mark.parametrize("h_mode", ["rule_v1", "theory_update_v2"])
+def test_low_value_decline_is_recorded_without_rule_distress(run_task, monkeypatch, h_mode):
+    import proto.agent as agent_module
+    from proto.llm_psychology import maybe_generate_daily_reflection
+    from proto.models import TaskAppraisalResult
+
+    agent, data = run_task
+    monkeypatch.setenv("PROTO_OUTCOME_MODEL_MODE", "appraisal_rule_v2")
+    monkeypatch.setenv("PROTO_LLM_PSYCHOLOGY_MODE", "hybrid")
+    monkeypatch.setenv("PROTO_LLM_EVENT_APPRAISAL_ENABLED", "false")
+    monkeypatch.setenv("PROTO_LLM_DAILY_REFLECTION_ENABLED", "false")
+    monkeypatch.setenv("PROTO_HELPLESSNESS_UPDATE_MODE", h_mode)
+
+    async def low_value_appraisal(**kwargs):
+        return TaskAppraisalResult.from_dict(dict(task_value=15, perceived_task_risk=25, felt_control=65))
+
+    monkeypatch.setattr(agent_module, "resolve_task_appraisal", low_value_appraisal)
+    monkeypatch.setattr(agent_module, "choose_attempt_strategy", lambda **kw: AttemptStrategy(strategy_type="avoid"))
+    data["helplessness_score"] = data["avoidance_tendency"] = 50.0
+    family = "account_login_verification"
+    task = DigitalTask("low-value", family, "verification", 0.3, "daily_task", 0.7, 0)
+    data["proto_assigned_task_json"] = json.dumps(task.to_dict())
+    before_emotion = deepcopy(data["digital_emotion_state"])
+    before_trust = data["trust_in_apps"]
+    domain = deepcopy(data["task_domain_memory"][family])
+    asyncio.run(agent.forward())
+
+    event = data["event_log"][-1]
+    assert event["decision"]["primary_reason"] == "avoid_without_attempt"
+    assert event["decision"]["avoid_reason"] == "low_value_avoid"
+    assert event["decision"]["avoid_reason_source"] == "rule_task_appraisal"
+    assert event["decision"]["reason_tags"] == ["low_value_avoid"]
+    assert data["recent_episode_buffer"][-1]["negative_feedback"] is False
+    assert data["task_domain_memory"][family]["avoid_count"] == domain["avoid_count"] + 1
+    assert data["task_domain_memory"][family]["attempt_count"] == domain["attempt_count"]
+    assert data["task_domain_memory"][family]["task_self_efficacy"] == domain["task_self_efficacy"]
+    assert data["failure_count"] == data["negative_event_count"] == 0
+    assert data["helplessness_score"] == data["avoidance_tendency"] == 50.0
+    assert data["trust_in_apps"] == before_trust
+    assert data["digital_emotion_state"] == before_emotion
+    _, reflection = asyncio.run(maybe_generate_daily_reflection(
+        llm=None, current_day=1, last_reflection_day=-1, event_log=data["event_log"],
+        digital_emotion_state=data["digital_emotion_state"], task_domain_memory=data["task_domain_memory"],
+        help_effect_memory=data["help_effect_memory"], reflection_history=[],
+    ))
+    assert reflection.mastery_signal == "mixed"
+    assert reflection.text == "昨天有事情没有开始办理"
+
+
 @pytest.mark.parametrize("reply", ["request_error", "parse_failed"])
 def test_technical_failure_does_not_complete_the_attempt(run_task, reply):
     agent, data = run_task

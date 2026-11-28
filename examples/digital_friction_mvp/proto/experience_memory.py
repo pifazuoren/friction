@@ -962,6 +962,7 @@ def update_rationale_memory(
             "day": int(day),
             "task_family": task.task_family,
             "reason_type": reason_type,
+            "source": "rule",
             "text": text[:30],
         }
     )

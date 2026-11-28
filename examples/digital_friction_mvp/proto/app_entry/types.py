@@ -61,6 +61,15 @@ HISTORICAL_CATEGORY_GUIDANCE = (
     "历史中的 finance_candidate_review、taxonomy_profile_only、unknown_or_unmapped 是待核实或未知类别，"
     "只表明当时观察到了活动，不能据此推断本人想办什么。"
 )
+UNCLASSIFIED_ACTIVITY = "unclassified_activity"
+
+
+def historical_category_guidance(observation: dict) -> str:
+    if "evidence_sources" in observation:
+        return "历史中 unclassified_activity 表示记录到活动但无法确认是哪类 App。"
+    return HISTORICAL_CATEGORY_GUIDANCE
+
+
 ACTIONABLE_APP_CONTEXTS = frozenset(APP_CONTEXT_SET) - AUDIT_ONLY_APP_CONTEXTS
 
 TASK_ELIGIBLE_APP_CONTEXTS: frozenset[str] = frozenset(

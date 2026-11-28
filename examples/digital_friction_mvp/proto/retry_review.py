@@ -4,21 +4,33 @@ from __future__ import annotations
 
 import json
 
-from .app_entry.intention_contract import parse_compact_reply
+from .app_entry.wire import parse_compact_reply
 from .llm_trace import LLMQueryTrace, LLMRunInterrupted, TraceWriteError
 
 
 LEGACY_RETRY_REVIEW_VERSION = "retry_review_v1"
 RETRY_REVIEW_VERSION = "retry_review_v2"
-RETRY_REVIEW_VERSIONS = frozenset({LEGACY_RETRY_REVIEW_VERSION, RETRY_REVIEW_VERSION})
-_SYSTEM = (
+OPTIONAL_RETRY_REVIEW_VERSION = "retry_review_v3_optional"
+OPTIONAL_RETRY_REVIEW_V4 = "retry_review_v4_optional"
+OPTIONAL_RETRY_REVIEW_VERSIONS = frozenset({OPTIONAL_RETRY_REVIEW_VERSION, OPTIONAL_RETRY_REVIEW_V4})
+RETRY_REVIEW_VERSIONS = frozenset({LEGACY_RETRY_REVIEW_VERSION, RETRY_REVIEW_VERSION}) | OPTIONAL_RETRY_REVIEW_VERSIONS
+_SITUATION = (
     "你是刚刚遇到这次办事经历的居民。根据自己此刻的情况、办理结果、"
     "已经为这件事作过多少次决定和操作、事情是否有已知截止时间，"
+)
+_SYSTEM = _SITUATION + (
     "决定哪一天几点再考虑这件事。届时仍可重新选择办不办。"
     "从 earliest 至 latest 之间任选一个整点，含两端；可以很快再看，也可以隔久一点。"
     "day 从第1天计，hour 用0至23的整数。不要编造截止时间或外部提醒。"
     "只输出一个完整 JSON 对象，以左花括号开头、右花括号结尾。"
     "对象有两个字段，review_day 填选定的日期数字，review_hour 填选定的整点数字，均为整数。"
+)
+_OPTIONAL_SYSTEM = _SITUATION + (
+    "决定要不要为这件事设一个提醒。你可以选个整点再考虑，届时仍可重新选择办不办；也可以先不设提醒。"
+    "不设提醒会把这一项未办完的事情从待提醒事项里移开，其他事项仍可办理。"
+    "如果想设提醒，从 earliest 至 latest 之间任选一个整点，含两端。day 从第1天计，hour 用0至23的整数。"
+    "不要编造截止时间或外部提醒。只输出一个完整 JSON 对象。"
+    '设提醒时填写两个整数 review_day 和 review_hour；不设提醒时只填 {"reminder":"none"}。'
 )
 
 
@@ -27,21 +39,43 @@ def _clock(sim_hour: int) -> dict:
     return {"day": day + 1, "hour": hour}
 
 
-def parse_review_time(raw, earliest: int, latest: int, *, version: str = RETRY_REVIEW_VERSION) -> tuple[dict, int] | None:
+def retry_review_dialog(packet: dict, *, version: str = RETRY_REVIEW_VERSION) -> list[dict]:
+    """Render the actual call for an observed episode, including archived packet replays."""
+    if version not in RETRY_REVIEW_VERSIONS:
+        raise ValueError(f"Unsupported retry review version: {version}")
+    return [
+        {"role": "system", "content": _OPTIONAL_SYSTEM if version in OPTIONAL_RETRY_REVIEW_VERSIONS else _SYSTEM},
+        {"role": "user", "content": json.dumps({**packet, "schema_version": version}, ensure_ascii=False)},
+    ]
+
+
+def parse_review_time(raw, earliest: int, latest: int, *, version: str = RETRY_REVIEW_VERSION) -> tuple[dict, int | None] | None:
+    """Return the stated time or explicit opt-out. Invalid replies have no parsed payload."""
     if version not in RETRY_REVIEW_VERSIONS:
         raise ValueError(f"Unsupported retry review version: {version}")
     if not isinstance(raw, str):
         return None
     content = raw.strip()
     # GLM can prepend a dangling quote and colon to an otherwise complete object.
-    if version == RETRY_REVIEW_VERSION and content.startswith('":'):
+    if version != LEGACY_RETRY_REVIEW_VERSION and content.startswith('":'):
         content = content[2:].lstrip()
         if not content.startswith("{"):
             return None
     payload = parse_compact_reply(content)
-    if payload is None or payload.keys() != {"review_day", "review_hour"}:
+    if payload is None:
         return None
-    day, hour = payload["review_day"], payload["review_hour"]
+    if version in OPTIONAL_RETRY_REVIEW_VERSIONS and payload == {"reminder": "none"}:
+        return payload, None
+    time = payload
+    if version == OPTIONAL_RETRY_REVIEW_V4 and payload.keys() == {"reminder"}:
+        time = payload["reminder"]
+        if not isinstance(time, dict):
+            return None
+        if time.keys() == {"day", "hour"}:
+            time = {"review_day": time["day"], "review_hour": time["hour"]}
+    if time.keys() != {"review_day", "review_hour"}:
+        return None
+    day, hour = time["review_day"], time["review_hour"]
     if type(day) is not int or type(hour) is not int or day < 1 or not 0 <= hour < 24:
         return None
     sim_hour = (day - 1) * 24 + hour
@@ -49,9 +83,12 @@ def parse_review_time(raw, earliest: int, latest: int, *, version: str = RETRY_R
 
 
 async def choose_retry_review(*, llm, goal: dict, episode: dict, resident: dict,
-                              sim_hour: int, max_defer_hours: int, timeout: int) -> dict:
+                              sim_hour: int, max_defer_hours: int, timeout: int,
+                              version: str = RETRY_REVIEW_VERSION) -> dict:
     """Use the completed decision's factual outcome. A missing answer schedules nothing."""
-    result = {"version": RETRY_REVIEW_VERSION, "status": "not_needed", "next_review_at_sim_hour": None}
+    if version not in RETRY_REVIEW_VERSIONS:
+        raise ValueError(f"Unsupported retry review version: {version}")
+    result = {"version": version, "status": "not_needed", "next_review_at_sim_hour": None}
     if goal["status"] == "completed":
         return result
     if goal["status"] != "needs_review" or goal["last_episode_ids"][-1:] != [episode["episode_id"]]:
@@ -66,7 +103,7 @@ async def choose_retry_review(*, llm, goal: dict, episode: dict, resident: dict,
     if llm is None:
         return {**result, "status": "missing_llm"}
     packet = {
-        "schema_version": RETRY_REVIEW_VERSION,
+        "schema_version": version,
         "now": _clock(sim_hour), "earliest": _clock(earliest), "latest": _clock(latest),
         "resident": resident,
         "task": {
@@ -81,7 +118,7 @@ async def choose_retry_review(*, llm, goal: dict, episode: dict, resident: dict,
                if episode.get(key) is not None},
         },
     }
-    dialog = [{"role": "system", "content": _SYSTEM}, {"role": "user", "content": json.dumps(packet, ensure_ascii=False)}]
+    dialog = retry_review_dialog(packet, version=version)
     trace = LLMQueryTrace("retry_review", llm)
     try:
         raw = await trace.request("initial", 1, dialog=dialog, temperature=0.2, max_tokens=80, timeout=timeout, retries=1)
@@ -89,10 +126,12 @@ async def choose_retry_review(*, llm, goal: dict, episode: dict, resident: dict,
         raise
     except Exception:
         return {**result, "status": "request_error"}
-    choice = parse_review_time(raw, earliest, latest)
+    choice = parse_review_time(raw, earliest, latest, version=version)
     if choice is None:
         trace.parsed("invalid_response")
         return {**result, "status": "invalid_response"}
     payload, next_hour = choice
     trace.parsed("ok", payload)
+    if next_hour is None:
+        return {**result, "status": "no_reminder"}
     return {**result, "status": "scheduled", "next_review_at_sim_hour": next_hour}

@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>数字摩擦下老年人 APP 使用行为与习得性无助仿真研究</title>
+<style>
+    @page {
+      size: 16in 9in;
+      margin: 0;
+    }
+
+    :root {
+      color-scheme: light;
+      --bg: #f5f5f7;
+      --ink: #111111;
+      --muted: #6e6e73;
+      --soft: #e8e8ed;
+      --line: rgba(0, 0, 0, 0.08);
+      --card: #ffffff;
+      --blue: #0066cc;
+      --green: #1d8f61;
+      --orange: #bf6a02;
+      --red: #b33b45;
+      --teal: #177b88;
+      --shadow: 0 12px 42px rgba(0, 0, 0, 0.055);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0;
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background: var(--bg);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      padding: clamp(42px, 5vw, 82px);
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .slide.active {
+      display: grid;
+    }
+
+    .slide > * {
+      min-height: 0;
+      min-width: 0;
+    }
+
+    .center {
+      place-items: center;
+      text-align: center;
+    }
+
+    .stack {
+      align-content: center;
+      gap: clamp(20px, 3vh, 34px);
+    }
+
+    .top {
+      align-content: start;
+    }
+
+    .split {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(30px, 4.6vw, 78px);
+      align-items: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 clamp(14px, 2vh, 24px);
+      color: var(--muted);
+      font-size: clamp(17px, 1.2vw, 23px);
+      font-weight: 650;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1,
+    h2 {
+      color: var(--ink);
+      font-weight: 760;
+      letter-spacing: 0;
+      line-height: 0.98;
+    }
+
+    h1 {
+      max-width: 16ch;
+      font-size: clamp(62px, 6.4vw, 116px);
+    }
+
+    .title-main {
+      max-width: 20ch;
+      font-size: clamp(46px, 5vw, 88px);
+      line-height: 1.04;
+    }
+
+    h2 {
+      max-width: 18ch;
+      font-size: clamp(48px, 4.9vw, 90px);
+    }
+
+    .wide {
+      max-width: 22ch;
+    }
+
+    .lead {
+      max-width: 900px;
+      margin-top: clamp(18px, 2.6vh, 34px);
+      color: var(--muted);
+      font-size: clamp(24px, 2vw, 38px);
+      font-weight: 560;
+      line-height: 1.24;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+    }
+
+    .panel {
+      min-height: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      padding: clamp(20px, 2.15vw, 34px);
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      margin: 0 0 12px;
+      color: var(--ink);
+      font-size: clamp(23px, 1.75vw, 33px);
+      font-weight: 740;
+      line-height: 1.08;
+    }
+
+    .panel p,
+    .panel li {
+      color: var(--muted);
+      font-size: clamp(18px, 1.28vw, 24px);
+      font-weight: 520;
+      line-height: 1.38;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.1em;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    .metric {
+      color: var(--blue);
+      font-size: clamp(58px, 5.7vw, 108px);
+      font-weight: 760;
+      line-height: 0.95;
+      margin-bottom: 12px;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: clamp(16px, 1.06vw, 20px);
+      font-weight: 520;
+      line-height: 1.38;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    .step {
+      min-height: 132px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .step b {
+      display: block;
+      color: var(--blue);
+      font-size: 17px;
+      margin-bottom: 25px;
+    }
+
+    .step strong {
+      display: block;
+      color: var(--ink);
+      font-size: clamp(21px, 1.65vw, 30px);
+      font-weight: 740;
+      line-height: 1.08;
+    }
+
+    .bar-list {
+      display: grid;
+      gap: 13px;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 210px 1fr 70px;
+      gap: 14px;
+      align-items: center;
+      color: #515154;
+      font-size: clamp(16px, 1.08vw, 21px);
+      font-weight: 650;
+    }
+
+    .track {
+      height: 12px;
+      border-radius: 999px;
+      background: var(--soft);
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: inherit;
+      background: var(--blue);
+    }
+
+    .fill.green {
+      background: var(--green);
+    }
+
+    .fill.orange {
+      background: var(--orange);
+    }
+
+    .fill.red {
+      background: var(--red);
+    }
+
+    .code {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      padding: clamp(18px, 1.9vw, 30px);
+      box-shadow: var(--shadow);
+      color: #1d1d1f;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: clamp(15px, 1.02vw, 19px);
+      line-height: 1.46;
+      white-space: pre-wrap;
+    }
+
+    .figure-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: min(57vh, 520px);
+      min-height: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      padding: clamp(14px, 1.7vw, 26px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .figure-wrap.tall {
+      height: min(62vh, 590px);
+    }
+
+    .figure-wrap.short {
+      height: min(46vh, 430px);
+    }
+
+    .figure-wrap.deep {
+      height: min(58vh, 540px);
+    }
+
+    .figure-wrap img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      flex: 0 1 auto;
+    }
+
+    .caption {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: clamp(16px, 1.08vw, 21px);
+      font-weight: 520;
+      line-height: 1.35;
+    }
+
+    .slide.top {
+      padding-top: clamp(26px, 3.2vw, 48px);
+      padding-bottom: clamp(58px, 5.2vw, 74px);
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      align-content: stretch;
+      gap: clamp(6px, 1.1vh, 12px);
+    }
+
+    .slide.top h2 {
+      max-width: 24ch;
+      font-size: clamp(34px, 3.45vw, 60px);
+      line-height: 1.04;
+    }
+
+    .slide.top .eyebrow {
+      margin-bottom: clamp(8px, 1.2vh, 14px);
+      font-size: clamp(15px, 1vw, 19px);
+    }
+
+    .slide.top .figure-wrap {
+      min-height: 0;
+      height: 100%;
+      padding: clamp(10px, 1.2vw, 18px);
+    }
+
+    .slide.top .figure-wrap.tall {
+      height: 100%;
+    }
+
+    .slide.stack .figure-wrap.deep {
+      min-height: 0;
+      height: 100%;
+      padding: clamp(10px, 1.2vw, 18px);
+    }
+
+    .slide.image-stack {
+      gap: clamp(12px, 1.8vh, 20px);
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      align-content: stretch;
+    }
+
+    .slide.image-stack h2 {
+      max-width: 24ch;
+      font-size: clamp(34px, 3.45vw, 60px);
+      line-height: 1.04;
+    }
+
+    .slide.image-stack .lead {
+      margin-top: 10px;
+      font-size: clamp(18px, 1.35vw, 25px);
+    }
+
+    .slide.top .caption,
+    .slide.stack .caption {
+      margin-top: 6px;
+      font-size: clamp(13px, 0.9vw, 16px);
+      line-height: 1.25;
+    }
+
+    .slide.image-split {
+      padding-top: clamp(30px, 3.6vw, 56px);
+      padding-bottom: clamp(58px, 5.2vw, 74px);
+    }
+
+    .slide.image-split h2 {
+      font-size: clamp(36px, 3.8vw, 68px);
+      line-height: 1.04;
+    }
+
+    .slide.image-split .lead {
+      font-size: clamp(18px, 1.35vw, 26px);
+    }
+
+    .slide.image-split .figure-wrap.short {
+      height: min(38vh, 340px);
+      padding: clamp(10px, 1.2vw, 18px);
+    }
+
+    .slide.image-split .caption {
+      margin-top: 6px;
+      font-size: clamp(13px, 0.9vw, 16px);
+      line-height: 1.25;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+    }
+
+    .month {
+      min-height: 172px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .month strong {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--blue);
+      font-size: clamp(21px, 1.52vw, 29px);
+      font-weight: 740;
+    }
+
+    .month span {
+      display: block;
+      color: var(--muted);
+      font-size: clamp(17px, 1.14vw, 22px);
+      font-weight: 520;
+      line-height: 1.38;
+    }
+
+    .footer {
+      position: absolute;
+      left: clamp(42px, 5vw, 82px);
+      right: clamp(42px, 5vw, 82px);
+      bottom: clamp(20px, 2.8vh, 34px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: clamp(13px, 0.92vw, 17px);
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
+    .progress {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      width: 140px;
+      height: 5px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--soft);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: var(--blue);
+    }
+
+    @media (max-width: 900px) {
+      body {
+        overflow: auto;
+      }
+
+      .deck {
+        position: static;
+        height: auto;
+      }
+
+      .slide,
+      .slide.active {
+        position: static;
+        display: grid !important;
+        height: auto;
+        min-height: 100vh;
+        padding: 34px 22px 76px;
+      }
+
+      .split,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .timeline,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 44px;
+      }
+
+      .title-main {
+        font-size: 38px;
+      }
+
+      h2 {
+        font-size: 38px;
+      }
+
+      .figure-wrap,
+      .figure-wrap.tall {
+        height: 45vh;
+      }
+
+      .footer {
+        left: 22px;
+        right: 22px;
+      }
+    }
+
+    @media print {
+      body {
+        overflow: visible;
+        background: #ffffff;
+      }
+
+      .deck {
+        position: static;
+        display: block;
+        height: auto;
+      }
+
+      .slide,
+      .slide.active {
+        position: relative;
+        display: grid !important;
+        width: 100vw;
+        height: 100vh;
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body>
+<main class="deck">
+<section class="slide center active">
+<div>
+<p class="eyebrow">大三下科研进展</p>
+<h1 class="title-main">数字摩擦下老年人 APP 使用行为与习得性无助仿真研究</h1>
+</div>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide stack">
+<div>
+<p class="eyebrow">这学期主要做了什么</p>
+<h2 class="wide">这学期主要是一边补文献和方法背景，一边推进自己的实验。</h2>
+</div>
+<div class="grid-4">
+<div class="panel"><h3>相关文献</h3><p>主要看 learned helplessness、self-efficacy、controllability，以及老人为什么愿意或不愿意用手机 APP。</p></div>
+<div class="panel"><h3>方法方向</h3><p>了解 LLM-based agent 做社会模拟的方法，尤其是 AgentSociety。</p></div>
+<div class="panel"><h3>研究问题</h3><p>问题逐渐聚到老年人使用 APP 时，摩擦、家人支持和无助感反馈之间的关系。</p></div>
+<div class="panel"><h3>自己的实验</h3><p>继续做 TalkingData 清洗、app entry 设计，以及 Day 1-3 replay / Day 4-7 validation。</p></div>
+</div>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide stack">
+<div>
+<p class="eyebrow">文献理解</p>
+<h2 class="wide">我主要阅读了四个方向的文献。</h2>
+</div>
+<div class="grid-2">
+<div class="panel"><h3>无助感与归因</h3><p>Seligman &amp; Maier、Abramson et al.、Maier &amp; Seligman：关键在于老人会不会觉得“我怎么做都影响不了结果”。</p></div>
+<div class="panel"><h3>行动-结果与控制</h3><p>Balleine &amp; Dickinson、Huys &amp; Dayan、Bandura、Skinner：行动选择、可控性、自我效能和控制感要分开看。</p></div>
+<div class="panel"><h3>老年数字采纳</h3><p>Davis TAM、Venkatesh UTAUT、digital health acceptance、technophobia / barrier review：可用性、风险、隐私和支持都会影响使用意愿。</p></div>
+<div class="panel"><h3>LLM agent simulation</h3><p>Generative Agents、LLM social simulation、AgentSociety：用 profile、memory、workflow 和实验条件把仿真过程记录清楚。</p></div>
+</div>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide split">
+<div>
+<p class="eyebrow">文献到模型</p>
+<h2 class="wide">这些文献最后落到实验变量和代码模块上。</h2>
+<p class="lead">我现在能更清楚地区分：哪些地方来自理论，哪些地方只是为了把实验跑起来。</p>
+</div>
+<div class="grid-2">
+<div class="panel"><h3>DigitalTask / friction</h3><p>任务价值、操作难度、隐私风险、支持条件，分开进入任务设计。</p></div>
+<div class="panel"><h3>State update</h3><p>失败先影响 uncontrollability、self-efficacy、felt control，再更新 helplessness。</p></div>
+<div class="panel"><h3>Support</h3><p>帮助也要分类型：引导式帮助和代办式帮助对无助感的影响不同。</p></div>
+<div class="panel"><h3>验证边界</h3><p>TalkingData 只用来检验看得见的 APP 使用行为；任务结果、家人支持和无助感这些，原始数据里没有，需要由仿真机制生成和解释。</p></div>
+</div>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide stack">
+<p class="eyebrow">对应关系</p>
+<h2 class="wide">我把原生 AgentSociety 和我们的实验模块这样对齐。</h2>
+<div class="grid-4">
+<div class="panel"><h3>需求判断</h3><p>原生是判断饿了、累了、要不要社交；我们这里改成判断这一小时有没有数字需求，或者不用手机。</p></div>
+<div class="panel"><h3>使用计划</h3><p>原生是根据需求选生活计划；我们这里根据数字需求、历史记忆、任务摩擦和家人支持，生成每小时 APP 使用记录。</p></div>
+<div class="panel"><h3>执行过程</h3><p>原生是执行出行、社交、消费等行动；我们这里是数字任务、求助、任务结果和无助感更新。</p></div>
+<div class="panel"><h3>记忆与测量</h3><p>原生记录状态和问卷；我们分开保存 APP 使用习惯、任务经历、问卷结果和 TalkingData 验证结果。</p></div>
+</div>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide top">
+<p class="eyebrow">早期流程</p>
+<h2 class="wide">这是最开始的实验大致流程，后面已经改了不少。</h2>
+<div class="figure-wrap">
+<img alt="0528 阶段实验流程图" src="assets/system_flow_0528.png"/>
+</div>
+<p class="caption">这张图主要用来说明一开始的整体思路：APP 使用进入数字任务，再经过支持、结果和无助感更新。后续我们对 app entry、前三天/后四天时间切分、验证方式都做了进一步修改。</p>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide top">
+<p class="eyebrow">初步结果</p>
+<h2 class="wide">早期实验里，不同 world 已经能看出一些差异。</h2>
+<div class="figure-wrap short">
+<img alt="0528 阶段四种 world 条件下的初步对比结果" src="assets/world_paired_effects_0528.png"/>
+</div>
+<p class="caption">这是 0528 阶段的初步 smoke 结果，用来检查数字摩擦和家人帮助两个条件是否能拉开结果；还不是最终实验结论。</p>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide stack">
+<div>
+<p class="eyebrow">TalkingData 清洗</p>
+<h2>筛出 59 个数据比较完整的老年设备。</h2>
+</div>
+<div class="grid-3">
+<div class="panel"><h3>筛选条件</h3><p>Day 1-3 active hours ≥ 36/72，Day 4-7 ≥ 48/96；最后筛出 59 个设备。</p></div>
+<div class="panel"><h3>年龄分布</h3><p>45-49 岁 32 人；50-54 岁 13 人；55-59 岁 8 人；60 岁以上 6 人。样本整体还是偏年轻。</p></div>
+<div class="panel"><h3>小样本</h3><p>男性 42 人，女性 17 人；后续从中选出 10 人 v3，尽量覆盖不同画像。</p></div>
+</div>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide split">
+<div>
+<p class="eyebrow">APP 类型分布</p>
+<h2>这批样本里，金融类 APP 用得最多。</h2>
+<p class="lead">所以 payment、account、risk confirmation 这些任务在数字摩擦实验里需要重点保留。</p>
+</div>
+<div class="panel">
+<div class="bar-list">
+<div class="bar-row"><span>finance_context</span><div class="track"><div class="fill" style="width: 100%"></div></div><strong>28.2%</strong></div>
+<div class="bar-row"><span>taxonomy_profile_only</span><div class="track"><div class="fill green" style="width: 75%"></div></div><strong>21.0%</strong></div>
+<div class="bar-row"><span>communication_social</span><div class="track"><div class="fill orange" style="width: 45%"></div></div><strong>12.6%</strong></div>
+<div class="bar-row"><span>navigation_transport</span><div class="track"><div class="fill red" style="width: 23%"></div></div><strong>6.4%</strong></div>
+<div class="bar-row"><span>media_entertainment</span><div class="track"><div class="fill" style="width: 22%"></div></div><strong>6.2%</strong></div>
+<div class="bar-row"><span>shopping_lifestyle</span><div class="track"><div class="fill green" style="width: 21%"></div></div><strong>6.0%</strong></div>
+</div>
+</div>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide split">
+<div>
+<p class="eyebrow">时间切分</p>
+<h2>前三天用来校准，后四天用来验证。</h2>
+<p class="lead">同一批 10 个 TalkingData 设备，前三天用于校准，后四天只用于最终评估。</p>
+</div>
+<div class="grid-2">
+<div class="panel"><h3>前三天真实记录</h3><p>读取 <code>10person_v3</code> 的 720 条每小时使用记录，按真实数据回放 APP 使用。</p></div>
+<div class="panel"><h3>回放中做什么</h3><p>让智能体记住这个人的常用 APP、常用时间段和大概使用强度；主场景进入任务门后，任务、结果、无助感仍由仿真机制生成。</p></div>
+<div class="panel"><h3>后四天自主生成</h3><p>运行时不读取后四天真实记录；智能体根据前三天记忆和数字需求，自主生成每小时 APP 使用。</p></div>
+<div class="panel"><h3>后四天留出验证</h3><p>实验结束后，再用 960 条真实记录比较活跃时段、使用强度、场景分布和主场景分布。</p></div>
+</div>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide top">
+<p class="eyebrow">app-context held-out validation</p>
+<h2 class="wide">Day 1-3 和 Day 4-7 的 APP 使用分布，可以做 baseline 验证。</h2>
+<div class="figure-wrap">
+<img alt="May 1-3 reference and May 4-7 validation app context distribution" src="assets/fig_may13_may47_app_context_dumbbell.png"/>
+</div>
+<p class="caption">灰点是 May 1-3 reference，红点是 May 4-7 validation。TalkingData 只检验 app entry 这类可观测行为。</p>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide stack">
+<div>
+<p class="eyebrow">Day 4-7 validation 指标</p>
+<h2 class="wide">只验证 TalkingData 可观测的 app entry 行为。</h2>
+</div>
+<div class="grid-3">
+<div class="panel"><h3>active pattern</h3><p>哪些小时会使用 APP。</p></div>
+<div class="panel"><h3>intensity</h3><p>每小时 active_event_app_exposures 强度。</p></div>
+<div class="panel"><h3>context distribution</h3><p>整体 app_context 分布。</p></div>
+<div class="panel"><h3>primary context</h3><p>任务入口主场景分布。</p></div>
+<div class="panel"><h3>bundle distance</h3><p>完整 hourly bundle 的距离。</p></div>
+<div class="panel"><h3>mechanism</h3><p>friction / support / helplessness feedback 的消融。</p></div>
+</div>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide split">
+<div>
+<p class="eyebrow">hourly app entry bundle</p>
+<h2>每小时保留多个 context，只有 primary_context 进入任务门。</h2>
+<p class="lead">这个小时交通导航占 6/8，所以 primary_context 进入后续 task gate。示例中的设备编号为虚构值。</p>
+</div>
+<pre class="code">{
+  "device_id": "-900003",
+  "date": "2016-05-01",
+  "hour": 9,
+  "active": true,
+  "active_event_app_exposures": 8,
+  "app_context_counts": {
+    "navigation_transport_context": 6,
+    "communication_social_context": 2
+  },
+  "primary_context": "navigation_transport_context",
+  "primary_context_count": 6,
+  "primary_context_share": 0.75,
+  "primary_context_task_eligible": true
+}</pre>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide split">
+<div>
+<p class="eyebrow">为什么仍然一小时一步</p>
+<h2 class="wide">TalkingData 每个人采样次数不同，仿真又需要统一时间步。</h2>
+<p class="lead">所以我现在仍然按一小时一步处理。</p>
+</div>
+<div class="grid-2">
+<div class="panel"><h3>数据问题</h3><p>同一小时里，有的老人可能采到 8 次 app exposure，有的只有 2 次。</p></div>
+<div class="panel"><h3>仿真约束</h3><p>AgentSociety 里所有 agent 共享固定 step，所以目前仍然保留每小时一次 app entry 判断。</p></div>
+<div class="panel"><h3>避免过密</h3><p>TalkingData 记录的是使用行为；步长太密会让 helplessness 被任务数量推得过快。</p></div>
+<div class="panel"><h3>不丢信息</h3><p>完整 app_context_counts 仍然进入 habit / exposure memory，给 Day 4-7 自主决策做参考。</p></div>
+</div>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide split">
+<div>
+<p class="eyebrow">从 app context 到 DigitalTask</p>
+<h2 class="wide">概率门把普通 APP 使用和数字摩擦隔开。</h2>
+<p class="lead">使用某类 APP 后，再按概率进入数字任务和摩擦过程。</p>
+</div>
+<div class="grid-2">
+<div class="panel"><h3>task-eligible contexts</h3><p>finance、public service、health、shopping、navigation、education/work。</p></div>
+<div class="panel"><h3>context-only contexts</h3><p>communication、media、device tool、taxonomy profile、unknown 等只进入 exposure memory。</p></div>
+<div class="panel"><h3>task occurrence gate</h3><p>用 context-specific probability 判断这次使用是否真的触发困难数字任务。</p></div>
+<div class="panel"><h3>gate pass 后</h3><p>才进入 strategy、FamilyHelperAgent support、outcome、helplessness update。</p></div>
+</div>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide split">
+<div>
+<p class="eyebrow">实验结构</p>
+<h2>friction × assistance</h2>
+<p class="lead">用四个 world 把“数字任务难不难”和“有没有人帮”拆开看。</p>
+</div>
+<div class="grid-2">
+<div class="panel"><h3>低摩擦 + 低帮助</h3><p>作为 baseline world。</p></div>
+<div class="panel"><h3>高摩擦 + 低帮助</h3><p>观察失败、放弃、无助感。</p></div>
+<div class="panel"><h3>高摩擦 + 高帮助</h3><p>观察 family support 的缓冲作用。</p></div>
+<div class="panel"><h3>低摩擦 + 高帮助</h3><p>区分帮助本身和摩擦缓冲。</p></div>
+</div>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide split">
+<div>
+<p class="eyebrow">机制验证</p>
+<h2 class="wide">不同摩擦条件主要用来检验机制效果。</h2>
+<p class="lead">重点看数字摩擦、家人帮助和无助感反馈，会不会改变后续 APP 使用行为。</p>
+</div>
+<div class="grid-2">
+<div class="panel"><h3>摩擦效应</h3><p>高摩擦会不会带来更多失败、放弃和无助感。</p></div>
+<div class="panel"><h3>帮助效应</h3><p>家人帮助会不会缓冲无助感，并改变求助策略。</p></div>
+<div class="panel"><h3>反馈效应</h3><p>无助感会不会影响后续 APP 使用，或者让智能体回避高压力场景。</p></div>
+<div class="panel"><h3>消融对比</h3><p>比较无反馈、规则版、计划行为理论版和大模型版 APP 决策。</p></div>
+</div>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide split">
+<div>
+<p class="eyebrow">Phase 1-2 交付</p>
+<h2 class="wide">先把 replay calibration 做成能验收的版本。</h2>
+<p class="lead">这一步不做 Day 4-7 自主生成，也不急着接 helplessness feedback。</p>
+</div>
+<div class="grid-2">
+<div class="panel"><h3>bundle loader</h3><p>读取 Day 1-3 reference hourly bundle，并做 schema validation。</p></div>
+<div class="panel"><h3>habit memory</h3><p>把完整 app_context_counts 写入 exposure / habit memory。</p></div>
+<div class="panel"><h3>task gate</h3><p>只让 primary_context 进入 DigitalTask 发生门。</p></div>
+<div class="panel"><h3>Day 4 snapshot</h3><p>Day 3 结束后保存各 world 自己的初始状态。</p></div>
+</div>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide stack">
+<div>
+<p class="eyebrow">暑假安排</p>
+<h2 class="wide">继续推进 Day 4-7 的自主决策和拟真验证。</h2>
+</div>
+<div class="grid-2">
+<div class="panel"><h3>Day 1-3 replay</h3><p>先把前三天真实 APP 使用记录接进仿真，让 agent 形成自己的使用习惯和常用时段。</p></div>
+<div class="panel"><h3>Need-Plan-Action</h3><p>模仿 AgentSociety 原生流程，初步实现 Day 4-7 的 Digital NeedsBlock 和 PlanBlock。</p></div>
+<div class="panel"><h3>拟真效果</h3><p>让 agent 自己生成 Day 4-7 app entry，再和真实 TalkingData held-out 数据比较。</p></div>
+<div class="panel"><h3>无助感反馈</h3><p>观察数字摩擦和失败经历会不会影响后续 APP 使用，以及是否出现回避行为。</p></div>
+</div>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+<section class="slide split">
+<div>
+<p class="eyebrow">下学期计划</p>
+<h2 class="wide">下学期把系统结果整理成论文实验。</h2>
+</div>
+<div class="grid-2">
+<div class="panel"><h3>实验</h3><p>增加 agent / seed / world batch，补 sensitivity analysis 和 ablation study。</p></div>
+<div class="panel"><h3>论文</h3><p>明确贡献点：数字摩擦下 app entry 与 learned helplessness 的反馈关系。</p></div>
+<div class="panel"><h3>可复现</h3><p>整理命令、manifest、config snapshot、validation report。</p></div>
+<div class="panel"><h3>边界</h3><p>分清 TalkingData 校准出来的可观测行为，和仿真里解释的 latent mechanism。</p></div>
+</div>
+<div class="footer"><span></span><span class="progress"><span class="progress-track"><span class="progress-fill"></span></span><span class="page-num"></span></span></div>
+</section>
+
+</main>
+<script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let index = 0;
+
+    function showSlide(nextIndex) {
+      index = Math.max(0, Math.min(slides.length - 1, nextIndex));
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === index);
+      });
+      document.querySelectorAll(".page-num").forEach((node) => {
+        node.textContent = `${index + 1} / ${slides.length}`;
+      });
+      document.querySelectorAll(".progress-fill").forEach((node) => {
+        node.style.width = `${((index + 1) / slides.length) * 100}%`;
+      });
+      const title = slides[index].querySelector("h1, h2")?.textContent || "汇报";
+      document.title = `${index + 1}/${slides.length} · ${title}`;
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (["ArrowRight", "PageDown", " "].includes(event.key)) {
+        event.preventDefault();
+        showSlide(index + 1);
+      }
+      if (["ArrowLeft", "PageUp"].includes(event.key)) {
+        event.preventDefault();
+        showSlide(index - 1);
+      }
+      if (event.key === "Home") {
+        showSlide(0);
+      }
+      if (event.key === "End") {
+        showSlide(slides.length - 1);
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      const leftHalf = event.clientX < window.innerWidth / 2;
+      showSlide(index + (leftHalf ? -1 : 1));
+    });
+
+    showSlide(0);
+  </script>
+</body>
+</html>

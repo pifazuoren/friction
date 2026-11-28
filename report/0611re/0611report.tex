@@ -1,0 +1,519 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{beaver}
+
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{ragged2e}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric}
+
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+
+\title[0611report]{0611report}
+\subtitle{App Entry Replay Calibration 与数字摩擦实验框架整理}
+\date{2026-06-11}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% ============================================================
+\section{两周工作总结}
+% ============================================================
+
+\begin{frame}[t]{这两周主要完成了什么}
+\small
+\begin{block}{一句话总结}
+这两周的重点不是继续堆新机制，而是把 app entry 这条线从
+\textbf{TalkingData 数据、实验口径、AgentSociety 对应关系、代码结构、Phase 1--2 执行计划}
+都理顺，为后续 Day 1--3 replay calibration 和 Day 4--7 rollout 打底。
+\end{block}
+
+\vspace{0.15cm}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{数据与实验设计}
+\begin{itemize}
+    \item 重新梳理 TalkingData app entry 的使用方式
+    \item 从单个 app context 改为小时级 app entry bundle
+    \item 明确 Day 1--3 reference / Day 4--7 validation 分工
+    \item 明确 app entry 是 observable validation layer
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{工程与执行计划}
+\begin{itemize}
+    \item 完成 app entry / memory packet 轻量重构
+    \item 完成 outcome / helplessness / support wrapper-only 入口整理
+    \item 形成 Phase 1--2 replay calibration todo
+    \item 小规模 smoke 已验证重构后主流程可跑
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{上周基础：TalkingData 与入口层}
+\small
+\begin{itemize}
+    \item 按活跃小时筛选用户：Day 1--3 active hours 不少于 $36/72$，Day 4--7 active hours 不少于 $48/96$。
+    \item 最后从 older adult 设备中得到 59 个候选用户。
+    \item 为实验样本进一步整理出 10-person v3 数据集。
+    \item 认识到原始数据记录的是 APP 使用，不是 DigitalTask 的真实完成过程。
+    \item 因此 app entry 不能再直接等同于 ``遇到一个困难任务''。
+\end{itemize}
+
+\vspace{0.2cm}
+\centering
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{0.36\linewidth}rL{0.32\linewidth}@{}}
+\toprule
+数据文件 & 数据行 & 说明 \\
+\midrule
+selected devices & 10 & 实验使用的 10 个设备 \\
+reference hourly bundle Day 1--3 & 720 & 10 人 $\times$ 3 天 $\times$ 24 小时 \\
+validation hourly bundle Day 4--7 & 960 & 10 人 $\times$ 4 天 $\times$ 24 小时 \\
+full hourly bundle Day 1--7 & 1680 & 10 人 $\times$ 7 天 $\times$ 24 小时 \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}[t]{核心修改：从单 context 到 hourly app entry bundle}
+\small
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\textbf{旧口径}
+\begin{itemize}
+    \item 一个小时选一个 \texttt{selected\_app\_context}
+    \item 该 context 再进入 task gate
+    \item 容易把普通 APP 使用看成任务经历
+    \item 无法表达同一小时多个 APP 场景
+\end{itemize}
+\end{column}
+
+\begin{column}{0.49\textwidth}
+\textbf{新口径}
+\begin{itemize}
+    \item 一个小时生成一个 app entry bundle
+    \item bundle 保留所有 \texttt{app\_context\_counts}
+    \item memory / validation 层使用完整 bundle
+    \item task 层只消费 \texttt{primary\_context}
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.25cm}
+\begin{block}{关键边界}
+普通 APP 使用只进入 app exposure / habit memory；只有 task occurrence gate 通过并生成 DigitalTask，才进入 task episode、attempt rows 和 helplessness update。
+\end{block}
+\end{frame}
+
+% ============================================================
+\section{实验分层与 AgentSociety 对应}
+% ============================================================
+
+\begin{frame}[t]{我们的实验如何对应 AgentSociety 原生框架}
+\tiny
+\centering
+\begin{tikzpicture}[
+    scale=0.92,
+    transform shape,
+    node distance=0.56cm,
+    box/.style={rectangle, rounded corners, draw=black!55, fill=black!4, minimum width=3.65cm, minimum height=0.45cm, align=center},
+    ours/.style={rectangle, rounded corners, draw=red!55!black, fill=red!5, minimum width=4.05cm, minimum height=0.45cm, align=center},
+    arrow/.style={-{Latex[length=2mm]}, thick}
+]
+\node[box] (aw) {WorkflowStep 调度};
+\node[box, below=of aw] (aa) {SocietyAgent.forward};
+\node[box, below=of aa] (an) {NeedsBlock};
+\node[box, below=of an] (ap) {PlanBlock / TPB};
+\node[box, below=of ap] (ac) {Action Blocks};
+\node[box, below=of ac] (am) {Memory + Survey};
+
+\node[ours, right=1.7cm of aw] (ow) {main.py / world\_runner};
+\node[ours, below=of ow] (oa) {DigitalHelplessnessAgent.forward};
+\node[ours, below=of oa] (oe) {App Entry Bundle / Digital Needs};
+\node[ours, below=of oe] (ot) {TPB-style App Entry Decision};
+\node[ours, below=of ot] (od) {DigitalTask + Support + Outcome};
+\node[ours, below=of od] (om) {Habit / Episode Memory + Validation};
+
+\draw[arrow] (aw) -- (aa);
+\draw[arrow] (aa) -- (an);
+\draw[arrow] (an) -- (ap);
+\draw[arrow] (ap) -- (ac);
+\draw[arrow] (ac) -- (am);
+
+\draw[arrow] (ow) -- (oa);
+\draw[arrow] (oa) -- (oe);
+\draw[arrow] (oe) -- (ot);
+\draw[arrow] (ot) -- (od);
+\draw[arrow] (od) -- (om);
+
+\draw[arrow, dashed] (aw.east) -- (ow.west);
+\draw[arrow, dashed] (aa.east) -- (oa.west);
+\draw[arrow, dashed] (an.east) -- (oe.west);
+\draw[arrow, dashed] (ap.east) -- (ot.west);
+\draw[arrow, dashed] (ac.east) -- (od.west);
+\draw[arrow, dashed] (am.east) -- (om.west);
+\end{tikzpicture}
+
+\vspace{0.04cm}
+\scriptsize
+\textbf{设计原则：}不是硬搬城市生活 block，而是复用调度、agent、memory、survey 框架，把行为机制替换成数字摩擦实验链路。
+\end{frame}
+
+\begin{frame}[t]{原生 AgentSociety 这几层原本在做什么}
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}L{0.24\linewidth}L{0.34\linewidth}L{0.34\linewidth}@{}}
+\toprule
+原生层 & 原本职责 & 我们借用的思想 \\
+\midrule
+\texttt{NeedsBlock}
+& 管理饥饿、疲劳、安全、社交等 satisfaction；需求随时间变化，并推动下一步行为。
+& agent 行为不是随机发生，而是由内部状态、时间和环境共同驱动。 \\
+\texttt{PlanBlock / TPB}
+& 根据当前 need 选择 guidance option，再生成计划步骤；选择时参考 attitude、subjective norm、perceived control。
+& 用可解释心理维度决定 agent 是否进入某类行为，而不是只靠经验概率。 \\
+\texttt{Action Blocks}
+& 执行 mobility、social、economy、other 等生活行动，并把结果写回 memory。
+& 把一次行动看成可记录、可评价、可反馈的 episode。 \\
+\texttt{Memory + Survey}
+& \texttt{memory.status} 存结构化状态，\texttt{memory.stream} 存经历；survey/interview/save context 做测量。
+& 状态、经历、问卷和外部验证要分开保存，不能混成一张表。 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.18cm}
+\begin{block}{核心理解}
+AgentSociety 原生框架给的是一个通用行为骨架：有需求、有计划、有行动、有反馈、有记忆、有测量。
+\end{block}
+\end{frame}
+
+\begin{frame}[t]{我们把这些层替换成数字摩擦实验层}
+\scriptsize
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}L{0.27\linewidth}L{0.33\linewidth}L{0.32\linewidth}@{}}
+\toprule
+我们的层 & 在实验里做什么 & 对应原生哪一层 \\
+\midrule
+\texttt{DigitalHelplessnessAgent}\\\texttt{.forward}
+& 每个仿真 step 的主调度：读取时间、环境、memory，决定是否评估 app entry、是否执行任务、是否更新心理。
+& 对应 \texttt{SocietyAgent.forward}，但内部行为换成数字摩擦链路。 \\
+\texttt{App Entry Bundle / Digital Needs}
+& 表示某小时是否 active、用了哪些 app context、主 context 是什么；Phase 3 之后由 digital needs 驱动。
+& 对应 \texttt{NeedsBlock} 的动机层，但需求从生活需求换成数字使用需求。 \\
+\texttt{TPB-style App Entry Decision}
+& 后续 Day 4--7 中，根据 habit、memory、helplessness、controllability 生成 hourly bundle。
+& 对应 \texttt{PlanBlock / TPB} 的选择层。 \\
+\texttt{DigitalTask + Support + Outcome}
+& primary context 通过 gate 后生成 DigitalTask；再经历 strategy、family support、outcome、helplessness update。
+& 对应原生 \texttt{Action Blocks}，但行动对象变成数字任务 episode。 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.15cm}
+\begin{block}{现在做到哪一步}
+Phase 1--2 先实现 Day 1--3 forced replay，所以 \texttt{App Entry Bundle} 来自 TalkingData；\texttt{Digital Needs} 和 \texttt{TPB-style App Entry Decision} 主要留到 Day 4--7 rollout。
+\end{block}
+\end{frame}
+
+\begin{frame}[t]{逐层对应：不是继承关系，而是职责对齐}
+\scriptsize
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}L{0.24\linewidth}L{0.32\linewidth}L{0.36\linewidth}@{}}
+\toprule
+对应关系 & 相同点 & 不同点 \\
+\midrule
+\texttt{NeedsBlock} $\rightarrow$ Digital Needs
+& 都解释 ``为什么 agent 想做某件事''。
+& 原生是饥饿/疲劳/社交；我们是社交沟通、支付金融、健康服务、习惯查看、逃避使用等数字需求。 \\
+\texttt{PlanBlock / TPB} $\rightarrow$ App Entry Decision
+& 都用 attitude / norm / perceived control 解释选择。
+& 原生输出生活计划；我们输出 hourly app entry bundle、active intensity 和 primary context。 \\
+\texttt{Action Blocks} $\rightarrow$ DigitalTask Episode
+& 都把行为执行后变成可评价 episode。
+& 原生行动是移动/社交/消费；我们的行动是登录、查询、支付、提交、求助、放弃等数字任务。 \\
+\texttt{Memory + Survey} $\rightarrow$ Habit / Episode / Validation
+& 都需要结构化状态、经历流和测量结果。
+& 我们额外区分 app exposure memory、task episode memory、helplessness latent state、TalkingData held-out validation。 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.15cm}
+\begin{block}{避免误解}
+TalkingData replay 不是 survey，也不是原生 action block；它是外部真实 app exposure，用来校准 agent 的数字行为入口。
+\end{block}
+\end{frame}
+
+\begin{frame}[t]{Day 1--3 与 Day 4--7 的角色分工}
+\small
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Day 1--3: Replay Calibration}
+\begin{itemize}
+    \item TalkingData 强制提供 hourly bundle
+    \item agent 不自主选择 app entry
+    \item 所有 context counts 写入 habit memory
+    \item primary context 进入 task gate
+    \item task / outcome / helplessness 仍由模型机制生成
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{Day 4--7: 后续 Rollout}
+\begin{itemize}
+    \item baseline world 不再读取 validation bundle
+    \item agent 根据 memory / needs / controllability 自主生成 bundle
+    \item 与 held-out TalkingData Day 4--7 做 app entry validation
+    \item friction worlds 用于反事实机制分析
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.15cm}
+\begin{block}{重要口径}
+TalkingData 只能验证可观测的 app entry 行为；helplessness、outcome、support effect 是仿真中的 latent process，不是 TalkingData 观测标签。
+\end{block}
+\end{frame}
+
+\begin{frame}[t]{为什么要保存 world-specific Day 4 snapshot}
+\small
+\begin{itemize}
+    \item 四个 world 在 Day 1--3 使用相同 TalkingData app exposure。
+    \item 但每个 world 的 friction / support 条件不同。
+    \item 因此同一段 exposure 可能产生不同的 outcome、support experience、helplessness、trust、avoidance。
+    \item 所以 Day 3 结束后不保存一个 common snapshot，而是保存各 world 自己的 Day 4 初始状态。
+\end{itemize}
+
+\vspace{0.2cm}
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{0.34\linewidth}L{0.51\linewidth}@{}}
+\toprule
+snapshot 字段 & 含义 \\
+\midrule
+app\_entry\_habit\_memory & Day 1--3 app exposure 形成的使用习惯 \\
+task\_domain\_memory & 不同任务族的成功/失败/控制感记忆 \\
+help\_effect\_memory & 求助是否有效、是否保留自主性 \\
+helplessness / trust / avoidance & 各 world 经过三天后的心理状态 \\
+replay bundle hash & 确认四个 world 使用同一份 replay exposure \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+% ============================================================
+\section{工程进展}
+% ============================================================
+
+\begin{frame}[t]{已完成的代码结构整理}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{第一轮：app entry / memory}
+\begin{itemize}
+    \item \texttt{proto/app\_entry/types.py}
+    \item \texttt{proto/app\_entry/artifacts.py}
+    \item \texttt{proto/app\_entry/candidate.py}
+    \item \texttt{proto/app\_entry/gate.py}
+    \item \texttt{proto/app\_entry/audit.py}
+    \item \texttt{proto/app\_entry/task\_templates.py}
+    \item \texttt{proto/app\_entry/evaluator.py}
+    \item \texttt{proto/memory/packet.py}
+\end{itemize}
+\end{column}
+
+\begin{column}{0.5\textwidth}
+\textbf{第二轮第一阶段：wrapper-only}
+\begin{itemize}
+    \item \texttt{proto/task\_flow/outcome.py}
+    \item \texttt{proto/psychology/helplessness.py}
+    \item \texttt{proto/support/protocol.py}
+    \item \texttt{proto/support/family\_helper.py}
+    \item \texttt{proto/support/support\_response.py}
+    \item 旧入口继续保留
+    \item 新入口只 re-export，不包函数
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.12cm}
+\begin{block}{重构边界}
+没有改 prompt、seed、gate 概率、task id、outcome 公式和 helplessness update 公式；目标是让后续 Phase 1--2 更容易接入。
+\end{block}
+\end{frame}
+
+\begin{frame}[t]{重构后的冒烟测试}
+\small
+\begin{itemize}
+    \item 第一轮重构后，完成 1 agent $\times$ 1 day smoke。
+    \item 第一轮重构后，完成 4 worlds $\times$ 1 agent $\times$ 1 day smoke。
+    \item 第二轮 wrapper-only 重构后，再次完成 4 worlds $\times$ 1 agent $\times$ 1 day smoke。
+    \item 结果均能正常生成 summary、paired stats、QC 和 config snapshot。
+\end{itemize}
+
+\vspace{0.18cm}
+\begin{block}{目前测试说明}
+这些 smoke 证明兼容式重构没有破坏现有主流程；但它们还不是 Phase 1--2 replay 验收，因为 \texttt{app\_context\_replay\_bundle} 模式尚未实现。
+\end{block}
+
+\vspace{0.08cm}
+\scriptsize
+\textbf{后续验收需要额外检查：}
+\texttt{replay\_hours\_seen=72}、bundle hash、device mapping hash、Day 4 snapshot、context-only rows 与 task episode rows 分离。
+\end{frame}
+
+% ============================================================
+\section{Phase 1--2 执行计划}
+% ============================================================
+
+\begin{frame}[t]{Phase 1--2: 本轮真正要实现的链路}
+\scriptsize
+\centering
+\begin{tikzpicture}[
+    scale=0.86,
+    transform shape,
+    node distance=0.42cm,
+    flowstep/.style={rectangle, rounded corners, draw=black!55, fill=black!4, minimum width=8.55cm, minimum height=0.42cm, align=center},
+    arrow/.style={-{Latex[length=2mm]}, thick}
+]
+\node[flowstep] (s1) {读取 Day 1--3 hourly app entry bundle};
+\node[flowstep, below=of s1] (s2) {bundle loader / validator / validation leakage guard};
+\node[flowstep, below=of s2] (s3) {agent-device mapping: selected\_rank + device\_id};
+\node[flowstep, below=of s3] (s4) {forced replay: app entry 不由 agent 自主选择};
+\node[flowstep, below=of s4] (s5) {所有 app\_context\_counts 写入 habit memory};
+\node[flowstep, below=of s5] (s6) {primary\_context 进入 task occurrence gate};
+\node[flowstep, below=of s6] (s7) {task / support / outcome / helplessness 正常运行};
+\node[flowstep, below=of s7] (s8) {Day 3 结束保存 world-specific Day 4 snapshot};
+
+\draw[arrow] (s1) -- (s2);
+\draw[arrow] (s2) -- (s3);
+\draw[arrow] (s3) -- (s4);
+\draw[arrow] (s4) -- (s5);
+\draw[arrow] (s5) -- (s6);
+\draw[arrow] (s6) -- (s7);
+\draw[arrow] (s7) -- (s8);
+\end{tikzpicture}
+
+\vspace{0.02cm}
+\scriptsize
+\textbf{本轮不做：}不做 Day 4--7 autonomous rollout，不做 TPB prompt，不做 helplessness feedback to app entry，不消费 Day 4 snapshot。
+\end{frame}
+
+\begin{frame}[t]{Phase 1--2 计划新增模块}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{app entry replay 模块}
+\begin{itemize}
+    \item \texttt{bundle.py}: 定义 \texttt{HourlyAppEntryBundle}
+    \item \texttt{bundle\_loader.py}: 读 Day 1--3 reference bundle
+    \item \texttt{replay.py}: forced bundle 转 \texttt{MobileEntryDecision}
+    \item \texttt{habit\_memory.py}: 更新 app-entry habit memory
+    \item \texttt{snapshot.py}: 保存 Day 4 world-specific snapshot
+\end{itemize}
+\end{column}
+
+\begin{column}{0.5\textwidth}
+\textbf{接入位置}
+\begin{itemize}
+    \item \texttt{config\_runtime.py}: 新增 replay 配置
+    \item \texttt{runtime.py}: 支持 \texttt{app\_context\_replay\_bundle}
+    \item \texttt{agent.py}: 每小时记录 bundle / habit / audit
+    \item \texttt{main.py}: replay mode 下 start tick 对齐 0:00
+    \item summary / manifest: 标注 replay path family
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.15cm}
+\begin{block}{默认路径}
+新主路径默认使用 \texttt{PROTO\_TASK\_ENTRY\_MODE=app\_context\_replay\_bundle}；旧路径保留为 legacy / compatibility path。
+\end{block}
+\end{frame}
+
+\begin{frame}[t]{Phase 1--2 的硬约束}
+\small
+\begin{itemize}
+    \item replay runtime 只能读取 Day 1--3 reference bundle，不能读取 Day 4--7 validation bundle。
+    \item selected devices 文件中，runtime 只允许使用 \texttt{selected\_rank} 和 \texttt{device\_id}。
+    \item replay mode 第一版只支持 $60$ 分钟 interval。
+    \item replay mode 下 start tick 对齐到 0:00；旧模式不受影响。
+    \item 如果 replay 配置缺失，必须 fail fast，不能自动切回旧路径。
+    \item 有 pending task 时，不生成新 task，但仍要记录本小时 replay exposure 和 habit memory。
+    \item \texttt{no\_app\_context} 是 bundle sentinel，不进入 \texttt{APP\_CONTEXT\_SET}，也不能 task-eligible。
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Replay audit 与验收字段}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{每小时 audit 需要说明}
+\begin{itemize}
+    \item \texttt{replay\_audit\_schema\_version}
+    \item \texttt{entry\_mode}
+    \item \texttt{forced\_replay=true}
+    \item \texttt{uses\_validation\_data=false}
+    \item \texttt{uses\_helplessness\_state=false}
+    \item \texttt{app\_entry\_does\_not\_update\_psychology=true}
+    \item \texttt{task\_outcome\_may\_update\_psychology}
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{summary 需要便于人工检查}
+\begin{itemize}
+    \item world / agent id / device id
+    \item simulation day / TalkingData day / hour
+    \item replay hours seen
+    \item active hours / inactive hours
+    \item context-only rows / task episode rows
+    \item bundle hash / device mapping hash
+    \item Day 4 snapshot 是否生成
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.1cm}
+\begin{block}{验收口径}
+Full smoke 可以作为核心验收，但不能只看程序退出成功；必须检查 replay 关键字段是否正确。
+\end{block}
+\end{frame}
+
+% ============================================================
+\section{下一步}
+% ============================================================
+
+\begin{frame}[t]{下周计划}
+\small
+\begin{enumerate}
+    \item 实现 \texttt{HourlyAppEntryBundle}、loader、schema validator 和 hash/audit。
+    \item 实现 \texttt{app\_context\_replay\_bundle} mode。
+    \item 将 Day 1--3 bundle 写入 app-entry habit memory。
+    \item 确保 task episode 和 context-only exposure 分离。
+    \item 在 Day 3 hour 23 后保存各 world 的 Day 4 snapshot。
+    \item 跑 1 agent $\times$ 1 day、1 agent $\times$ 3 days、10 agents $\times$ 3 days full smoke。
+    \item 检查 replay summary：覆盖小时数、hash、snapshot、validation leakage guard。
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t]{给老师汇报时的谨慎口径}
+\small
+\begin{block}{可以说}
+目前已经完成 app entry 改造方案、数据分层、AgentSociety 对应关系、代码结构准备和 Phase 1--2 replay calibration 执行计划。下一步是把 Day 1--3 TalkingData hourly bundle 正式接入仿真，并生成各 world 的 Day 4 初始状态。
+\end{block}
+
+\vspace{0.2cm}
+\begin{block}{不要过度声称}
+Day 4--7 autonomous rollout、TPB app entry prompt、helplessness feedback to app entry、held-out validation 指标还没有实现，属于 Phase 3--4 之后的工作。
+\end{block}
+\end{frame}
+
+\end{document}

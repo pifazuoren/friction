@@ -265,6 +265,19 @@ def _make_memory_features(recent_same_task_failure_count: int = 0):
     )
 
 
+def test_declined_task_stores_no_fictitious_attempt_or_felt_control():
+    agent = _FakeAgent()
+    outcome = _make_outcome("avoid_without_attempt", negative_feedback=False)
+    outcome.avoid_reason = "low_value_avoid"
+    asyncio.run(agent._record_task_episode_stream(
+        task=_make_task(), strategy=_make_strategy("avoid"), outcome=outcome,
+    ))
+    description = agent.memory.stream.records[0]["description"]
+    assert "[outcome=avoid_without_attempt]" in description
+    assert "I did not start" in description
+    assert "I tried" not in description and "felt manageable" not in description
+
+
 def test_stream_episode_recording_config_defaults_to_enabled(monkeypatch) -> None:
     monkeypatch.delenv("PROTO_STREAM_EPISODE_RECORDING_ENABLED", raising=False)
 
@@ -386,7 +399,8 @@ def test_phase0_recording_writes_recovery_after_repeated_failures(monkeypatch) -
     recovery_description = agent.memory.stream.records[1]["description"]
     assert recovery_description.startswith("[digital_recovery_episode]")
     assert "[outcome=success_self]" in recovery_description
-    assert "I recovered in payment and risk confirmation" in recovery_description
+    assert "[source=simulated_task_outcome] Task: payment and risk confirmation" in recovery_description
+    assert "After earlier failures, the resident completed the task independently." in recovery_description
 
 
 def test_phase0_recording_does_not_write_recovery_for_ordinary_success(monkeypatch) -> None:

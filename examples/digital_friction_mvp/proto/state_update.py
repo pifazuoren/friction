@@ -22,7 +22,7 @@ UNCONTROLLABILITY_DELTAS = {0: 0.0, 1: 1.2, 2: 2.4}
 AVOID_REASON_MULTIPLIERS = {
     "helpless_avoid": 1.0,
     "risk_avoid": 0.35,
-    "low_value_avoid": 0.15,
+    "low_value_avoid": 0.0,
     "rational_security_avoid": 0.0,
 }
 HELPLESSNESS_UPDATE_MODES = {"rule_v1", "theory_update_v2"}

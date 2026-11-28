@@ -5,7 +5,7 @@ from dataclasses import asdict, dataclass
 AVOID_COMPAT_DELTAS = {
     "helpless_avoid": (-2.0, 4.0),
     "risk_avoid": (-0.5, 2.5),
-    "low_value_avoid": (0.0, 1.0),
+    "low_value_avoid": (0.0, 0.0),
 }
 
 

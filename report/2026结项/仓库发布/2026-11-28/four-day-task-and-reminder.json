@@ -1,0 +1,829 @@
+{
+  "design": {
+    "checkpoint_sha256": "cb3cc894dcee12335fc3f3927c694df8726352cc76ac33bafb7ae261dc68e2b9",
+    "baseline_tape_sha256": "fceefa715310a3bd362bf9ca9cf3aceb80cbed2a76e23e7d9bb183a58b21292a",
+    "source_sha256": "b54cc83da3bbb20e2ce0d5922ebe8bd0f7cc6733069ab09e80199f15df3ff77a",
+    "verified_decoder_certificate": {
+      "parent_group": "scheduled_login_20261128_210152_5a8a01",
+      "strict_replay_group": "scheduled_login_20261128_212928_067b84",
+      "old_checkpoint_sha256": "cb3cc894dcee12335fc3f3927c694df8726352cc76ac33bafb7ae261dc68e2b9",
+      "new_checkpoint_sha256": "3e084e80a06a5b3ee2ee371e5b312f00d4b191f314ed2c7c23bec02a97eda1ff",
+      "old_source_sha256": "b54cc83da3bbb20e2ce0d5922ebe8bd0f7cc6733069ab09e80199f15df3ff77a",
+      "new_source_sha256": "c62dd8d250f8fab6e2a8350f73e2ca20ca9ab8b5ef88e68e0c83ba238a1be88a",
+      "old_source_members_sha256": "1ab3ccb0d81a35f2b6f091dbb96eef6318a83ffbe82f4a017e66ff5f2d39e5fd",
+      "new_source_members_sha256": "7fa804b5e7c5e741106299b6b586c1af44157d04fc96a6e108cd17f043e6e478",
+      "changed_source_files": [
+        "examples/digital_friction_mvp/check_hourly_choice_evidence.py",
+        "examples/digital_friction_mvp/config_runtime.py",
+        "examples/digital_friction_mvp/proto/retry_review.py",
+        "examples/digital_friction_mvp/proto/world_checkpoint.py",
+        "examples/digital_friction_mvp/run_social_memory_week.py"
+      ],
+      "unchanged_checkpoint_contents_sha256": "a98a45a964775a6b379bc7a1bb35bf2faf1238a08474f87a564f3dbf811e226f",
+      "revised_field": "design.source_sha256",
+      "model_tape_sha256": "fceefa715310a3bd362bf9ca9cf3aceb80cbed2a76e23e7d9bb183a58b21292a",
+      "verified_comparison": {
+        "residents": 3,
+        "matched_hours": 288,
+        "verified_model_exchanges": 761,
+        "event_counts": {
+          "app_entry/entry": 288,
+          "app_needs/phone_use_resolution": 89,
+          "hourly_intention/goal_outcome": 21,
+          "hourly_intention/hourly_intention": 288,
+          "hourly_intention/opportunity_published": 12,
+          "outcome/sample": 1,
+          "strategy/sample": 21,
+          "task/decision": 21
+        },
+        "model_replay": "all recorded exchanges consumed without a new model call",
+        "scope": "unchanged digital decision workflow, days 4 through 7",
+        "matched_daily_status_rows": 15
+      }
+    }
+  },
+  "arms": {
+    "control": {
+      "run": "scheduled_login_20261128_210152_5a8a01",
+      "engineering_acceptance": true,
+      "counts": {
+        "hours": 288,
+        "distinct_opportunities": 12,
+        "entered_tasks": 1,
+        "task_entries": 21,
+        "continues": 20,
+        "starts": 1,
+        "tasks_with_operations": 1,
+        "repeat_operations_on_same_task": 0,
+        "settled": 21,
+        "no_reminder": 0,
+        "completed_tasks": 0,
+        "hourly_failures": 3,
+        "task_failures": 0,
+        "outcomes": {
+          "avoid_without_attempt": 20,
+          "abandon_midway": 1
+        },
+        "retry_reviews": {
+          "scheduled": 21
+        }
+      },
+      "profiles": {
+        "P01": {
+          "valid_hours": 96,
+          "choices": {
+            "no_app": 1,
+            "habitual_app": 95
+          },
+          "published_tasks": [
+            {
+              "published_day": 4,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 5,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 6,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 7,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            }
+          ]
+        },
+        "P02": {
+          "valid_hours": 96,
+          "choices": {
+            "habitual_app": 91,
+            "no_app": 5
+          },
+          "published_tasks": [
+            {
+              "published_day": 4,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 5,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 6,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 7,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            }
+          ]
+        },
+        "P03": {
+          "valid_hours": 93,
+          "choices": {
+            "no_app": 16,
+            "habitual_app": 55,
+            "engage_goal": 1,
+            "continue_goal": 20,
+            "technical_failure": 3,
+            "defer_goal": 1
+          },
+          "published_tasks": [
+            {
+              "published_day": 4,
+              "first_entry_slot": 81,
+              "entries": 21,
+              "continue_choices": 20,
+              "starts": 1,
+              "opt_out_slot": null,
+              "last_status": "deferred"
+            },
+            {
+              "published_day": 5,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 6,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 7,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            }
+          ]
+        }
+      },
+      "requested_delay_hours": {
+        "1": 10,
+        "2": 4,
+        "3": 3,
+        "4": 1,
+        "11": 1,
+        "14": 1,
+        "24": 1
+      },
+      "device_hours": {
+        "expected_hours": 288,
+        "observed_active": 232,
+        "scored_hours": 285,
+        "observed_active_simulated_active": 213,
+        "primary_context_correct": 94,
+        "history_primary_context_correct": 156,
+        "history_idle_correct": 22,
+        "observed_idle": 56,
+        "observed_idle_simulated_active": 49,
+        "observed_active_simulated_idle": 17,
+        "observed_idle_simulated_idle": 6,
+        "technical_failure_active": 2,
+        "technical_failure_idle": 1
+      },
+      "post_D3_model_transport": {
+        "live": 761,
+        "reused": 0,
+        "errors": 0
+      }
+    },
+    "needs": {
+      "run": "scheduled_login_20261128_211641_a2eb26",
+      "engineering_acceptance": true,
+      "counts": {
+        "hours": 288,
+        "distinct_opportunities": 12,
+        "entered_tasks": 1,
+        "task_entries": 15,
+        "continues": 14,
+        "starts": 1,
+        "tasks_with_operations": 1,
+        "repeat_operations_on_same_task": 0,
+        "settled": 15,
+        "no_reminder": 0,
+        "completed_tasks": 0,
+        "hourly_failures": 1,
+        "task_failures": 0,
+        "outcomes": {
+          "avoid_without_attempt": 14,
+          "abandon_midway": 1
+        },
+        "retry_reviews": {
+          "scheduled": 15
+        }
+      },
+      "profiles": {
+        "P01": {
+          "valid_hours": 96,
+          "choices": {
+            "no_app": 1,
+            "habitual_app": 95
+          },
+          "published_tasks": [
+            {
+              "published_day": 4,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 5,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 6,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 7,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            }
+          ]
+        },
+        "P02": {
+          "valid_hours": 96,
+          "choices": {
+            "habitual_app": 91,
+            "no_app": 5
+          },
+          "published_tasks": [
+            {
+              "published_day": 4,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 5,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 6,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 7,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            }
+          ]
+        },
+        "P03": {
+          "valid_hours": 95,
+          "choices": {
+            "no_app": 18,
+            "habitual_app": 60,
+            "engage_goal": 1,
+            "continue_goal": 14,
+            "defer_goal": 2,
+            "technical_failure": 1
+          },
+          "published_tasks": [
+            {
+              "published_day": 4,
+              "first_entry_slot": 87,
+              "entries": 15,
+              "continue_choices": 14,
+              "starts": 1,
+              "opt_out_slot": null,
+              "last_status": "deferred"
+            },
+            {
+              "published_day": 5,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 6,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 7,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            }
+          ]
+        }
+      },
+      "requested_delay_hours": {
+        "1": 7,
+        "2": 3,
+        "3": 2,
+        "4": 1,
+        "11": 1,
+        "24": 1
+      },
+      "device_hours": {
+        "expected_hours": 288,
+        "observed_active": 232,
+        "scored_hours": 287,
+        "observed_active_simulated_active": 211,
+        "primary_context_correct": 93,
+        "history_primary_context_correct": 156,
+        "history_idle_correct": 21,
+        "observed_idle": 56,
+        "observed_idle_simulated_active": 50,
+        "observed_active_simulated_idle": 21,
+        "observed_idle_simulated_idle": 5,
+        "technical_failure_idle": 1
+      },
+      "post_D3_model_transport": {
+        "reused": 274,
+        "live": 466,
+        "errors": 0,
+        "branch_exchanges_sha256": "30b2c1f3cd5740069efba400ad78e9a125264695eb67fad595e4f29a17490993"
+      }
+    },
+    "reminder": {
+      "run": "scheduled_login_20261128_211641_cacb93",
+      "engineering_acceptance": true,
+      "counts": {
+        "hours": 288,
+        "distinct_opportunities": 12,
+        "entered_tasks": 4,
+        "task_entries": 41,
+        "continues": 37,
+        "starts": 3,
+        "tasks_with_operations": 2,
+        "repeat_operations_on_same_task": 1,
+        "settled": 41,
+        "no_reminder": 3,
+        "completed_tasks": 0,
+        "hourly_failures": 0,
+        "task_failures": 0,
+        "outcomes": {
+          "avoid_without_attempt": 38,
+          "abandon_midway": 3
+        },
+        "retry_reviews": {
+          "invalid_response": 38,
+          "no_reminder": 3
+        }
+      },
+      "profiles": {
+        "P01": {
+          "valid_hours": 96,
+          "choices": {
+            "no_app": 1,
+            "habitual_app": 95
+          },
+          "published_tasks": [
+            {
+              "published_day": 4,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 5,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 6,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 7,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            }
+          ]
+        },
+        "P02": {
+          "valid_hours": 96,
+          "choices": {
+            "habitual_app": 91,
+            "no_app": 5
+          },
+          "published_tasks": [
+            {
+              "published_day": 4,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 5,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 6,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 7,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            }
+          ]
+        },
+        "P03": {
+          "valid_hours": 96,
+          "choices": {
+            "no_app": 16,
+            "habitual_app": 39,
+            "engage_goal": 4,
+            "continue_goal": 37
+          },
+          "published_tasks": [
+            {
+              "published_day": 4,
+              "first_entry_slot": 81,
+              "entries": 15,
+              "continue_choices": 14,
+              "starts": 1,
+              "opt_out_slot": 95,
+              "last_status": "no_reminder"
+            },
+            {
+              "published_day": 5,
+              "first_entry_slot": 105,
+              "entries": 10,
+              "continue_choices": 9,
+              "starts": 2,
+              "opt_out_slot": 114,
+              "last_status": "no_reminder"
+            },
+            {
+              "published_day": 6,
+              "first_entry_slot": 129,
+              "entries": 1,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": 129,
+              "last_status": "no_reminder"
+            },
+            {
+              "published_day": 7,
+              "first_entry_slot": 153,
+              "entries": 15,
+              "continue_choices": 14,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "needs_review"
+            }
+          ]
+        }
+      },
+      "requested_delay_hours": {},
+      "device_hours": {
+        "expected_hours": 288,
+        "observed_active": 232,
+        "scored_hours": 288,
+        "observed_active_simulated_active": 218,
+        "primary_context_correct": 96,
+        "history_primary_context_correct": 157,
+        "history_idle_correct": 22,
+        "observed_idle": 56,
+        "observed_idle_simulated_active": 48,
+        "observed_active_simulated_idle": 14,
+        "observed_idle_simulated_idle": 8
+      },
+      "post_D3_model_transport": {
+        "reused": 515,
+        "live": 305,
+        "errors": 0,
+        "branch_exchanges_sha256": "4f3c4f80e5b43ea59d92009925e41d7a91a3e8ec4778a6fd8944bf19c5066480"
+      }
+    },
+    "repaired_reminder": {
+      "run": "scheduled_login_20261128_213017_c50353",
+      "engineering_acceptance": true,
+      "counts": {
+        "hours": 288,
+        "distinct_opportunities": 12,
+        "entered_tasks": 4,
+        "task_entries": 46,
+        "continues": 43,
+        "starts": 3,
+        "tasks_with_operations": 2,
+        "repeat_operations_on_same_task": 1,
+        "settled": 46,
+        "no_reminder": 3,
+        "completed_tasks": 0,
+        "hourly_failures": 0,
+        "task_failures": 0,
+        "outcomes": {
+          "avoid_without_attempt": 43,
+          "abandon_midway": 3
+        },
+        "retry_reviews": {
+          "scheduled": 43,
+          "no_reminder": 3
+        }
+      },
+      "profiles": {
+        "P01": {
+          "valid_hours": 96,
+          "choices": {
+            "no_app": 1,
+            "habitual_app": 95
+          },
+          "published_tasks": [
+            {
+              "published_day": 4,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 5,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 6,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 7,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            }
+          ]
+        },
+        "P02": {
+          "valid_hours": 96,
+          "choices": {
+            "habitual_app": 91,
+            "no_app": 5
+          },
+          "published_tasks": [
+            {
+              "published_day": 4,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 5,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 6,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            },
+            {
+              "published_day": 7,
+              "first_entry_slot": null,
+              "entries": 0,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "offered"
+            }
+          ]
+        },
+        "P03": {
+          "valid_hours": 96,
+          "choices": {
+            "no_app": 17,
+            "habitual_app": 32,
+            "engage_goal": 3,
+            "continue_goal": 43,
+            "defer_goal": 1
+          },
+          "published_tasks": [
+            {
+              "published_day": 4,
+              "first_entry_slot": 81,
+              "entries": 15,
+              "continue_choices": 14,
+              "starts": 1,
+              "opt_out_slot": 118,
+              "last_status": "no_reminder"
+            },
+            {
+              "published_day": 5,
+              "first_entry_slot": 120,
+              "entries": 16,
+              "continue_choices": 16,
+              "starts": 2,
+              "opt_out_slot": 135,
+              "last_status": "no_reminder"
+            },
+            {
+              "published_day": 6,
+              "first_entry_slot": 136,
+              "entries": 1,
+              "continue_choices": 0,
+              "starts": 0,
+              "opt_out_slot": 136,
+              "last_status": "no_reminder"
+            },
+            {
+              "published_day": 7,
+              "first_entry_slot": 153,
+              "entries": 14,
+              "continue_choices": 13,
+              "starts": 0,
+              "opt_out_slot": null,
+              "last_status": "deferred"
+            }
+          ]
+        }
+      },
+      "requested_delay_hours": {
+        "1": 41,
+        "24": 2
+      },
+      "device_hours": {
+        "expected_hours": 288,
+        "observed_active": 232,
+        "scored_hours": 288,
+        "observed_active_simulated_active": 217,
+        "primary_context_correct": 97,
+        "history_primary_context_correct": 157,
+        "history_idle_correct": 22,
+        "observed_idle": 56,
+        "observed_idle_simulated_active": 47,
+        "observed_active_simulated_idle": 15,
+        "observed_idle_simulated_idle": 9
+      },
+      "post_D3_model_transport": {
+        "reused": 516,
+        "live": 320,
+        "errors": 0,
+        "branch_exchanges_sha256": "0493cc7035b174dc1ccd26e3c2c5ad02b29784681b3c57db42aad980f4f7b696"
+      }
+    }
+  },
+  "unit": "One shared D3 world; three paired synthetic residents, 96 hours per resident and condition.",
+  "frozen_needs": {
+    "residents": 2,
+    "distinct_hours": 6,
+    "arms": [
+      "baseline",
+      "visible",
+      "baseline_repeat"
+    ],
+    "app_plan_decisions": 18,
+    "app_social_choices": 18,
+    "provider_requests": 36
+  },
+  "frozen_reminder": "retry-reminder-6.json",
+  "hours": "Slots count from midnight on D1, with slot 0 denoting D1 00:00."
+}

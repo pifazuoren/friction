@@ -124,6 +124,7 @@ def test_free_hour_resolution_matches_raw_recommendation_history_seed_plan_and_e
     monkeypatch.setenv("PROTO_APP_ENTRY_PLAN_PROMPT_VERSION", RESIDENT_DECISION_PLAN_VERSION)
     monkeypatch.setenv("PROTO_APP_ENTRY_PHONE_USE_NEEDS_VERSION", PHONE_USE_NEEDS_V5)
     monkeypatch.setenv("PROTO_PAIRED_ENVIRONMENT_SEED", "73")
+    monkeypatch.setenv("PROTO_HOURLY_EVIDENCE_MODE", "full")
     archive = tmp_path / "experiment_source.zip"
     archive.write_bytes(b"test policy")
     code_hash = sha256(archive.read_bytes()).hexdigest()
@@ -155,11 +156,18 @@ def test_free_hour_resolution_matches_raw_recommendation_history_seed_plan_and_e
     def audit(records, seed=73, history=replay):
         return audit_hours(records, {}, slots, set(), False, code_hash, require_resident_choices=True,
                            phone_use_needs_version=PHONE_USE_NEEDS_V5, replay_habit=history,
-                           paired_environment_seed=seed)
+                           paired_environment_seed=seed, evidence_mode="full")
 
     rows = recorded(tmp_path)
     result = audit(rows)
     assert not result["issues"]
+    sources = [r for r in rows if (r["module"], r["kind"]) == ("hourly_evidence", "sources")]
+    assert len(sources) == len(slots)
+    assert audit([r for r in rows if r is not sources[0]])["issues"]
+    for field in ("reflection", "sources"):
+        altered = deepcopy(rows)
+        altered[rows.index(sources[0])][field] = {"incorrect": "source"}
+        assert audit(altered)["issues"]
     assert result["phone_use_llm_recommendation_counts"] == {"follow_habit": 1, "leave_phone": 1, "use_phone": 1}
     markers = [r for r in rows if r["kind"] == "phone_use_resolution"]
     assert [r["resolution"]["final_choice"] for r in markers][1:] == ["use_phone", "leave_phone"]
@@ -171,7 +179,7 @@ def test_free_hour_resolution_matches_raw_recommendation_history_seed_plan_and_e
               "runtime": {"proto_hourly_intention_mode": "opportunity_v1", "proto_scheduled_login_hour": None,
                           "proto_app_entry_plan_prompt_version": RESIDENT_DECISION_PLAN_VERSION,
                           "proto_app_entry_phone_use_needs_version": PHONE_USE_NEEDS_V5,
-                          "proto_paired_environment_seed": 73}}
+                          "proto_paired_environment_seed": 73, "proto_hourly_evidence_mode": "full"}}
     (tmp_path / "resolved_config.json").write_text(json.dumps(config))
     exp = str(uuid4())
     db = tmp_path / "run.sqlite"

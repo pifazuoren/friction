@@ -12,7 +12,7 @@ from proto.app_entry.needs import (
     sanitize_phone_needs, stated_phone_use_decision,
 )
 from proto.app_entry.rollout import phone_use_habit_fact
-from proto.retry_review import RETRY_REVIEW_VERSIONS, parse_review_time
+from proto.retry_review import OPTIONAL_RETRY_REVIEW_VERSIONS, RETRY_REVIEW_VERSIONS, parse_review_time, retry_review_dialog
 
 
 def request_payload(request):
@@ -49,7 +49,7 @@ def exchanges(rows, module, route):
 
 
 def check_phone_choice(rows, route, plan, *, expected_version=None, replay_habit=None,
-                       paired_environment_seed=None):
+                       paired_environment_seed=None, evidence_mode=None):
     # A queued opportunity is not actionable while the current goal awaits its appointment.
     before = route.get("goal_state_before")
     now = (route["talkingdata_day"] - 1) * 24 + route["hour"]
@@ -66,6 +66,17 @@ def check_phone_choice(rows, route, plan, *, expected_version=None, replay_habit
     if free != (needs_version in PHONE_USE_NEEDS_VERSIONS):
         raise ValueError("phone choice scope disagrees with the resident's available goal")
     body = request_payload(plan) if plan is not None else None
+    marks = [r for r in rows if (r["module"], r["kind"]) == ("hourly_evidence", "sources")]
+    if marks or evidence_mode == "full":
+        if (len(marks) != 1 or marks[0].get("mode") != "full" or marks[0].get("tick_id") != route.get("tick_id")
+                or evidence_mode not in (None, "full") or rows.index(marks[0]) >= rows.index(calls[0][0])):
+            raise ValueError("missing or inconsistent hourly evidence format")
+        observations = [request_payload(request)["inputs"] for request, _, _ in calls]
+        if body is not None:
+            observations.append(body["inputs"])
+        if any(obs.get("evidence_sources") != marks[0]["sources"]
+               or obs.get("latest_reflection") != marks[0]["reflection"] for obs in observations):
+            raise ValueError("actual hourly message differs from the recorded evidence sources")
     if body and body.get("schema_version") != COMPACT_PLAN_V9:
         raise ValueError("unexpected wire version in fourth-policy Plan")
     if not free:
@@ -252,6 +263,8 @@ def check_retry_review(rows, route, goal_outcomes, attempts, observation):
             raise ValueError("unexpected retry review request count")
         call, reply, parsed = calls[0]
         body = request_payload(call)
+        if version in OPTIONAL_RETRY_REVIEW_VERSIONS and call["messages"] != retry_review_dialog(body, version=version):
+            raise ValueError("optional retry prompt differs from the registered choice menu")
         task = body["task"]
         facts = body["outcome"]
         if (rows.index(reply if parsed is None else parsed) >= rows.index(outcome)
@@ -277,8 +290,10 @@ def check_retry_review(rows, route, goal_outcomes, attempts, observation):
                 raw, choice = decision
                 if parsed.get("parsed") != raw or parsed["status"] != "ok":
                     raise ValueError("accepted retry time differs from model reply")
-                status = "scheduled"
-    final_status = "completed" if success else ("deferred" if choice is not None else "needs_review")
+                status = "no_reminder" if choice is None else "scheduled"
+    final_status = {"not_needed": "completed", "scheduled": "deferred", "no_reminder": "no_reminder"}.get(
+        status, "needs_review"
+    )
     if (record.get("status") != status or "next_review_at_sim_hour" not in record
             or record["next_review_at_sim_hour"] != choice or after["status"] != final_status
             or after["next_review_at_sim_hour"] != choice or after["goal_id"] != before["goal_id"]):

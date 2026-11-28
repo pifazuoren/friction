@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 from statistics import mean, median
+from run_survey_choice_probe import check_primary_format, parsed_answer
 
 
 CONDITIONS = {"self": (17, 18), "guidance": (20, 21), "proxy": (23, 24)}
@@ -54,17 +55,8 @@ def indexed_jsonl(path):
 
 
 def parse_reply(raw):
-    if not isinstance(raw, str):
-        return None
-    try:
-        obj = json.loads(raw)
-    except ValueError:
-        return None
-    if (not isinstance(obj, dict) or set(obj) != {"action", "confidence"}
-            or obj["action"] not in tuple(ACTIONS)
-            or type(obj["confidence"]) is not int or not 1 <= obj["confidence"] <= 5):
-        return None
-    return obj["action"], obj["confidence"]
+    obj = parsed_answer(raw) if isinstance(raw, str) else None
+    return (obj["action"], obj["confidence"]) if obj is not None else None
 
 
 def parse_single_fence(raw):
@@ -174,6 +166,7 @@ def describe_pairs(people, predictor):
 
 def score(source, folder, instrument, allow_json_fence=False):
     design = json.loads((folder / "design.json").read_text(encoding="utf-8"))
+    check_primary_format(design)
     if file_hash(source) != design["source_sha256"] or file_hash(instrument) != design["instrument_sha256"]:
         raise ValueError("Scoring source or survey instrument differs from frozen design")
     labels = read_labels(source)

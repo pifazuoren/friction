@@ -117,24 +117,25 @@ def load_history(reference_dir: Path | None, *, selected_rank: int = 1) -> Share
     )
 
 
-def login_offer(day=DAY, *, scene="S0", profile_id=PROFILE_ID):
+def login_offer(day=DAY, *, scene="S0", profile_id=PROFILE_ID, hour=HOUR):
     if scene not in SCENES:
         raise ValueError(f"Unknown login scene {scene!r}")
+    tick = hour * 3600 + 1
     task = scheduled_login_for_day(
-        hour=HOUR,
+        hour=hour,
         agent_id=profile_id,
         day=day,
-        tick_seconds=TICK,
+        tick_seconds=tick,
         env=ENVIRONMENT,
         existing_task=None,
         last_scheduled_day=-1,
     )
     if task is None:
-        raise RuntimeError(f"The scheduled Day {day + 1} login must be available at 09:00")
+        raise RuntimeError(f"The scheduled Day {day + 1} login must be available at {hour:02d}:00")
     if scene == "S1":
         task.visible_description = DEFERRABLE_SERVICE_DESCRIPTION
     ledger = IntentionLedger()
-    offer = ledger.publish(task, source="scheduled_login", sim_hour=monotonic_sim_hour(day, TICK))
+    offer = ledger.publish(task, source="scheduled_login", sim_hour=monotonic_sim_hour(day, tick))
     return task, ledger, offer
 
 

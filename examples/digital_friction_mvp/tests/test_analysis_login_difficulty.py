@@ -3,7 +3,7 @@ import sqlite3
 
 import pytest
 
-from analysis_login_difficulty import _audit_day, analyze_study, daily_summary
+from analysis_login_difficulty import _audit_day, _baseline, _contrasts, analyze_study, daily_summary
 from check_scheduled_login import FAMILY, PREFIX
 from proto.llm_psychology import _sanitize_strategy_deliberation
 
@@ -78,13 +78,40 @@ def test_primary_is_first_draw_and_retries_and_missing_model_scores_stay_separat
         trace = _first_and_retry(conn, fallback=fallback)
         first = _audit_day(conn, "attempts", 1, 7, trace, {"arm": "elevated"}, d)
         assert first["action"] == "avoid" and [r["action"] for r in first["retries"]] == ["attempt_self"]
-        result = daily_summary([dict(standard=first, elevated=first, same_tick=True)])
+        pair = dict(standard=first, elevated=first, same_tick=True, common_draw=True, same_profile=True,
+                    paired_difficulty_ok=True, baseline_match=True)
+        result = daily_summary([pair])
         assert result["paired_metrics"]["avoid"]["planned_sample_difference"] == 0
         assert result["paired_metrics"]["llm_p_avoid"]["paired_n"] == int(not fallback)
         assert result["arm_totals"]["elevated"]["retry_n"] == 1
+        for field in ("common_draw", "same_profile", "paired_difficulty_ok"):
+            unverified = daily_summary([dict(pair, **{field: False})])
+            assert unverified["paired_metrics"]["avoid"]["planned_sample_difference"] is None
+        mismatched = daily_summary([dict(standard=first, elevated=first, same_tick=True, baseline_match=False)])
+        assert mismatched["observed_pairs"] == 1
+        assert mismatched["recorded_baseline_matched_pairs"] == 0
+        assert mismatched["paired_metrics"]["avoid"]["planned_sample_difference"] is None
+        assert mismatched["paired_metrics"]["avoid"]["observed_elevated_minus_standard"] == 0
         trace[0]["assigned_difficulty"] = .89
         with pytest.raises(ValueError, match="prompt"):
             _audit_day(conn, "attempts", 1, 7, trace, {"arm": "elevated"}, d)
+
+
+def test_matching_replay_snapshots_alone_do_not_verify_matching_decision_history():
+    common = dict(baseline_hash="same", recorded_handoff_hash="same")
+    baseline = {(101, arm, 1): common.copy() for arm in ("standard", "elevated")}
+    baseline[101, "elevated", 1]["recorded_handoff_hash"] = "different"
+    issues = []
+    pair, = _contrasts(design(), {}, baseline, [7], issues)
+    assert pair["baseline_match"] is False and issues
+
+
+def test_day3_boundary_cannot_be_replaced_with_a_later_status():
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE as_x_mvp_status (agent_id,day,t,status_json)")
+        db.execute("INSERT INTO as_x_mvp_status VALUES (1,3,3601,'{}')")
+        with pytest.raises(ValueError, match="expected one day-3 boundary status, found 0"):
+            _baseline(db, "x", 1, "device")
 
 
 def test_help_failure_preserves_already_sampled_primary_action():

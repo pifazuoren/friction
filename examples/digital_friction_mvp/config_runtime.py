@@ -5,11 +5,13 @@ from dataclasses import dataclass
 from datetime import datetime
 
 if __package__:
+    from .proto.retry_review import OPTIONAL_RETRY_REVIEW_VERSIONS, RETRY_REVIEW_VERSION
     from .proto.app_entry import (
         DEFAULT_PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V3, PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V5,
         RESIDENT_DECISION_PLAN_VERSION,
     )
 else:
+    from proto.retry_review import OPTIONAL_RETRY_REVIEW_VERSIONS, RETRY_REVIEW_VERSION
     from proto.app_entry import (
         DEFAULT_PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V3, PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V5,
         RESIDENT_DECISION_PLAN_VERSION,
@@ -182,8 +184,10 @@ class RuntimeConfig:
     proto_bayesian_policy_lite_lambda_llm: float
     proto_bayesian_policy_lite_min_llm_confidence: float
     proto_task_entry_mode: str
+    proto_needs_sees_actionable_tasks: bool
     proto_hourly_intention_mode: str
     proto_hourly_intention_max_defer_hours: int
+    proto_retry_review_version: str
     proto_paired_environment_seed: int | None
     proto_scheduled_login_hour: int | None
     proto_login_difficulty_arm: str | None
@@ -192,6 +196,7 @@ class RuntimeConfig:
     proto_app_entry_replay_days: tuple[int, ...]
     proto_app_entry_needs_prompt_version: str
     proto_app_entry_phone_use_needs_version: str
+    proto_hourly_evidence_mode: str
     proto_app_entry_plan_prompt_version: str
     proto_app_entry_rollout_json_attempts: int
     proto_app_entry_rollout_min_confidence: float
@@ -530,6 +535,9 @@ def load_runtime_config() -> RuntimeConfig:
     if hourly_intention_mode == "opportunity_v1" and proto_task_entry_mode != "app_context_replay_then_llm_rollout":
         raise ValueError("opportunity_v1 requires app_context_replay_then_llm_rollout")
     max_defer_hours = int(os.getenv("PROTO_HOURLY_INTENTION_MAX_DEFER_HOURS", "24"))
+    retry_review_version = os.getenv("PROTO_RETRY_REVIEW_VERSION", RETRY_REVIEW_VERSION).strip()
+    if retry_review_version != RETRY_REVIEW_VERSION and retry_review_version not in OPTIONAL_RETRY_REVIEW_VERSIONS:
+        raise ValueError("Unknown PROTO_RETRY_REVIEW_VERSION")
     paired_seed_raw = os.getenv("PROTO_PAIRED_ENVIRONMENT_SEED", "").strip()
     paired_seed = int(paired_seed_raw) if paired_seed_raw else None
     if max_defer_hours < 1:
@@ -576,8 +584,18 @@ def load_runtime_config() -> RuntimeConfig:
     phone_use_needs_version = os.getenv("PROTO_APP_ENTRY_PHONE_USE_NEEDS_VERSION", DEFAULT_PHONE_USE_NEEDS_VERSION).strip()
     if phone_use_needs_version not in (PHONE_USE_NEEDS_V3, PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V5):
         raise ValueError("Unknown PROTO_APP_ENTRY_PHONE_USE_NEEDS_VERSION")
+    labeled_evidence = (hourly_intention_mode == "opportunity_v1"
+                        and phone_use_needs_version == PHONE_USE_NEEDS_V5
+                        and proto_app_entry_plan_prompt_version == RESIDENT_DECISION_PLAN_VERSION)
+    evidence_mode = os.getenv("PROTO_HOURLY_EVIDENCE_MODE", "full" if labeled_evidence else "archived")
+    if evidence_mode not in {"full", "archived"}:
+        raise ValueError("PROTO_HOURLY_EVIDENCE_MODE must be full or archived for continuous runs")
     if not proto_app_entry_plan_prompt_version:
         raise ValueError("PROTO_APP_ENTRY_PLAN_PROMPT_VERSION must not be empty")
+    if retry_review_version in OPTIONAL_RETRY_REVIEW_VERSIONS and (
+        hourly_intention_mode != "opportunity_v1" or proto_app_entry_plan_prompt_version != RESIDENT_DECISION_PLAN_VERSION
+    ):
+        raise ValueError("Optional retry reminders require opportunity_v1 and the resident decision Plan")
     proto_app_entry_rollout_json_attempts = max(
         1,
         min(
@@ -976,8 +994,10 @@ def load_runtime_config() -> RuntimeConfig:
             proto_bayesian_policy_lite_min_llm_confidence
         ),
         proto_task_entry_mode=proto_task_entry_mode,
+        proto_needs_sees_actionable_tasks=_parse_bool_env("PROTO_NEEDS_SEES_ACTIONABLE_TASKS"),
         proto_hourly_intention_mode=hourly_intention_mode,
         proto_hourly_intention_max_defer_hours=max_defer_hours,
+        proto_retry_review_version=retry_review_version,
         proto_paired_environment_seed=paired_seed,
         proto_scheduled_login_hour=proto_scheduled_login_hour,
         proto_login_difficulty_arm=login_difficulty_arm,
@@ -986,6 +1006,7 @@ def load_runtime_config() -> RuntimeConfig:
         proto_app_entry_replay_days=proto_app_entry_replay_days,
         proto_app_entry_needs_prompt_version=proto_app_entry_needs_prompt_version,
         proto_app_entry_phone_use_needs_version=phone_use_needs_version,
+        proto_hourly_evidence_mode=evidence_mode,
         proto_app_entry_plan_prompt_version=proto_app_entry_plan_prompt_version,
         proto_app_entry_rollout_json_attempts=proto_app_entry_rollout_json_attempts,
         proto_app_entry_rollout_min_confidence=proto_app_entry_rollout_min_confidence,

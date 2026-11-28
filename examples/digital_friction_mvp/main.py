@@ -2390,6 +2390,29 @@ async def init_family_helper_mapping(simulation: AgentSociety) -> None:
         )
 
 
+_CAPTURE_DAY3 = os.environ.get("PROTO_CAPTURE_DAY3")
+_RESUME_DAY3 = os.environ.get("PROTO_RESUME_DAY3")
+
+
+async def day3_boundary(simulation):
+    global _LAST_SURVEY_SYNC_CURSOR, _LAST_INTERVIEW_SYNC_ROWID
+    from proto.world_checkpoint import capture_world, restore_world
+    path = Path(_CAPTURE_DAY3 or _RESUME_DAY3)
+    if len(STAGE_PLAN) != 1 or ECONOMY_BLOCK_ENABLED or not is_proto_logical_clock_enabled(simulation.environment):
+        raise ValueError("Day-3 forks require a single-stage digital world without economic or city-clock stepping")
+    writer = simulation._database_writer
+    sqlite_file = Path(writer._sqlite_path)
+    table = _status_table_name(writer.exp_id)
+    _ensure_status_table(sqlite_file, table)
+    if _RESUME_DAY3:
+        cursors = await restore_world(simulation, path, RNG, sqlite_file, table)
+        _LAST_SURVEY_SYNC_CURSOR = tuple(cursors["survey"]) if cursors["survey"] else None
+        _LAST_INTERVIEW_SYNC_ROWID = cursors["interview"]
+    else:
+        await capture_world(simulation, path, RNG, sqlite_file, table,
+                            dict(survey=_LAST_SURVEY_SYNC_CURSOR, interview=_LAST_INTERVIEW_SYNC_ROWID))
+
+
 workflow_steps = [WorkflowStepConfig(type=WorkflowType.FUNCTION, func=init_status)]
 if (
     EXPERIMENT_ENGINE == "proto"
@@ -2429,7 +2452,15 @@ for stage_idx, stage_cfg in enumerate(STAGE_PLAN, start=1):
                 value=value,
             )
     )
-    for _ in range(STAGE_DAYS):
+    if _RESUME_DAY3:
+        # init() has already created each fresh agent and bound the real helpers.
+        # No prefix surveys, stepping or other actions run a second time.
+        workflow_steps = [
+            WorkflowStepConfig(type=WorkflowType.FUNCTION, func=init_status),
+            WorkflowStepConfig(type=WorkflowType.FUNCTION, func=init_family_helper_mapping),
+            WorkflowStepConfig(type=WorkflowType.FUNCTION, func=day3_boundary),
+        ]
+    for simulation_day in range(3 if _RESUME_DAY3 else 0, STAGE_DAYS):
         for _ in range(DECISION_INTERVALS_PER_DAY):
             workflow_steps.append(
                 WorkflowStepConfig(
@@ -2446,6 +2477,8 @@ for stage_idx, stage_cfg in enumerate(STAGE_PLAN, start=1):
         workflow_steps.append(
             WorkflowStepConfig(type=WorkflowType.FUNCTION, func=log_step_status)
         )
+        if _CAPTURE_DAY3 and simulation_day == 2:
+            workflow_steps.append(WorkflowStepConfig(type=WorkflowType.FUNCTION, func=day3_boundary))
     workflow_steps.append(
         WorkflowStepConfig(type=WorkflowType.FUNCTION, func=stage_settlement)
     )
@@ -2793,9 +2826,11 @@ def _write_run_metadata(
         "proto_logical_clock_enabled": bool(proto_logical_clock_enabled),
         "agent_plan_prompt_profile": AGENT_PLAN_PROMPT_PROFILE,
         "proto_task_entry_mode": RUNTIME_CONFIG.proto_task_entry_mode,
+        "proto_needs_sees_actionable_tasks": RUNTIME_CONFIG.proto_needs_sees_actionable_tasks,
         "proto_hourly_intention_mode": RUNTIME_CONFIG.proto_hourly_intention_mode,
         "proto_paired_environment_seed": RUNTIME_CONFIG.proto_paired_environment_seed,
         "proto_hourly_intention_max_defer_hours": RUNTIME_CONFIG.proto_hourly_intention_max_defer_hours,
+        "proto_retry_review_version": RUNTIME_CONFIG.proto_retry_review_version,
         "entry_path_family": entry_path_family,
         "legacy_entry_path": not uses_replay_bundle,
         "uses_hourly_bundle": bool(uses_replay_bundle),
@@ -2814,6 +2849,7 @@ def _write_run_metadata(
             RUNTIME_CONFIG.proto_app_entry_needs_prompt_version
         ),
         "proto_app_entry_phone_use_needs_version": RUNTIME_CONFIG.proto_app_entry_phone_use_needs_version,
+        "proto_hourly_evidence_mode": RUNTIME_CONFIG.proto_hourly_evidence_mode,
         "proto_app_entry_plan_prompt_version": (
             RUNTIME_CONFIG.proto_app_entry_plan_prompt_version
         ),
@@ -2947,7 +2983,14 @@ async def main():
         logical_clock_enabled = bool(
             is_proto_logical_clock_enabled(getattr(agentsociety, "_environment", None))
         )
+        tape = None
+        if any(os.getenv(name) for name in ("PROTO_BRANCH_RECORD_REPLIES", "PROTO_BRANCH_REPLAY_REPLIES",
+                                             "PROTO_BRANCH_MATCH_REPLIES")):
+            from proto.branch_replies import attach_branch_replies
+            tape = attach_branch_replies(agentsociety)
         await agentsociety.run()
+        if tape is not None:
+            tape.finish()
         run_status = "ok"
     except Exception as exc:
         run_error_message = str(exc)

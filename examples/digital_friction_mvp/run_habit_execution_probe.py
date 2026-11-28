@@ -448,6 +448,15 @@ def matched_summary(rows, columns):
     }
 
 
+def probability_error(rows):
+    measured = [r for r in rows if r["adjusted_probability"] is not None and r["habit_prior"] is not None]
+    return {
+        "on_resolved_hours": len(measured),
+        **{k: sum((r[k] - r["observed_active"]) ** 2 for r in measured) / len(measured) if measured else None
+           for k in ("habit_prior", "adjusted_probability")},
+    }
+
+
 def compose_score(rows):
     methods = ("old_executed", "v5_executed", "history_majority", "neutral_same_draw")
     groups = {
@@ -477,14 +486,9 @@ def compose_score(rows):
         "changed_vs_neutral_with_executed_bundle": [
             r["case_id"] for r in changed if r["v5_executed"] in (USE, LEAVE)
         ],
-        "mean_squared_probability_error": {
-            "on_resolved_hours": len(resolved),
-            **{
-                k: sum((r[k] - r["observed_active"]) ** 2 for r in resolved) / len(resolved)
-                if resolved
-                else None
-                for k in ("habit_prior", "adjusted_probability")
-            },
+        "mean_squared_probability_error": probability_error(rows),
+        "mean_squared_probability_error_by_split": {
+            split: probability_error([r for r in rows if r["split"] == split]) for split in groups["by_split"]
         },
         "old_missing_cases": [r["case_id"] for r in rows if r["old_executed"] == "technical_failure"],
         "new_missing_cases": [r["case_id"] for r in rows if r["v5_executed"] == "technical_failure"],

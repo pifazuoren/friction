@@ -3356,3 +3356,78 @@
   - 本轮不修改旧 `mobile_intention_*` entry 模式。
   - 本轮不修改 outcome、helplessness update、Bayesian/Huys、FamilyHelperAgent。
   - 如需复现旧 app-context 行为，显式设置 `PROTO_TASK_OCCURRENCE_GATE_ENABLED=false`。
+
+## 2026-06-08 - App Entry / Memory Packet 第一轮轻量重构
+
+- 目的：
+  - 按 `重构计划2.md` 的第一轮范围，把当前最关键、最混杂的 `app entry / task gate` 与 LLM memory packet 逻辑拆出独立模块。
+  - 保持实验机制、旧 import、prompt、seed、audit 字段、task occurrence gate 概率和 `DigitalHelplessnessAgent` 主流程不变。
+- 修改文件：
+  - `examples/digital_friction_mvp/proto/task_assignment.py`
+  - `examples/digital_friction_mvp/proto/agent.py`
+  - `examples/digital_friction_mvp/proto/app_entry/__init__.py`
+  - `examples/digital_friction_mvp/proto/app_entry/types.py`
+  - `examples/digital_friction_mvp/proto/app_entry/artifacts.py`
+  - `examples/digital_friction_mvp/proto/app_entry/candidate.py`
+  - `examples/digital_friction_mvp/proto/app_entry/gate.py`
+  - `examples/digital_friction_mvp/proto/app_entry/audit.py`
+  - `examples/digital_friction_mvp/proto/app_entry/task_templates.py`
+  - `examples/digital_friction_mvp/proto/app_entry/evaluator.py`
+  - `examples/digital_friction_mvp/proto/memory/__init__.py`
+  - `examples/digital_friction_mvp/proto/memory/packet.py`
+  - `examples/digital_friction_mvp/tests/test_app_entry_import_compat.py`
+  - `frictionchangeLog.md`
+- 核心改动：
+  - 新增 `proto/app_entry/` 子模块：
+    - `types.py` 承接 `MobileEntryDecision` 与 app-entry 常量。
+    - `artifacts.py` 承接 artifact hash / loading / validation leakage guard。
+    - `candidate.py` 承接 candidate、prior extraction、stable select 与 candidate hash。
+    - `gate.py` 承接 task occurrence probability 与 stable gate roll。
+    - `audit.py` 承接 `entry_audit` 与 context review status。
+    - `task_templates.py` 承接 `TASK_LIBRARY`、fixed assignment、task 构造、`encode_task/decode_task`。
+    - `evaluator.py` 承接 `evaluate_mobile_entry_for_agent`、app-context evaluator 和 skipped decision。
+  - `task_assignment.py` 缩成 compatibility wrapper / re-export，继续支持旧入口：
+    - `MobileEntryDecision`
+    - `evaluate_mobile_entry_for_agent`
+    - `select_task_for_agent`
+    - `encode_task / decode_task`
+    - `top_*_candidates`
+    - `*_candidate_hash`
+    - `is_task_window_tick`
+  - 新增 `proto/memory/packet.py`，承接：
+    - same-task / cross-task event tail extraction
+    - task-relevant memory packet
+    - mastery summary
+    - support context compacting
+    - support snapshot
+  - `agent.py` 只改为从 `memory.packet` alias 导入上述 helper，保留原调用名与主流程。
+  - 新增 import compatibility test，确保旧 `proto.task_assignment` 导入路径不破。
+- 验证：
+  - 编译：
+    - `python -m py_compile examples/digital_friction_mvp/proto/task_assignment.py examples/digital_friction_mvp/proto/agent.py examples/digital_friction_mvp/proto/runtime.py`
+    - `python -m py_compile examples/digital_friction_mvp/proto/app_entry/types.py examples/digital_friction_mvp/proto/app_entry/artifacts.py examples/digital_friction_mvp/proto/app_entry/candidate.py examples/digital_friction_mvp/proto/app_entry/gate.py examples/digital_friction_mvp/proto/app_entry/audit.py examples/digital_friction_mvp/proto/app_entry/task_templates.py examples/digital_friction_mvp/proto/app_entry/evaluator.py examples/digital_friction_mvp/proto/memory/packet.py`
+    - 结果：通过，无输出。
+  - focused tests：
+    - `pytest examples/digital_friction_mvp/tests/test_app_entry_import_compat.py -q`
+    - 结果：`1 passed`
+    - `pytest examples/digital_friction_mvp/tests/test_task_assignment.py -q`
+    - 结果：`22 passed`
+    - `pytest examples/digital_friction_mvp/tests/test_mobile_intention_validation.py -q`
+    - 结果：`3 passed`
+    - `pytest examples/digital_friction_mvp/tests/test_mobile_intention_phase2_analysis.py -q`
+    - 结果：`3 passed`
+    - `pytest examples/digital_friction_mvp/tests/test_runtime.py -q`
+    - 结果：`39 passed`
+    - `pytest examples/digital_friction_mvp/tests/test_proto_agent_status_summary.py -q`
+    - 结果：`14 passed, 3 warnings`
+    - `pytest examples/digital_friction_mvp/tests/test_support_protocol.py -q`
+    - 结果：`5 passed`
+    - `pytest examples/digital_friction_mvp/tests/test_support_response_block.py -q`
+    - 结果：`5 passed`
+- 核心边界：
+  - 本轮不引入 `DigitalPipeline`。
+  - 本轮不移动 `DigitalHelplessnessAgent`。
+  - 本轮不修改 prompt、seed、stable hash payload、gate 概率、task_id 格式和 audit 字段名。
+  - 本轮不深拆 `outcome_model.py`、`state_update.py`、`llm_psychology.py`、`main.py`。
+  - `app_entry/*` 和 `memory/*` 不反向 import `agent.py` 或 `task_assignment.py`。
+  - 按计划没有创建空的 `bundle.py`，等待后续 Day 1-3 hourly app entry bundle 真实实现时再建。

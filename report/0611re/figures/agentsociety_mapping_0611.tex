@@ -1,0 +1,126 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{xcolor}
+\usetikzlibrary{positioning, arrows.meta, fit, backgrounds, calc}
+
+\definecolor{nativeblue}{RGB}{38, 86, 150}
+\definecolor{oursred}{RGB}{168, 54, 47}
+\definecolor{softblue}{RGB}{237, 244, 255}
+\definecolor{softred}{RGB}{255, 241, 239}
+\definecolor{softgray}{RGB}{247, 247, 247}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily,
+    node distance=0.52cm,
+    title/.style={
+        font=\sffamily\bfseries\large,
+        align=center,
+        text=white,
+        minimum height=0.72cm,
+        rounded corners=4pt
+    },
+    native/.style={
+        draw=nativeblue!80,
+        fill=softblue,
+        rounded corners=4pt,
+        very thick,
+        minimum width=5.25cm,
+        minimum height=1.12cm,
+        align=left,
+        inner sep=6pt
+    },
+    ours/.style={
+        draw=oursred!85,
+        fill=softred,
+        rounded corners=4pt,
+        very thick,
+        minimum width=5.65cm,
+        minimum height=1.12cm,
+        align=left,
+        inner sep=6pt
+    },
+    maparrow/.style={
+        -{Latex[length=2.4mm]},
+        dashed,
+        very thick,
+        draw=black!55
+    },
+    downarrow/.style={
+        -{Latex[length=2.1mm]},
+        very thick,
+        draw=black!55
+    },
+    labelnote/.style={
+        fill=white,
+        inner sep=1.5pt,
+        font=\sffamily\scriptsize,
+        text=black!72
+    },
+    note/.style={
+        draw=black!35,
+        fill=softgray,
+        rounded corners=4pt,
+        align=center,
+        inner sep=7pt,
+        font=\sffamily\small
+    }
+]
+
+\node[title, fill=nativeblue, minimum width=5.25cm] (lefttitle)
+    {AgentSociety 原生行为框架};
+\node[title, fill=oursred, minimum width=5.65cm, right=2.15cm of lefttitle] (righttitle)
+    {数字摩擦实验框架};
+
+\node[native, below=0.48cm of lefttitle] (a1)
+    {\textbf{SocietyAgent.forward}\\{\footnotesize 每个 step 的原生 agent 行为入口}};
+\node[native, below=of a1] (a2)
+    {\textbf{NeedsBlock}\\{\footnotesize 饥饿 / 疲劳 / 安全 / 社交等需求}};
+\node[native, below=of a2] (a3)
+    {\textbf{PlanBlock / TPB}\\{\footnotesize attitude / subjective norm / perceived control}};
+\node[native, below=of a3] (a4)
+    {\textbf{Action Blocks}\\{\footnotesize mobility / social / economy / other}};
+\node[native, below=of a4] (a5)
+    {\textbf{Memory + Survey}\\{\footnotesize status / stream / survey / interview / save context}};
+
+\node[ours, below=0.48cm of righttitle] (b1)
+    {\textbf{DigitalHelplessnessAgent.forward}\\{\footnotesize 数字摩擦实验的每小时主入口}};
+\node[ours, below=of b1] (b2)
+    {\textbf{App Entry Bundle / Digital Needs}\\{\footnotesize active、context counts、primary context；后续由数字需求驱动}};
+\node[ours, below=of b2] (b3)
+    {\textbf{TPB-style App Entry Decision}\\{\footnotesize habit / memory / helplessness / controllability}};
+\node[ours, below=of b3] (b4)
+    {\textbf{DigitalTask + Support + Outcome}\\{\footnotesize task gate / strategy / family support / outcome / H update}};
+\node[ours, below=of b4] (b5)
+    {\textbf{Habit + Episode Memory + Validation}\\{\footnotesize app exposure / task episode / latent state / TalkingData validation}};
+
+\draw[downarrow] (a1) -- (a2);
+\draw[downarrow] (a2) -- (a3);
+\draw[downarrow] (a3) -- (a4);
+\draw[downarrow] (a4) -- (a5);
+
+\draw[downarrow] (b1) -- (b2);
+\draw[downarrow] (b2) -- (b3);
+\draw[downarrow] (b3) -- (b4);
+\draw[downarrow] (b4) -- (b5);
+
+\draw[maparrow] (a1.east) -- node[midway, above, labelnote] {主入口对应} (b1.west);
+\draw[maparrow] (a2.east) -- node[midway, above, labelnote] {需求层替换} (b2.west);
+\draw[maparrow] (a3.east) -- node[midway, above, labelnote] {借用 TPB 选择逻辑} (b3.west);
+\draw[maparrow] (a4.east) -- node[midway, above, labelnote] {行动链替换} (b4.west);
+\draw[maparrow] (a5.east) -- node[midway, above, labelnote] {记忆与测量扩展} (b5.west);
+
+\coordinate (bottommid) at ($(a5.south)!0.5!(b5.south)$);
+\node[note, below=0.5cm of bottommid, text width=11.9cm] (note)
+    {\textbf{核心意思：}不是把 AgentSociety 原生城市生活 block 原样搬过来，\\
+    而是复用 workflow、agent、memory、survey 骨架，把行为机制替换成数字摩擦实验链路。};
+
+\begin{scope}[on background layer]
+    \node[draw=black!12, fill=black!2, rounded corners=8pt,
+          fit=(lefttitle)(a5), inner sep=8pt] {};
+    \node[draw=black!12, fill=black!2, rounded corners=8pt,
+          fit=(righttitle)(b5), inner sep=8pt] {};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

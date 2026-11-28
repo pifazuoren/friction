@@ -241,8 +241,8 @@ map / navigation / transport / travel / taxi
 IM / chat / Tencent / community / social
 game / video / music / radio / novel / comic / reading
 calendar / camera / file / browser / dictionary / tool
-education / office / work / technology information
-government / public / utility / convenience services
+education / learning / school / exam / office / work / recruit / job
+government / public / utility / administrative / social security / provident
 ```
 
 ### 7.2 taxonomy/profile 标签
@@ -270,6 +270,55 @@ Irritation / Fun 1
 ```
 
 它们可以作为 audit 信息保留，但第一版不直接用于生成 digital task。
+
+### 7.4 v3 strict app-context cleaning
+
+v3 strict cleaning 的目标不是改变 12 个 app_context，也不是改变 runtime 架构，而是收紧“从 TalkingData 标签升级到 task-eligible context”的证据门槛。
+
+核心原则：
+
+```text
+宁可把证据不足的 app 留在 context-only，
+也不要把模糊标签强行解释成 task-eligible 场景。
+```
+
+以下标签不再单独作为 task-eligible 强证据：
+
+```text
+Relatives 1
+And the Church / church
+Technology Information
+Science and Technology 1
+Financial Information
+information
+technology
+science
+search
+weather
+convenience services
+life service
+```
+
+具体规则：
+
+```text
+只有 Relatives 1:
+  taxonomy_profile_only
+
+只有 church / And the Church:
+  taxonomy_profile_only 或 unknown_or_unmapped
+
+只有 Technology Information / science / information:
+  unknown_or_unmapped，context_review_status=ambiguous_context_only
+
+online shopping navigation:
+  shopping_lifestyle_context
+
+只有 convenience services / life service:
+  unknown_or_unmapped，context_review_status=ambiguous_context_only
+```
+
+如果一个 app 同时有强场景证据和弱证据，强场景证据仍然有效，但 `context_review_status` 应标记为 mixed evidence。
 
 ### 7.3 金融候选标签
 

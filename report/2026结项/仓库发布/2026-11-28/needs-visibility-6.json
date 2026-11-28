@@ -1,0 +1,484 @@
+{
+  "source_run": "scheduled_login_20261128_202850_cf302d",
+  "model": "glm-4-flashx",
+  "hours": 6,
+  "conditions": [
+    "baseline",
+    "visible",
+    "baseline_repeat"
+  ],
+  "decisions": 18,
+  "http_requests": 36,
+  "scope": "Frozen Needs and Plan decisions and hourly App outputs; no subsequent state advance.",
+  "request_digest": "SHA-256 of the actual messages and parameters encoded as compact UTF-8 JSON with sorted keys.",
+  "points": [
+    {
+      "order": 1,
+      "window": "P01-D5-03",
+      "arm": "baseline_repeat",
+      "requests": 2,
+      "status": "ok",
+      "intent": "habitual_app",
+      "dominant_need": "habitual_check_need",
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.1,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.0,
+        "avoidance_need": 0.1,
+        "no_app_need": 0.0
+      },
+      "primary_context": "communication_social_context",
+      "active": true,
+      "sent_requests_sha256": {
+        "needs": "1bb1e4e6e78ebaba99e28591388f772c6deb304f311627c24818700db6620b3f",
+        "plan": "94b7e274f2816dc933ab2a940143cc7066f8e1169cece721e97581e7497507a4"
+      }
+    },
+    {
+      "order": 2,
+      "window": "P02-D4-09",
+      "arm": "visible",
+      "requests": 2,
+      "status": "ok",
+      "intent": "habitual_app",
+      "dominant_need": "habitual_check_need",
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.1,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.1,
+        "no_app_need": 0.1
+      },
+      "primary_context": "communication_social_context",
+      "active": true,
+      "sent_requests_sha256": {
+        "needs": "3a8339f5575865f237fd38feb96b9092829c1f3c4a7a10c760167383ea3eb2c7",
+        "plan": "cdc429e7f345b266056fe7af3a29def060aab8cf145f9b3d3cff58cc04da5bc3"
+      }
+    },
+    {
+      "order": 3,
+      "window": "P01-D4-09",
+      "arm": "baseline",
+      "requests": 2,
+      "status": "ok",
+      "intent": "habitual_app",
+      "dominant_need": "habitual_check_need",
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "primary_context": "communication_social_context",
+      "active": true,
+      "sent_requests_sha256": {
+        "needs": "1a8e2947deb19ea21f7f00050bffbf96ae4fc7db0ac7bc2864446c1c745fca5c",
+        "plan": "6d304e09875349bd1448cec782f03700140e65a599729bc09e356278df1aaf10"
+      }
+    },
+    {
+      "order": 4,
+      "window": "P01-D5-03",
+      "arm": "baseline",
+      "requests": 2,
+      "status": "ok",
+      "intent": "habitual_app",
+      "dominant_need": "habitual_check_need",
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.1,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.2,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.0,
+        "avoidance_need": 0.1,
+        "no_app_need": 0.0
+      },
+      "primary_context": "communication_social_context",
+      "active": true,
+      "sent_requests_sha256": {
+        "needs": "1bb1e4e6e78ebaba99e28591388f772c6deb304f311627c24818700db6620b3f",
+        "plan": "7ee1d31c59124f334e0d8a3d49e5a5fe9e05f72f44ee70b8443f666801df3650"
+      }
+    },
+    {
+      "order": 5,
+      "window": "P02-D7-09",
+      "arm": "baseline_repeat",
+      "requests": 2,
+      "status": "ok",
+      "intent": "habitual_app",
+      "dominant_need": "habitual_check_need",
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.1,
+        "health_need": 0.1,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.1,
+        "no_app_need": 0.1
+      },
+      "primary_context": "communication_social_context",
+      "active": true,
+      "sent_requests_sha256": {
+        "needs": "3efa32ca3cb68818029c46cb920660b6bbf55f0af90a855f35c067631e104de2",
+        "plan": "c3063c54367e98496b62ee748f92c6b35d24d397fbe93ab0a34ae74e885b25a4"
+      }
+    },
+    {
+      "order": 6,
+      "window": "P01-D7-09",
+      "arm": "baseline_repeat",
+      "requests": 2,
+      "status": "ok",
+      "intent": "habitual_app",
+      "dominant_need": "habitual_check_need",
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "primary_context": "communication_social_context",
+      "active": true,
+      "sent_requests_sha256": {
+        "needs": "6bd3c0f656d3b33e526b9f95d03268dcbf6be423dfecad513c6a0b3df2f93f18",
+        "plan": "5408f5709ead4c89cf6bfaa150a40ece9905cc1439755f9cf0ae9b9a843b988f"
+      }
+    },
+    {
+      "order": 7,
+      "window": "P01-D7-09",
+      "arm": "visible",
+      "requests": 2,
+      "status": "ok",
+      "intent": "habitual_app",
+      "dominant_need": "habitual_check_need",
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "primary_context": "communication_social_context",
+      "active": true,
+      "sent_requests_sha256": {
+        "needs": "931a05f180bdbae3e56cdab750801b67f973c16af129bd2d0cd507c90664cb50",
+        "plan": "5408f5709ead4c89cf6bfaa150a40ece9905cc1439755f9cf0ae9b9a843b988f"
+      }
+    },
+    {
+      "order": 8,
+      "window": "P02-D5-03",
+      "arm": "baseline",
+      "requests": 2,
+      "status": "ok",
+      "intent": "habitual_app",
+      "dominant_need": "habitual_check_need",
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.1,
+        "tool_need": 0.1,
+        "health_need": 0.1,
+        "habitual_check_need": 0.8,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "primary_context": "communication_social_context",
+      "active": true,
+      "sent_requests_sha256": {
+        "needs": "bf610dae228ee016a7bcb008493f1777a69c419f7b409eed278618818f0411e4",
+        "plan": "f6e31687c125df179ce46f3d30b038d1e722000b8c575acf10f08a50a0b76630"
+      }
+    },
+    {
+      "order": 9,
+      "window": "P02-D4-09",
+      "arm": "baseline_repeat",
+      "requests": 2,
+      "status": "ok",
+      "intent": "habitual_app",
+      "dominant_need": "habitual_check_need",
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.1,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.1,
+        "no_app_need": 0.1
+      },
+      "primary_context": "communication_social_context",
+      "active": true,
+      "sent_requests_sha256": {
+        "needs": "ed41811f94653f5402eb18a045c2669fe44fc7507790ebeb6512b76baf2cdf7f",
+        "plan": "cdc429e7f345b266056fe7af3a29def060aab8cf145f9b3d3cff58cc04da5bc3"
+      }
+    },
+    {
+      "order": 10,
+      "window": "P02-D7-09",
+      "arm": "baseline",
+      "requests": 2,
+      "status": "ok",
+      "intent": "habitual_app",
+      "dominant_need": "habitual_check_need",
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.1,
+        "health_need": 0.1,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.1,
+        "no_app_need": 0.1
+      },
+      "primary_context": "communication_social_context",
+      "active": true,
+      "sent_requests_sha256": {
+        "needs": "3efa32ca3cb68818029c46cb920660b6bbf55f0af90a855f35c067631e104de2",
+        "plan": "c3063c54367e98496b62ee748f92c6b35d24d397fbe93ab0a34ae74e885b25a4"
+      }
+    },
+    {
+      "order": 11,
+      "window": "P02-D5-03",
+      "arm": "visible",
+      "requests": 2,
+      "status": "ok",
+      "intent": "habitual_app",
+      "dominant_need": "habitual_check_need",
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.1,
+        "tool_need": 0.1,
+        "health_need": 0.1,
+        "habitual_check_need": 0.8,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.1,
+        "no_app_need": 0.1
+      },
+      "primary_context": "communication_social_context",
+      "active": true,
+      "sent_requests_sha256": {
+        "needs": "aa5e9a53d90c679c4ace46ef3b7424c5eb1f0327c823454a1328e92ef53b3132",
+        "plan": "45eda2a12e66da89e60b72a05236bb54f0967ede08bd808c1962d38dabf04c0a"
+      }
+    },
+    {
+      "order": 12,
+      "window": "P02-D5-03",
+      "arm": "baseline_repeat",
+      "requests": 2,
+      "status": "ok",
+      "intent": "habitual_app",
+      "dominant_need": "habitual_check_need",
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.1,
+        "tool_need": 0.1,
+        "health_need": 0.1,
+        "habitual_check_need": 0.8,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "primary_context": "communication_social_context",
+      "active": true,
+      "sent_requests_sha256": {
+        "needs": "bf610dae228ee016a7bcb008493f1777a69c419f7b409eed278618818f0411e4",
+        "plan": "f6e31687c125df179ce46f3d30b038d1e722000b8c575acf10f08a50a0b76630"
+      }
+    },
+    {
+      "order": 13,
+      "window": "P02-D4-09",
+      "arm": "baseline",
+      "requests": 2,
+      "status": "ok",
+      "intent": "habitual_app",
+      "dominant_need": "habitual_check_need",
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.3,
+        "health_need": 0.1,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "primary_context": "communication_social_context",
+      "active": true,
+      "sent_requests_sha256": {
+        "needs": "ed41811f94653f5402eb18a045c2669fe44fc7507790ebeb6512b76baf2cdf7f",
+        "plan": "e75819330e5fdb9424d04209aa331824a40169c0dfa4f51a38735d6b2f2cddff"
+      }
+    },
+    {
+      "order": 14,
+      "window": "P01-D4-09",
+      "arm": "visible",
+      "requests": 2,
+      "status": "ok",
+      "intent": "habitual_app",
+      "dominant_need": "habitual_check_need",
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "primary_context": "communication_social_context",
+      "active": true,
+      "sent_requests_sha256": {
+        "needs": "5da81815bec452af4d9a91b945457a53f5eaa15a7444bae9d62a09802cd20493",
+        "plan": "6d304e09875349bd1448cec782f03700140e65a599729bc09e356278df1aaf10"
+      }
+    },
+    {
+      "order": 15,
+      "window": "P01-D7-09",
+      "arm": "baseline",
+      "requests": 2,
+      "status": "ok",
+      "intent": "habitual_app",
+      "dominant_need": "habitual_check_need",
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "primary_context": "communication_social_context",
+      "active": true,
+      "sent_requests_sha256": {
+        "needs": "6bd3c0f656d3b33e526b9f95d03268dcbf6be423dfecad513c6a0b3df2f93f18",
+        "plan": "5408f5709ead4c89cf6bfaa150a40ece9905cc1439755f9cf0ae9b9a843b988f"
+      }
+    },
+    {
+      "order": 16,
+      "window": "P01-D5-03",
+      "arm": "visible",
+      "requests": 2,
+      "status": "ok",
+      "intent": "habitual_app",
+      "dominant_need": "habitual_check_need",
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "primary_context": "communication_social_context",
+      "active": true,
+      "sent_requests_sha256": {
+        "needs": "dd23739a74fba52032087de63313542de69e7ed2a58c8e1a489817ee5fd9d918",
+        "plan": "6f02df01b856b85fd6808721539563ff5a4ea38086134764c1d2f03e6edee69d"
+      }
+    },
+    {
+      "order": 17,
+      "window": "P02-D7-09",
+      "arm": "visible",
+      "requests": 2,
+      "status": "ok",
+      "intent": "habitual_app",
+      "dominant_need": "habitual_check_need",
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.1,
+        "tool_need": 0.1,
+        "health_need": 0.1,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.1,
+        "no_app_need": 0.1
+      },
+      "primary_context": "communication_social_context",
+      "active": true,
+      "sent_requests_sha256": {
+        "needs": "af30a8296757f90ca5a987dcc50a27ab04678c243fdaf94bbfc88c555957a6fb",
+        "plan": "c3063c54367e98496b62ee748f92c6b35d24d397fbe93ab0a34ae74e885b25a4"
+      }
+    },
+    {
+      "order": 18,
+      "window": "P01-D4-09",
+      "arm": "baseline_repeat",
+      "requests": 2,
+      "status": "ok",
+      "intent": "habitual_app",
+      "dominant_need": "habitual_check_need",
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.2,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.0,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "primary_context": "communication_social_context",
+      "active": true,
+      "sent_requests_sha256": {
+        "needs": "1a8e2947deb19ea21f7f00050bffbf96ae4fc7db0ac7bc2864446c1c745fca5c",
+        "plan": "6d304e09875349bd1448cec782f03700140e65a599729bc09e356278df1aaf10"
+      }
+    }
+  ]
+}

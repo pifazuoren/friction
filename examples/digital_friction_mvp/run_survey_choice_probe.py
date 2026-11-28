@@ -16,9 +16,16 @@ BACKGROUND = {1: "年龄段", 2: "教育程度", 3: "居住情况", 4: "手机�
               6: "近一个月想用手机办事却没办顺利的频率", 13: "平时可以向谁求助", 14: "平时获得帮助的方式"}
 SCENES = (("self", 17), ("guidance", 20), ("proxy", 23))
 SYSTEM = ("根据给定背景代入这位答题者，独立回答这一次问卷。按你认为最可能的情况选一个首选行动，"
-          "并评估无人帮助时独自登录的把握。六种行动都可以选。只返回一个 JSON 对象，"
+          "并评估无人帮助时独自登录的把握。六种行动都可以选。直接返回 JSON 对象本身，首字符是 {，末字符是 }，"
           "action 为 A 到 F 的一个大写字母，confidence 为 1 到 5 的整数。")
 SETTINGS = {"model": MODEL, "temperature": 0.1, "max_tokens": 80}
+PRIMARY_FORMAT = "strict_json_v1"
+
+
+def check_primary_format(design):
+    # The original study used strict JSON before recording this policy explicitly.
+    if design.get("primary_format", PRIMARY_FORMAT) != PRIMARY_FORMAT:
+        raise ValueError("Unsupported preregistered primary response format")
 
 
 def encode(value):
@@ -95,7 +102,8 @@ def freeze(args):
     save_json(args.run_dir / "design.json", dict(
         source_sha256=digest(args.source.read_bytes()), instrument_sha256=digest(args.instrument.read_bytes()),
         model=MODEL, endpoint=ENDPOINT, settings=SETTINGS, order_seed=101, cases=len(cases), people=len(people),
-        inputs_sha256=digest(payload), source_type=args.source_type, background_questions=[*BACKGROUND,16],
+        inputs_sha256=digest(payload), source_type=args.source_type, source_note=getattr(args, "source_note", ""),
+        primary_format=PRIMARY_FORMAT, background_questions=[*BACKGROUND,16],
         withheld="Q17–25 incl. reasons, all other responses outside the background whitelist",
         scoring="six-way action match by condition, independent-login confidence MAE, within-person guidance/proxy comparison",
         baseline="leave-one-person-out action mode (ties A through F) and confidence median for each condition",
@@ -120,6 +128,7 @@ def predict(args):
     from openai import OpenAI
 
     design = json.loads((args.run_dir / "design.json").read_bytes())
+    check_primary_format(design)
     payload = (args.run_dir / "blind_inputs.jsonl").read_bytes()
     if digest(payload) != design["inputs_sha256"] or SETTINGS != design["settings"] or ENDPOINT != design["endpoint"]:
         raise ValueError("Frozen inputs or model settings changed")
@@ -157,6 +166,7 @@ if __name__ == "__main__":
     prepare.add_argument("--source", required=True, type=Path)
     prepare.add_argument("--source-type", choices=("synthetic", "unverified", "researcher_reported_survey", "documented_survey"),
                          required=True)
+    prepare.add_argument("--source-note", default="", help="Aggregate collection provenance, without respondent identifiers")
     for command in (prepare, commands.add_parser("predict")):
         command.add_argument("--run-dir", required=True, type=Path)
     args = parser.parse_args()

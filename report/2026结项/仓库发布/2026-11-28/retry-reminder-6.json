@@ -1,0 +1,327 @@
+{
+  "model": "glm-4-flashx",
+  "person": "P03",
+  "num_distinct_tasks": 1,
+  "http_requests": 18,
+  "applied_to_future_hours": false,
+  "counts_by_arm": {
+    "baseline": {
+      "scheduled": 6
+    },
+    "optional": {
+      "invalid_response": 6
+    },
+    "repeat": {
+      "scheduled": 6
+    }
+  },
+  "cases": [
+    {
+      "case": "D5-09",
+      "choices": {
+        "optional": {
+          "status": "invalid_response",
+          "review_at": null,
+          "lag_hours": null,
+          "initial_messages_sha256": "2d4a2bd68b0376ea44ae85a566ce3a2c3faad7abd5d076750e257f07fdf153c2"
+        },
+        "baseline": {
+          "status": "scheduled",
+          "review_at": {
+            "day": 5,
+            "hour": 12
+          },
+          "lag_hours": 3,
+          "initial_messages_sha256": "712ecf7baca84478fd8aabad16bd0567d4a76dc5a2e24c03d40723b5b472a0e3"
+        },
+        "repeat": {
+          "status": "scheduled",
+          "review_at": {
+            "day": 5,
+            "hour": 12
+          },
+          "lag_hours": 3,
+          "initial_messages_sha256": "712ecf7baca84478fd8aabad16bd0567d4a76dc5a2e24c03d40723b5b472a0e3"
+        }
+      },
+      "optional_changed": null,
+      "optional_minus_baseline_hours": null,
+      "repeat_changed": false,
+      "repeat_minus_baseline_hours": 0
+    },
+    {
+      "case": "D5-23",
+      "choices": {
+        "baseline": {
+          "status": "scheduled",
+          "review_at": {
+            "day": 6,
+            "hour": 10
+          },
+          "lag_hours": 11,
+          "initial_messages_sha256": "99efb6c87e8626648a11a3d197ed6f7d66be2e006347709f8de7e4c70af41d2d"
+        },
+        "repeat": {
+          "status": "scheduled",
+          "review_at": {
+            "day": 6,
+            "hour": 10
+          },
+          "lag_hours": 11,
+          "initial_messages_sha256": "99efb6c87e8626648a11a3d197ed6f7d66be2e006347709f8de7e4c70af41d2d"
+        },
+        "optional": {
+          "status": "invalid_response",
+          "review_at": null,
+          "lag_hours": null,
+          "initial_messages_sha256": "e0a57d28c37814c341f234b53c9625f027841a1715c531e10f1335716f9e1085"
+        }
+      },
+      "optional_changed": null,
+      "optional_minus_baseline_hours": null,
+      "repeat_changed": false,
+      "repeat_minus_baseline_hours": 0
+    },
+    {
+      "case": "D6-10",
+      "choices": {
+        "optional": {
+          "status": "invalid_response",
+          "review_at": null,
+          "lag_hours": null,
+          "initial_messages_sha256": "2e01edf08aee4aa3ae2977760c2ee6f1fb6c6354317e1d2ad672d99aaee0c62d"
+        },
+        "repeat": {
+          "status": "scheduled",
+          "review_at": {
+            "day": 6,
+            "hour": 12
+          },
+          "lag_hours": 2,
+          "initial_messages_sha256": "d61af7d01aa0a989b837dff26656f62dffd66dba64b1f90c099e8294cc2e38fb"
+        },
+        "baseline": {
+          "status": "scheduled",
+          "review_at": {
+            "day": 6,
+            "hour": 15
+          },
+          "lag_hours": 5,
+          "initial_messages_sha256": "d61af7d01aa0a989b837dff26656f62dffd66dba64b1f90c099e8294cc2e38fb"
+        }
+      },
+      "optional_changed": null,
+      "optional_minus_baseline_hours": null,
+      "repeat_changed": true,
+      "repeat_minus_baseline_hours": -3
+    },
+    {
+      "case": "D6-22",
+      "choices": {
+        "repeat": {
+          "status": "scheduled",
+          "review_at": {
+            "day": 6,
+            "hour": 23
+          },
+          "lag_hours": 1,
+          "initial_messages_sha256": "07bc71d36305364e1d9169b1c964f5d17012b27077da75cb4dae15d13704c14f"
+        },
+        "baseline": {
+          "status": "scheduled",
+          "review_at": {
+            "day": 7,
+            "hour": 22
+          },
+          "lag_hours": 24,
+          "initial_messages_sha256": "07bc71d36305364e1d9169b1c964f5d17012b27077da75cb4dae15d13704c14f"
+        },
+        "optional": {
+          "status": "invalid_response",
+          "review_at": null,
+          "lag_hours": null,
+          "initial_messages_sha256": "511d72c97578bd2a868d0cd795c9f8bcc3d86af391ce2ef708f62fa30a281389"
+        }
+      },
+      "optional_changed": null,
+      "optional_minus_baseline_hours": null,
+      "repeat_changed": true,
+      "repeat_minus_baseline_hours": -23
+    },
+    {
+      "case": "D7-00",
+      "choices": {
+        "baseline": {
+          "status": "scheduled",
+          "review_at": {
+            "day": 7,
+            "hour": 2
+          },
+          "lag_hours": 2,
+          "initial_messages_sha256": "9d87b964d9d5eb3d085d23665fdaf81573245ecc7a62c26a9b9072f6fe17ae33"
+        },
+        "optional": {
+          "status": "invalid_response",
+          "review_at": null,
+          "lag_hours": null,
+          "initial_messages_sha256": "3ee3d546d6f14bc0454323c12629559b53da47a528f28d241edbf7a191b6360f"
+        },
+        "repeat": {
+          "status": "scheduled",
+          "review_at": {
+            "day": 7,
+            "hour": 2
+          },
+          "lag_hours": 2,
+          "initial_messages_sha256": "9d87b964d9d5eb3d085d23665fdaf81573245ecc7a62c26a9b9072f6fe17ae33"
+        }
+      },
+      "optional_changed": null,
+      "optional_minus_baseline_hours": null,
+      "repeat_changed": false,
+      "repeat_minus_baseline_hours": 0
+    },
+    {
+      "case": "D7-21",
+      "choices": {
+        "repeat": {
+          "status": "scheduled",
+          "review_at": {
+            "day": 7,
+            "hour": 22
+          },
+          "lag_hours": 1,
+          "initial_messages_sha256": "24cd30badccffb068f29967e834aa28cdaf8b95bbb2db2b33fb2ffc17073d5c0"
+        },
+        "optional": {
+          "status": "invalid_response",
+          "review_at": null,
+          "lag_hours": null,
+          "initial_messages_sha256": "7daeaeddb2385f827d995453cd382aa28a6cb216d03b103b65a7b1972674730f"
+        },
+        "baseline": {
+          "status": "scheduled",
+          "review_at": {
+            "day": 7,
+            "hour": 22
+          },
+          "lag_hours": 1,
+          "initial_messages_sha256": "24cd30badccffb068f29967e834aa28cdaf8b95bbb2db2b33fb2ffc17073d5c0"
+        }
+      },
+      "optional_changed": null,
+      "optional_minus_baseline_hours": null,
+      "repeat_changed": false,
+      "repeat_minus_baseline_hours": 0
+    }
+  ],
+  "protocol": "D5、D6、D7 同一人同一项未完成登录，每天首末两个决策。每个冻结输入按预定顺序分别发送 v2、v3_optional、v2重复。无修复调用，无跨小时写回。",
+  "source_group": "scheduled_login_20261128_202850_cf302d",
+  "local_probe": "20261128_211414_488354",
+  "predeclared_schedule_sha256": "8e4833bea0a8489a456d9bf5ff40c481a2a9a5cc35ce0581aa72a07b05e67bb9",
+  "selection_seed": 731,
+  "versions": {
+    "baseline": "retry_review_v2",
+    "optional": "retry_review_v3_optional",
+    "repeat": "retry_review_v2"
+  },
+  "paired_optional_vs_baseline_evaluable": 0,
+  "paired_repeat_vs_baseline_evaluable": 6,
+  "paired_repeat_vs_baseline_different": 2,
+  "optional_invalid_structure_counts": {
+    "reminder/review_day,review_hour": 5,
+    "reminder/day,hour": 1
+  },
+  "order": [
+    {
+      "case": "D7-00",
+      "arm": "baseline",
+      "initial_messages_sha256": "9d87b964d9d5eb3d085d23665fdaf81573245ecc7a62c26a9b9072f6fe17ae33"
+    },
+    {
+      "case": "D5-23",
+      "arm": "baseline",
+      "initial_messages_sha256": "99efb6c87e8626648a11a3d197ed6f7d66be2e006347709f8de7e4c70af41d2d"
+    },
+    {
+      "case": "D6-10",
+      "arm": "optional",
+      "initial_messages_sha256": "2e01edf08aee4aa3ae2977760c2ee6f1fb6c6354317e1d2ad672d99aaee0c62d"
+    },
+    {
+      "case": "D7-21",
+      "arm": "repeat",
+      "initial_messages_sha256": "24cd30badccffb068f29967e834aa28cdaf8b95bbb2db2b33fb2ffc17073d5c0"
+    },
+    {
+      "case": "D5-09",
+      "arm": "optional",
+      "initial_messages_sha256": "2d4a2bd68b0376ea44ae85a566ce3a2c3faad7abd5d076750e257f07fdf153c2"
+    },
+    {
+      "case": "D6-22",
+      "arm": "repeat",
+      "initial_messages_sha256": "07bc71d36305364e1d9169b1c964f5d17012b27077da75cb4dae15d13704c14f"
+    },
+    {
+      "case": "D6-22",
+      "arm": "baseline",
+      "initial_messages_sha256": "07bc71d36305364e1d9169b1c964f5d17012b27077da75cb4dae15d13704c14f"
+    },
+    {
+      "case": "D5-09",
+      "arm": "baseline",
+      "initial_messages_sha256": "712ecf7baca84478fd8aabad16bd0567d4a76dc5a2e24c03d40723b5b472a0e3"
+    },
+    {
+      "case": "D5-23",
+      "arm": "repeat",
+      "initial_messages_sha256": "99efb6c87e8626648a11a3d197ed6f7d66be2e006347709f8de7e4c70af41d2d"
+    },
+    {
+      "case": "D6-10",
+      "arm": "repeat",
+      "initial_messages_sha256": "d61af7d01aa0a989b837dff26656f62dffd66dba64b1f90c099e8294cc2e38fb"
+    },
+    {
+      "case": "D7-21",
+      "arm": "optional",
+      "initial_messages_sha256": "7daeaeddb2385f827d995453cd382aa28a6cb216d03b103b65a7b1972674730f"
+    },
+    {
+      "case": "D7-00",
+      "arm": "optional",
+      "initial_messages_sha256": "3ee3d546d6f14bc0454323c12629559b53da47a528f28d241edbf7a191b6360f"
+    },
+    {
+      "case": "D6-10",
+      "arm": "baseline",
+      "initial_messages_sha256": "d61af7d01aa0a989b837dff26656f62dffd66dba64b1f90c099e8294cc2e38fb"
+    },
+    {
+      "case": "D7-00",
+      "arm": "repeat",
+      "initial_messages_sha256": "9d87b964d9d5eb3d085d23665fdaf81573245ecc7a62c26a9b9072f6fe17ae33"
+    },
+    {
+      "case": "D5-23",
+      "arm": "optional",
+      "initial_messages_sha256": "e0a57d28c37814c341f234b53c9625f027841a1715c531e10f1335716f9e1085"
+    },
+    {
+      "case": "D5-09",
+      "arm": "repeat",
+      "initial_messages_sha256": "712ecf7baca84478fd8aabad16bd0567d4a76dc5a2e24c03d40723b5b472a0e3"
+    },
+    {
+      "case": "D6-22",
+      "arm": "optional",
+      "initial_messages_sha256": "511d72c97578bd2a868d0cd795c9f8bcc3d86af391ce2ef708f62fa30a281389"
+    },
+    {
+      "case": "D7-21",
+      "arm": "baseline",
+      "initial_messages_sha256": "24cd30badccffb068f29967e834aa28cdaf8b95bbb2db2b33fb2ffc17073d5c0"
+    }
+  ]
+}
