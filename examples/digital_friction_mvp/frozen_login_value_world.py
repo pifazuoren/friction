@@ -195,7 +195,7 @@ async def _restore_hour(sim, frozen_dir, case):
         raise ValueError("Restored state or clock differs from the predecision checkpoint")
 
 
-async def _set_description(actor, case, text):
+async def _set_description(actor, case, text, *, location_information_source=None):
     from proto.hourly_intention import IntentionLedger
     oid = case["opportunity_id"]
     ledger = IntentionLedger(await actor.status.get("proto_goal_state_json", {}))
@@ -210,14 +210,19 @@ async def _set_description(actor, case, text):
                           or ledger.goal["next_review_at_sim_hour"] != (case["day"]-1)*24+case["hour"]):
         raise ValueError("The selected old goal is not due at this hour")
     offer["visible_description"] = offer["template"]["visible_description"] = text
+    if location_information_source is not None:
+        offer["location_information_source"] = offer["template"]["location_information_source"] = location_information_source
     if ledger.goal and ledger.goal["opportunity_id"] == oid:
         ledger.goal["visible_description"] = text
+        if location_information_source is not None:
+            ledger.goal["location_information_source"] = location_information_source
     await actor.status.update("proto_goal_state_json", ledger.state)
     return offer["template"]["task_id"]
 
 
 async def run_value_case(sim, frozen_dir, case, scenario, transport, trace_dir, *, guidance_condition=None):
     """Run real resident.run()/forward() including downstream help and settlement, without writeback into the next probe."""
+    from proto.activity_noticeboard import NOTICEBOARD_SOURCE, URGENCY_SCENARIOS
     from proto.branch_replies import _identified
     from proto.runtime import SCHEDULED_LOGIN_SCENARIOS
     from proto.support.guidance import GuidanceOffer, assigned_guidance, guidance_description
@@ -239,7 +244,8 @@ async def run_value_case(sim, frozen_dir, case, scenario, transport, trace_dir, 
     trace_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
     os.environ.update(PROTO_LLM_TRACE_DIR=str(trace_dir), PROTO_SCHEDULED_LOGIN_SCENARIO=scenario,
                       PROTO_NEEDS_SEES_ACTIONABLE_TASKS="true" if text else "false")
-    task_id = await _set_description(actor, case, text) if text else None
+    source = NOTICEBOARD_SOURCE if scenario in URGENCY_SCENARIOS else None
+    task_id = await _set_description(actor, case, text, location_information_source=source) if text else None
     assignment = nullcontext()
     if guidance_condition is not None:
         from config_runtime import load_runtime_config

@@ -9,6 +9,7 @@ from proto.app_entry import PHONE_USE_NEEDS_V5, RESIDENT_DECISION_PLAN_VERSION
 from proto.app_entry.needs import PHONE_USE_NEEDS_VERSION
 from proto.retry_review import RETRY_REVIEW_VERSIONS
 from proto.hourly_intention import INACTIVE_GOAL_STATUSES
+from proto.activity_noticeboard import has_noticeboard, read_noticeboard
 from proto.metrics import attempt_rows_table_name
 from proto.app_entry.types import _stable_hash
 from proto.app_entry.intention_contract import (
@@ -132,7 +133,7 @@ def check_compact_repair_request(call, original, initial_payload):
     constraint_keys = ["actions", "channels", volume, "minimum_confidence", "confidence_contract", "low_confidence_threshold"]
     version = initial_payload["schema_version"]
     if version in COMPACT_PLAN_VERSIONS and version != COMPACT_PLAN_V2:
-        constraint_keys.extend(("schema_version", "targets", "defer_options"))
+        constraint_keys.extend(("schema_version", "targets", "defer_options", "task_menu_order"))
         locked.update({key: before[key] for key in ("scores", "partial_apps", "partial_weights") if before[key]})
     if version in OPENING_TOKEN_VERSIONS:
         locked.update({key: before[key] for key in ("opened_channel", "additional_activity") if before[key] is not None})
@@ -325,7 +326,7 @@ def check_goal_step(route, final_goal, observation, before_expected, check_previ
                     raise ValueError("resident resumed a different goal")
                 oid = after["opportunity_id"]
             prior = before if before and before["opportunity_id"] == oid else (prior_goals or {}).get(oid)
-            if prior and prior["status"] in {"completed", "expired", "dropped"}:
+            if prior and prior["status"] in {"completed", "expired", "dropped", "resolved_offline"}:
                 raise ValueError("closed task reappeared as a selectable goal")
             if prior:
                 if (prior["goal_id"] != after["goal_id"] or prior["linked_task_id"] != after["linked_task_id"]
@@ -345,7 +346,16 @@ def check_goal_step(route, final_goal, observation, before_expected, check_previ
             "defer_goal": "deferred",
             "drop_goal": "dropped",
             "recall_goal": "needs_review",
+            "check_noticeboard": "resolved_offline",
         }[kind]
+        if kind == "check_noticeboard":
+            offer = next((o for o in route["visible_opportunities"] if o["opportunity_id"] == oid), {})
+            if (not persistent or not has_noticeboard(offer) or route.get("task_started") is not False
+                    or route.get("task_id") is not None):
+                raise ValueError("offline lookup has no posted location or entered the digital task")
+            expected = read_noticeboard({**offer, "template": {"task_id": after["linked_task_id"]}}, now)
+            if route.get("noticeboard_result") != expected or after.get("noticeboard_result") != expected:
+                raise ValueError("missing or inconsistent noticeboard lookup receipt")
         if (
             after["status"] != status
             or after["next_review_at_sim_hour"] != intent["next_review_at_sim_hour"]
@@ -467,7 +477,7 @@ def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash,
         starts = action in {"engage_goal", "continue_goal"}
         technical = route["status"] == "technical_failure"
         separate_failed = (route.get("task_phone_resolution") or {}).get("status") == "technical_failure"
-        measured_task = separate_failed and action in ("leave_pending", "drop_goal", "defer_goal", "recall_goal") and action == intent.get("kind")
+        measured_task = separate_failed and action in ("leave_pending", "drop_goal", "defer_goal", "recall_goal", "check_noticeboard") and action == intent.get("kind")
         if (
             not technical
             and route["status"] != "accepted"
@@ -584,6 +594,7 @@ def audit_hours(records, persisted, expected, error_hours, scheduled, code_hash,
                 "defer_goal",
                 "drop_goal",
                 "recall_goal",
+                "check_noticeboard",
             } and (not oid or oid not in visible and oid != goal.get("opportunity_id")):
                 issues.append(
                     f"{key}: task started without an observed opportunity or goal"

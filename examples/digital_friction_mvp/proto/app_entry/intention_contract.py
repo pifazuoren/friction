@@ -5,8 +5,11 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
+from contextlib import contextmanager
+from contextvars import ContextVar
 from typing import Any
 
+from ..activity_noticeboard import has_noticeboard
 from ..hourly_intention import GOAL_HISTORY_FIELDS, INACTIVE_GOAL_STATUSES
 from .needs import strongest_need
 from .wire import parse_compact_reply, response_fields as _response_fields
@@ -63,6 +66,7 @@ _OFFER_FIELDS = (
     "offered_at_sim_hour",
     "visible_from_sim_hour",
     "known_deadline_sim_hour",
+    "location_information_source",
 )
 _GOAL_FIELDS = (
     *_OFFER_FIELDS,
@@ -212,7 +216,8 @@ def validate_intent(value: Any, plan: dict, observation: dict, *, allow_leave_pe
         raise ValueError("intent fields do not match the schema")
     kind = value["kind"]
     persistent = observation.get("goal_continuity") == "persistent"
-    if kind not in KINDS and not (allow_leave_pending and kind == "leave_pending") and not (persistent and kind == "recall_goal"):
+    separate_action = allow_leave_pending and (kind == "leave_pending" or persistent and kind == "check_noticeboard")
+    if kind not in KINDS and not separate_action and not (persistent and kind == "recall_goal"):
         raise ValueError("unknown intent kind")
     if (
         not isinstance(value["reason"], str)
@@ -269,6 +274,8 @@ def validate_intent(value: Any, plan: dict, observation: dict, *, allow_leave_pe
         target = offers[opp_id]
     now = observation["monotonic_sim_hour"]
     deadline = target.get("known_deadline_sim_hour")
+    if kind == "check_noticeboard" and (not has_noticeboard(target) or plan["active"]):
+        raise ValueError("the offline lookup requires a posted activity location and no task App opening")
     if deadline is not None and now > deadline:
         raise ValueError("opportunity has expired")
     if kind == "defer_goal":
@@ -421,16 +428,41 @@ def with_actionable_task_facts(needs_packet: dict, plan_observation: dict) -> di
     return {**needs_packet, "actionable_task_facts": facts}
 
 
+_TASK_MENU_ROTATION = ContextVar("assigned_task_menu_rotation", default=None)
+
+
+@contextmanager
+def assigned_task_menu_rotation(rotation: int):
+    """Scope a prespecified cyclic presentation to one experimental resident hour."""
+    if type(rotation) is not int or rotation < 0:
+        raise ValueError("task menu rotation must be a nonnegative integer")
+    token = _TASK_MENU_ROTATION.set(rotation)
+    try:
+        yield
+    finally:
+        _TASK_MENU_ROTATION.reset(token)
+
+
+def assigned_task_menu_order():
+    rotation = _TASK_MENU_ROTATION.get()
+    if rotation is not None:
+        return {"version": "cyclic_v1", "rotation": rotation}
+    return None
+
+
 def compact_menu(
     observation: dict,
     schema_version: str = COMPACT_PLAN_VERSION,
     channels: list[str] | None = None,
     *,
     phone_use_decision: str | None = None,
+    task_menu_order: dict | None = None,
 ) -> dict:
     """Build the menu for this wire version from the visible targets and allowed channels."""
     if schema_version not in COMPACT_PLAN_VERSIONS:
         raise ValueError("unsupported compact Plan schema version")
+    if task_menu_order is not None and schema_version != TASK_DISPOSITION_VERSION:
+        raise ValueError("ordered presentation requires a separate task disposition menu")
     if schema_version == COMPACT_PLAN_V2:
         return {"actions": _v2_actions(observation)}
     now = observation["monotonic_sim_hour"]
@@ -479,6 +511,9 @@ def compact_menu(
                 )
             handle += f"@open:{channel}"
         actions.extend([handle, f"drop_goal@{alias}"])
+        if (schema_version == TASK_DISPOSITION_VERSION and observation.get("goal_continuity") == "persistent"
+                and has_noticeboard(target)):
+            actions.append(f"check_noticeboard@{alias}")
         last = now + observation["max_defer_hours"]
         if deadline is not None:
             last = min(deadline, last)
@@ -494,7 +529,17 @@ def compact_menu(
             if enumerate_hours
             else {"prefix": prefix, "first_hour": first, "last_hour": last}
         )
-    return {"actions": actions, "targets": targets, "defer_options": options}
+    menu = {"actions": actions, "targets": targets, "defer_options": options}
+    if task_menu_order is not None:
+        if (not isinstance(task_menu_order, dict) or set(task_menu_order) != {"version", "rotation"}
+                or task_menu_order["version"] != "cyclic_v1"):
+            raise ValueError("invalid task menu order contract")
+        rotation = task_menu_order["rotation"]
+        if type(rotation) is not int or not 0 <= rotation < len(actions):
+            raise ValueError("rotation is outside the available action list")
+        menu["actions"] = actions[rotation:] + actions[:rotation]
+        menu["task_menu_order"] = dict(task_menu_order)
+    return menu
 
 
 def stated_open_channel(token: Any, body: dict) -> str | None:
@@ -519,7 +564,8 @@ def _v3_action_fields(token: Any, body: dict) -> dict | None:
         return None
     kind, *parts = token.split("@")
     recall = kind == "recall_goal" and body.get("inputs", {}).get("goal_continuity") == "persistent"
-    if kind not in KINDS and not (body["schema_version"] == TASK_DISPOSITION_VERSION and kind == "leave_pending") and not recall:
+    separate_action = body["schema_version"] == TASK_DISPOSITION_VERSION and kind in {"leave_pending", "check_noticeboard"}
+    if kind not in KINDS and not separate_action and not recall:
         return None
     fields = {
         "kind": kind,
@@ -596,9 +642,12 @@ def compact_intent(raw: dict, body: dict) -> dict:
     version = body["schema_version"]
     if version not in COMPACT_PLAN_VERSIONS:
         raise ValueError("unsupported compact Plan schema version")
+    if "task_menu_order" in body and (body["task_menu_order"] is None or version != TASK_DISPOSITION_VERSION):
+        raise ValueError("invalid task menu order contract")
     if version != COMPACT_PLAN_V2:
         menu = compact_menu(body["inputs"], version, body["channels"],
-                            phone_use_decision=body.get("digital_needs", {}).get("phone_use_decision"))
+                            phone_use_decision=body.get("digital_needs", {}).get("phone_use_decision"),
+                            task_menu_order=body.get("task_menu_order"))
         if any(body.get(key) != value for key, value in menu.items()):
             raise ValueError(
                 "action menu is inconsistent with the observed targets or windows"

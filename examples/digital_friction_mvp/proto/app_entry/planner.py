@@ -23,6 +23,7 @@ from .intention_contract import (
     COMPACT_PLAN_VERSIONS,
     COMPACT_SCORES,
     OPENING_TOKEN_VERSIONS,
+    assigned_task_menu_order,
     compact_menu,
     compact_intent,
     compact_needs,
@@ -524,7 +525,8 @@ def _compact_plan_prompt(
         "schema_version": version,
         "inputs": observation,
         "digital_needs": compact_needs(needs.to_dict(include_audit=False), version),
-        **compact_menu(observation, version, channels, phone_use_decision=decision),
+        **compact_menu(observation, version, channels, phone_use_decision=decision,
+                       task_menu_order=assigned_task_menu_order()),
         "channels": channels,
         "exposures_if_active" if calibrated else "exposure_cap": cap,
         "minimum_confidence": confidence_floor,
@@ -568,6 +570,8 @@ def _compact_plan_prompt(
             '"attitude":<态度>,"subjective_norm":<社会期待>,"perceived_control":<把握>,"confidence":<判断信心>}。'
             "最后四项各填一个 0 至 1 的数值。输入的人物资料和选项只用于作决定。"
         )
+        if any(token.startswith("check_noticeboard@") for token in body["actions"]):
+            system += "check_noticeboard 表示现在步行去公告栏查看这项活动的地点。"
     if decision is not None:
         source = "你刚刚决定"
         if needs.phone_use_resolution is not None:
@@ -781,6 +785,7 @@ class DigitalAppEntryPlanBlock:
                 "actions": user_payload["actions"],
                 "targets": user_payload["targets"],
                 "defer_options": user_payload["defer_options"],
+                **({"task_menu_order": user_payload["task_menu_order"]} if "task_menu_order" in user_payload else {}),
                 "channels": user_payload["channels"],
                 "exposures_if_active" if calibrated else "exposure_cap": cap,
                 **({"confidence_contract": confidence_contract, "low_confidence_threshold": confidence_floor}

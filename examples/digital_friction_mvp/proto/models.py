@@ -69,12 +69,15 @@ class DigitalTask:
     assigned_tick: int
     defer_count: int = 0
     visible_description: str | None = None
+    location_information_source: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         payload = asdict(self)
         # Existing tasks use the family description. Preserve their archived wire format.
         if self.visible_description is None:
             del payload["visible_description"]
+        if self.location_information_source is None:
+            del payload["location_information_source"]
         return payload
 
     @classmethod
@@ -89,6 +92,7 @@ class DigitalTask:
             assigned_tick=int(payload.get("assigned_tick", 0)),
             defer_count=int(payload.get("defer_count", 0)),
             visible_description=payload.get("visible_description"),
+            location_information_source=payload.get("location_information_source"),
         )
 
 

@@ -2390,7 +2390,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
                     # A failed ordinary activity still leaves an independently accepted task disposition in force.
                     disposition = failed_audit.get("validated_task_intent")
                     if disposition is not None:
-                        if disposition["kind"] not in {"leave_pending", "defer_goal", "drop_goal", "recall_goal"}:
+                        if disposition["kind"] not in {"leave_pending", "defer_goal", "drop_goal", "recall_goal", "check_noticeboard"}:
                             raise ValueError("Unexpected task disposition on ordinary phone failure") from exc
                         ledger.apply(disposition, sim_hour=sim_hour, max_defer_hours=max_defer_hours)
                         intention_audit.update(accepted_choice=disposition, executed_choice=disposition["kind"],
@@ -2436,7 +2436,9 @@ class DigitalHelplessnessAgent(SocietyAgent):
                     ledger.mark_cues_unanswered()
                 ledger.state["last_decided_hour"] = sim_hour
                 await self.memory.status.update("proto_goal_state_json", ledger.state)
-                target = ledger.state["goal"] if (ledger.goal or intention_audit["executed_choice"] == "drop_goal") else None
+                target = ledger.state["goal"] if (ledger.goal or intention_audit["executed_choice"] in {"drop_goal", "check_noticeboard"}) else None
+                if intention_audit["executed_choice"] == "check_noticeboard":
+                    intention_audit["noticeboard_result"] = deepcopy(target["noticeboard_result"])
                 intention_audit.update(
                     goal_state_after=deepcopy(target), goal_id=target["goal_id"] if target else None,
                     opportunity_id=target["opportunity_id"] if target else None,

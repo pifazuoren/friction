@@ -384,7 +384,7 @@ def check_task_phone_stage(rows, route, plan, *, replay_habit, policy, top_k=Non
         ):
             raise ValueError("ordinary phone policy ran during task handling")
         return resolution
-    if action not in ("leave_pending", "drop_goal", "defer_goal", "recall_goal"):
+    if action not in ("leave_pending", "drop_goal", "defer_goal", "recall_goal", "check_noticeboard"):
         raise ValueError("Unexpected independent task disposition")
     history = first["inputs"]["day1_3_habit"].get("same_hour_active")
     if replay_habit is not None and history != replay_habit["active_by_hour"].get(str(route["hour"]), {}):

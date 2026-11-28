@@ -6,10 +6,11 @@ from copy import deepcopy
 from hashlib import sha256
 import os
 
+from .activity_noticeboard import has_noticeboard, read_noticeboard
 from .models import DigitalTask
 
 # These states do not occupy the active slot or appear in the hourly action menu.
-INACTIVE_GOAL_STATUSES = frozenset({"completed", "dropped", "expired", "no_reminder"})
+INACTIVE_GOAL_STATUSES = frozenset({"completed", "dropped", "expired", "no_reminder", "resolved_offline"})
 # Descriptions specify a visible need, without revealing the experiment's difficulty.
 _FAMILIES = {
     "account_login_verification": (
@@ -47,6 +48,7 @@ _PUBLIC_FIELDS = (
     "visible_from_sim_hour",
     "known_deadline_sim_hour",
     "status",
+    "location_information_source",
 )
 
 GOAL_HISTORY_FIELDS = ("goal_id", "created_at_sim_hour", "accepted_at_sim_hour", "decision_index",
@@ -121,18 +123,20 @@ class IntentionLedger:
                 "status": "offered",
                 "template": task.to_dict(),
             }
+            if task.location_information_source is not None:
+                self.state["opportunities"][oid]["location_information_source"] = task.location_information_source
         stored = self.state["opportunities"][oid]
-        return {k: stored[k] for k in _PUBLIC_FIELDS}
+        return {k: stored[k] for k in _PUBLIC_FIELDS if k in stored}
 
     def visible(self, sim_hour: int) -> list[dict]:
         if self.persistent:
             visible = []
             for oid, offer in self.state["opportunities"].items():
                 status, deadline = offer["status"], offer["known_deadline_sim_hour"]
-                if (status in {"completed", "dropped", "expired"} or offer["visible_from_sim_hour"] > sim_hour
+                if (status in {"completed", "dropped", "expired", "resolved_offline"} or offer["visible_from_sim_hour"] > sim_hour
                         or deadline is not None and deadline < sim_hour):
                     continue
-                public = {k: offer[k] for k in _PUBLIC_FIELDS}
+                public = {k: offer[k] for k in _PUBLIC_FIELDS if k in offer}
                 saved = self._saved_goal(offer)
                 if saved:
                     public.update({k: saved[k] for k in GOAL_HISTORY_FIELDS if k in saved})
@@ -145,7 +149,7 @@ class IntentionLedger:
                 visible.append(public)
             return visible
         return [
-            {k: offer[k] for k in _PUBLIC_FIELDS}
+            {k: offer[k] for k in _PUBLIC_FIELDS if k in offer}
             for offer in self.state["opportunities"].values()
             if offer["status"] not in INACTIVE_GOAL_STATUSES
             and offer["visible_from_sim_hour"] <= sim_hour
@@ -248,6 +252,8 @@ class IntentionLedger:
             "linked_task_id": offer["template"]["task_id"],
             "last_episode_ids": [],
         }
+        if "location_information_source" in offer:
+            goal["location_information_source"] = offer["location_information_source"]
         self.state["goal"] = goal
         return goal
 
@@ -338,6 +344,8 @@ class IntentionLedger:
         }
         if self.persistent:
             kind_to_status["recall_goal"] = "needs_review"
+            if has_noticeboard(offer):
+                kind_to_status["check_noticeboard"] = "resolved_offline"
         if kind not in kind_to_status:
             raise ValueError("Unknown goal action")
         next_review = intent.get("next_review_at_sim_hour")
@@ -362,6 +370,10 @@ class IntentionLedger:
         goal = goal or self._create_goal(offer, sim_hour)
         goal["status"] = offer["status"] = kind_to_status[kind]
         goal["next_review_at_sim_hour"] = next_review
+        if kind == "check_noticeboard":
+            receipt = read_noticeboard(offer, sim_hour)
+            goal["noticeboard_result"] = receipt
+            offer["noticeboard_result"] = dict(receipt)
         if goal["status"] != "engaged":
             return None
         if goal["accepted_at_sim_hour"] is None:
