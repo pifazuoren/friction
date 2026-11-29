@@ -1,5 +1,7 @@
 # Digital Friction Simulation
 
+[十人七天实验｜一天和三天后，模拟老人怎样预约复诊？](report/2026结项/仓库发布/2026-11-29/clinic-delay-10x7.md)
+
 [去公告栏往返 15 分钟或 45 分钟，三位模拟人物怎样选？](report/2026结项/仓库发布/2026-11-29/login-walking-cost-30.md)
 
 [为什么三个模拟人物连续四天都把登录留到以后？](report/2026结项/仓库发布/2026-11-29/why-tasks-stay-pending.md)

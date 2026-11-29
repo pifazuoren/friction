@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import Any
 
 from .models import DigitalTask
-from .activity_noticeboard import NOTICEBOARD_DESCRIPTIONS, NOTICEBOARD_SOURCE
+from .activity_noticeboard import NO_NOTICEBOARD_TOMORROW, NOTICEBOARD_DESCRIPTIONS, NOTICEBOARD_SOURCE
 from .app_entry.bundle_loader import (
     get_replay_source,
     simulation_day_to_talkingdata_day,
@@ -23,6 +23,7 @@ SCHEDULED_LOGIN_SCENARIOS = {
     "original": None,
     "location_known": _LOCATION_TASK.format("已经知道"),
     "location_unknown": _LOCATION_TASK.format("还不知道"),
+    "urgency_tomorrow_no_board": NO_NOTICEBOARD_TOMORROW,
     **NOTICEBOARD_DESCRIPTIONS,
 }
 

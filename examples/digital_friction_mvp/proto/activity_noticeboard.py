@@ -12,6 +12,7 @@ NOTICEBOARD_DESCRIPTIONS = {
     name: _TASK.format(departure=_SOON if name == "urgency_40min" else _TOMORROW, minutes=minutes)
     for name, minutes in NOTICEBOARD_MINUTES.items()
 }
+NO_NOTICEBOARD_TOMORROW = NOTICEBOARD_DESCRIPTIONS["urgency_tomorrow"].removesuffix(NOTICEBOARD_OFFER) + "社区门口的活动公告栏今天不开放，无法到那里查地点。"
 # The offer already persists this public scenario text through retries and checkpoints.
 # Resolve its configured duration without reading a later hour's experiment settings.
 _MINUTES_BY_DESCRIPTION = {text: NOTICEBOARD_MINUTES[name] for name, text in NOTICEBOARD_DESCRIPTIONS.items()}

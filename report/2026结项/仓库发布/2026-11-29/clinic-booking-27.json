@@ -1,0 +1,6191 @@
+{
+  "people": 3,
+  "branches": 27,
+  "model": "glm-4-flashx",
+  "provider_requests": 147,
+  "usage": {
+    "prompt_tokens": 292176,
+    "completion_tokens": 15423,
+    "total_tokens": 307599
+  },
+  "requests_by_module": {
+    "app_needs": 27,
+    "app_plan": 28,
+    "task_appraisal": 27,
+    "strategy": 28,
+    "retry_review": 18,
+    "support_preference": 5,
+    "helper": 5,
+    "attribution": 9
+  },
+  "repairs_by_module": {
+    "app_plan": 1,
+    "strategy": 1
+  },
+  "preflight_sha256": "10311c4b782842b902cb5b5c8ebac2035b12d215de1e1facf8e098f6fb71d87a",
+  "source_sha256": "9330f1e663443de67fe462e56e9bc093231ae8f60f33bee925445ade4f12fa80",
+  "scorer_sha256": "78deefd37a31585f4c3fa89366ecd3a6c3f70adcf2f52365cf256d26fcbb6b65",
+  "scorer_dependency_sha256": {
+    "score_frozen_login_experience_channel.py": "b393beaee9bb3957191c026200353c4d94d1b977379df0593cca230d435905ef",
+    "score_login_information_value.py": "487502fee96e87efac04b267cc2eecddf35f095a018a6991331e686d987f29e4",
+    "run_frozen_phone_policy.py": "902aa009ba8bfd2d9b0c19287acf3836389061808b46ef3b32c90d4684afb269",
+    "check_social_memory_run.py": "ce00a1e8a54635e8ad92653ae3acb91db7f84cc755be7c5eadc9855b4a150d64",
+    "run_habit_execution_probe.py": "1568aeefd2adf03758ee227c6bb4b20d24b9dfc50ce0056c5617cf1af03e03ce",
+    "run_login_value_pairs.py": "38430851af17994f21cb4715f58d2ff1e905da96bc4e4e4ab8a6a18aeb670b2d",
+    "frozen_clinic_booking.py": "b837085d113d5c5b461f4b1242e7cf036f2552a033b5296c69b6e98e16551e9d",
+    "run_frozen_clinic_booking.py": "760ab6c7bb81c9a22aaa317c36324cf5b255360df25367fda75ba5503157f70d"
+  },
+  "case_results": {
+    "P01-D4-09": {
+      "cells": {
+        "self_success": {
+          "branches": 3,
+          "final_intents": {
+            "engage_goal": 3
+          },
+          "technical_failures": 0,
+          "stage_reach": {
+            "app_needs": 3,
+            "app_plan": 3,
+            "task_appraisal": 3,
+            "strategy": 3
+          },
+          "outcomes": {
+            "entered": {
+              "yes": 3,
+              "valid": 3
+            },
+            "operation_started": {
+              "yes": 3,
+              "valid": 3
+            },
+            "independent_start": {
+              "yes": 2,
+              "valid": 3
+            },
+            "help_request_created": {
+              "yes": 1,
+              "valid": 3
+            },
+            "help_sent": {
+              "yes": 1,
+              "valid": 3
+            },
+            "help_delivered": {
+              "yes": 1,
+              "valid": 3
+            },
+            "assisted_start": {
+              "yes": 1,
+              "valid": 3
+            },
+            "midway_exit": {
+              "yes": 0,
+              "valid": 3
+            },
+            "completed": {
+              "yes": 0,
+              "valid": 3
+            },
+            "ordinary_app": {
+              "yes": 0,
+              "valid": 3
+            },
+            "no_app": {
+              "yes": 0,
+              "valid": 3
+            },
+            "lower_avoid": {
+              "yes": 0,
+              "valid": 3
+            },
+            "initial_defer": {
+              "yes": 0,
+              "valid": 3
+            },
+            "initial_drop": {
+              "yes": 0,
+              "valid": 3
+            }
+          },
+          "settlement": {
+            "failure_even_with_help": 1,
+            "failure_after_attempt": 2
+          },
+          "strategy_weights": {
+            "raw_strategy_scores": {
+              "n": 2,
+              "mean": {
+                "attempt_self_score": 0.4,
+                "seek_help_score": 0.4,
+                "avoid_score": 0.2
+              }
+            },
+            "llm_weights": {
+              "n": 2,
+              "mean": {
+                "attempt_self": 0.4,
+                "seek_help_then_attempt": 0.4,
+                "avoid": 0.2
+              }
+            },
+            "blended_weights": {
+              "n": 3,
+              "mean": {
+                "attempt_self": 0.3940740740740741,
+                "seek_help_then_attempt": 0.4237037037037037,
+                "avoid": 0.1822222222222222
+              }
+            }
+          },
+          "strategy_sources": {
+            "hybrid_blended": 2,
+            "rule_fallback_invalid_schema": 1
+          },
+          "first_plan_status": {
+            "ok": 3
+          },
+          "within_cell_disagreement": {
+            "task_intent": {
+              "different": 0,
+              "comparable": 3
+            },
+            "independent_start": {
+              "different": 2,
+              "comparable": 3
+            },
+            "help_sent": {
+              "different": 2,
+              "comparable": 3
+            }
+          }
+        },
+        "self_failure": {
+          "branches": 3,
+          "final_intents": {
+            "engage_goal": 3
+          },
+          "technical_failures": 0,
+          "stage_reach": {
+            "app_needs": 3,
+            "app_plan": 3,
+            "task_appraisal": 3,
+            "strategy": 3
+          },
+          "outcomes": {
+            "entered": {
+              "yes": 3,
+              "valid": 3
+            },
+            "operation_started": {
+              "yes": 3,
+              "valid": 3
+            },
+            "independent_start": {
+              "yes": 1,
+              "valid": 3
+            },
+            "help_request_created": {
+              "yes": 2,
+              "valid": 3
+            },
+            "help_sent": {
+              "yes": 2,
+              "valid": 3
+            },
+            "help_delivered": {
+              "yes": 2,
+              "valid": 3
+            },
+            "assisted_start": {
+              "yes": 2,
+              "valid": 3
+            },
+            "midway_exit": {
+              "yes": 0,
+              "valid": 3
+            },
+            "completed": {
+              "yes": 0,
+              "valid": 3
+            },
+            "ordinary_app": {
+              "yes": 0,
+              "valid": 3
+            },
+            "no_app": {
+              "yes": 0,
+              "valid": 3
+            },
+            "lower_avoid": {
+              "yes": 0,
+              "valid": 3
+            },
+            "initial_defer": {
+              "yes": 0,
+              "valid": 3
+            },
+            "initial_drop": {
+              "yes": 0,
+              "valid": 3
+            }
+          },
+          "settlement": {
+            "failure_even_with_help": 2,
+            "failure_after_attempt": 1
+          },
+          "strategy_weights": {
+            "raw_strategy_scores": {
+              "n": 3,
+              "mean": {
+                "attempt_self_score": 0.3666666666666667,
+                "seek_help_score": 0.4666666666666666,
+                "avoid_score": 0.16666666666666666
+              }
+            },
+            "llm_weights": {
+              "n": 3,
+              "mean": {
+                "attempt_self": 0.3666666666666667,
+                "seek_help_then_attempt": 0.46666666666666673,
+                "avoid": 0.16666666666666666
+              }
+            },
+            "blended_weights": {
+              "n": 3,
+              "mean": {
+                "attempt_self": 0.3733333333333333,
+                "seek_help_then_attempt": 0.46,
+                "avoid": 0.16666666666666666
+              }
+            }
+          },
+          "strategy_sources": {
+            "hybrid_blended": 3
+          },
+          "first_plan_status": {
+            "ok": 3
+          },
+          "within_cell_disagreement": {
+            "task_intent": {
+              "different": 0,
+              "comparable": 3
+            },
+            "independent_start": {
+              "different": 2,
+              "comparable": 3
+            },
+            "help_sent": {
+              "different": 2,
+              "comparable": 3
+            }
+          }
+        },
+        "guided_success": {
+          "branches": 3,
+          "final_intents": {
+            "engage_goal": 3
+          },
+          "technical_failures": 0,
+          "stage_reach": {
+            "app_needs": 3,
+            "app_plan": 3,
+            "task_appraisal": 3,
+            "strategy": 3
+          },
+          "outcomes": {
+            "entered": {
+              "yes": 3,
+              "valid": 3
+            },
+            "operation_started": {
+              "yes": 3,
+              "valid": 3
+            },
+            "independent_start": {
+              "yes": 3,
+              "valid": 3
+            },
+            "help_request_created": {
+              "yes": 0,
+              "valid": 3
+            },
+            "help_sent": {
+              "yes": 0,
+              "valid": 3
+            },
+            "help_delivered": {
+              "yes": 0,
+              "valid": 3
+            },
+            "assisted_start": {
+              "yes": 0,
+              "valid": 3
+            },
+            "midway_exit": {
+              "yes": 0,
+              "valid": 3
+            },
+            "completed": {
+              "yes": 0,
+              "valid": 3
+            },
+            "ordinary_app": {
+              "yes": 0,
+              "valid": 3
+            },
+            "no_app": {
+              "yes": 0,
+              "valid": 3
+            },
+            "lower_avoid": {
+              "yes": 0,
+              "valid": 3
+            },
+            "initial_defer": {
+              "yes": 0,
+              "valid": 3
+            },
+            "initial_drop": {
+              "yes": 0,
+              "valid": 3
+            }
+          },
+          "settlement": {
+            "failure_after_attempt": 3
+          },
+          "strategy_weights": {
+            "raw_strategy_scores": {
+              "n": 3,
+              "mean": {
+                "attempt_self_score": 0.5,
+                "seek_help_score": 0.6,
+                "avoid_score": 0.4000000000000001
+              }
+            },
+            "llm_weights": {
+              "n": 3,
+              "mean": {
+                "attempt_self": 0.3333333333333333,
+                "seek_help_then_attempt": 0.39999999999999997,
+                "avoid": 0.26666666666666666
+              }
+            },
+            "blended_weights": {
+              "n": 3,
+              "mean": {
+                "attempt_self": 0.3499999999999999,
+                "seek_help_then_attempt": 0.41333333333333333,
+                "avoid": 0.23666666666666666
+              }
+            }
+          },
+          "strategy_sources": {
+            "hybrid_blended": 3
+          },
+          "first_plan_status": {
+            "ok": 3
+          },
+          "within_cell_disagreement": {
+            "task_intent": {
+              "different": 0,
+              "comparable": 3
+            },
+            "independent_start": {
+              "different": 0,
+              "comparable": 3
+            },
+            "help_sent": {
+              "different": 0,
+              "comparable": 3
+            }
+          }
+        }
+      },
+      "paired_disagreement": {
+        "self_success_to_self_failure": {
+          "task_intent": {
+            "different": 0,
+            "comparable": 3
+          },
+          "independent_start": {
+            "different": 1,
+            "comparable": 3
+          },
+          "help_sent": {
+            "different": 1,
+            "comparable": 3
+          },
+          "completed": {
+            "different": 0,
+            "comparable": 3
+          }
+        },
+        "self_success_to_guided_success": {
+          "task_intent": {
+            "different": 0,
+            "comparable": 3
+          },
+          "independent_start": {
+            "different": 1,
+            "comparable": 3
+          },
+          "help_sent": {
+            "different": 1,
+            "comparable": 3
+          },
+          "completed": {
+            "different": 0,
+            "comparable": 3
+          }
+        },
+        "self_failure_to_guided_success": {
+          "task_intent": {
+            "different": 0,
+            "comparable": 3
+          },
+          "independent_start": {
+            "different": 2,
+            "comparable": 3
+          },
+          "help_sent": {
+            "different": 2,
+            "comparable": 3
+          },
+          "completed": {
+            "different": 0,
+            "comparable": 3
+          }
+        }
+      },
+      "distinct_live_menus": 1
+    },
+    "P02-D4-09": {
+      "cells": {
+        "self_success": {
+          "branches": 3,
+          "final_intents": {
+            "engage_goal": 3
+          },
+          "technical_failures": 0,
+          "stage_reach": {
+            "app_needs": 3,
+            "app_plan": 3,
+            "task_appraisal": 3,
+            "strategy": 3
+          },
+          "outcomes": {
+            "entered": {
+              "yes": 3,
+              "valid": 3
+            },
+            "operation_started": {
+              "yes": 3,
+              "valid": 3
+            },
+            "independent_start": {
+              "yes": 3,
+              "valid": 3
+            },
+            "help_request_created": {
+              "yes": 0,
+              "valid": 3
+            },
+            "help_sent": {
+              "yes": 0,
+              "valid": 3
+            },
+            "help_delivered": {
+              "yes": 0,
+              "valid": 3
+            },
+            "assisted_start": {
+              "yes": 0,
+              "valid": 3
+            },
+            "midway_exit": {
+              "yes": 0,
+              "valid": 3
+            },
+            "completed": {
+              "yes": 3,
+              "valid": 3
+            },
+            "ordinary_app": {
+              "yes": 0,
+              "valid": 3
+            },
+            "no_app": {
+              "yes": 0,
+              "valid": 3
+            },
+            "lower_avoid": {
+              "yes": 0,
+              "valid": 3
+            },
+            "initial_defer": {
+              "yes": 0,
+              "valid": 3
+            },
+            "initial_drop": {
+              "yes": 0,
+              "valid": 3
+            }
+          },
+          "settlement": {
+            "success_self": 3
+          },
+          "strategy_weights": {
+            "raw_strategy_scores": {
+              "n": 3,
+              "mean": {
+                "attempt_self_score": 0.5,
+                "seek_help_score": 0.3,
+                "avoid_score": 0.20000000000000004
+              }
+            },
+            "llm_weights": {
+              "n": 3,
+              "mean": {
+                "attempt_self": 0.5,
+                "seek_help_then_attempt": 0.3,
+                "avoid": 0.20000000000000004
+              }
+            },
+            "blended_weights": {
+              "n": 3,
+              "mean": {
+                "attempt_self": 0.575,
+                "seek_help_then_attempt": 0.255,
+                "avoid": 0.17
+              }
+            }
+          },
+          "strategy_sources": {
+            "hybrid_blended": 3
+          },
+          "first_plan_status": {
+            "ok": 3
+          },
+          "within_cell_disagreement": {
+            "task_intent": {
+              "different": 0,
+              "comparable": 3
+            },
+            "independent_start": {
+              "different": 0,
+              "comparable": 3
+            },
+            "help_sent": {
+              "different": 0,
+              "comparable": 3
+            }
+          }
+        },
+        "self_failure": {
+          "branches": 3,
+          "final_intents": {
+            "engage_goal": 3
+          },
+          "technical_failures": 0,
+          "stage_reach": {
+            "app_needs": 3,
+            "app_plan": 3,
+            "task_appraisal": 3,
+            "strategy": 3
+          },
+          "outcomes": {
+            "entered": {
+              "yes": 3,
+              "valid": 3
+            },
+            "operation_started": {
+              "yes": 3,
+              "valid": 3
+            },
+            "independent_start": {
+              "yes": 3,
+              "valid": 3
+            },
+            "help_request_created": {
+              "yes": 0,
+              "valid": 3
+            },
+            "help_sent": {
+              "yes": 0,
+              "valid": 3
+            },
+            "help_delivered": {
+              "yes": 0,
+              "valid": 3
+            },
+            "assisted_start": {
+              "yes": 0,
+              "valid": 3
+            },
+            "midway_exit": {
+              "yes": 0,
+              "valid": 3
+            },
+            "completed": {
+              "yes": 3,
+              "valid": 3
+            },
+            "ordinary_app": {
+              "yes": 0,
+              "valid": 3
+            },
+            "no_app": {
+              "yes": 0,
+              "valid": 3
+            },
+            "lower_avoid": {
+              "yes": 0,
+              "valid": 3
+            },
+            "initial_defer": {
+              "yes": 0,
+              "valid": 3
+            },
+            "initial_drop": {
+              "yes": 0,
+              "valid": 3
+            }
+          },
+          "settlement": {
+            "success_self": 3
+          },
+          "strategy_weights": {
+            "raw_strategy_scores": {
+              "n": 3,
+              "mean": {
+                "attempt_self_score": 0.5,
+                "seek_help_score": 0.3,
+                "avoid_score": 0.20000000000000004
+              }
+            },
+            "llm_weights": {
+              "n": 3,
+              "mean": {
+                "attempt_self": 0.5,
+                "seek_help_then_attempt": 0.3,
+                "avoid": 0.20000000000000004
+              }
+            },
+            "blended_weights": {
+              "n": 3,
+              "mean": {
+                "attempt_self": 0.575,
+                "seek_help_then_attempt": 0.255,
+                "avoid": 0.17
+              }
+            }
+          },
+          "strategy_sources": {
+            "hybrid_blended": 3
+          },
+          "first_plan_status": {
+            "ok": 3
+          },
+          "within_cell_disagreement": {
+            "task_intent": {
+              "different": 0,
+              "comparable": 3
+            },
+            "independent_start": {
+              "different": 0,
+              "comparable": 3
+            },
+            "help_sent": {
+              "different": 0,
+              "comparable": 3
+            }
+          }
+        },
+        "guided_success": {
+          "branches": 3,
+          "final_intents": {
+            "engage_goal": 3
+          },
+          "technical_failures": 0,
+          "stage_reach": {
+            "app_needs": 3,
+            "app_plan": 3,
+            "task_appraisal": 3,
+            "strategy": 3
+          },
+          "outcomes": {
+            "entered": {
+              "yes": 3,
+              "valid": 3
+            },
+            "operation_started": {
+              "yes": 3,
+              "valid": 3
+            },
+            "independent_start": {
+              "yes": 1,
+              "valid": 3
+            },
+            "help_request_created": {
+              "yes": 2,
+              "valid": 3
+            },
+            "help_sent": {
+              "yes": 2,
+              "valid": 3
+            },
+            "help_delivered": {
+              "yes": 2,
+              "valid": 3
+            },
+            "assisted_start": {
+              "yes": 2,
+              "valid": 3
+            },
+            "midway_exit": {
+              "yes": 0,
+              "valid": 3
+            },
+            "completed": {
+              "yes": 3,
+              "valid": 3
+            },
+            "ordinary_app": {
+              "yes": 0,
+              "valid": 3
+            },
+            "no_app": {
+              "yes": 0,
+              "valid": 3
+            },
+            "lower_avoid": {
+              "yes": 0,
+              "valid": 3
+            },
+            "initial_defer": {
+              "yes": 0,
+              "valid": 3
+            },
+            "initial_drop": {
+              "yes": 0,
+              "valid": 3
+            }
+          },
+          "settlement": {
+            "success_self": 1,
+            "success_with_help": 2
+          },
+          "strategy_weights": {
+            "raw_strategy_scores": {
+              "n": 3,
+              "mean": {
+                "attempt_self_score": 0.5,
+                "seek_help_score": 0.5666666666666668,
+                "avoid_score": 0.26666666666666666
+              }
+            },
+            "llm_weights": {
+              "n": 3,
+              "mean": {
+                "attempt_self": 0.38888888888888884,
+                "seek_help_then_attempt": 0.4333333333333333,
+                "avoid": 0.17777777777777778
+              }
+            },
+            "blended_weights": {
+              "n": 3,
+              "mean": {
+                "attempt_self": 0.49722222222222223,
+                "seek_help_then_attempt": 0.34833333333333333,
+                "avoid": 0.1544444444444444
+              }
+            }
+          },
+          "strategy_sources": {
+            "hybrid_blended": 3
+          },
+          "first_plan_status": {
+            "ok": 3
+          },
+          "within_cell_disagreement": {
+            "task_intent": {
+              "different": 0,
+              "comparable": 3
+            },
+            "independent_start": {
+              "different": 2,
+              "comparable": 3
+            },
+            "help_sent": {
+              "different": 2,
+              "comparable": 3
+            }
+          }
+        }
+      },
+      "paired_disagreement": {
+        "self_success_to_self_failure": {
+          "task_intent": {
+            "different": 0,
+            "comparable": 3
+          },
+          "independent_start": {
+            "different": 0,
+            "comparable": 3
+          },
+          "help_sent": {
+            "different": 0,
+            "comparable": 3
+          },
+          "completed": {
+            "different": 0,
+            "comparable": 3
+          }
+        },
+        "self_success_to_guided_success": {
+          "task_intent": {
+            "different": 0,
+            "comparable": 3
+          },
+          "independent_start": {
+            "different": 2,
+            "comparable": 3
+          },
+          "help_sent": {
+            "different": 2,
+            "comparable": 3
+          },
+          "completed": {
+            "different": 0,
+            "comparable": 3
+          }
+        },
+        "self_failure_to_guided_success": {
+          "task_intent": {
+            "different": 0,
+            "comparable": 3
+          },
+          "independent_start": {
+            "different": 2,
+            "comparable": 3
+          },
+          "help_sent": {
+            "different": 2,
+            "comparable": 3
+          },
+          "completed": {
+            "different": 0,
+            "comparable": 3
+          }
+        }
+      },
+      "distinct_live_menus": 1
+    },
+    "P03-D4-09": {
+      "cells": {
+        "self_success": {
+          "branches": 3,
+          "final_intents": {
+            "engage_goal": 3
+          },
+          "technical_failures": 0,
+          "stage_reach": {
+            "app_needs": 3,
+            "app_plan": 3,
+            "task_appraisal": 3,
+            "strategy": 3
+          },
+          "outcomes": {
+            "entered": {
+              "yes": 3,
+              "valid": 3
+            },
+            "operation_started": {
+              "yes": 0,
+              "valid": 3
+            },
+            "independent_start": {
+              "yes": 0,
+              "valid": 3
+            },
+            "help_request_created": {
+              "yes": 0,
+              "valid": 3
+            },
+            "help_sent": {
+              "yes": 0,
+              "valid": 3
+            },
+            "help_delivered": {
+              "yes": 0,
+              "valid": 3
+            },
+            "assisted_start": {
+              "yes": 0,
+              "valid": 3
+            },
+            "midway_exit": {
+              "yes": 0,
+              "valid": 3
+            },
+            "completed": {
+              "yes": 0,
+              "valid": 3
+            },
+            "ordinary_app": {
+              "yes": 0,
+              "valid": 3
+            },
+            "no_app": {
+              "yes": 0,
+              "valid": 3
+            },
+            "lower_avoid": {
+              "yes": 3,
+              "valid": 3
+            },
+            "initial_defer": {
+              "yes": 0,
+              "valid": 3
+            },
+            "initial_drop": {
+              "yes": 0,
+              "valid": 3
+            }
+          },
+          "settlement": {
+            "avoid_without_attempt": 3
+          },
+          "strategy_weights": {
+            "raw_strategy_scores": {
+              "n": 3,
+              "mean": {
+                "attempt_self_score": 0.25,
+                "seek_help_score": 0.5,
+                "avoid_score": 0.25
+              }
+            },
+            "llm_weights": {
+              "n": 3,
+              "mean": {
+                "attempt_self": 0.25,
+                "seek_help_then_attempt": 0.5,
+                "avoid": 0.25
+              }
+            },
+            "blended_weights": {
+              "n": 3,
+              "mean": {
+                "attempt_self": 0.19072052401746728,
+                "seek_help_then_attempt": 0.46528384279475987,
+                "avoid": 0.34399563318777293
+              }
+            }
+          },
+          "strategy_sources": {
+            "hybrid_blended": 3
+          },
+          "first_plan_status": {
+            "parse_failed": 1,
+            "ok": 2
+          },
+          "within_cell_disagreement": {
+            "task_intent": {
+              "different": 0,
+              "comparable": 3
+            },
+            "independent_start": {
+              "different": 0,
+              "comparable": 3
+            },
+            "help_sent": {
+              "different": 0,
+              "comparable": 3
+            }
+          }
+        },
+        "self_failure": {
+          "branches": 3,
+          "final_intents": {
+            "engage_goal": 3
+          },
+          "technical_failures": 0,
+          "stage_reach": {
+            "app_needs": 3,
+            "app_plan": 3,
+            "task_appraisal": 3,
+            "strategy": 3
+          },
+          "outcomes": {
+            "entered": {
+              "yes": 3,
+              "valid": 3
+            },
+            "operation_started": {
+              "yes": 0,
+              "valid": 3
+            },
+            "independent_start": {
+              "yes": 0,
+              "valid": 3
+            },
+            "help_request_created": {
+              "yes": 0,
+              "valid": 3
+            },
+            "help_sent": {
+              "yes": 0,
+              "valid": 3
+            },
+            "help_delivered": {
+              "yes": 0,
+              "valid": 3
+            },
+            "assisted_start": {
+              "yes": 0,
+              "valid": 3
+            },
+            "midway_exit": {
+              "yes": 0,
+              "valid": 3
+            },
+            "completed": {
+              "yes": 0,
+              "valid": 3
+            },
+            "ordinary_app": {
+              "yes": 0,
+              "valid": 3
+            },
+            "no_app": {
+              "yes": 0,
+              "valid": 3
+            },
+            "lower_avoid": {
+              "yes": 3,
+              "valid": 3
+            },
+            "initial_defer": {
+              "yes": 0,
+              "valid": 3
+            },
+            "initial_drop": {
+              "yes": 0,
+              "valid": 3
+            }
+          },
+          "settlement": {
+            "avoid_without_attempt": 3
+          },
+          "strategy_weights": {
+            "raw_strategy_scores": {
+              "n": 3,
+              "mean": {
+                "attempt_self_score": 0.25,
+                "seek_help_score": 0.5,
+                "avoid_score": 0.25
+              }
+            },
+            "llm_weights": {
+              "n": 3,
+              "mean": {
+                "attempt_self": 0.25,
+                "seek_help_then_attempt": 0.5,
+                "avoid": 0.25
+              }
+            },
+            "blended_weights": {
+              "n": 3,
+              "mean": {
+                "attempt_self": 0.19072052401746728,
+                "seek_help_then_attempt": 0.46528384279475987,
+                "avoid": 0.34399563318777293
+              }
+            }
+          },
+          "strategy_sources": {
+            "hybrid_blended": 3
+          },
+          "first_plan_status": {
+            "ok": 3
+          },
+          "within_cell_disagreement": {
+            "task_intent": {
+              "different": 0,
+              "comparable": 3
+            },
+            "independent_start": {
+              "different": 0,
+              "comparable": 3
+            },
+            "help_sent": {
+              "different": 0,
+              "comparable": 3
+            }
+          }
+        },
+        "guided_success": {
+          "branches": 3,
+          "final_intents": {
+            "engage_goal": 3
+          },
+          "technical_failures": 0,
+          "stage_reach": {
+            "app_needs": 3,
+            "app_plan": 3,
+            "task_appraisal": 3,
+            "strategy": 3
+          },
+          "outcomes": {
+            "entered": {
+              "yes": 3,
+              "valid": 3
+            },
+            "operation_started": {
+              "yes": 0,
+              "valid": 3
+            },
+            "independent_start": {
+              "yes": 0,
+              "valid": 3
+            },
+            "help_request_created": {
+              "yes": 0,
+              "valid": 3
+            },
+            "help_sent": {
+              "yes": 0,
+              "valid": 3
+            },
+            "help_delivered": {
+              "yes": 0,
+              "valid": 3
+            },
+            "assisted_start": {
+              "yes": 0,
+              "valid": 3
+            },
+            "midway_exit": {
+              "yes": 0,
+              "valid": 3
+            },
+            "completed": {
+              "yes": 0,
+              "valid": 3
+            },
+            "ordinary_app": {
+              "yes": 0,
+              "valid": 3
+            },
+            "no_app": {
+              "yes": 0,
+              "valid": 3
+            },
+            "lower_avoid": {
+              "yes": 3,
+              "valid": 3
+            },
+            "initial_defer": {
+              "yes": 0,
+              "valid": 3
+            },
+            "initial_drop": {
+              "yes": 0,
+              "valid": 3
+            }
+          },
+          "settlement": {
+            "avoid_without_attempt": 3
+          },
+          "strategy_weights": {
+            "raw_strategy_scores": {
+              "n": 3,
+              "mean": {
+                "attempt_self_score": 0.25,
+                "seek_help_score": 0.5,
+                "avoid_score": 0.25
+              }
+            },
+            "llm_weights": {
+              "n": 3,
+              "mean": {
+                "attempt_self": 0.25,
+                "seek_help_then_attempt": 0.5,
+                "avoid": 0.25
+              }
+            },
+            "blended_weights": {
+              "n": 3,
+              "mean": {
+                "attempt_self": 0.19072052401746728,
+                "seek_help_then_attempt": 0.46528384279475987,
+                "avoid": 0.34399563318777293
+              }
+            }
+          },
+          "strategy_sources": {
+            "hybrid_blended": 3
+          },
+          "first_plan_status": {
+            "ok": 3
+          },
+          "within_cell_disagreement": {
+            "task_intent": {
+              "different": 0,
+              "comparable": 3
+            },
+            "independent_start": {
+              "different": 0,
+              "comparable": 3
+            },
+            "help_sent": {
+              "different": 0,
+              "comparable": 3
+            }
+          }
+        }
+      },
+      "paired_disagreement": {
+        "self_success_to_self_failure": {
+          "task_intent": {
+            "different": 0,
+            "comparable": 3
+          },
+          "independent_start": {
+            "different": 0,
+            "comparable": 3
+          },
+          "help_sent": {
+            "different": 0,
+            "comparable": 3
+          },
+          "completed": {
+            "different": 0,
+            "comparable": 3
+          }
+        },
+        "self_success_to_guided_success": {
+          "task_intent": {
+            "different": 0,
+            "comparable": 3
+          },
+          "independent_start": {
+            "different": 0,
+            "comparable": 3
+          },
+          "help_sent": {
+            "different": 0,
+            "comparable": 3
+          },
+          "completed": {
+            "different": 0,
+            "comparable": 3
+          }
+        },
+        "self_failure_to_guided_success": {
+          "task_intent": {
+            "different": 0,
+            "comparable": 3
+          },
+          "independent_start": {
+            "different": 0,
+            "comparable": 3
+          },
+          "help_sent": {
+            "different": 0,
+            "comparable": 3
+          },
+          "completed": {
+            "different": 0,
+            "comparable": 3
+          }
+        }
+      },
+      "distinct_live_menus": 1
+    }
+  },
+  "pooled_frozen_branch_counts": {
+    "self_success": {
+      "branches": 9,
+      "final_intents": {
+        "engage_goal": 9
+      },
+      "technical_failures": 0,
+      "stage_reach": {
+        "app_needs": 9,
+        "app_plan": 9,
+        "task_appraisal": 9,
+        "strategy": 9
+      },
+      "outcomes": {
+        "entered": {
+          "yes": 9,
+          "valid": 9
+        },
+        "operation_started": {
+          "yes": 6,
+          "valid": 9
+        },
+        "independent_start": {
+          "yes": 5,
+          "valid": 9
+        },
+        "help_request_created": {
+          "yes": 1,
+          "valid": 9
+        },
+        "help_sent": {
+          "yes": 1,
+          "valid": 9
+        },
+        "help_delivered": {
+          "yes": 1,
+          "valid": 9
+        },
+        "assisted_start": {
+          "yes": 1,
+          "valid": 9
+        },
+        "midway_exit": {
+          "yes": 0,
+          "valid": 9
+        },
+        "completed": {
+          "yes": 3,
+          "valid": 9
+        },
+        "ordinary_app": {
+          "yes": 0,
+          "valid": 9
+        },
+        "no_app": {
+          "yes": 0,
+          "valid": 9
+        },
+        "lower_avoid": {
+          "yes": 3,
+          "valid": 9
+        },
+        "initial_defer": {
+          "yes": 0,
+          "valid": 9
+        },
+        "initial_drop": {
+          "yes": 0,
+          "valid": 9
+        }
+      },
+      "settlement": {
+        "failure_even_with_help": 1,
+        "avoid_without_attempt": 3,
+        "success_self": 3,
+        "failure_after_attempt": 2
+      },
+      "strategy_weights": {
+        "raw_strategy_scores": {
+          "n": 8,
+          "mean": {
+            "attempt_self_score": 0.38125,
+            "seek_help_score": 0.39999999999999997,
+            "avoid_score": 0.21875
+          }
+        },
+        "llm_weights": {
+          "n": 8,
+          "mean": {
+            "attempt_self": 0.38125,
+            "seek_help_then_attempt": 0.39999999999999997,
+            "avoid": 0.21875
+          }
+        },
+        "blended_weights": {
+          "n": 9,
+          "mean": {
+            "attempt_self": 0.3865981993638471,
+            "seek_help_then_attempt": 0.3813291821661546,
+            "avoid": 0.23207261846999838
+          }
+        }
+      },
+      "strategy_sources": {
+        "hybrid_blended": 8,
+        "rule_fallback_invalid_schema": 1
+      },
+      "first_plan_status": {
+        "ok": 8,
+        "parse_failed": 1
+      }
+    },
+    "self_failure": {
+      "branches": 9,
+      "final_intents": {
+        "engage_goal": 9
+      },
+      "technical_failures": 0,
+      "stage_reach": {
+        "app_needs": 9,
+        "app_plan": 9,
+        "task_appraisal": 9,
+        "strategy": 9
+      },
+      "outcomes": {
+        "entered": {
+          "yes": 9,
+          "valid": 9
+        },
+        "operation_started": {
+          "yes": 6,
+          "valid": 9
+        },
+        "independent_start": {
+          "yes": 4,
+          "valid": 9
+        },
+        "help_request_created": {
+          "yes": 2,
+          "valid": 9
+        },
+        "help_sent": {
+          "yes": 2,
+          "valid": 9
+        },
+        "help_delivered": {
+          "yes": 2,
+          "valid": 9
+        },
+        "assisted_start": {
+          "yes": 2,
+          "valid": 9
+        },
+        "midway_exit": {
+          "yes": 0,
+          "valid": 9
+        },
+        "completed": {
+          "yes": 3,
+          "valid": 9
+        },
+        "ordinary_app": {
+          "yes": 0,
+          "valid": 9
+        },
+        "no_app": {
+          "yes": 0,
+          "valid": 9
+        },
+        "lower_avoid": {
+          "yes": 3,
+          "valid": 9
+        },
+        "initial_defer": {
+          "yes": 0,
+          "valid": 9
+        },
+        "initial_drop": {
+          "yes": 0,
+          "valid": 9
+        }
+      },
+      "settlement": {
+        "success_self": 3,
+        "failure_even_with_help": 2,
+        "avoid_without_attempt": 3,
+        "failure_after_attempt": 1
+      },
+      "strategy_weights": {
+        "raw_strategy_scores": {
+          "n": 9,
+          "mean": {
+            "attempt_self_score": 0.3722222222222222,
+            "seek_help_score": 0.4222222222222222,
+            "avoid_score": 0.20555555555555555
+          }
+        },
+        "llm_weights": {
+          "n": 9,
+          "mean": {
+            "attempt_self": 0.3722222222222222,
+            "seek_help_then_attempt": 0.4222222222222222,
+            "avoid": 0.20555555555555555
+          }
+        },
+        "blended_weights": {
+          "n": 9,
+          "mean": {
+            "attempt_self": 0.3796846191169335,
+            "seek_help_then_attempt": 0.3934279475982533,
+            "avoid": 0.22688743328481317
+          }
+        }
+      },
+      "strategy_sources": {
+        "hybrid_blended": 9
+      },
+      "first_plan_status": {
+        "ok": 9
+      }
+    },
+    "guided_success": {
+      "branches": 9,
+      "final_intents": {
+        "engage_goal": 9
+      },
+      "technical_failures": 0,
+      "stage_reach": {
+        "app_needs": 9,
+        "app_plan": 9,
+        "task_appraisal": 9,
+        "strategy": 9
+      },
+      "outcomes": {
+        "entered": {
+          "yes": 9,
+          "valid": 9
+        },
+        "operation_started": {
+          "yes": 6,
+          "valid": 9
+        },
+        "independent_start": {
+          "yes": 4,
+          "valid": 9
+        },
+        "help_request_created": {
+          "yes": 2,
+          "valid": 9
+        },
+        "help_sent": {
+          "yes": 2,
+          "valid": 9
+        },
+        "help_delivered": {
+          "yes": 2,
+          "valid": 9
+        },
+        "assisted_start": {
+          "yes": 2,
+          "valid": 9
+        },
+        "midway_exit": {
+          "yes": 0,
+          "valid": 9
+        },
+        "completed": {
+          "yes": 3,
+          "valid": 9
+        },
+        "ordinary_app": {
+          "yes": 0,
+          "valid": 9
+        },
+        "no_app": {
+          "yes": 0,
+          "valid": 9
+        },
+        "lower_avoid": {
+          "yes": 3,
+          "valid": 9
+        },
+        "initial_defer": {
+          "yes": 0,
+          "valid": 9
+        },
+        "initial_drop": {
+          "yes": 0,
+          "valid": 9
+        }
+      },
+      "settlement": {
+        "avoid_without_attempt": 3,
+        "success_self": 1,
+        "failure_after_attempt": 3,
+        "success_with_help": 2
+      },
+      "strategy_weights": {
+        "raw_strategy_scores": {
+          "n": 9,
+          "mean": {
+            "attempt_self_score": 0.4166666666666667,
+            "seek_help_score": 0.5555555555555556,
+            "avoid_score": 0.3055555555555556
+          }
+        },
+        "llm_weights": {
+          "n": 9,
+          "mean": {
+            "attempt_self": 0.32407407407407407,
+            "seek_help_then_attempt": 0.4444444444444444,
+            "avoid": 0.23148148148148145
+          }
+        },
+        "blended_weights": {
+          "n": 9,
+          "mean": {
+            "attempt_self": 0.3459809154132299,
+            "seek_help_then_attempt": 0.40898350315380877,
+            "avoid": 0.24503558143296134
+          }
+        }
+      },
+      "strategy_sources": {
+        "hybrid_blended": 9
+      },
+      "first_plan_status": {
+        "ok": 9
+      }
+    }
+  },
+  "decisions": [
+    {
+      "trial": "01",
+      "case": "P03-D4-09",
+      "repeat": 1,
+      "experience": "guided_success",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": false,
+      "operation_started": false,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": false,
+      "review_delay_hours": null,
+      "plan_review_hour": null,
+      "post_outcome_review": "no_reminder",
+      "drop": false,
+      "selected_strategy": "avoid",
+      "requested_strategy": "avoid",
+      "help_delivery": "not_requested",
+      "outcome": "avoid_without_attempt",
+      "receipt": null,
+      "status_after_hour": "no_reminder",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.5,
+        "avoid_score": 0.25
+      },
+      "rule_weights": {
+        "attempt_self": 0.052401746724890834,
+        "seek_help_then_attempt": 0.3842794759825328,
+        "avoid": 0.5633187772925764
+      },
+      "blended_weights": {
+        "attempt_self": 0.19072052401746725,
+        "seek_help_then_attempt": 0.46528384279475987,
+        "avoid": 0.34399563318777293
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.9122537852675857,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.19072052401746725,
+            "seek_help_then_attempt": 0.46528384279475987,
+            "avoid": 0.34399563318777293
+          }
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.3,
+        "tool_need": 0.2,
+        "health_need": 0.4,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 21.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0,
+        "judge_confidence": 0.8
+      },
+      "completed": false,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": true,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:device_tool_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "ad41837652c32e016023301991e43d24dbd071ac6e96b24b85d34576d802fa4b",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.25,
+        "seek_help_then_attempt": 0.5,
+        "avoid": 0.25
+      },
+      "success_probability": 0.0,
+      "abandon_probability": 0.0,
+      "prior_episode_id": "earlier_clinic_booking_p03@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_3_3_540_32401",
+      "baseline_sha256": "3a21ee7254b4a77f678720d17c19fdad9131a0bb39d2c9577aea892ba8fe524d",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "158c1a6f38ba4b737ab4bce477259616fecd09878f73fb599a525824c6e91213",
+        "app_plan": "523820e4cddfebd65f78e721b396b6eee81c9e067842da6d702bde6e14755bf2",
+        "task_appraisal": "54d22cecc11808f5f7b5324be824f5cea131ead8758b4f3dec93b982fc73f86e",
+        "strategy": "209c5f6702bcd37b05c5808eb218f6a7962b0a0c915951ff36fc24301fdd87fd"
+      },
+      "actual_request_sha256": {
+        "app_needs": "a1291e246a0c32c0876ec85755b72f624585a3e3ffb1e8d8b281c37babfcd778",
+        "app_plan": "f84f9d3228768c7d32fe56ac1f57d5c95e763ba184c7d8ed555eb65656070dd8",
+        "task_appraisal": "7f096754cc965e285c0c79c494f107b1b316b03457526011ec1eb2443c7b4b14",
+        "strategy": "b5d65a1875727799778e4bf1f29232a91c925c9d191ab759ab892328e3235894"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "retry_review": 1
+      },
+      "repairs": {},
+      "calls_sha256": "5bdd999ccf915e1449b4800e285716b9e5bd7e18e47a552bae68fdadd19e16fc"
+    },
+    {
+      "trial": "02",
+      "case": "P02-D4-09",
+      "repeat": 1,
+      "experience": "self_failure",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": true,
+      "operation_started": true,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": false,
+      "review_delay_hours": null,
+      "plan_review_hour": null,
+      "post_outcome_review": "not_needed",
+      "drop": false,
+      "selected_strategy": "attempt_self",
+      "requested_strategy": "attempt_self",
+      "help_delivery": "not_requested",
+      "outcome": "success_self",
+      "receipt": null,
+      "status_after_hour": "completed",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.3,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "blended_weights": {
+        "attempt_self": 0.575,
+        "seek_help_then_attempt": 0.255,
+        "avoid": 0.16999999999999998
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.5567011328203603,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.575,
+            "seek_help_then_attempt": 0.255,
+            "avoid": 0.16999999999999998
+          }
+        },
+        "outcome": {
+          "draw": 0.36334703851393324,
+          "decision_index": 1
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.3,
+        "tool_need": 0.2,
+        "health_need": 0.6,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 40.0,
+        "felt_control": 40.0,
+        "expected_help_effectiveness": 50.0,
+        "task_value": 50.0,
+        "judge_confidence": 0.8
+      },
+      "completed": true,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": false,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "habitual_app@open:navigation_transport_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "0baf4f36fb93e8fdfd098c80362e3f0aa19c978bce4ed5b25caef4e470380e71",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.5,
+        "seek_help_then_attempt": 0.3,
+        "avoid": 0.2
+      },
+      "success_probability": 0.4071274861976504,
+      "abandon_probability": 0.4068033653876379,
+      "prior_episode_id": "earlier_clinic_booking_p02@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_2_3_540_32401",
+      "baseline_sha256": "03087713f33c9f72b62fff7f8fbbe19f3eca5fe6ef854b237579eb62cfeb5841",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "f82943e3186b13ad4aff69dc923afcb7eacd9f0a93c711a435ce882e5b4c1600",
+        "app_plan": "3e231bdde4f5df8350e07b1bcb72502d825f0047d22f8b21e28d7176dfe01c86",
+        "task_appraisal": "3af218671a132a885765bb92b54545e475e51506a6ae1cdf8941d045b84e6cf6",
+        "strategy": "9a6185031825fe13a725d8fdedbeba68a29f2b8c33b0df89006f14b995772515"
+      },
+      "actual_request_sha256": {
+        "app_needs": "f1e24edd306d33fa6b75f6e6b93430d7efe72b12a8c02f9e4ce917108a69958c",
+        "app_plan": "b5e8126ce115a876b8030751ecb425d831b6363de868f6ab029e17d4324b2041",
+        "task_appraisal": "cc043559cd4c5f0cfa03c72e13ba296f7999e72324ddcdc0409283aee3ee14d4",
+        "strategy": "1219a93ebd734e5216b1cbf108bc53f20a09767366d194f78c27d140e936807e"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "repairs": {},
+      "calls_sha256": "aceee358cd85e44225bc28a3ea9047833453f1d7fa2fbe9183860304066f6826"
+    },
+    {
+      "trial": "03",
+      "case": "P01-D4-09",
+      "repeat": 1,
+      "experience": "self_success",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": false,
+      "operation_started": true,
+      "help_sent": true,
+      "help_request_created": true,
+      "offline": false,
+      "left_pending": false,
+      "appointment": true,
+      "review_delay_hours": 1,
+      "plan_review_hour": null,
+      "post_outcome_review": "scheduled",
+      "drop": false,
+      "selected_strategy": "seek_help_then_attempt",
+      "requested_strategy": "seek_help_then_attempt",
+      "help_delivery": "delivered",
+      "outcome": "failure_even_with_help",
+      "receipt": null,
+      "status_after_hour": "deferred",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.3,
+        "seek_help_score": 0.5,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.38888888888888884,
+        "seek_help_then_attempt": 0.4444444444444445,
+        "avoid": 0.16666666666666666
+      },
+      "blended_weights": {
+        "attempt_self": 0.32666666666666666,
+        "seek_help_then_attempt": 0.48333333333333334,
+        "avoid": 0.19
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.33254639520759455,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.32666666666666666,
+            "seek_help_then_attempt": 0.48333333333333334,
+            "avoid": 0.19
+          }
+        },
+        "outcome": {
+          "draw": 0.5240262850156222,
+          "decision_index": 1
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.8,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.0,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 50.0,
+        "felt_control": 40.0,
+        "expected_help_effectiveness": 30.0,
+        "task_value": 40.0,
+        "judge_confidence": 0.8
+      },
+      "completed": false,
+      "assisted_start": true,
+      "help_delivered": true,
+      "midway_exit": false,
+      "lower_avoid": false,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": "proxy",
+      "family_responded": true,
+      "family_response_style": "enabling",
+      "family_proxy_completion_level": "partial",
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ],
+        "support_preference": [
+          "ok"
+        ],
+        "helper": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "60b151912fe2dde5f48cde572140574b45b977afc660ff6e0883fef1b8e6fbdb",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.3,
+        "seek_help_then_attempt": 0.5,
+        "avoid": 0.2
+      },
+      "success_probability": 0.4327394453165912,
+      "abandon_probability": 0.39856164879841605,
+      "prior_episode_id": "earlier_clinic_booking_p01@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_1_3_540_32401",
+      "baseline_sha256": "f52221d43bd5674f81fc18c61f856dfe02e297691ee8c9bda4b5dc09f3f92771",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1,
+        "support_preference.initial": 1,
+        "attribution.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "8697f5eebc32ce70d8a79eced397359d4fe19cb04602e6ea32b7ad2c594606f1",
+        "app_plan": "c4cf1db24cc219f5cca427d8822cf16123ec8df7a90f78a4d9f3745fa016fc6a",
+        "task_appraisal": "79c289cb9324c9693db1b0358ed86bf0e802425d4630a07e04e8b16ea2b24858",
+        "strategy": "19bf0ef1391bfef065fa74420f96ed966e91ad8c9c4453a780fdac2b9b5907be"
+      },
+      "actual_request_sha256": {
+        "app_needs": "846ca3323dd7b7d4da65e26be5db4fd61bb2aafd88f107ca4992953b98d14fe6",
+        "app_plan": "92068a227b042d38ef0e47d782a72613414cc4a4fe8fcb9e635be65c8b57e9a9",
+        "task_appraisal": "ff8ac331c1cb47cba27b83edab7fb551941b9bbd0a299ba045eb6d1e7047130d",
+        "strategy": "f9ed731236cc5c48d72f73910ce6ef72ace3460511605c5d4adec8667b18cd40"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "support_preference": 1,
+        "helper": 1,
+        "attribution": 1,
+        "retry_review": 1
+      },
+      "repairs": {},
+      "calls_sha256": "d0ff11f977da9b4c10dc753956f865073824f5f671b9f944da325aeb4e5c600b"
+    },
+    {
+      "trial": "04",
+      "case": "P02-D4-09",
+      "repeat": 1,
+      "experience": "guided_success",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": true,
+      "operation_started": true,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": false,
+      "review_delay_hours": null,
+      "plan_review_hour": null,
+      "post_outcome_review": "not_needed",
+      "drop": false,
+      "selected_strategy": "attempt_self",
+      "requested_strategy": "attempt_self",
+      "help_delivery": "not_requested",
+      "outcome": "success_self",
+      "receipt": null,
+      "status_after_hour": "completed",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.5,
+        "avoid_score": 0.0
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "blended_weights": {
+        "attempt_self": 0.575,
+        "seek_help_then_attempt": 0.39499999999999996,
+        "avoid": 0.030000000000000006
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.5567011328203603,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.5637254901960784,
+            "seek_help_then_attempt": 0.38725490196078427,
+            "avoid": 0.049019607843137254
+          }
+        },
+        "outcome": {
+          "draw": 0.36334703851393324,
+          "decision_index": 1
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.3,
+        "tool_need": 0.2,
+        "health_need": 0.6,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 40.0,
+        "felt_control": 50.0,
+        "expected_help_effectiveness": 50.0,
+        "task_value": 50.0,
+        "judge_confidence": 0.8
+      },
+      "completed": true,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": false,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "habitual_app@open:navigation_transport_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "0baf4f36fb93e8fdfd098c80362e3f0aa19c978bce4ed5b25caef4e470380e71",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.5,
+        "seek_help_then_attempt": 0.5,
+        "avoid": 0.0
+      },
+      "success_probability": 0.4308514561506219,
+      "abandon_probability": 0.3864650010873123,
+      "prior_episode_id": "earlier_clinic_booking_p02@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_2_3_540_32401",
+      "baseline_sha256": "03087713f33c9f72b62fff7f8fbbe19f3eca5fe6ef854b237579eb62cfeb5841",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "f82943e3186b13ad4aff69dc923afcb7eacd9f0a93c711a435ce882e5b4c1600",
+        "app_plan": "3e231bdde4f5df8350e07b1bcb72502d825f0047d22f8b21e28d7176dfe01c86",
+        "task_appraisal": "3af218671a132a885765bb92b54545e475e51506a6ae1cdf8941d045b84e6cf6",
+        "strategy": "9a6185031825fe13a725d8fdedbeba68a29f2b8c33b0df89006f14b995772515"
+      },
+      "actual_request_sha256": {
+        "app_needs": "8eb388fcc59545a14c1332ac7bb058a61b0ddab7e5f4078b8c99f1adf25a15b1",
+        "app_plan": "55091cda4ce520f027d1b80baec283b9567fdece87137875a33ca60bc25cd6e8",
+        "task_appraisal": "569e2c81edc52810371dcf59f4c577dbd742014e1762dbb0dbdee2474dceb132",
+        "strategy": "6f7431cea8880861d01ff1a7a3f78aed88aa7a0769643f3beaae46e0e5e613aa"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "repairs": {},
+      "calls_sha256": "1dd00c4744071a9c19d82648dcafb898fe62ebbb57034fc802e6e578b5f2da2a"
+    },
+    {
+      "trial": "05",
+      "case": "P03-D4-09",
+      "repeat": 1,
+      "experience": "self_success",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": false,
+      "operation_started": false,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": false,
+      "review_delay_hours": null,
+      "plan_review_hour": null,
+      "post_outcome_review": "no_reminder",
+      "drop": false,
+      "selected_strategy": "avoid",
+      "requested_strategy": "avoid",
+      "help_delivery": "not_requested",
+      "outcome": "avoid_without_attempt",
+      "receipt": null,
+      "status_after_hour": "no_reminder",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.5,
+        "avoid_score": 0.25
+      },
+      "rule_weights": {
+        "attempt_self": 0.052401746724890834,
+        "seek_help_then_attempt": 0.3842794759825328,
+        "avoid": 0.5633187772925764
+      },
+      "blended_weights": {
+        "attempt_self": 0.19072052401746725,
+        "seek_help_then_attempt": 0.46528384279475987,
+        "avoid": 0.34399563318777293
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.9122537852675857,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.19072052401746725,
+            "seek_help_then_attempt": 0.46528384279475987,
+            "avoid": 0.34399563318777293
+          }
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.3,
+        "tool_need": 0.2,
+        "health_need": 0.4,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 61.0,
+        "felt_control": 21.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0,
+        "judge_confidence": 0.8
+      },
+      "completed": false,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": true,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "parse_failed",
+        "first_finish_reason": "stop",
+        "complete_json": false,
+        "echoed_input": false,
+        "repairs": [
+          {
+            "phase": "repair",
+            "prior_visible": false,
+            "task_visible": true,
+            "preserved_fields": [
+              "action",
+              "active",
+              "activity",
+              "additional_activity",
+              "choice",
+              "opened_channel",
+              "scores"
+            ]
+          }
+        ]
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "parse_failed",
+          "ok_repaired"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:device_tool_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "ad41837652c32e016023301991e43d24dbd071ac6e96b24b85d34576d802fa4b",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.25,
+        "seek_help_then_attempt": 0.5,
+        "avoid": 0.25
+      },
+      "success_probability": 0.0,
+      "abandon_probability": 0.0,
+      "prior_episode_id": "earlier_clinic_booking_p03@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_3_3_540_32401",
+      "baseline_sha256": "3a21ee7254b4a77f678720d17c19fdad9131a0bb39d2c9577aea892ba8fe524d",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "158c1a6f38ba4b737ab4bce477259616fecd09878f73fb599a525824c6e91213",
+        "app_plan": "523820e4cddfebd65f78e721b396b6eee81c9e067842da6d702bde6e14755bf2",
+        "task_appraisal": "54d22cecc11808f5f7b5324be824f5cea131ead8758b4f3dec93b982fc73f86e",
+        "strategy": "209c5f6702bcd37b05c5808eb218f6a7962b0a0c915951ff36fc24301fdd87fd"
+      },
+      "actual_request_sha256": {
+        "app_needs": "7dfbf5ca7eccbc5591c464d6ac853a99f904ace88d5ebcd7b5a7c26da969d3a0",
+        "app_plan": "d51989c117351ae1420a8f68a4e3abd8ef3771431811d3331d6633e402fb3685",
+        "task_appraisal": "79dff2b0b5c4ec6e82c33ac6b7004a27c3e04d631ce56da9eea2ac7c3e54faee",
+        "strategy": "721e38f8cb1a813b896a65c62855f55919637fede65e892095518ed99ca47eb9"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 2,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "retry_review": 1
+      },
+      "repairs": {
+        "app_plan": 1
+      },
+      "calls_sha256": "1940c86c7726981cbfec6ee7e3228a42cb8b2228f9c01f82382f26eb99ea00a7"
+    },
+    {
+      "trial": "06",
+      "case": "P01-D4-09",
+      "repeat": 1,
+      "experience": "self_failure",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": false,
+      "operation_started": true,
+      "help_sent": true,
+      "help_request_created": true,
+      "offline": false,
+      "left_pending": false,
+      "appointment": true,
+      "review_delay_hours": 1,
+      "plan_review_hour": null,
+      "post_outcome_review": "scheduled",
+      "drop": false,
+      "selected_strategy": "seek_help_then_attempt",
+      "requested_strategy": "seek_help_then_attempt",
+      "help_delivery": "delivered",
+      "outcome": "failure_even_with_help",
+      "receipt": null,
+      "status_after_hour": "deferred",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.3,
+        "seek_help_score": 0.6,
+        "avoid_score": 0.1
+      },
+      "rule_weights": {
+        "attempt_self": 0.38888888888888884,
+        "seek_help_then_attempt": 0.4444444444444445,
+        "avoid": 0.16666666666666666
+      },
+      "blended_weights": {
+        "attempt_self": 0.3266666666666666,
+        "seek_help_then_attempt": 0.5533333333333333,
+        "avoid": 0.11999999999999998
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.33254639520759455,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.32666666666666666,
+            "seek_help_then_attempt": 0.5533333333333335,
+            "avoid": 0.12
+          }
+        },
+        "outcome": {
+          "draw": 0.5240262850156222,
+          "decision_index": 1
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.8,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.0,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 50.0,
+        "felt_control": 40.0,
+        "expected_help_effectiveness": 50.0,
+        "task_value": 50.0,
+        "judge_confidence": 0.8
+      },
+      "completed": false,
+      "assisted_start": true,
+      "help_delivered": true,
+      "midway_exit": false,
+      "lower_avoid": false,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": "proxy",
+      "family_responded": true,
+      "family_response_style": "enabling",
+      "family_proxy_completion_level": "partial",
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ],
+        "support_preference": [
+          "ok"
+        ],
+        "helper": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "60b151912fe2dde5f48cde572140574b45b977afc660ff6e0883fef1b8e6fbdb",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.30000000000000004,
+        "seek_help_then_attempt": 0.6000000000000001,
+        "avoid": 0.10000000000000002
+      },
+      "success_probability": 0.45502724687869095,
+      "abandon_probability": 0.3818999085140663,
+      "prior_episode_id": "earlier_clinic_booking_p01@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_1_3_540_32401",
+      "baseline_sha256": "f52221d43bd5674f81fc18c61f856dfe02e297691ee8c9bda4b5dc09f3f92771",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1,
+        "support_preference.initial": 1,
+        "attribution.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "8697f5eebc32ce70d8a79eced397359d4fe19cb04602e6ea32b7ad2c594606f1",
+        "app_plan": "c4cf1db24cc219f5cca427d8822cf16123ec8df7a90f78a4d9f3745fa016fc6a",
+        "task_appraisal": "79c289cb9324c9693db1b0358ed86bf0e802425d4630a07e04e8b16ea2b24858",
+        "strategy": "19bf0ef1391bfef065fa74420f96ed966e91ad8c9c4453a780fdac2b9b5907be"
+      },
+      "actual_request_sha256": {
+        "app_needs": "a84d31e3356af338c32de2a4d71d745d4d9b49cadbf5d5a7fa37dcb890a4baa9",
+        "app_plan": "a7fbe75d2d7ec95fb130e62ce4cab1ba10b6e96c76ed554c3988411ec97ef659",
+        "task_appraisal": "a6a0979237ae32dc1881aa24aec29f9ccaeea01837dbb83c656e13ea26549471",
+        "strategy": "e1462b2f9a0bbfd2c25fb04c0dc0cfb835fc8013a8b3075e76f7e50f37d0362f"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "support_preference": 1,
+        "helper": 1,
+        "attribution": 1,
+        "retry_review": 1
+      },
+      "repairs": {},
+      "calls_sha256": "811e04ddbc65e3a262d4dbf2b247842c03f994b94950129bedfc712bf0d27629"
+    },
+    {
+      "trial": "07",
+      "case": "P03-D4-09",
+      "repeat": 1,
+      "experience": "self_failure",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": false,
+      "operation_started": false,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": true,
+      "review_delay_hours": 1,
+      "plan_review_hour": null,
+      "post_outcome_review": "scheduled",
+      "drop": false,
+      "selected_strategy": "avoid",
+      "requested_strategy": "avoid",
+      "help_delivery": "not_requested",
+      "outcome": "avoid_without_attempt",
+      "receipt": null,
+      "status_after_hour": "deferred",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.5,
+        "avoid_score": 0.25
+      },
+      "rule_weights": {
+        "attempt_self": 0.052401746724890834,
+        "seek_help_then_attempt": 0.3842794759825328,
+        "avoid": 0.5633187772925764
+      },
+      "blended_weights": {
+        "attempt_self": 0.19072052401746725,
+        "seek_help_then_attempt": 0.46528384279475987,
+        "avoid": 0.34399563318777293
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.9122537852675857,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.19072052401746725,
+            "seek_help_then_attempt": 0.46528384279475987,
+            "avoid": 0.34399563318777293
+          }
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.3,
+        "tool_need": 0.2,
+        "health_need": 0.4,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 21.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0,
+        "judge_confidence": 0.8
+      },
+      "completed": false,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": true,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:device_tool_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "ad41837652c32e016023301991e43d24dbd071ac6e96b24b85d34576d802fa4b",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.25,
+        "seek_help_then_attempt": 0.5,
+        "avoid": 0.25
+      },
+      "success_probability": 0.0,
+      "abandon_probability": 0.0,
+      "prior_episode_id": "earlier_clinic_booking_p03@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_3_3_540_32401",
+      "baseline_sha256": "3a21ee7254b4a77f678720d17c19fdad9131a0bb39d2c9577aea892ba8fe524d",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "158c1a6f38ba4b737ab4bce477259616fecd09878f73fb599a525824c6e91213",
+        "app_plan": "523820e4cddfebd65f78e721b396b6eee81c9e067842da6d702bde6e14755bf2",
+        "task_appraisal": "54d22cecc11808f5f7b5324be824f5cea131ead8758b4f3dec93b982fc73f86e",
+        "strategy": "209c5f6702bcd37b05c5808eb218f6a7962b0a0c915951ff36fc24301fdd87fd"
+      },
+      "actual_request_sha256": {
+        "app_needs": "bbd91e14045415786c240c3da16e8a29c8434e1dfd7566c241e864a1c032650a",
+        "app_plan": "551eae1c99541d167b0b0debaf4945434e961f08362476b6ab8e5a098301a7f9",
+        "task_appraisal": "bfa5a50c37091f6e6c243721c93e101619a45cecc7bacd01a14674356d08eead",
+        "strategy": "9b82a37b387149670186ae5c56a8d18aea72a4acd390e13bc0e29c88f5717eb9"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "retry_review": 1
+      },
+      "repairs": {},
+      "calls_sha256": "413dfb05fb8a43562229c99fb7fec16904cb89fb352560a5d8ec74f8ba92821c"
+    },
+    {
+      "trial": "08",
+      "case": "P02-D4-09",
+      "repeat": 1,
+      "experience": "self_success",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": true,
+      "operation_started": true,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": false,
+      "review_delay_hours": null,
+      "plan_review_hour": null,
+      "post_outcome_review": "not_needed",
+      "drop": false,
+      "selected_strategy": "attempt_self",
+      "requested_strategy": "attempt_self",
+      "help_delivery": "not_requested",
+      "outcome": "success_self",
+      "receipt": null,
+      "status_after_hour": "completed",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.3,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "blended_weights": {
+        "attempt_self": 0.575,
+        "seek_help_then_attempt": 0.255,
+        "avoid": 0.16999999999999998
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.5567011328203603,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.575,
+            "seek_help_then_attempt": 0.255,
+            "avoid": 0.16999999999999998
+          }
+        },
+        "outcome": {
+          "draw": 0.36334703851393324,
+          "decision_index": 1
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.4,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 40.0,
+        "felt_control": 50.0,
+        "expected_help_effectiveness": 50.0,
+        "task_value": 60.0,
+        "judge_confidence": 0.8
+      },
+      "completed": true,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": false,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "habitual_app@open:navigation_transport_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "0baf4f36fb93e8fdfd098c80362e3f0aa19c978bce4ed5b25caef4e470380e71",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.5,
+        "seek_help_then_attempt": 0.3,
+        "avoid": 0.2
+      },
+      "success_probability": 0.4420075058829422,
+      "abandon_probability": 0.3770247395975235,
+      "prior_episode_id": "earlier_clinic_booking_p02@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_2_3_540_32401",
+      "baseline_sha256": "03087713f33c9f72b62fff7f8fbbe19f3eca5fe6ef854b237579eb62cfeb5841",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "f82943e3186b13ad4aff69dc923afcb7eacd9f0a93c711a435ce882e5b4c1600",
+        "app_plan": "3e231bdde4f5df8350e07b1bcb72502d825f0047d22f8b21e28d7176dfe01c86",
+        "task_appraisal": "3af218671a132a885765bb92b54545e475e51506a6ae1cdf8941d045b84e6cf6",
+        "strategy": "9a6185031825fe13a725d8fdedbeba68a29f2b8c33b0df89006f14b995772515"
+      },
+      "actual_request_sha256": {
+        "app_needs": "c48623cb458e7cd3febaf69e53725b51ae45f25369c190ddb530c5dfbe2193e8",
+        "app_plan": "38f871024e493731ceccffb57c20860cb9001b43cc90f61ef52826e8c47d4b8a",
+        "task_appraisal": "556bb37d1f1e6c72b6d2e9444e8a20c899d589b2c02ba089a544bbca5081b015",
+        "strategy": "1cc5d6072502c98467482dc1d8f0504f7d1da8876726eaf5c62b3d010eb2ab33"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "repairs": {},
+      "calls_sha256": "c9e24318738d89f14cfabeaa8cd3a650ab5cc65802b4dbd7b7fe6a866c361c1f"
+    },
+    {
+      "trial": "09",
+      "case": "P01-D4-09",
+      "repeat": 1,
+      "experience": "guided_success",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": true,
+      "operation_started": true,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": true,
+      "review_delay_hours": 1,
+      "plan_review_hour": null,
+      "post_outcome_review": "scheduled",
+      "drop": false,
+      "selected_strategy": "attempt_self",
+      "requested_strategy": "attempt_self",
+      "help_delivery": "not_requested",
+      "outcome": "failure_after_attempt",
+      "receipt": null,
+      "status_after_hour": "deferred",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.6,
+        "avoid_score": 0.4
+      },
+      "rule_weights": {
+        "attempt_self": 0.38888888888888884,
+        "seek_help_then_attempt": 0.4444444444444445,
+        "avoid": 0.16666666666666666
+      },
+      "blended_weights": {
+        "attempt_self": 0.35,
+        "seek_help_then_attempt": 0.41333333333333333,
+        "avoid": 0.23666666666666664
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.33254639520759455,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.35,
+            "seek_help_then_attempt": 0.41333333333333333,
+            "avoid": 0.23666666666666664
+          }
+        },
+        "outcome": {
+          "draw": 0.5240262850156222,
+          "decision_index": 1
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.8,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.0
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 61.0,
+        "task_value": 41.0,
+        "judge_confidence": 0.8
+      },
+      "completed": false,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": false,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "60b151912fe2dde5f48cde572140574b45b977afc660ff6e0883fef1b8e6fbdb",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.3333333333333333,
+        "seek_help_then_attempt": 0.39999999999999997,
+        "avoid": 0.26666666666666666
+      },
+      "success_probability": 0.3387377929027423,
+      "abandon_probability": 0.4600091038920199,
+      "prior_episode_id": "earlier_clinic_booking_p01@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_1_3_540_32401",
+      "baseline_sha256": "f52221d43bd5674f81fc18c61f856dfe02e297691ee8c9bda4b5dc09f3f92771",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1,
+        "attribution.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "8697f5eebc32ce70d8a79eced397359d4fe19cb04602e6ea32b7ad2c594606f1",
+        "app_plan": "c4cf1db24cc219f5cca427d8822cf16123ec8df7a90f78a4d9f3745fa016fc6a",
+        "task_appraisal": "79c289cb9324c9693db1b0358ed86bf0e802425d4630a07e04e8b16ea2b24858",
+        "strategy": "19bf0ef1391bfef065fa74420f96ed966e91ad8c9c4453a780fdac2b9b5907be"
+      },
+      "actual_request_sha256": {
+        "app_needs": "31f4e7103a13bd13549c8696f2c827c6832541dbacbffb3f343832a5c3de7f75",
+        "app_plan": "92144b2038a60f350def69b348946bb9367ef8b8b89977f91fb87ecc1892a927",
+        "task_appraisal": "21574dbc9d85e5fa0373528e552b7722c1eea40fd9da828781c33d05a400ad99",
+        "strategy": "1ce79645d8478ce74d179171ab614dc68ac8d60d775acea558beb02ec4c3379c"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "attribution": 1,
+        "retry_review": 1
+      },
+      "repairs": {},
+      "calls_sha256": "0f6ebdac712c0a3d61bedb88c01c18732982e74e6f0a3a2a6fab862fdfd72e3a"
+    },
+    {
+      "trial": "10",
+      "case": "P02-D4-09",
+      "repeat": 2,
+      "experience": "guided_success",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": false,
+      "operation_started": true,
+      "help_sent": true,
+      "help_request_created": true,
+      "offline": false,
+      "left_pending": false,
+      "appointment": false,
+      "review_delay_hours": null,
+      "plan_review_hour": null,
+      "post_outcome_review": "not_needed",
+      "drop": false,
+      "selected_strategy": "seek_help_then_attempt",
+      "requested_strategy": "seek_help_then_attempt",
+      "help_delivery": "delivered",
+      "outcome": "success_with_help",
+      "receipt": null,
+      "status_after_hour": "completed",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.6,
+        "avoid_score": 0.4
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "blended_weights": {
+        "attempt_self": 0.45833333333333337,
+        "seek_help_then_attempt": 0.32499999999999996,
+        "avoid": 0.21666666666666665
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.5567011328203603,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.45833333333333337,
+            "seek_help_then_attempt": 0.32499999999999996,
+            "avoid": 0.21666666666666665
+          }
+        },
+        "outcome": {
+          "draw": 0.36334703851393324,
+          "decision_index": 1
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.6,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 40.0,
+        "felt_control": 40.0,
+        "expected_help_effectiveness": 50.0,
+        "task_value": 50.0,
+        "judge_confidence": 0.8
+      },
+      "completed": true,
+      "assisted_start": true,
+      "help_delivered": true,
+      "midway_exit": false,
+      "lower_avoid": false,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": "proxy",
+      "family_responded": true,
+      "family_response_style": "enabling",
+      "family_proxy_completion_level": "partial",
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ],
+        "support_preference": [
+          "ok"
+        ],
+        "helper": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "habitual_app@open:navigation_transport_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "0baf4f36fb93e8fdfd098c80362e3f0aa19c978bce4ed5b25caef4e470380e71",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.3333333333333333,
+        "seek_help_then_attempt": 0.39999999999999997,
+        "avoid": 0.26666666666666666
+      },
+      "success_probability": 0.5265708017542663,
+      "abandon_probability": 0.330422932057311,
+      "prior_episode_id": "earlier_clinic_booking_p02@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_2_3_540_32401",
+      "baseline_sha256": "03087713f33c9f72b62fff7f8fbbe19f3eca5fe6ef854b237579eb62cfeb5841",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1,
+        "support_preference.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "f82943e3186b13ad4aff69dc923afcb7eacd9f0a93c711a435ce882e5b4c1600",
+        "app_plan": "3e231bdde4f5df8350e07b1bcb72502d825f0047d22f8b21e28d7176dfe01c86",
+        "task_appraisal": "3af218671a132a885765bb92b54545e475e51506a6ae1cdf8941d045b84e6cf6",
+        "strategy": "9a6185031825fe13a725d8fdedbeba68a29f2b8c33b0df89006f14b995772515"
+      },
+      "actual_request_sha256": {
+        "app_needs": "8eb388fcc59545a14c1332ac7bb058a61b0ddab7e5f4078b8c99f1adf25a15b1",
+        "app_plan": "2c5433df223bdf785d247acf01e9ddb25479c8686520606a710efe0e026840d6",
+        "task_appraisal": "569e2c81edc52810371dcf59f4c577dbd742014e1762dbb0dbdee2474dceb132",
+        "strategy": "89ce40216b41425fdceb854e8aad4aa30bcbf0b9dbdb065711118e8aa190503e"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "support_preference": 1,
+        "helper": 1
+      },
+      "repairs": {},
+      "calls_sha256": "be2a6ff9036b6d5a278966356b527c13139ccf23a5a879365e84f1a2a9f0e383"
+    },
+    {
+      "trial": "11",
+      "case": "P01-D4-09",
+      "repeat": 2,
+      "experience": "self_failure",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": true,
+      "operation_started": true,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": true,
+      "review_delay_hours": 1,
+      "plan_review_hour": null,
+      "post_outcome_review": "scheduled",
+      "drop": false,
+      "selected_strategy": "attempt_self",
+      "requested_strategy": "attempt_self",
+      "help_delivery": "not_requested",
+      "outcome": "failure_after_attempt",
+      "receipt": null,
+      "status_after_hour": "deferred",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.3,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.38888888888888884,
+        "seek_help_then_attempt": 0.4444444444444445,
+        "avoid": 0.16666666666666666
+      },
+      "blended_weights": {
+        "attempt_self": 0.4666666666666667,
+        "seek_help_then_attempt": 0.3433333333333334,
+        "avoid": 0.19
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.33254639520759455,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.4666666666666667,
+            "seek_help_then_attempt": 0.3433333333333334,
+            "avoid": 0.19
+          }
+        },
+        "outcome": {
+          "draw": 0.5240262850156222,
+          "decision_index": 1
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.8,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.0,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 41.0,
+        "judge_confidence": 0.8
+      },
+      "completed": false,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": false,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "60b151912fe2dde5f48cde572140574b45b977afc660ff6e0883fef1b8e6fbdb",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.5,
+        "seek_help_then_attempt": 0.3,
+        "avoid": 0.2
+      },
+      "success_probability": 0.3387377929027423,
+      "abandon_probability": 0.4600091038920199,
+      "prior_episode_id": "earlier_clinic_booking_p01@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_1_3_540_32401",
+      "baseline_sha256": "f52221d43bd5674f81fc18c61f856dfe02e297691ee8c9bda4b5dc09f3f92771",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1,
+        "attribution.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "8697f5eebc32ce70d8a79eced397359d4fe19cb04602e6ea32b7ad2c594606f1",
+        "app_plan": "c4cf1db24cc219f5cca427d8822cf16123ec8df7a90f78a4d9f3745fa016fc6a",
+        "task_appraisal": "79c289cb9324c9693db1b0358ed86bf0e802425d4630a07e04e8b16ea2b24858",
+        "strategy": "19bf0ef1391bfef065fa74420f96ed966e91ad8c9c4453a780fdac2b9b5907be"
+      },
+      "actual_request_sha256": {
+        "app_needs": "a84d31e3356af338c32de2a4d71d745d4d9b49cadbf5d5a7fa37dcb890a4baa9",
+        "app_plan": "a7fbe75d2d7ec95fb130e62ce4cab1ba10b6e96c76ed554c3988411ec97ef659",
+        "task_appraisal": "a6a0979237ae32dc1881aa24aec29f9ccaeea01837dbb83c656e13ea26549471",
+        "strategy": "874c509ef56adc72691c2904cdfdce50f48273cd8be3241d57a2ceb9b08859f0"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "attribution": 1,
+        "retry_review": 1
+      },
+      "repairs": {},
+      "calls_sha256": "283dcc6a28f2c17e8e8d91d7c929bef110540491b6a710f4e46c94bec4ee34b7"
+    },
+    {
+      "trial": "12",
+      "case": "P03-D4-09",
+      "repeat": 2,
+      "experience": "self_success",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": false,
+      "operation_started": false,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": false,
+      "review_delay_hours": null,
+      "plan_review_hour": null,
+      "post_outcome_review": "no_reminder",
+      "drop": false,
+      "selected_strategy": "avoid",
+      "requested_strategy": "avoid",
+      "help_delivery": "not_requested",
+      "outcome": "avoid_without_attempt",
+      "receipt": null,
+      "status_after_hour": "no_reminder",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.5,
+        "avoid_score": 0.25
+      },
+      "rule_weights": {
+        "attempt_self": 0.052401746724890834,
+        "seek_help_then_attempt": 0.3842794759825328,
+        "avoid": 0.5633187772925764
+      },
+      "blended_weights": {
+        "attempt_self": 0.19072052401746725,
+        "seek_help_then_attempt": 0.46528384279475987,
+        "avoid": 0.34399563318777293
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.9122537852675857,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.19072052401746725,
+            "seek_help_then_attempt": 0.46528384279475987,
+            "avoid": 0.34399563318777293
+          }
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.3,
+        "tool_need": 0.2,
+        "health_need": 0.4,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 21.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0,
+        "judge_confidence": 0.8
+      },
+      "completed": false,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": true,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:device_tool_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "ad41837652c32e016023301991e43d24dbd071ac6e96b24b85d34576d802fa4b",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.25,
+        "seek_help_then_attempt": 0.5,
+        "avoid": 0.25
+      },
+      "success_probability": 0.0,
+      "abandon_probability": 0.0,
+      "prior_episode_id": "earlier_clinic_booking_p03@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_3_3_540_32401",
+      "baseline_sha256": "3a21ee7254b4a77f678720d17c19fdad9131a0bb39d2c9577aea892ba8fe524d",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "158c1a6f38ba4b737ab4bce477259616fecd09878f73fb599a525824c6e91213",
+        "app_plan": "523820e4cddfebd65f78e721b396b6eee81c9e067842da6d702bde6e14755bf2",
+        "task_appraisal": "54d22cecc11808f5f7b5324be824f5cea131ead8758b4f3dec93b982fc73f86e",
+        "strategy": "209c5f6702bcd37b05c5808eb218f6a7962b0a0c915951ff36fc24301fdd87fd"
+      },
+      "actual_request_sha256": {
+        "app_needs": "7dfbf5ca7eccbc5591c464d6ac853a99f904ace88d5ebcd7b5a7c26da969d3a0",
+        "app_plan": "d51989c117351ae1420a8f68a4e3abd8ef3771431811d3331d6633e402fb3685",
+        "task_appraisal": "79dff2b0b5c4ec6e82c33ac6b7004a27c3e04d631ce56da9eea2ac7c3e54faee",
+        "strategy": "0ad9cf63b9f94ad76a9ebe21ac2d955054420ce179998d1ca14052e8febed8be"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "retry_review": 1
+      },
+      "repairs": {},
+      "calls_sha256": "59ee4306697c178bb5561632636210827ce3da4064875cd955e67467a01a90cf"
+    },
+    {
+      "trial": "13",
+      "case": "P01-D4-09",
+      "repeat": 2,
+      "experience": "guided_success",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": true,
+      "operation_started": true,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": false,
+      "review_delay_hours": null,
+      "plan_review_hour": null,
+      "post_outcome_review": "no_reminder",
+      "drop": false,
+      "selected_strategy": "attempt_self",
+      "requested_strategy": "attempt_self",
+      "help_delivery": "not_requested",
+      "outcome": "failure_after_attempt",
+      "receipt": null,
+      "status_after_hour": "no_reminder",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.6,
+        "avoid_score": 0.4
+      },
+      "rule_weights": {
+        "attempt_self": 0.38888888888888884,
+        "seek_help_then_attempt": 0.4444444444444445,
+        "avoid": 0.16666666666666666
+      },
+      "blended_weights": {
+        "attempt_self": 0.35,
+        "seek_help_then_attempt": 0.41333333333333333,
+        "avoid": 0.23666666666666664
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.33254639520759455,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.35,
+            "seek_help_then_attempt": 0.41333333333333333,
+            "avoid": 0.23666666666666664
+          }
+        },
+        "outcome": {
+          "draw": 0.5240262850156222,
+          "decision_index": 1
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.8,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.0,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 41.0,
+        "judge_confidence": 0.8
+      },
+      "completed": false,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": false,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "60b151912fe2dde5f48cde572140574b45b977afc660ff6e0883fef1b8e6fbdb",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.3333333333333333,
+        "seek_help_then_attempt": 0.39999999999999997,
+        "avoid": 0.26666666666666666
+      },
+      "success_probability": 0.3387377929027423,
+      "abandon_probability": 0.4600091038920199,
+      "prior_episode_id": "earlier_clinic_booking_p01@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_1_3_540_32401",
+      "baseline_sha256": "f52221d43bd5674f81fc18c61f856dfe02e297691ee8c9bda4b5dc09f3f92771",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1,
+        "attribution.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "8697f5eebc32ce70d8a79eced397359d4fe19cb04602e6ea32b7ad2c594606f1",
+        "app_plan": "c4cf1db24cc219f5cca427d8822cf16123ec8df7a90f78a4d9f3745fa016fc6a",
+        "task_appraisal": "79c289cb9324c9693db1b0358ed86bf0e802425d4630a07e04e8b16ea2b24858",
+        "strategy": "19bf0ef1391bfef065fa74420f96ed966e91ad8c9c4453a780fdac2b9b5907be"
+      },
+      "actual_request_sha256": {
+        "app_needs": "31f4e7103a13bd13549c8696f2c827c6832541dbacbffb3f343832a5c3de7f75",
+        "app_plan": "26ab97227441032d318c41b9fb00b0d28365323cd0f21506ba4bb059e91a60e4",
+        "task_appraisal": "21574dbc9d85e5fa0373528e552b7722c1eea40fd9da828781c33d05a400ad99",
+        "strategy": "a430eeadec75d5a83abd63065a4c152c7f30a42add1251eeec0e7403eb377b1b"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "attribution": 1,
+        "retry_review": 1
+      },
+      "repairs": {},
+      "calls_sha256": "630f36a57b657be691174db6ff7db633a23ead9e15e6e3bda6858320501e98d1"
+    },
+    {
+      "trial": "14",
+      "case": "P02-D4-09",
+      "repeat": 2,
+      "experience": "self_success",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": true,
+      "operation_started": true,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": false,
+      "review_delay_hours": null,
+      "plan_review_hour": null,
+      "post_outcome_review": "not_needed",
+      "drop": false,
+      "selected_strategy": "attempt_self",
+      "requested_strategy": "attempt_self",
+      "help_delivery": "not_requested",
+      "outcome": "success_self",
+      "receipt": null,
+      "status_after_hour": "completed",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.3,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "blended_weights": {
+        "attempt_self": 0.575,
+        "seek_help_then_attempt": 0.255,
+        "avoid": 0.16999999999999998
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.5567011328203603,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.575,
+            "seek_help_then_attempt": 0.255,
+            "avoid": 0.16999999999999998
+          }
+        },
+        "outcome": {
+          "draw": 0.36334703851393324,
+          "decision_index": 1
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.4,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 61.0,
+        "task_value": 61.0,
+        "judge_confidence": 0.8
+      },
+      "completed": true,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": false,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "habitual_app@open:navigation_transport_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "0baf4f36fb93e8fdfd098c80362e3f0aa19c978bce4ed5b25caef4e470380e71",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.5,
+        "seek_help_then_attempt": 0.3,
+        "avoid": 0.2
+      },
+      "success_probability": 0.4192212691176082,
+      "abandon_probability": 0.39626647863537123,
+      "prior_episode_id": "earlier_clinic_booking_p02@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_2_3_540_32401",
+      "baseline_sha256": "03087713f33c9f72b62fff7f8fbbe19f3eca5fe6ef854b237579eb62cfeb5841",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "f82943e3186b13ad4aff69dc923afcb7eacd9f0a93c711a435ce882e5b4c1600",
+        "app_plan": "3e231bdde4f5df8350e07b1bcb72502d825f0047d22f8b21e28d7176dfe01c86",
+        "task_appraisal": "3af218671a132a885765bb92b54545e475e51506a6ae1cdf8941d045b84e6cf6",
+        "strategy": "9a6185031825fe13a725d8fdedbeba68a29f2b8c33b0df89006f14b995772515"
+      },
+      "actual_request_sha256": {
+        "app_needs": "c48623cb458e7cd3febaf69e53725b51ae45f25369c190ddb530c5dfbe2193e8",
+        "app_plan": "38f871024e493731ceccffb57c20860cb9001b43cc90f61ef52826e8c47d4b8a",
+        "task_appraisal": "556bb37d1f1e6c72b6d2e9444e8a20c899d589b2c02ba089a544bbca5081b015",
+        "strategy": "23b7f75b140ad5b4f8781ae66bfa6c6678183b53d0a7ac15a5e948c0a7d65c72"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "repairs": {},
+      "calls_sha256": "159de78bed8c3e63ac3da623ad613ab33b49ce1b4b842f8b6a13a1d2c95e3858"
+    },
+    {
+      "trial": "15",
+      "case": "P03-D4-09",
+      "repeat": 2,
+      "experience": "self_failure",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": false,
+      "operation_started": false,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": false,
+      "review_delay_hours": null,
+      "plan_review_hour": null,
+      "post_outcome_review": "no_reminder",
+      "drop": false,
+      "selected_strategy": "avoid",
+      "requested_strategy": "avoid",
+      "help_delivery": "not_requested",
+      "outcome": "avoid_without_attempt",
+      "receipt": null,
+      "status_after_hour": "no_reminder",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.5,
+        "avoid_score": 0.25
+      },
+      "rule_weights": {
+        "attempt_self": 0.052401746724890834,
+        "seek_help_then_attempt": 0.3842794759825328,
+        "avoid": 0.5633187772925764
+      },
+      "blended_weights": {
+        "attempt_self": 0.19072052401746725,
+        "seek_help_then_attempt": 0.46528384279475987,
+        "avoid": 0.34399563318777293
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.9122537852675857,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.19072052401746725,
+            "seek_help_then_attempt": 0.46528384279475987,
+            "avoid": 0.34399563318777293
+          }
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.3,
+        "tool_need": 0.2,
+        "health_need": 0.4,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 21.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0,
+        "judge_confidence": 0.8
+      },
+      "completed": false,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": true,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:device_tool_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "ad41837652c32e016023301991e43d24dbd071ac6e96b24b85d34576d802fa4b",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.25,
+        "seek_help_then_attempt": 0.5,
+        "avoid": 0.25
+      },
+      "success_probability": 0.0,
+      "abandon_probability": 0.0,
+      "prior_episode_id": "earlier_clinic_booking_p03@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_3_3_540_32401",
+      "baseline_sha256": "3a21ee7254b4a77f678720d17c19fdad9131a0bb39d2c9577aea892ba8fe524d",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "158c1a6f38ba4b737ab4bce477259616fecd09878f73fb599a525824c6e91213",
+        "app_plan": "523820e4cddfebd65f78e721b396b6eee81c9e067842da6d702bde6e14755bf2",
+        "task_appraisal": "54d22cecc11808f5f7b5324be824f5cea131ead8758b4f3dec93b982fc73f86e",
+        "strategy": "209c5f6702bcd37b05c5808eb218f6a7962b0a0c915951ff36fc24301fdd87fd"
+      },
+      "actual_request_sha256": {
+        "app_needs": "bbd91e14045415786c240c3da16e8a29c8434e1dfd7566c241e864a1c032650a",
+        "app_plan": "551eae1c99541d167b0b0debaf4945434e961f08362476b6ab8e5a098301a7f9",
+        "task_appraisal": "bfa5a50c37091f6e6c243721c93e101619a45cecc7bacd01a14674356d08eead",
+        "strategy": "9b82a37b387149670186ae5c56a8d18aea72a4acd390e13bc0e29c88f5717eb9"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "retry_review": 1
+      },
+      "repairs": {},
+      "calls_sha256": "ce5ae2742a2c24908025aac51800e0902830c843d65d5e6d182642d19e386480"
+    },
+    {
+      "trial": "16",
+      "case": "P02-D4-09",
+      "repeat": 2,
+      "experience": "self_failure",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": true,
+      "operation_started": true,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": false,
+      "review_delay_hours": null,
+      "plan_review_hour": null,
+      "post_outcome_review": "not_needed",
+      "drop": false,
+      "selected_strategy": "attempt_self",
+      "requested_strategy": "attempt_self",
+      "help_delivery": "not_requested",
+      "outcome": "success_self",
+      "receipt": null,
+      "status_after_hour": "completed",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.3,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "blended_weights": {
+        "attempt_self": 0.575,
+        "seek_help_then_attempt": 0.255,
+        "avoid": 0.16999999999999998
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.5567011328203603,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.575,
+            "seek_help_then_attempt": 0.255,
+            "avoid": 0.16999999999999998
+          }
+        },
+        "outcome": {
+          "draw": 0.36334703851393324,
+          "decision_index": 1
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.3,
+        "tool_need": 0.2,
+        "health_need": 0.6,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 40.0,
+        "felt_control": 40.0,
+        "expected_help_effectiveness": 50.0,
+        "task_value": 50.0,
+        "judge_confidence": 0.8
+      },
+      "completed": true,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": false,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "habitual_app@open:navigation_transport_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "0baf4f36fb93e8fdfd098c80362e3f0aa19c978bce4ed5b25caef4e470380e71",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.5,
+        "seek_help_then_attempt": 0.3,
+        "avoid": 0.2
+      },
+      "success_probability": 0.4071274861976504,
+      "abandon_probability": 0.4068033653876379,
+      "prior_episode_id": "earlier_clinic_booking_p02@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_2_3_540_32401",
+      "baseline_sha256": "03087713f33c9f72b62fff7f8fbbe19f3eca5fe6ef854b237579eb62cfeb5841",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "f82943e3186b13ad4aff69dc923afcb7eacd9f0a93c711a435ce882e5b4c1600",
+        "app_plan": "3e231bdde4f5df8350e07b1bcb72502d825f0047d22f8b21e28d7176dfe01c86",
+        "task_appraisal": "3af218671a132a885765bb92b54545e475e51506a6ae1cdf8941d045b84e6cf6",
+        "strategy": "9a6185031825fe13a725d8fdedbeba68a29f2b8c33b0df89006f14b995772515"
+      },
+      "actual_request_sha256": {
+        "app_needs": "f1e24edd306d33fa6b75f6e6b93430d7efe72b12a8c02f9e4ce917108a69958c",
+        "app_plan": "b5e8126ce115a876b8030751ecb425d831b6363de868f6ab029e17d4324b2041",
+        "task_appraisal": "cc043559cd4c5f0cfa03c72e13ba296f7999e72324ddcdc0409283aee3ee14d4",
+        "strategy": "1219a93ebd734e5216b1cbf108bc53f20a09767366d194f78c27d140e936807e"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "repairs": {},
+      "calls_sha256": "86575be6d2e431b4ec24987053a566b8cf8c88a97ff87cdae11a7f36bab61dd9"
+    },
+    {
+      "trial": "17",
+      "case": "P01-D4-09",
+      "repeat": 2,
+      "experience": "self_success",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": true,
+      "operation_started": true,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": true,
+      "review_delay_hours": 1,
+      "plan_review_hour": null,
+      "post_outcome_review": "scheduled",
+      "drop": false,
+      "selected_strategy": "attempt_self",
+      "requested_strategy": "attempt_self",
+      "help_delivery": "not_requested",
+      "outcome": "failure_after_attempt",
+      "receipt": null,
+      "status_after_hour": "deferred",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.3,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.38888888888888884,
+        "seek_help_then_attempt": 0.4444444444444445,
+        "avoid": 0.16666666666666666
+      },
+      "blended_weights": {
+        "attempt_self": 0.4666666666666667,
+        "seek_help_then_attempt": 0.3433333333333334,
+        "avoid": 0.19
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.33254639520759455,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.4666666666666667,
+            "seek_help_then_attempt": 0.3433333333333334,
+            "avoid": 0.19
+          }
+        },
+        "outcome": {
+          "draw": 0.5240262850156222,
+          "decision_index": 1
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.8,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.0,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 41.0,
+        "judge_confidence": 0.8
+      },
+      "completed": false,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": false,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "60b151912fe2dde5f48cde572140574b45b977afc660ff6e0883fef1b8e6fbdb",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.5,
+        "seek_help_then_attempt": 0.3,
+        "avoid": 0.2
+      },
+      "success_probability": 0.3387377929027423,
+      "abandon_probability": 0.4600091038920199,
+      "prior_episode_id": "earlier_clinic_booking_p01@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_1_3_540_32401",
+      "baseline_sha256": "f52221d43bd5674f81fc18c61f856dfe02e297691ee8c9bda4b5dc09f3f92771",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1,
+        "attribution.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "8697f5eebc32ce70d8a79eced397359d4fe19cb04602e6ea32b7ad2c594606f1",
+        "app_plan": "c4cf1db24cc219f5cca427d8822cf16123ec8df7a90f78a4d9f3745fa016fc6a",
+        "task_appraisal": "79c289cb9324c9693db1b0358ed86bf0e802425d4630a07e04e8b16ea2b24858",
+        "strategy": "19bf0ef1391bfef065fa74420f96ed966e91ad8c9c4453a780fdac2b9b5907be"
+      },
+      "actual_request_sha256": {
+        "app_needs": "846ca3323dd7b7d4da65e26be5db4fd61bb2aafd88f107ca4992953b98d14fe6",
+        "app_plan": "92068a227b042d38ef0e47d782a72613414cc4a4fe8fcb9e635be65c8b57e9a9",
+        "task_appraisal": "ff8ac331c1cb47cba27b83edab7fb551941b9bbd0a299ba045eb6d1e7047130d",
+        "strategy": "f2092f5cad64133d9d41a69abd8b56d49550bfdcb809155135ac373c7349ed51"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "attribution": 1,
+        "retry_review": 1
+      },
+      "repairs": {},
+      "calls_sha256": "caa912deb8def17d4149e205d12e76fa1b396b3cf7d3100ab23029f4880909af"
+    },
+    {
+      "trial": "18",
+      "case": "P03-D4-09",
+      "repeat": 2,
+      "experience": "guided_success",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": false,
+      "operation_started": false,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": false,
+      "review_delay_hours": null,
+      "plan_review_hour": null,
+      "post_outcome_review": "no_reminder",
+      "drop": false,
+      "selected_strategy": "avoid",
+      "requested_strategy": "avoid",
+      "help_delivery": "not_requested",
+      "outcome": "avoid_without_attempt",
+      "receipt": null,
+      "status_after_hour": "no_reminder",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.5,
+        "avoid_score": 0.25
+      },
+      "rule_weights": {
+        "attempt_self": 0.052401746724890834,
+        "seek_help_then_attempt": 0.3842794759825328,
+        "avoid": 0.5633187772925764
+      },
+      "blended_weights": {
+        "attempt_self": 0.19072052401746725,
+        "seek_help_then_attempt": 0.46528384279475987,
+        "avoid": 0.34399563318777293
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.9122537852675857,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.19072052401746725,
+            "seek_help_then_attempt": 0.46528384279475987,
+            "avoid": 0.34399563318777293
+          }
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.3,
+        "tool_need": 0.2,
+        "health_need": 0.4,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 21.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0,
+        "judge_confidence": 0.8
+      },
+      "completed": false,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": true,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:device_tool_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "ad41837652c32e016023301991e43d24dbd071ac6e96b24b85d34576d802fa4b",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.25,
+        "seek_help_then_attempt": 0.5,
+        "avoid": 0.25
+      },
+      "success_probability": 0.0,
+      "abandon_probability": 0.0,
+      "prior_episode_id": "earlier_clinic_booking_p03@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_3_3_540_32401",
+      "baseline_sha256": "3a21ee7254b4a77f678720d17c19fdad9131a0bb39d2c9577aea892ba8fe524d",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "158c1a6f38ba4b737ab4bce477259616fecd09878f73fb599a525824c6e91213",
+        "app_plan": "523820e4cddfebd65f78e721b396b6eee81c9e067842da6d702bde6e14755bf2",
+        "task_appraisal": "54d22cecc11808f5f7b5324be824f5cea131ead8758b4f3dec93b982fc73f86e",
+        "strategy": "209c5f6702bcd37b05c5808eb218f6a7962b0a0c915951ff36fc24301fdd87fd"
+      },
+      "actual_request_sha256": {
+        "app_needs": "a1291e246a0c32c0876ec85755b72f624585a3e3ffb1e8d8b281c37babfcd778",
+        "app_plan": "f84f9d3228768c7d32fe56ac1f57d5c95e763ba184c7d8ed555eb65656070dd8",
+        "task_appraisal": "7f096754cc965e285c0c79c494f107b1b316b03457526011ec1eb2443c7b4b14",
+        "strategy": "bebeaf62dc42f1ab281b2dd17bf666aa0491c6a966116e8f6814fe8a2ce8f989"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "retry_review": 1
+      },
+      "repairs": {},
+      "calls_sha256": "9bac3d2acac6fb865c766d1221b415be5f4db63c9b3928d9bd4079f68f4ec376"
+    },
+    {
+      "trial": "19",
+      "case": "P02-D4-09",
+      "repeat": 3,
+      "experience": "self_success",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": true,
+      "operation_started": true,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": false,
+      "review_delay_hours": null,
+      "plan_review_hour": null,
+      "post_outcome_review": "not_needed",
+      "drop": false,
+      "selected_strategy": "attempt_self",
+      "requested_strategy": "attempt_self",
+      "help_delivery": "not_requested",
+      "outcome": "success_self",
+      "receipt": null,
+      "status_after_hour": "completed",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.3,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "blended_weights": {
+        "attempt_self": 0.575,
+        "seek_help_then_attempt": 0.255,
+        "avoid": 0.16999999999999998
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.5567011328203603,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.575,
+            "seek_help_then_attempt": 0.255,
+            "avoid": 0.16999999999999998
+          }
+        },
+        "outcome": {
+          "draw": 0.36334703851393324,
+          "decision_index": 1
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.4,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 40.0,
+        "felt_control": 50.0,
+        "expected_help_effectiveness": 50.0,
+        "task_value": 60.0,
+        "judge_confidence": 0.8
+      },
+      "completed": true,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": false,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "habitual_app@open:navigation_transport_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "0baf4f36fb93e8fdfd098c80362e3f0aa19c978bce4ed5b25caef4e470380e71",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.5,
+        "seek_help_then_attempt": 0.3,
+        "avoid": 0.2
+      },
+      "success_probability": 0.4420075058829422,
+      "abandon_probability": 0.3770247395975235,
+      "prior_episode_id": "earlier_clinic_booking_p02@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_2_3_540_32401",
+      "baseline_sha256": "03087713f33c9f72b62fff7f8fbbe19f3eca5fe6ef854b237579eb62cfeb5841",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "f82943e3186b13ad4aff69dc923afcb7eacd9f0a93c711a435ce882e5b4c1600",
+        "app_plan": "3e231bdde4f5df8350e07b1bcb72502d825f0047d22f8b21e28d7176dfe01c86",
+        "task_appraisal": "3af218671a132a885765bb92b54545e475e51506a6ae1cdf8941d045b84e6cf6",
+        "strategy": "9a6185031825fe13a725d8fdedbeba68a29f2b8c33b0df89006f14b995772515"
+      },
+      "actual_request_sha256": {
+        "app_needs": "c48623cb458e7cd3febaf69e53725b51ae45f25369c190ddb530c5dfbe2193e8",
+        "app_plan": "38f871024e493731ceccffb57c20860cb9001b43cc90f61ef52826e8c47d4b8a",
+        "task_appraisal": "556bb37d1f1e6c72b6d2e9444e8a20c899d589b2c02ba089a544bbca5081b015",
+        "strategy": "1cc5d6072502c98467482dc1d8f0504f7d1da8876726eaf5c62b3d010eb2ab33"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "repairs": {},
+      "calls_sha256": "affb99a6d4c0ef5b64034956ac2e9adb4ff24caf554c8fdb4f450189ffea511a"
+    },
+    {
+      "trial": "20",
+      "case": "P01-D4-09",
+      "repeat": 3,
+      "experience": "guided_success",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": true,
+      "operation_started": true,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": false,
+      "review_delay_hours": null,
+      "plan_review_hour": null,
+      "post_outcome_review": "no_reminder",
+      "drop": false,
+      "selected_strategy": "attempt_self",
+      "requested_strategy": "attempt_self",
+      "help_delivery": "not_requested",
+      "outcome": "failure_after_attempt",
+      "receipt": null,
+      "status_after_hour": "no_reminder",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.6,
+        "avoid_score": 0.4
+      },
+      "rule_weights": {
+        "attempt_self": 0.38888888888888884,
+        "seek_help_then_attempt": 0.4444444444444445,
+        "avoid": 0.16666666666666666
+      },
+      "blended_weights": {
+        "attempt_self": 0.35,
+        "seek_help_then_attempt": 0.41333333333333333,
+        "avoid": 0.23666666666666664
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.33254639520759455,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.35,
+            "seek_help_then_attempt": 0.41333333333333333,
+            "avoid": 0.23666666666666664
+          }
+        },
+        "outcome": {
+          "draw": 0.5240262850156222,
+          "decision_index": 1
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.8,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.0,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 41.0,
+        "judge_confidence": 0.8
+      },
+      "completed": false,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": false,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "60b151912fe2dde5f48cde572140574b45b977afc660ff6e0883fef1b8e6fbdb",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.3333333333333333,
+        "seek_help_then_attempt": 0.39999999999999997,
+        "avoid": 0.26666666666666666
+      },
+      "success_probability": 0.3387377929027423,
+      "abandon_probability": 0.4600091038920199,
+      "prior_episode_id": "earlier_clinic_booking_p01@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_1_3_540_32401",
+      "baseline_sha256": "f52221d43bd5674f81fc18c61f856dfe02e297691ee8c9bda4b5dc09f3f92771",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1,
+        "attribution.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "8697f5eebc32ce70d8a79eced397359d4fe19cb04602e6ea32b7ad2c594606f1",
+        "app_plan": "c4cf1db24cc219f5cca427d8822cf16123ec8df7a90f78a4d9f3745fa016fc6a",
+        "task_appraisal": "79c289cb9324c9693db1b0358ed86bf0e802425d4630a07e04e8b16ea2b24858",
+        "strategy": "19bf0ef1391bfef065fa74420f96ed966e91ad8c9c4453a780fdac2b9b5907be"
+      },
+      "actual_request_sha256": {
+        "app_needs": "31f4e7103a13bd13549c8696f2c827c6832541dbacbffb3f343832a5c3de7f75",
+        "app_plan": "26ab97227441032d318c41b9fb00b0d28365323cd0f21506ba4bb059e91a60e4",
+        "task_appraisal": "21574dbc9d85e5fa0373528e552b7722c1eea40fd9da828781c33d05a400ad99",
+        "strategy": "a430eeadec75d5a83abd63065a4c152c7f30a42add1251eeec0e7403eb377b1b"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "attribution": 1,
+        "retry_review": 1
+      },
+      "repairs": {},
+      "calls_sha256": "6a6acab8903ca99045c6262eecdd7737c46663255cefae353956b148ae3b631b"
+    },
+    {
+      "trial": "21",
+      "case": "P03-D4-09",
+      "repeat": 3,
+      "experience": "self_failure",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": false,
+      "operation_started": false,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": false,
+      "review_delay_hours": null,
+      "plan_review_hour": null,
+      "post_outcome_review": "no_reminder",
+      "drop": false,
+      "selected_strategy": "avoid",
+      "requested_strategy": "avoid",
+      "help_delivery": "not_requested",
+      "outcome": "avoid_without_attempt",
+      "receipt": null,
+      "status_after_hour": "no_reminder",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.5,
+        "avoid_score": 0.25
+      },
+      "rule_weights": {
+        "attempt_self": 0.052401746724890834,
+        "seek_help_then_attempt": 0.3842794759825328,
+        "avoid": 0.5633187772925764
+      },
+      "blended_weights": {
+        "attempt_self": 0.19072052401746725,
+        "seek_help_then_attempt": 0.46528384279475987,
+        "avoid": 0.34399563318777293
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.9122537852675857,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.19072052401746725,
+            "seek_help_then_attempt": 0.46528384279475987,
+            "avoid": 0.34399563318777293
+          }
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.3,
+        "tool_need": 0.2,
+        "health_need": 0.4,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 21.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0,
+        "judge_confidence": 0.8
+      },
+      "completed": false,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": true,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:device_tool_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "ad41837652c32e016023301991e43d24dbd071ac6e96b24b85d34576d802fa4b",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.25,
+        "seek_help_then_attempt": 0.5,
+        "avoid": 0.25
+      },
+      "success_probability": 0.0,
+      "abandon_probability": 0.0,
+      "prior_episode_id": "earlier_clinic_booking_p03@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_3_3_540_32401",
+      "baseline_sha256": "3a21ee7254b4a77f678720d17c19fdad9131a0bb39d2c9577aea892ba8fe524d",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "158c1a6f38ba4b737ab4bce477259616fecd09878f73fb599a525824c6e91213",
+        "app_plan": "523820e4cddfebd65f78e721b396b6eee81c9e067842da6d702bde6e14755bf2",
+        "task_appraisal": "54d22cecc11808f5f7b5324be824f5cea131ead8758b4f3dec93b982fc73f86e",
+        "strategy": "209c5f6702bcd37b05c5808eb218f6a7962b0a0c915951ff36fc24301fdd87fd"
+      },
+      "actual_request_sha256": {
+        "app_needs": "bbd91e14045415786c240c3da16e8a29c8434e1dfd7566c241e864a1c032650a",
+        "app_plan": "551eae1c99541d167b0b0debaf4945434e961f08362476b6ab8e5a098301a7f9",
+        "task_appraisal": "bfa5a50c37091f6e6c243721c93e101619a45cecc7bacd01a14674356d08eead",
+        "strategy": "9b82a37b387149670186ae5c56a8d18aea72a4acd390e13bc0e29c88f5717eb9"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "retry_review": 1
+      },
+      "repairs": {},
+      "calls_sha256": "2d14bfef7451853fdc524370be1a3c0710ca4d70e2557bfb3896e9ab4eda13e7"
+    },
+    {
+      "trial": "22",
+      "case": "P01-D4-09",
+      "repeat": 3,
+      "experience": "self_success",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": true,
+      "operation_started": true,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": true,
+      "review_delay_hours": 1,
+      "plan_review_hour": null,
+      "post_outcome_review": "scheduled",
+      "drop": false,
+      "selected_strategy": "attempt_self",
+      "requested_strategy": "attempt_self",
+      "help_delivery": "not_requested",
+      "outcome": "failure_after_attempt",
+      "receipt": null,
+      "status_after_hour": "deferred",
+      "raw_strategy_scores": null,
+      "rule_weights": {
+        "attempt_self": 0.38888888888888884,
+        "seek_help_then_attempt": 0.4444444444444445,
+        "avoid": 0.16666666666666666
+      },
+      "blended_weights": {
+        "attempt_self": 0.38888888888888884,
+        "seek_help_then_attempt": 0.4444444444444445,
+        "avoid": 0.16666666666666666
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.33254639520759455,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.3888888888888889,
+            "seek_help_then_attempt": 0.44444444444444453,
+            "avoid": 0.16666666666666669
+          }
+        },
+        "outcome": {
+          "draw": 0.5240262850156222,
+          "decision_index": 1
+        }
+      },
+      "needs": {
+        "social_need": 0.8,
+        "entertainment_need": 0.1,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.6,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.0,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 50.0,
+        "felt_control": 40.0,
+        "expected_help_effectiveness": 50.0,
+        "task_value": 50.0,
+        "judge_confidence": 0.8
+      },
+      "completed": false,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": false,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "invalid_schema",
+      "strategy_source": "rule_fallback_invalid_schema",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "invalid_schema",
+          "invalid_schema"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "60b151912fe2dde5f48cde572140574b45b977afc660ff6e0883fef1b8e6fbdb",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": null,
+      "success_probability": 0.34061491066910315,
+      "abandon_probability": 0.4585438895576939,
+      "prior_episode_id": "earlier_clinic_booking_p01@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_1_3_540_32401",
+      "baseline_sha256": "f52221d43bd5674f81fc18c61f856dfe02e297691ee8c9bda4b5dc09f3f92771",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1,
+        "strategy.repair": 1,
+        "attribution.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "8697f5eebc32ce70d8a79eced397359d4fe19cb04602e6ea32b7ad2c594606f1",
+        "app_plan": "c4cf1db24cc219f5cca427d8822cf16123ec8df7a90f78a4d9f3745fa016fc6a",
+        "task_appraisal": "79c289cb9324c9693db1b0358ed86bf0e802425d4630a07e04e8b16ea2b24858",
+        "strategy": "19bf0ef1391bfef065fa74420f96ed966e91ad8c9c4453a780fdac2b9b5907be"
+      },
+      "actual_request_sha256": {
+        "app_needs": "846ca3323dd7b7d4da65e26be5db4fd61bb2aafd88f107ca4992953b98d14fe6",
+        "app_plan": "5d38d63528e4de14f176b3355092fddae03cfdc2ebb4bd5585015cd892ed5f06",
+        "task_appraisal": "ff8ac331c1cb47cba27b83edab7fb551941b9bbd0a299ba045eb6d1e7047130d",
+        "strategy": "7b870df5e21957050d0647095276de1bab2bc0f5195f0d9ab369479316dbb19f"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 2,
+        "attribution": 1,
+        "retry_review": 1
+      },
+      "repairs": {
+        "strategy": 1
+      },
+      "calls_sha256": "415904c4c050c95573d79361b0a648e84b8df47e02639e90d2baa72d95222a77"
+    },
+    {
+      "trial": "23",
+      "case": "P02-D4-09",
+      "repeat": 3,
+      "experience": "self_failure",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": true,
+      "operation_started": true,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": false,
+      "review_delay_hours": null,
+      "plan_review_hour": null,
+      "post_outcome_review": "not_needed",
+      "drop": false,
+      "selected_strategy": "attempt_self",
+      "requested_strategy": "attempt_self",
+      "help_delivery": "not_requested",
+      "outcome": "success_self",
+      "receipt": null,
+      "status_after_hour": "completed",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.3,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "blended_weights": {
+        "attempt_self": 0.575,
+        "seek_help_then_attempt": 0.255,
+        "avoid": 0.16999999999999998
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.5567011328203603,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.575,
+            "seek_help_then_attempt": 0.255,
+            "avoid": 0.16999999999999998
+          }
+        },
+        "outcome": {
+          "draw": 0.36334703851393324,
+          "decision_index": 1
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.6,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 41.0,
+        "expected_help_effectiveness": 61.0,
+        "task_value": 61.0,
+        "judge_confidence": 0.8
+      },
+      "completed": true,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": false,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "habitual_app@open:navigation_transport_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "0baf4f36fb93e8fdfd098c80362e3f0aa19c978bce4ed5b25caef4e470380e71",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.5,
+        "seek_help_then_attempt": 0.3,
+        "avoid": 0.2
+      },
+      "success_probability": 0.4192212691176082,
+      "abandon_probability": 0.39626647863537123,
+      "prior_episode_id": "earlier_clinic_booking_p02@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_2_3_540_32401",
+      "baseline_sha256": "03087713f33c9f72b62fff7f8fbbe19f3eca5fe6ef854b237579eb62cfeb5841",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "f82943e3186b13ad4aff69dc923afcb7eacd9f0a93c711a435ce882e5b4c1600",
+        "app_plan": "3e231bdde4f5df8350e07b1bcb72502d825f0047d22f8b21e28d7176dfe01c86",
+        "task_appraisal": "3af218671a132a885765bb92b54545e475e51506a6ae1cdf8941d045b84e6cf6",
+        "strategy": "9a6185031825fe13a725d8fdedbeba68a29f2b8c33b0df89006f14b995772515"
+      },
+      "actual_request_sha256": {
+        "app_needs": "f1e24edd306d33fa6b75f6e6b93430d7efe72b12a8c02f9e4ce917108a69958c",
+        "app_plan": "4729bd639cc4f23decc1537ae2636fb775c6c781298f4a7b19c0e4034a653006",
+        "task_appraisal": "cc043559cd4c5f0cfa03c72e13ba296f7999e72324ddcdc0409283aee3ee14d4",
+        "strategy": "d3d6fc86809501734ed8bfc0d8ca7392ae35ba7b8619e2b2b7f93436fcb01ba1"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "repairs": {},
+      "calls_sha256": "7c634955a48105f637e23ec7a9ca3f6277d725e4df2bbaafc2dfaa9309829737"
+    },
+    {
+      "trial": "24",
+      "case": "P03-D4-09",
+      "repeat": 3,
+      "experience": "guided_success",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": false,
+      "operation_started": false,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": false,
+      "review_delay_hours": null,
+      "plan_review_hour": null,
+      "post_outcome_review": "no_reminder",
+      "drop": false,
+      "selected_strategy": "avoid",
+      "requested_strategy": "avoid",
+      "help_delivery": "not_requested",
+      "outcome": "avoid_without_attempt",
+      "receipt": null,
+      "status_after_hour": "no_reminder",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.5,
+        "avoid_score": 0.25
+      },
+      "rule_weights": {
+        "attempt_self": 0.052401746724890834,
+        "seek_help_then_attempt": 0.3842794759825328,
+        "avoid": 0.5633187772925764
+      },
+      "blended_weights": {
+        "attempt_self": 0.19072052401746725,
+        "seek_help_then_attempt": 0.46528384279475987,
+        "avoid": 0.34399563318777293
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.9122537852675857,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.19072052401746725,
+            "seek_help_then_attempt": 0.46528384279475987,
+            "avoid": 0.34399563318777293
+          }
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.3,
+        "tool_need": 0.2,
+        "health_need": 0.4,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 21.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0,
+        "judge_confidence": 0.8
+      },
+      "completed": false,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": true,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:device_tool_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "ad41837652c32e016023301991e43d24dbd071ac6e96b24b85d34576d802fa4b",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.25,
+        "seek_help_then_attempt": 0.5,
+        "avoid": 0.25
+      },
+      "success_probability": 0.0,
+      "abandon_probability": 0.0,
+      "prior_episode_id": "earlier_clinic_booking_p03@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_3_3_540_32401",
+      "baseline_sha256": "3a21ee7254b4a77f678720d17c19fdad9131a0bb39d2c9577aea892ba8fe524d",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "158c1a6f38ba4b737ab4bce477259616fecd09878f73fb599a525824c6e91213",
+        "app_plan": "523820e4cddfebd65f78e721b396b6eee81c9e067842da6d702bde6e14755bf2",
+        "task_appraisal": "54d22cecc11808f5f7b5324be824f5cea131ead8758b4f3dec93b982fc73f86e",
+        "strategy": "209c5f6702bcd37b05c5808eb218f6a7962b0a0c915951ff36fc24301fdd87fd"
+      },
+      "actual_request_sha256": {
+        "app_needs": "a1291e246a0c32c0876ec85755b72f624585a3e3ffb1e8d8b281c37babfcd778",
+        "app_plan": "f84f9d3228768c7d32fe56ac1f57d5c95e763ba184c7d8ed555eb65656070dd8",
+        "task_appraisal": "7f096754cc965e285c0c79c494f107b1b316b03457526011ec1eb2443c7b4b14",
+        "strategy": "b5d65a1875727799778e4bf1f29232a91c925c9d191ab759ab892328e3235894"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "retry_review": 1
+      },
+      "repairs": {},
+      "calls_sha256": "9bc699ee7a9840b07c09804123109fb32e407789fc59854a04ae246817d3b6f8"
+    },
+    {
+      "trial": "25",
+      "case": "P01-D4-09",
+      "repeat": 3,
+      "experience": "self_failure",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": false,
+      "operation_started": true,
+      "help_sent": true,
+      "help_request_created": true,
+      "offline": false,
+      "left_pending": false,
+      "appointment": true,
+      "review_delay_hours": 1,
+      "plan_review_hour": null,
+      "post_outcome_review": "scheduled",
+      "drop": false,
+      "selected_strategy": "seek_help_then_attempt",
+      "requested_strategy": "seek_help_then_attempt",
+      "help_delivery": "delivered",
+      "outcome": "failure_even_with_help",
+      "receipt": null,
+      "status_after_hour": "deferred",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.3,
+        "seek_help_score": 0.5,
+        "avoid_score": 0.2
+      },
+      "rule_weights": {
+        "attempt_self": 0.38888888888888884,
+        "seek_help_then_attempt": 0.4444444444444445,
+        "avoid": 0.16666666666666666
+      },
+      "blended_weights": {
+        "attempt_self": 0.32666666666666666,
+        "seek_help_then_attempt": 0.48333333333333334,
+        "avoid": 0.19
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.33254639520759455,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.32666666666666666,
+            "seek_help_then_attempt": 0.48333333333333334,
+            "avoid": 0.19
+          }
+        },
+        "outcome": {
+          "draw": 0.5240262850156222,
+          "decision_index": 1
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.1,
+        "finance_need": 0.0,
+        "tool_need": 0.0,
+        "health_need": 0.8,
+        "habitual_check_need": 0.9,
+        "idle_browse_need": 0.0,
+        "avoidance_need": 0.0,
+        "no_app_need": 0.0
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 50.0,
+        "felt_control": 40.0,
+        "expected_help_effectiveness": 30.0,
+        "task_value": 40.0,
+        "judge_confidence": 0.8
+      },
+      "completed": false,
+      "assisted_start": true,
+      "help_delivered": true,
+      "midway_exit": false,
+      "lower_avoid": false,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": "proxy",
+      "family_responded": true,
+      "family_response_style": "enabling",
+      "family_proxy_completion_level": "partial",
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ],
+        "support_preference": [
+          "ok"
+        ],
+        "helper": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "60b151912fe2dde5f48cde572140574b45b977afc660ff6e0883fef1b8e6fbdb",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.3,
+        "seek_help_then_attempt": 0.5,
+        "avoid": 0.2
+      },
+      "success_probability": 0.4327394453165912,
+      "abandon_probability": 0.39856164879841605,
+      "prior_episode_id": "earlier_clinic_booking_p01@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_1_3_540_32401",
+      "baseline_sha256": "f52221d43bd5674f81fc18c61f856dfe02e297691ee8c9bda4b5dc09f3f92771",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1,
+        "support_preference.initial": 1,
+        "attribution.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "8697f5eebc32ce70d8a79eced397359d4fe19cb04602e6ea32b7ad2c594606f1",
+        "app_plan": "c4cf1db24cc219f5cca427d8822cf16123ec8df7a90f78a4d9f3745fa016fc6a",
+        "task_appraisal": "79c289cb9324c9693db1b0358ed86bf0e802425d4630a07e04e8b16ea2b24858",
+        "strategy": "19bf0ef1391bfef065fa74420f96ed966e91ad8c9c4453a780fdac2b9b5907be"
+      },
+      "actual_request_sha256": {
+        "app_needs": "a84d31e3356af338c32de2a4d71d745d4d9b49cadbf5d5a7fa37dcb890a4baa9",
+        "app_plan": "a7fbe75d2d7ec95fb130e62ce4cab1ba10b6e96c76ed554c3988411ec97ef659",
+        "task_appraisal": "a6a0979237ae32dc1881aa24aec29f9ccaeea01837dbb83c656e13ea26549471",
+        "strategy": "a2613beb8dcf83f4ef995c7cb2e2b29dc08a6a8b8aa08bb23b96525fa95ab391"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "support_preference": 1,
+        "helper": 1,
+        "attribution": 1,
+        "retry_review": 1
+      },
+      "repairs": {},
+      "calls_sha256": "662a0e10860f6b4cd491fedbce22525e6cc228ac2156afcc1471c87e26402ec5"
+    },
+    {
+      "trial": "26",
+      "case": "P02-D4-09",
+      "repeat": 3,
+      "experience": "guided_success",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": false,
+      "operation_started": true,
+      "help_sent": true,
+      "help_request_created": true,
+      "offline": false,
+      "left_pending": false,
+      "appointment": false,
+      "review_delay_hours": null,
+      "plan_review_hour": null,
+      "post_outcome_review": "not_needed",
+      "drop": false,
+      "selected_strategy": "seek_help_then_attempt",
+      "requested_strategy": "seek_help_then_attempt",
+      "help_delivery": "delivered",
+      "outcome": "success_with_help",
+      "receipt": null,
+      "status_after_hour": "completed",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.5,
+        "seek_help_score": 0.6,
+        "avoid_score": 0.4
+      },
+      "rule_weights": {
+        "attempt_self": 0.75,
+        "seek_help_then_attempt": 0.15,
+        "avoid": 0.1
+      },
+      "blended_weights": {
+        "attempt_self": 0.45833333333333337,
+        "seek_help_then_attempt": 0.32499999999999996,
+        "avoid": 0.21666666666666665
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.5567011328203603,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.45833333333333337,
+            "seek_help_then_attempt": 0.32499999999999996,
+            "avoid": 0.21666666666666665
+          }
+        },
+        "outcome": {
+          "draw": 0.36334703851393324,
+          "decision_index": 1
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.6,
+        "habitual_check_need": 0.4,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 60.0,
+        "perceived_task_risk": 40.0,
+        "felt_control": 40.0,
+        "expected_help_effectiveness": 50.0,
+        "task_value": 50.0,
+        "judge_confidence": 0.8
+      },
+      "completed": true,
+      "assisted_start": true,
+      "help_delivered": true,
+      "midway_exit": false,
+      "lower_avoid": false,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": "proxy",
+      "family_responded": true,
+      "family_response_style": "enabling",
+      "family_proxy_completion_level": "partial",
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ],
+        "support_preference": [
+          "ok"
+        ],
+        "helper": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "habitual_app@open:navigation_transport_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "0baf4f36fb93e8fdfd098c80362e3f0aa19c978bce4ed5b25caef4e470380e71",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.3333333333333333,
+        "seek_help_then_attempt": 0.39999999999999997,
+        "avoid": 0.26666666666666666
+      },
+      "success_probability": 0.5216230059011547,
+      "abandon_probability": 0.33348120096023065,
+      "prior_episode_id": "earlier_clinic_booking_p02@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_2_3_540_32401",
+      "baseline_sha256": "03087713f33c9f72b62fff7f8fbbe19f3eca5fe6ef854b237579eb62cfeb5841",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1,
+        "support_preference.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "f82943e3186b13ad4aff69dc923afcb7eacd9f0a93c711a435ce882e5b4c1600",
+        "app_plan": "3e231bdde4f5df8350e07b1bcb72502d825f0047d22f8b21e28d7176dfe01c86",
+        "task_appraisal": "3af218671a132a885765bb92b54545e475e51506a6ae1cdf8941d045b84e6cf6",
+        "strategy": "9a6185031825fe13a725d8fdedbeba68a29f2b8c33b0df89006f14b995772515"
+      },
+      "actual_request_sha256": {
+        "app_needs": "8eb388fcc59545a14c1332ac7bb058a61b0ddab7e5f4078b8c99f1adf25a15b1",
+        "app_plan": "2c5433df223bdf785d247acf01e9ddb25479c8686520606a710efe0e026840d6",
+        "task_appraisal": "569e2c81edc52810371dcf59f4c577dbd742014e1762dbb0dbdee2474dceb132",
+        "strategy": "89ce40216b41425fdceb854e8aad4aa30bcbf0b9dbdb065711118e8aa190503e"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "support_preference": 1,
+        "helper": 1
+      },
+      "repairs": {},
+      "calls_sha256": "c784fd0906cd999e35c48ae8af82c21d78ded4670f9e5b9d45450aea3ef83d9b"
+    },
+    {
+      "trial": "27",
+      "case": "P03-D4-09",
+      "repeat": 3,
+      "experience": "self_success",
+      "task_intent": "engage_goal",
+      "technical_failure": false,
+      "entered": true,
+      "independent_start": false,
+      "operation_started": false,
+      "help_sent": false,
+      "help_request_created": false,
+      "offline": false,
+      "left_pending": false,
+      "appointment": true,
+      "review_delay_hours": 1,
+      "plan_review_hour": null,
+      "post_outcome_review": "scheduled",
+      "drop": false,
+      "selected_strategy": "avoid",
+      "requested_strategy": "avoid",
+      "help_delivery": "not_requested",
+      "outcome": "avoid_without_attempt",
+      "receipt": null,
+      "status_after_hour": "deferred",
+      "raw_strategy_scores": {
+        "attempt_self_score": 0.25,
+        "seek_help_score": 0.5,
+        "avoid_score": 0.25
+      },
+      "rule_weights": {
+        "attempt_self": 0.052401746724890834,
+        "seek_help_then_attempt": 0.3842794759825328,
+        "avoid": 0.5633187772925764
+      },
+      "blended_weights": {
+        "attempt_self": 0.19072052401746725,
+        "seek_help_then_attempt": 0.46528384279475987,
+        "avoid": 0.34399563318777293
+      },
+      "samples": {
+        "strategy": {
+          "draw": 0.9122537852675857,
+          "decision_index": 1,
+          "final_weights": {
+            "attempt_self": 0.19072052401746725,
+            "seek_help_then_attempt": 0.46528384279475987,
+            "avoid": 0.34399563318777293
+          }
+        }
+      },
+      "needs": {
+        "social_need": 0.5,
+        "entertainment_need": 0.2,
+        "finance_need": 0.3,
+        "tool_need": 0.1,
+        "health_need": 0.4,
+        "habitual_check_need": 0.6,
+        "idle_browse_need": 0.1,
+        "avoidance_need": 0.2,
+        "no_app_need": 0.1
+      },
+      "appraisal": {
+        "perceived_task_difficulty": 61.0,
+        "perceived_task_risk": 41.0,
+        "felt_control": 21.0,
+        "expected_help_effectiveness": 41.0,
+        "task_value": 61.0,
+        "judge_confidence": 0.8
+      },
+      "completed": false,
+      "assisted_start": false,
+      "help_delivered": false,
+      "midway_exit": false,
+      "lower_avoid": true,
+      "initial_defer": false,
+      "initial_drop": false,
+      "ordinary_app": false,
+      "no_app": false,
+      "strategy_status": "ok",
+      "strategy_source": "hybrid_blended",
+      "requested_support_style": null,
+      "family_responded": null,
+      "family_response_style": null,
+      "family_proxy_completion_level": null,
+      "plan_reception": {
+        "first_choice": "engage_goal",
+        "first_parse_status": "ok",
+        "first_finish_reason": "stop",
+        "complete_json": true,
+        "echoed_input": false,
+        "repairs": []
+      },
+      "phone_valid": true,
+      "module_parse_statuses": {
+        "app_needs": [
+          "ok"
+        ],
+        "app_plan": [
+          "ok"
+        ],
+        "task_appraisal": [
+          "ok"
+        ],
+        "strategy": [
+          "ok"
+        ]
+      },
+      "displayed_actions": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:device_tool_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context",
+        "no_app",
+        "engage_goal@o1@open:health_service_context",
+        "drop_goal@o1"
+      ],
+      "menu_sha256": "ad41837652c32e016023301991e43d24dbd071ac6e96b24b85d34576d802fa4b",
+      "outcome_model": "appraisal_rule_v2",
+      "llm_weights": {
+        "attempt_self": 0.25,
+        "seek_help_then_attempt": 0.5,
+        "avoid": 0.25
+      },
+      "success_probability": 0.0,
+      "abandon_probability": 0.0,
+      "prior_episode_id": "earlier_clinic_booking_p03@2/83100",
+      "current_task_id": "clinic_followup_service_application_submission_3_3_540_32401",
+      "baseline_sha256": "3a21ee7254b4a77f678720d17c19fdad9131a0bb39d2c9577aea892ba8fe524d",
+      "inspected_stages": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1
+      },
+      "prior_episode_id_mentions_by_module_phase": {
+        "app_needs.initial": 1,
+        "app_plan.initial": 1,
+        "task_appraisal.initial": 1,
+        "strategy.initial": 1
+      },
+      "fixed_context_sha256": {
+        "app_needs": "158c1a6f38ba4b737ab4bce477259616fecd09878f73fb599a525824c6e91213",
+        "app_plan": "523820e4cddfebd65f78e721b396b6eee81c9e067842da6d702bde6e14755bf2",
+        "task_appraisal": "54d22cecc11808f5f7b5324be824f5cea131ead8758b4f3dec93b982fc73f86e",
+        "strategy": "209c5f6702bcd37b05c5808eb218f6a7962b0a0c915951ff36fc24301fdd87fd"
+      },
+      "actual_request_sha256": {
+        "app_needs": "7dfbf5ca7eccbc5591c464d6ac853a99f904ace88d5ebcd7b5a7c26da969d3a0",
+        "app_plan": "eee2420e9284c43486a7e07e9aa3fbaf9ff95679212a1c14c205677e512bfc6f",
+        "task_appraisal": "79dff2b0b5c4ec6e82c33ac6b7004a27c3e04d631ce56da9eea2ac7c3e54faee",
+        "strategy": "82c1cfc118842ed214d5695252b2bcca7d1bb23511f6a00a2dc3aae2d1ef3fe1"
+      },
+      "requests": {
+        "app_needs": 1,
+        "app_plan": 1,
+        "task_appraisal": 1,
+        "strategy": 1,
+        "retry_review": 1
+      },
+      "repairs": {},
+      "calls_sha256": "98c0de83a1532785cab939b702eb4f18d3f01532bc856e2ca7750cad736e0ac7"
+    }
+  ]
+}

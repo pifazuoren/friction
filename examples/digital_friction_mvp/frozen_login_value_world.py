@@ -223,7 +223,8 @@ async def _set_description(actor, case, text, *, location_information_source=Non
     return offer["template"]["task_id"]
 
 
-async def run_value_case(sim, frozen_dir, case, scenario, transport, trace_dir, *, guidance_condition=None):
+async def run_value_case(sim, frozen_dir, case, scenario, transport, trace_dir, *, guidance_condition=None,
+                         prepare_resident=None):
     """Run real resident.run()/forward() including downstream help and settlement, without writeback into the next probe."""
     from proto.activity_noticeboard import NOTICEBOARD_DESCRIPTIONS, NOTICEBOARD_SOURCE
     from proto.branch_replies import _identified
@@ -245,6 +246,7 @@ async def run_value_case(sim, frozen_dir, case, scenario, transport, trace_dir, 
     if trace_dir.exists() and any(trace_dir.glob("*.jsonl")):
         raise FileExistsError("Each probe requires its own empty trace directory")
     trace_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+    resident_context = await prepare_resident(actor, case) if prepare_resident else nullcontext()
     os.environ.update(PROTO_LLM_TRACE_DIR=str(trace_dir), PROTO_SCHEDULED_LOGIN_SCENARIO=scenario,
                       PROTO_NEEDS_SEES_ACTIONABLE_TASKS="true" if text else "false")
     source = NOTICEBOARD_SOURCE if scenario in NOTICEBOARD_DESCRIPTIONS else None
@@ -263,7 +265,7 @@ async def run_value_case(sim, frozen_dir, case, scenario, transport, trace_dir, 
             guidance_condition, actor.id, helper_id, task_id, case["day"]-1, case["hour"],
         ))
     await sim._message_dispatch()
-    with assignment:
+    with resident_context, assignment:
         await _identified(actor.run, actor.id)()
 
 
