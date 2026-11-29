@@ -43,6 +43,8 @@ def checkpoint_runtime(settings):
         runtime.pop("proto_pending_review_policy")
     if runtime.get("proto_hourly_confidence_contract") == "legacy_gate":
         runtime.pop("proto_hourly_confidence_contract")
+    if runtime.get("proto_noticeboard_target_contract") == "legacy_exact":
+        runtime.pop("proto_noticeboard_target_contract")
     for key in list(runtime):
         if key.endswith("_path") and runtime[key] and Path(runtime[key]).is_file():
             runtime[key] = _file_digest(runtime[key])

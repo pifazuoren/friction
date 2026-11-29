@@ -1,0 +1,25 @@
+{
+  "capture": "scheduled_login_20261129_024337_7e737b",
+  "strict_replay": "scheduled_login_20261129_095008_f9ba8a",
+  "checkpoint_sha256": "9208347c244513b9c5c7d890f7fa6b3efaa1012faa122edecd351000089c7bd5",
+  "source_verification": {
+    "parent_source_sha256": "6ef52cc3ed2c218fbb0bb5bdce28b85fd863162b4753779d4a6d24ac9b10e8c0",
+    "replay_source_sha256": "110dbbb24212e1374f061b9d6ff39ca32b72a9edf00dc6792ad6100206159888"
+  },
+  "inherited_noticeboard_contract": "legacy_exact",
+  "post_boundary_changes": {},
+  "reply_tape_sha256": "79cb250d57dc01953da965f327c9ba4845bedde7b6e11f85c66ed51f505d8ce6",
+  "residents": 10,
+  "matched_hours": 960,
+  "verified_model_exchanges": 2673,
+  "event_counts": {
+    "app_entry/entry": 960,
+    "app_needs/phone_use_resolution": 583,
+    "hourly_intention/hourly_intention": 960,
+    "hourly_intention/opportunity_published": 41
+  },
+  "model_replay": "all recorded exchanges consumed without a new model call",
+  "scope": "unchanged digital decision workflow, days 4 through 7",
+  "matched_daily_status_rows": 50,
+  "provider_http_requests": 0
+}

@@ -14,7 +14,7 @@ from .evidence import hourly_evidence_view
 from .evaluator import evaluate_selected_app_context_bundle_for_agent
 from .habit_memory import build_calibrated_intensity_profile, build_rollout_intensity_profile
 from .intention_contract import (
-    TASK_DISPOSITION_VERSION, actionable_task_families, has_actionable_target,
+    NOTICEBOARD_TARGET_CONTRACT, TASK_DISPOSITION_VERSION, actionable_task_families, has_actionable_target,
     intention_observation, with_actionable_task_facts,
 )
 from .needs import (
@@ -382,6 +382,7 @@ async def run_app_entry_rollout_hour(
     phone_use_needs_version: str = DEFAULT_PHONE_USE_NEEDS_VERSION,
     task_phone_policy: str = "combined",
     confidence_contract: str = "legacy_gate",
+    noticeboard_target_contract: str = NOTICEBOARD_TARGET_CONTRACT,
     needs_sees_actionable_tasks: bool = False,
     hourly_evidence_mode: str = "archived",
     paired_environment_seed: int | None = None,
@@ -503,7 +504,8 @@ async def run_app_entry_rollout_hour(
             timeout=int(timeout),
             retries=int(retries),
             json_attempts=int(json_attempts),
-            **({"compact_schema_version": TASK_DISPOSITION_VERSION} if separate else {}),
+            **({"compact_schema_version": TASK_DISPOSITION_VERSION,
+                "noticeboard_target_contract": noticeboard_target_contract} if separate else {}),
             confidence_contract=confidence_contract,
         )
     except HourlyIntentionPlanError:

@@ -9,14 +9,14 @@ if __package__:
     from .proto.retry_review import OPTIONAL_RETRY_REVIEW_VERSIONS, PERSISTENT_RETRY_REVIEW_VERSION, RETRY_REVIEW_VERSION
     from .proto.app_entry import (
         DEFAULT_PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V3, PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V5,
-        RESIDENT_DECISION_PLAN_VERSION,
+        NOTICEBOARD_TARGET_CONTRACT, RESIDENT_DECISION_PLAN_VERSION,
     )
 else:
     from proto.runtime import SCHEDULED_LOGIN_SCENARIOS
     from proto.retry_review import OPTIONAL_RETRY_REVIEW_VERSIONS, PERSISTENT_RETRY_REVIEW_VERSION, RETRY_REVIEW_VERSION
     from proto.app_entry import (
         DEFAULT_PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V3, PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V5,
-        RESIDENT_DECISION_PLAN_VERSION,
+        NOTICEBOARD_TARGET_CONTRACT, RESIDENT_DECISION_PLAN_VERSION,
     )
 
 
@@ -190,6 +190,7 @@ class RuntimeConfig:
     proto_goal_continuity: str
     proto_pending_review_policy: str
     proto_hourly_confidence_contract: str
+    proto_noticeboard_target_contract: str
     proto_task_phone_policy: str
     proto_hourly_intention_mode: str
     proto_hourly_intention_max_defer_hours: int
@@ -602,6 +603,9 @@ def load_runtime_config() -> RuntimeConfig:
     ):
         raise ValueError("Persistent goals require the resident opportunity plan")
     task_phone_policy = os.getenv("PROTO_TASK_PHONE_POLICY", "combined").strip()
+    noticeboard_contract = os.getenv("PROTO_NOTICEBOARD_TARGET_CONTRACT", NOTICEBOARD_TARGET_CONTRACT).strip()
+    if noticeboard_contract not in {"legacy_exact", NOTICEBOARD_TARGET_CONTRACT}:
+        raise ValueError("Unknown PROTO_NOTICEBOARD_TARGET_CONTRACT")
     pending_review_policy = os.getenv("PROTO_PENDING_REVIEW_POLICY", "every_hour").strip()
     if pending_review_policy not in {"every_hour", "event_v1"}:
         raise ValueError("Unknown PROTO_PENDING_REVIEW_POLICY")
@@ -1040,6 +1044,7 @@ def load_runtime_config() -> RuntimeConfig:
         proto_goal_continuity=goal_continuity,
         proto_pending_review_policy=pending_review_policy,
         proto_hourly_confidence_contract=confidence_contract,
+        proto_noticeboard_target_contract=noticeboard_contract,
         proto_task_phone_policy=task_phone_policy,
         proto_hourly_intention_mode=hourly_intention_mode,
         proto_hourly_intention_max_defer_hours=max_defer_hours,

@@ -1,0 +1,32 @@
+{
+  "run": "scheduled_login_20261129_024337_7e737b",
+  "archived_source_sha256": "6ef52cc3ed2c218fbb0bb5bdce28b85fd863162b4753779d4a6d24ac9b10e8c0",
+  "noticeboard_target_contract": "menu_target_v1",
+  "person_hours": 960,
+  "offline_accepted_hours": 938,
+  "historical": {
+    "noticeboard_receipts": 23,
+    "plan_calls": 1293,
+    "accepted_hours": 619,
+    "accepted_at_initial": 611,
+    "accepted_hours_unchanged": 619,
+    "accepted_at_repair": 8,
+    "hours_without_plan_call": 8
+  },
+  "revised_offline": {
+    "accepted_at_initial": 930,
+    "accepted_with_archived_repair": 8,
+    "other_plan_failure": 2,
+    "target_still_unspecified": 12,
+    "upstream_no_plan": 8
+  },
+  "bare_noticeboard": {
+    "unique_first_answers": 319,
+    "accepted_with_identical_other_fields": 319,
+    "ambiguous_first_answers": 12,
+    "archived_followups_checked": 12,
+    "distinct_person_target_ids": 24,
+    "people_with_unique_matches": 9
+  },
+  "execution": "Each archived hour was decoded independently, using original answers and menus. Historical follow-ups came from the old prompt. No model calls, receipts or new trajectories were generated."
+}

@@ -11,6 +11,7 @@ from typing import Any
 
 from ..activity_noticeboard import has_noticeboard
 from ..hourly_intention import GOAL_HISTORY_FIELDS, INACTIVE_GOAL_STATUSES
+from . import NOTICEBOARD_TARGET_CONTRACT
 from .needs import strongest_need
 from .wire import parse_compact_reply, response_fields as _response_fields
 from .types import ACTIONABLE_APP_CONTEXTS, APP_CONTEXT_SET
@@ -640,12 +641,30 @@ def _action_fields(token: Any) -> dict | None:
     return fields
 
 
+def noticeboard_target_options(body: dict) -> list[str]:
+    """Only versioned task menus permit binding an omitted noticeboard target."""
+    if "noticeboard_target_contract" not in body:
+        return []
+    if (body["schema_version"] != TASK_DISPOSITION_VERSION
+            or body["noticeboard_target_contract"] != NOTICEBOARD_TARGET_CONTRACT):
+        raise ValueError("invalid noticeboard target contract")
+    if not isinstance(body.get("actions"), list) or any(not isinstance(token, str) for token in body["actions"]):
+        raise ValueError("invalid noticeboard action menu")
+    return [token for token in body["actions"] if token.startswith("check_noticeboard@")]
+
+
+def noticeboard_target_facts(body: dict, options: list[str]) -> dict:
+    return {alias: fact for alias, _, fact in _actionable_targets(body["inputs"])
+            if f"check_noticeboard@{alias}" in options}
+
+
 def compact_intent(raw: dict, body: dict) -> dict:
     version = body["schema_version"]
     if version not in COMPACT_PLAN_VERSIONS:
         raise ValueError("unsupported compact Plan schema version")
     if "task_menu_order" in body and (body["task_menu_order"] is None or version != TASK_DISPOSITION_VERSION):
         raise ValueError("invalid task menu order contract")
+    board_targets = noticeboard_target_options(body)
     if version != COMPACT_PLAN_V2:
         menu = compact_menu(body["inputs"], version, body["channels"],
                             phone_use_decision=body.get("digital_needs", {}).get("phone_use_decision"),
@@ -654,6 +673,10 @@ def compact_intent(raw: dict, body: dict) -> dict:
             raise ValueError(
                 "action menu is inconsistent with the observed targets or windows"
             )
+        if raw["action"] == "check_noticeboard" and board_targets:
+            if len(board_targets) > 1:
+                raise ValueError("check_noticeboard requires the resident to identify one of several targets")
+            raw = {**raw, "action": board_targets[0]}
         return _v3_intent(raw, body)
     token = raw["action"]
     if token not in body["actions"] or token not in _v2_actions(body["inputs"]):
@@ -762,6 +785,19 @@ def read_compact_statement(raw_text: str, request_body: dict) -> dict:
                     choice["next_review_at_sim_hour"] = fields["review"]
 
     embedded = fields.get("intent")
+    if (isinstance(action, str) and choice and choice.get("kind") == "check_noticeboard"
+            and noticeboard_target_options(request_body)):
+        # An extra structured field can contain an explicit, conflicting commitment.
+        # Removing it in a format repair must not turn the conflict into a valid choice.
+        asserted = dict(choice, target=action.partition("@")[2] or None, review=None)
+        nested = embedded
+        if nested is None and "intent" in partial:
+            nested, _, repeated = _response_fields(partial["intent"])
+            ambiguous = ambiguous or repeated
+        for item in (fields, nested if isinstance(nested, dict) else {}):
+            if any(item.get(key) is not None and item[key] != asserted.get(key)
+                   for key in ("kind", "goal_id", "opportunity_id", "next_review_at_sim_hour", "target", "review")):
+                ambiguous = True
     if v3 and action and choice and isinstance(embedded, dict):
         ambiguous = (
             ambiguous
@@ -877,7 +913,12 @@ def read_compact_statement(raw_text: str, request_body: dict) -> dict:
 
 
 def compact_repair_locks(statement: dict, body: dict) -> tuple[dict, str | None]:
-    """Preserve every identified commitment except a V8 field the menu can resolve."""
+    """Preserve stated commitments; the menu controls which omitted details may be filled."""
+    board_targets = noticeboard_target_options(body)
+    if not statement["ambiguous"] and board_targets and statement["action"] == "check_noticeboard":
+        return {**statement, "action": None, "noticeboard_actions": board_targets}, "noticeboard_target_and_format"
+    if board_targets and statement["action"] in board_targets:
+        return {**statement, "noticeboard_actions": [statement["action"]]}, None
     if body["schema_version"] != COMPACT_PLAN_V8 or statement["ambiguous"]:
         return statement, None
     action = statement["action"]
@@ -909,6 +950,14 @@ def compact_repair_locks(statement: dict, body: dict) -> tuple[dict, str | None]
 
 
 def compact_repair_changed(first: dict, repaired: dict) -> bool:
+    if "noticeboard_actions" in first:
+        options = first["noticeboard_actions"]
+        token = repaired["action"]
+        if token not in options and not (len(options) == 1 and token == "check_noticeboard"):
+            return True
+        reason = first["choice"].get("reason")
+        if isinstance(reason, str) and 1 <= len(reason.strip()) <= 240 and reason != (repaired["choice"] or {}).get("reason"):
+            return True
     check_fields = ["active", "activity", "additional_activity"]
     if not first["complete_defer_token"]:
         check_fields.append("action")

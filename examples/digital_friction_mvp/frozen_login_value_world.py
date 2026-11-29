@@ -29,6 +29,7 @@ def _file_hash(path):
 
 def _configure(control, scratch, source_hash):
     settings = dict(_read(control / "resolved_config.json")["settings"])
+    settings.setdefault("PROTO_NOTICEBOARD_TARGET_CONTRACT", "legacy_exact")
     for name in list(os.environ):
         if name.startswith(("PROTO_", "PARALLEL_")) or name.lower() in ("http_proxy", "https_proxy", "all_proxy"):
             del os.environ[name]
@@ -85,7 +86,7 @@ async def _capture(sim):
                 engine=_engine_state(sim), worker=capture_worker_state(), experiment_rng=main.RNG.getstate())
 
 
-async def build_freeze(study, output):
+async def build_freeze(study, output, slots=SLOTS):
     """Replay all archived D4–D7 requests offline. Capture before dispatch or actor actions."""
     control = Path((study / "control.path").read_text().strip())
     cfg = _read(control / "resolved_config.json")
@@ -111,7 +112,7 @@ async def build_freeze(study, output):
 
     if not Path(main.__file__).is_relative_to(sources):
         raise ValueError("Unchanged replay must run from the archived decision code in a fresh process")
-    cases = [_case(*slot) for slot in SLOTS]
+    cases = [_case(*slot) for slot in slots]
     clocks = {(c["day"], c["hour"]): c["snapshot"] for c in cases}
     day3 = _read(checkpoint)
     if day3["sha256"] != _digest(day3["data"]):
@@ -145,7 +146,7 @@ async def build_freeze(study, output):
 
 
 @asynccontextmanager
-async def open_value_world(frozen_dir, scratch_dir):
+async def open_value_world(frozen_dir, scratch_dir, *, noticeboard_target_contract=None):
     """Initialize current production actors and native helper bindings exactly once."""
     frozen_dir, scratch_dir = Path(frozen_dir), Path(scratch_dir)
     manifest = _read(frozen_dir / "manifest.json")
@@ -155,6 +156,8 @@ async def open_value_world(frozen_dir, scratch_dir):
         named_hashes = [(name, _file_hash(REPO / name)) for name in sorted(archive.namelist())]
     fingerprint = sha256(json.dumps(named_hashes, separators=(",", ":")).encode()).hexdigest()
     _configure(control, scratch_dir, fingerprint)
+    if noticeboard_target_contract is not None:
+        os.environ["PROTO_NOTICEBOARD_TARGET_CONTRACT"] = noticeboard_target_contract
     import main
     if Path(main.__file__).resolve() != EXAMPLE / "main.py":
         raise ValueError("Counterfactual probes must run with current production code")

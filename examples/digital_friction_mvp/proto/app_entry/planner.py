@@ -18,6 +18,7 @@ from .intention_contract import (
     COMPACT_PLAN_V8,
     COMPACT_PLAN_V9,
     TASK_DISPOSITION_VERSION,
+    NOTICEBOARD_TARGET_CONTRACT,
     ACTIONABLE_CHANNEL_VERSIONS,
     DAILY_OPENING_VERSIONS,
     COMPACT_PLAN_VERSIONS,
@@ -26,6 +27,8 @@ from .intention_contract import (
     assigned_task_menu_order,
     compact_menu,
     compact_intent,
+    noticeboard_target_options,
+    noticeboard_target_facts,
     compact_needs,
     compact_observation,
     compact_repair_changed,
@@ -514,9 +517,53 @@ def decode_compact_plan(raw: dict, request_body: dict) -> dict:
     return plan
 
 
+def noticeboard_target_question(original: str, body: dict) -> dict | None:
+    """Ask for a target only if the archived first answer has no other validation error."""
+    options = noticeboard_target_options(body)
+    if len(options) < 2:
+        return None
+    first = parse_compact_reply(original)
+    if first is None or first.get("action") != "check_noticeboard":
+        return None
+    try:
+        # Validate all other fields against a legal token. This never executes or selects a target.
+        decode_compact_plan({**first, "action": options[0]}, body)
+    except ValueError:
+        return None
+    facts = noticeboard_target_facts(body, options)
+    return {
+        "schema_version": body["schema_version"],
+        "noticeboard_target_contract": body["noticeboard_target_contract"],
+        "repair_field": "noticeboard_target",
+        "actions": options,
+        "targets": {alias: body["targets"][alias] for alias in facts},
+        "target_facts": facts,
+        "previous_reason": first["reason"],
+        "current_sim_hour": body["inputs"]["monotonic_sim_hour"],
+    }
+
+
+def complete_noticeboard_target(original: dict, reply: dict, question: dict) -> dict:
+    if "target" in reply:
+        alias = reply["target"]
+        if set(reply) != {"target"} or not isinstance(alias, str) or alias not in question["targets"]:
+            raise ValueError("clarification must give exactly one listed noticeboard target alias")
+        return {**original, "action": f"check_noticeboard@{alias}"}
+    token = reply.get("action")
+    if token not in question["actions"]:
+        raise ValueError("clarification requires one listed noticeboard target")
+    completed = {**original, "action": token}
+    if set(reply) == {"action"}:
+        return completed
+    if task_disposition_fields(reply) != task_disposition_fields(completed):
+        raise ValueError("clarification changed fields other than the noticeboard target")
+    return reply
+
+
 def _compact_plan_prompt(
     input_payload, needs, candidates, cap, confidence_floor, calibrated, version,
     include_pending_review_notice, pending_review_notice_version, confidence_contract="legacy_gate",
+    noticeboard_target_contract=NOTICEBOARD_TARGET_CONTRACT,
 ):
     observation = compact_observation(input_payload)
     channels = sorted(candidates)
@@ -571,7 +618,11 @@ def _compact_plan_prompt(
             "最后四项各填一个 0 至 1 的数值。输入的人物资料和选项只用于作决定。"
         )
         if any(token.startswith("check_noticeboard@") for token in body["actions"]):
-            system += "check_noticeboard 表示现在步行去公告栏查看这项活动的地点。"
+            if noticeboard_target_contract == "legacy_exact":
+                system += "check_noticeboard 表示现在步行去公告栏查看这项活动的地点。"
+            else:
+                body["noticeboard_target_contract"] = noticeboard_target_contract
+                system += "如果决定步行去公告栏，请从 actions 复制所选事项完整的 check_noticeboard@编号 代号。"
         if observation.get("pending_review_policy") == "event_v1":
             system += ("先留着会把这次列出的待办暂时收好。到了约定时间或出现相关线索时才会再提。"
                        "reconsideration_cues 记录本次重新看到事项的缘由，如家人刚有空、"
@@ -635,6 +686,7 @@ class DigitalAppEntryPlanBlock:
         include_pending_review_notice: bool = True,
         pending_review_notice_version: str = PENDING_REVIEW_NOTICE_VERSION,
         confidence_contract: str = "legacy_gate",
+        noticeboard_target_contract: str = NOTICEBOARD_TARGET_CONTRACT,
     ) -> AppEntryPlanResult:
         if not isinstance(needs, DigitalNeedsResult):
             raise ValueError("needs must be a DigitalNeedsResult")
@@ -669,6 +721,8 @@ class DigitalAppEntryPlanBlock:
             version = compact_schema_version
         if confidence_contract not in {"legacy_gate", "annotate_v1"}:
             raise ValueError("unknown hourly confidence contract")
+        if noticeboard_target_contract not in {"legacy_exact", NOTICEBOARD_TARGET_CONTRACT}:
+            raise ValueError("unknown noticeboard target contract")
         if confidence_contract == "annotate_v1" and (
             prompt_version != RESIDENT_DECISION_PLAN_VERSION or not with_intent
             or version not in {COMPACT_PLAN_V9, TASK_DISPOSITION_VERSION}
@@ -725,6 +779,7 @@ class DigitalAppEntryPlanBlock:
                     include_pending_review_notice,
                     pending_review_notice_version,
                     confidence_contract,
+                    noticeboard_target_contract,
                 )
             )
         else:
@@ -758,6 +813,8 @@ class DigitalAppEntryPlanBlock:
         }
 
         statements = {}
+        target_question = None
+        original_for_target = None
         if confidence_contract == "annotate_v1":
             audit.update(confidence_contract=confidence_contract, low_confidence_threshold=confidence_floor)
 
@@ -771,10 +828,23 @@ class DigitalAppEntryPlanBlock:
                 for key in ("opened_channel", "additional_activity"):
                     audit[prefix + key] = statement[key]
             if phase == "repair":
-                locked, _ = compact_repair_locks(statements["initial"], user_payload)
-                audit["repair_changed_choice"] = compact_repair_changed(locked, statement)
+                if target_question is None:
+                    locked, _ = compact_repair_locks(statements["initial"], user_payload)
+                    audit["repair_changed_choice"] = compact_repair_changed(locked, statement)
 
         def repair_dialog(raw: str, error: str) -> list[dict]:
+            nonlocal target_question, original_for_target
+            target_question = noticeboard_target_question(raw, user_payload)
+            if target_question is not None:
+                original_for_target = parse_compact_reply(raw)
+                audit["repair_field"] = "noticeboard_target"
+                return [
+                    {"role": "system", "content": (
+                        "你已决定步行去公告栏。请只说明你刚才指的是哪件待办。根据 target_facts，"
+                        "从 targets 的键中复制所选事项的编号，只回答一个包含 target 字段的 JSON 对象。"
+                    )},
+                    {"role": "user", "content": json.dumps(target_question, ensure_ascii=False)},
+                ]
             initial, repair_field = compact_repair_locks(
                 statements["initial"], user_payload
             )
@@ -789,6 +859,8 @@ class DigitalAppEntryPlanBlock:
                 "actions": user_payload["actions"],
                 "targets": user_payload["targets"],
                 "defer_options": user_payload["defer_options"],
+                **({"noticeboard_target_contract": user_payload["noticeboard_target_contract"]}
+                   if "noticeboard_target_contract" in user_payload else {}),
                 **({"task_menu_order": user_payload["task_menu_order"]} if "task_menu_order" in user_payload else {}),
                 "channels": user_payload["channels"],
                 "exposures_if_active" if calibrated else "exposure_cap": cap,
@@ -801,6 +873,12 @@ class DigitalAppEntryPlanBlock:
                 audit["repair_field"] = repair_field
                 if repair_field == "required_opening":
                     instruction = "保留原先的行为、目标、使用量和评分。请按 preserve.action 补全唯一的必需频道。"
+                elif repair_field == "noticeboard_target_and_format":
+                    repair["noticeboard_actions"] = initial["noticeboard_actions"]
+                    instruction = (
+                        "你已决定查公告栏。请从 noticeboard_actions 选择对应事项的完整代号，"
+                        "补齐原回答的缺漏格式，保留原先已经给出的理由、使用量和评分。"
+                    )
                 else:
                     instruction = (
                         "保留原先的延期行为、目标、使用量和评分。原先的复查时间超出范围，"
@@ -851,6 +929,13 @@ class DigitalAppEntryPlanBlock:
                         "format repair changed an identifiable or ambiguous decision, activity, review time, or score"
                     )
                     return None, "changed_intent_on_repair"
+                if target_question is not None:
+                    try:
+                        raw = complete_noticeboard_target(original_for_target, raw, target_question)
+                    except ValueError as exc:
+                        audit["repair_changed_choice"] = True
+                        audit["last_validation_error"] = str(exc)
+                        return None, "invalid_intent"
                 try:
                     decoded = decode_compact_plan(raw, user_payload)
                 except ValueError as exc:
@@ -862,6 +947,10 @@ class DigitalAppEntryPlanBlock:
                     )
                 if version in OPENING_TOKEN_VERSIONS:
                     audit["accepted_opened_channel"] = stated_open_channel(raw["action"], user_payload)
+                if raw["action"] == "check_noticeboard" and noticeboard_target_options(user_payload):
+                    audit["noticeboard_target_resolution"] = "unique_option"
+                elif audit.get("repair_field") in {"noticeboard_target", "noticeboard_target_and_format"}:
+                    audit["noticeboard_target_resolution"] = "clarified"
                 if confidence_contract == "annotate_v1":
                     audit.update(plan_confidence=decoded["confidence"], low_confidence=decoded["low_confidence"])
                 return decoded, "ok"

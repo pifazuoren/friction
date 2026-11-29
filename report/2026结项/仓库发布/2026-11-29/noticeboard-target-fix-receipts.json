@@ -1,0 +1,129 @@
+{
+  "source_run": "scheduled_login_20261129_024337_7e737b",
+  "frozen_checkpoint_sha256": "9208347c244513b9c5c7d890f7fa6b3efaa1012faa122edecd351000089c7bd5",
+  "matched_parent_exchanges": 2673,
+  "new_model_calls": 0,
+  "cases": [
+    {
+      "person_hour": "P01-D4-09",
+      "previous_action": null,
+      "actual_action": "check_noticeboard",
+      "board_targets": 1,
+      "plan_replies": 1,
+      "verified_receipt": true,
+      "place": "社区活动中心一楼大厅",
+      "round_trip_minutes": 15,
+      "ordinary_phone_reply_unavailable": true
+    },
+    {
+      "person_hour": "P02-D4-09",
+      "previous_action": "check_noticeboard",
+      "actual_action": "check_noticeboard",
+      "board_targets": 1,
+      "plan_replies": 1,
+      "verified_receipt": true,
+      "place": "社区活动中心一楼大厅",
+      "round_trip_minutes": 15,
+      "ordinary_phone_reply_unavailable": false
+    },
+    {
+      "person_hour": "P03-D4-09",
+      "previous_action": null,
+      "actual_action": "check_noticeboard",
+      "board_targets": 1,
+      "plan_replies": 1,
+      "verified_receipt": true,
+      "place": "社区活动中心一楼大厅",
+      "round_trip_minutes": 15,
+      "ordinary_phone_reply_unavailable": true
+    },
+    {
+      "person_hour": "P04-D4-09",
+      "previous_action": null,
+      "actual_action": "check_noticeboard",
+      "board_targets": 1,
+      "plan_replies": 1,
+      "verified_receipt": true,
+      "place": "社区活动中心一楼大厅",
+      "round_trip_minutes": 15,
+      "ordinary_phone_reply_unavailable": true
+    },
+    {
+      "person_hour": "P05-D4-09",
+      "previous_action": null,
+      "actual_action": "check_noticeboard",
+      "board_targets": 1,
+      "plan_replies": 1,
+      "verified_receipt": true,
+      "place": "社区活动中心一楼大厅",
+      "round_trip_minutes": 15,
+      "ordinary_phone_reply_unavailable": true
+    },
+    {
+      "person_hour": "P06-D4-09",
+      "previous_action": null,
+      "actual_action": "check_noticeboard",
+      "board_targets": 1,
+      "plan_replies": 1,
+      "verified_receipt": true,
+      "place": "社区活动中心一楼大厅",
+      "round_trip_minutes": 15,
+      "ordinary_phone_reply_unavailable": true
+    },
+    {
+      "person_hour": "P07-D4-09",
+      "previous_action": null,
+      "actual_action": "check_noticeboard",
+      "board_targets": 1,
+      "plan_replies": 1,
+      "verified_receipt": true,
+      "place": "社区活动中心一楼大厅",
+      "round_trip_minutes": 15,
+      "ordinary_phone_reply_unavailable": true
+    },
+    {
+      "person_hour": "P08-D4-09",
+      "previous_action": "check_noticeboard",
+      "actual_action": "check_noticeboard",
+      "board_targets": 1,
+      "plan_replies": 1,
+      "verified_receipt": true,
+      "place": "社区活动中心一楼大厅",
+      "round_trip_minutes": 15,
+      "ordinary_phone_reply_unavailable": false
+    },
+    {
+      "person_hour": "P09-D4-09",
+      "previous_action": null,
+      "actual_action": "check_noticeboard",
+      "board_targets": 1,
+      "plan_replies": 1,
+      "verified_receipt": true,
+      "place": "社区活动中心一楼大厅",
+      "round_trip_minutes": 15,
+      "ordinary_phone_reply_unavailable": false
+    },
+    {
+      "person_hour": "P10-D4-09",
+      "previous_action": "check_noticeboard",
+      "actual_action": "check_noticeboard",
+      "board_targets": 1,
+      "plan_replies": 1,
+      "verified_receipt": true,
+      "place": "社区活动中心一楼大厅",
+      "round_trip_minutes": 15,
+      "ordinary_phone_reply_unavailable": false
+    },
+    {
+      "person_hour": "P06-D5-09",
+      "previous_action": null,
+      "actual_action": null,
+      "board_targets": 2,
+      "plan_replies": 2,
+      "verified_receipt": false,
+      "place": null,
+      "round_trip_minutes": null,
+      "ordinary_phone_reply_unavailable": false
+    }
+  ]
+}

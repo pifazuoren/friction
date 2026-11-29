@@ -27,7 +27,12 @@ from proto.app_entry.intention_contract import (
     stated_channels,
     validate_intent,
 )
-from proto.app_entry.planner import decode_compact_plan, sanitize_app_entry_plan_payload
+from proto.app_entry.planner import (
+    complete_noticeboard_target,
+    decode_compact_plan,
+    noticeboard_target_question,
+    sanitize_app_entry_plan_payload,
+)
 from proto.llm_psychology import _extract_json_object
 
 
@@ -88,11 +93,15 @@ def decode_received_plan(raw, original, payload, compact):
     if output is None:
         raise ValueError("no parseable Plan reply")
     if compact:
-        if original is not None and compact_repair_changed(
-            compact_repair_locks(read_compact_statement(original, payload), payload)[0],
-            read_compact_statement(raw, payload),
-        ):
-            raise ValueError("repair changed a stated action, target or activity")
+        if original is not None:
+            question = noticeboard_target_question(original, payload)
+            if question is not None:
+                output = complete_noticeboard_target(parse_compact_reply(original), output, question)
+            elif compact_repair_changed(
+                compact_repair_locks(read_compact_statement(original, payload), payload)[0],
+                read_compact_statement(raw, payload),
+            ):
+                raise ValueError("repair changed a stated action, target or activity")
         return decode_compact_plan(output, payload)
 
     if original is not None:
@@ -115,11 +124,18 @@ def decode_received_plan(raw, original, payload, compact):
 def check_compact_repair_request(call, original, initial_payload):
     """Check the separately transmitted correction against the decision it purports to repair."""
     repair = request_payload(call)
+    question = noticeboard_target_question(original, initial_payload)
+    if question is not None:
+        if repair != question:
+            raise ValueError("noticeboard clarification changed the available targets or resident's context")
+        return
     before, repair_field = compact_repair_locks(
         read_compact_statement(original, initial_payload), initial_payload
     )
     if repair.get("repair_field") != repair_field:
         raise ValueError("repair prompt does not identify the permitted correction")
+    if repair_field == "noticeboard_target_and_format" and repair.get("noticeboard_actions") != before["noticeboard_actions"]:
+        raise ValueError("repair prompt changed the eligible noticeboard targets")
     locked = {
         k: before[k]
         for k in ("action", "choice", "active", "activity")
@@ -130,7 +146,8 @@ def check_compact_repair_request(call, original, initial_payload):
         if "exposures_if_active" in initial_payload
         else "exposure_cap"
     )
-    constraint_keys = ["actions", "channels", volume, "minimum_confidence", "confidence_contract", "low_confidence_threshold"]
+    constraint_keys = ["actions", "channels", volume, "minimum_confidence", "confidence_contract", "low_confidence_threshold",
+                       "noticeboard_target_contract"]
     version = initial_payload["schema_version"]
     if version in COMPACT_PLAN_VERSIONS and version != COMPACT_PLAN_V2:
         constraint_keys.extend(("schema_version", "targets", "defer_options", "task_menu_order"))
@@ -211,6 +228,7 @@ def check_plan_calls(rows, route):
         raise ValueError("actual Plan observation differs from routing")
     originals = []
     accepted = None
+    expected_board_resolution = None
     for index, call in enumerate(calls):
         if index and compact:
             check_compact_repair_request(call, originals[0], payload)
@@ -256,6 +274,15 @@ def check_plan_calls(rows, route):
         ):
             raise ValueError("recorded confidence or uncertainty flag differs from the accepted reply")
         accepted = decoded["intent"]
+        if "noticeboard_target_contract" in payload and accepted["kind"] == "check_noticeboard":
+            if parse_compact_reply(raw).get("action") == "check_noticeboard":
+                expected_board_resolution = "unique_option"
+            elif index and read_compact_statement(originals[0], payload)["action"] == "check_noticeboard":
+                expected_board_resolution = "clarified"
+    if "noticeboard_target_contract" in payload:
+        validation = [event for event in events if event["kind"] == "intent_validation"]
+        if len(validation) != 1 or validation[0].get("noticeboard_target_resolution") != expected_board_resolution:
+            raise ValueError("recorded noticeboard target resolution differs from the actual model replies")
     if contract == "annotate_v1" and accepted is None and any(k in route for k in ("low_confidence", "plan_confidence")):
         raise ValueError("a rejected decision was assigned an accepted confidence score")
     choices = []

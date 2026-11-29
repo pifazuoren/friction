@@ -19,7 +19,7 @@ from config_runtime import load_runtime_config
 from proto.runtime import SCHEDULED_LOGIN_SCENARIOS
 from proto.app_entry import (
     DEFAULT_PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V3, PHONE_USE_NEEDS_VERSION, PHONE_USE_NEEDS_V5,
-    RESIDENT_DECISION_PLAN_VERSION,
+    NOTICEBOARD_TARGET_CONTRACT, RESIDENT_DECISION_PLAN_VERSION,
 )
 from proto.app_entry.bundle_loader import get_replay_source
 
@@ -107,12 +107,13 @@ def use_shuffled_reference(settings, directory, seed):
     return config, replay, device
 
 
-def pending_review_policy(args):
+def pending_review_policy(args, saved_runtime=None):
     if args.pending_review_policy is not None:
         return args.pending_review_policy
     if args.resume_day3:
-        checkpoint = json.loads(args.resume_day3.read_bytes())
-        return checkpoint["data"]["design"]["runtime"].get("proto_pending_review_policy", "every_hour")
+        if saved_runtime is None:
+            saved_runtime = json.loads(args.resume_day3.read_bytes())["data"]["design"]["runtime"]
+        return saved_runtime.get("proto_pending_review_policy", "every_hour")
     if args.goal_continuity == "persistent" and args.task_phone_policy == "separate":
         return "event_v1"
     return "every_hour"
@@ -217,7 +218,8 @@ def main():
         parser.error("use the history-shuffle control in the natural window")
     if args.paired_environment_seed is not None and not args.scheduled_login:
         parser.error("--paired-environment-seed requires --scheduled-login")
-    pending_review = pending_review_policy(args)
+    saved_runtime = json.loads(args.resume_day3.read_bytes())["data"]["design"]["runtime"] if args.resume_day3 else None
+    pending_review = pending_review_policy(args, saved_runtime)
     if pending_review == "event_v1" and (args.goal_continuity != "persistent" or args.task_phone_policy != "separate"):
         parser.error("event_v1 requires --goal-continuity persistent and --task-phone-policy separate")
     os.chdir(ROOT)
@@ -227,6 +229,10 @@ def main():
             del os.environ[key]
     days = args.days or (5 if args.scheduled_login else 7)
     settings = SETTINGS.copy()
+    settings["PROTO_NOTICEBOARD_TARGET_CONTRACT"] = (
+        saved_runtime.get("proto_noticeboard_target_contract", "legacy_exact") if saved_runtime is not None
+        else NOTICEBOARD_TARGET_CONTRACT
+    )
     if args.capture_day3 or args.resume_day3:
         settings["ECONOMY_BLOCK_ENABLED"] = "0"
         for value, key in ((args.capture_day3, "PROTO_CAPTURE_DAY3"), (args.resume_day3, "PROTO_RESUME_DAY3"),

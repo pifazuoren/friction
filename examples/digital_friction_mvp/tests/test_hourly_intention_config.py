@@ -9,11 +9,14 @@ import run_social_memory_week as week
 from config_runtime import load_runtime_config
 
 
-@pytest.mark.parametrize(("days_option", "total_days", "arm"), [
-    ([], 5, None), (["--days", "5"], 5, None), (["--days", "7"], 7, "standard"),
+@pytest.mark.parametrize(("days_option", "total_days", "arm", "saved", "board_contract"), [
+    ([], 5, None, None, "menu_target_v1"), (["--days", "5"], 5, None, None, "menu_target_v1"),
+    (["--days", "7"], 7, "standard", None, "menu_target_v1"),
+    (["--days", "7"], 7, "standard", {}, "legacy_exact"),
+    (["--days", "7"], 7, "standard", {"proto_noticeboard_target_contract": "menu_target_v1"}, "menu_target_v1"),
 ])
 def test_week_launcher_replaces_stale_overrides_before_agent_configuration(tmp_path, monkeypatch, days_option,
-                                                                           total_days, arm):
+                                                                           total_days, arm, saved, board_contract):
     # --check stops before credentials, experiment creation or model access.
     data = tmp_path / "data"
     data.mkdir()
@@ -27,6 +30,11 @@ def test_week_launcher_replaces_stale_overrides_before_agent_configuration(tmp_p
     monkeypatch.setitem(week.SETTINGS, "PROTO_TASK_OCCURRENCE_PRIOR_PATH", str(data / "prior.json"))
     monkeypatch.setenv("PROTO_HOURLY_INTENTION_MODE", "stale")
     monkeypatch.setenv("PROTO_LOGIN_DIFFICULTY_ARM", "elevated")
+    monkeypatch.setenv("PROTO_NOTICEBOARD_TARGET_CONTRACT", "stale")
+    if saved is not None:
+        checkpoint = tmp_path / "day3.json"
+        checkpoint.write_text(json.dumps({"data": {"design": {"runtime": saved}}}))
+        days_option = [*days_option, "--resume-day3", str(checkpoint)]
     monkeypatch.setattr(sys, "argv", ["week", "--scheduled-login", "--check", "--hourly-intention-mode",
                                       "opportunity_v1", "--max-defer-hours", "12", "--paired-environment-seed", "0",
                                       *days_option])
@@ -44,6 +52,7 @@ def test_week_launcher_replaces_stale_overrides_before_agent_configuration(tmp_p
     assert config.proto_paired_environment_seed == 0
     assert config.proto_scheduled_login_hour == 9
     assert config.proto_login_difficulty_arm == arm
+    assert config.proto_noticeboard_target_contract == board_contract
     assert int(week.os.environ["STAGE_DAYS"]) == total_days
     assert not (data / "runs").exists()
 

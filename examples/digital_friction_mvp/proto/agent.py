@@ -29,7 +29,7 @@ from .bayesian_policy_lite import (
     update_bayesian_policy_memory,
 )
 from .compat import apply_compatibility_updates
-from .app_entry import RESIDENT_DECISION_PLAN_VERSION
+from .app_entry import NOTICEBOARD_TARGET_CONTRACT, RESIDENT_DECISION_PLAN_VERSION
 from .app_entry.bundle import HourlyAppEntryBundle
 from .app_entry.bundle_loader import simulation_day_to_talkingdata_day
 from .app_entry.habit_memory import (
@@ -2361,6 +2361,7 @@ class DigitalHelplessnessAgent(SocietyAgent):
                     existing_task_pending=task is not None,
                     task_phone_policy=getattr(runtime_config, "proto_task_phone_policy", "combined"),
                     confidence_contract=confidence_contract,
+                    noticeboard_target_contract=getattr(runtime_config, "proto_noticeboard_target_contract", NOTICEBOARD_TARGET_CONTRACT),
                     **intention_args,
                 )
                 if ledger is not None:

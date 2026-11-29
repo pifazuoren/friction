@@ -176,3 +176,13 @@ def test_pending_policy_defaults_for_new_week_and_for_existing_checkpoint(tmp_pa
         assert world.continuation_changes(baseline, variant) == {key: {"control": before, "treatment": after}}
         with pytest.raises(ValueError):
             world.continuation_changes(baseline, {"runtime": {**variant["runtime"], "difficulty": 2}})
+
+
+def test_noticeboard_contract_is_frozen_and_legacy_checkpoint_is_stable():
+    key = "proto_noticeboard_target_contract"
+    legacy = {"runtime": {}}
+    current = {"runtime": world.checkpoint_runtime({key: "menu_target_v1"})}
+    assert current["runtime"] == {key: "menu_target_v1"}
+    assert world.checkpoint_runtime({key: "legacy_exact"}) == legacy["runtime"]
+    with pytest.raises(ValueError, match="decision settings changed"):
+        world.continuation_changes(legacy, current)
