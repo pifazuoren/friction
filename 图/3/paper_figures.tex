@@ -1,0 +1,14 @@
+\documentclass[UTF8,fontset=none,zihao=-4]{ctexart}
+\usepackage[a4paper,margin=18mm]{geometry}
+\usepackage{fontspec,graphicx,booktabs,caption,array,hyperref}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Serif CJK SC}\setCJKmonofont{Noto Serif CJK SC}}{\setCJKmainfont{FandolSong-Regular}[Extension=.otf]}
+\captionsetup{font=small,labelfont=bf}
+\hypersetup{hidelinks}
+\begin{document}
+\input{captions.tex}
+\input{table1.tex}
+\clearpage
+\section*{可用于论文的结果分析}
+\input{results_paragraph.tex}
+\end{document}
