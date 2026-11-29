@@ -1,0 +1,2455 @@
+{
+  "run": "scheduled_login_20261129_095956_83a8c0",
+  "days": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "people": 10,
+  "pending_review_policy": [
+    "event_v1"
+  ],
+  "totals": {
+    "items": 43,
+    "presentations": 47,
+    "repeated_presentations": 4,
+    "final_results": {
+      "offline_completed": 40,
+      "open_left_pending": 3
+    },
+    "first_response": {
+      "check_noticeboard": 40,
+      "leave_pending": 3
+    },
+    "first_attributed_disposition": {
+      "check_noticeboard": 40,
+      "leave_pending": 3
+    },
+    "after_first_recorded_hold": {
+      "items": 3,
+      "later_actionable_again": 2,
+      "later_with_observed_cue": 2,
+      "later_operation_started": 0,
+      "final_results": {
+        "open_left_pending": 3
+      }
+    },
+    "responses": {
+      "check_noticeboard": 40,
+      "leave_pending": 7
+    },
+    "recued_presentations": 4,
+    "next_hour_repeated_without_cue_after_no_valid_task_choice": 0,
+    "cue_kind": {
+      "own_recent_channel_use": 4
+    },
+    "cue_responses": {
+      "leave_pending": 4
+    },
+    "unchanged_tomorrow_after_publication_day": 0,
+    "items_with_unchanged_tomorrow_after_publication_day": 0,
+    "explicit_plan_appointments": 0,
+    "lower_review": {},
+    "entered": 0,
+    "started": 0,
+    "help_requested": 0,
+    "help_delivered": 0,
+    "lower_technical_failures": 0,
+    "settled_outcome": {},
+    "hours": {
+      "hours": 960,
+      "hours_with_menu": 44,
+      "valid_menu_hours": 44,
+      "presentations": 47,
+      "hours_with_multiple_items": 2,
+      "whole_menu_left_pending": 4,
+      "hours_with_suppressed_held_item": 67,
+      "suppressed_held_item_hours": 109,
+      "activity_failure_after_task_choice": 1
+    }
+  },
+  "by_source": {
+    "natural_context": {
+      "items": 3,
+      "presentations": 7,
+      "repeated_presentations": 4,
+      "final_results": {
+        "open_left_pending": 3
+      },
+      "first_response": {
+        "leave_pending": 3
+      },
+      "first_attributed_disposition": {
+        "leave_pending": 3
+      },
+      "after_first_recorded_hold": {
+        "items": 3,
+        "later_actionable_again": 2,
+        "later_with_observed_cue": 2,
+        "later_operation_started": 0,
+        "final_results": {
+          "open_left_pending": 3
+        }
+      },
+      "responses": {
+        "leave_pending": 7
+      },
+      "recued_presentations": 4,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 0,
+      "cue_kind": {
+        "own_recent_channel_use": 4
+      },
+      "cue_responses": {
+        "leave_pending": 4
+      },
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {}
+    },
+    "scheduled_login": {
+      "items": 40,
+      "presentations": 40,
+      "repeated_presentations": 0,
+      "final_results": {
+        "offline_completed": 40
+      },
+      "first_response": {
+        "check_noticeboard": 40
+      },
+      "first_attributed_disposition": {
+        "check_noticeboard": 40
+      },
+      "after_first_recorded_hold": {
+        "final_results": {}
+      },
+      "responses": {
+        "check_noticeboard": 40
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 0,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {}
+    }
+  },
+  "by_person": {
+    "P01": {
+      "items": 4,
+      "presentations": 4,
+      "repeated_presentations": 0,
+      "final_results": {
+        "offline_completed": 4
+      },
+      "first_response": {
+        "check_noticeboard": 4
+      },
+      "first_attributed_disposition": {
+        "check_noticeboard": 4
+      },
+      "after_first_recorded_hold": {
+        "final_results": {}
+      },
+      "responses": {
+        "check_noticeboard": 4
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 0,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 4,
+        "hours_with_multiple_items": 0,
+        "menu_without_valid_task_choice": 0,
+        "valid_menu_hours": 4,
+        "whole_menu_left_pending": 0,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 0,
+        "suppressed_held_item_hours": 0,
+        "activity_failure_after_task_choice": 0,
+        "presentations": 4
+      }
+    },
+    "P02": {
+      "items": 4,
+      "presentations": 4,
+      "repeated_presentations": 0,
+      "final_results": {
+        "offline_completed": 4
+      },
+      "first_response": {
+        "check_noticeboard": 4
+      },
+      "first_attributed_disposition": {
+        "check_noticeboard": 4
+      },
+      "after_first_recorded_hold": {
+        "final_results": {}
+      },
+      "responses": {
+        "check_noticeboard": 4
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 0,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 4,
+        "hours_with_multiple_items": 0,
+        "menu_without_valid_task_choice": 0,
+        "valid_menu_hours": 4,
+        "whole_menu_left_pending": 0,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 0,
+        "suppressed_held_item_hours": 0,
+        "activity_failure_after_task_choice": 0,
+        "presentations": 4
+      }
+    },
+    "P03": {
+      "items": 4,
+      "presentations": 4,
+      "repeated_presentations": 0,
+      "final_results": {
+        "offline_completed": 4
+      },
+      "first_response": {
+        "check_noticeboard": 4
+      },
+      "first_attributed_disposition": {
+        "check_noticeboard": 4
+      },
+      "after_first_recorded_hold": {
+        "final_results": {}
+      },
+      "responses": {
+        "check_noticeboard": 4
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 0,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 4,
+        "hours_with_multiple_items": 0,
+        "menu_without_valid_task_choice": 0,
+        "valid_menu_hours": 4,
+        "whole_menu_left_pending": 0,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 0,
+        "suppressed_held_item_hours": 0,
+        "activity_failure_after_task_choice": 0,
+        "presentations": 4
+      }
+    },
+    "P04": {
+      "items": 7,
+      "presentations": 11,
+      "repeated_presentations": 4,
+      "final_results": {
+        "offline_completed": 4,
+        "open_left_pending": 3
+      },
+      "first_response": {
+        "check_noticeboard": 4,
+        "leave_pending": 3
+      },
+      "first_attributed_disposition": {
+        "check_noticeboard": 4,
+        "leave_pending": 3
+      },
+      "after_first_recorded_hold": {
+        "items": 3,
+        "later_actionable_again": 2,
+        "later_with_observed_cue": 2,
+        "later_operation_started": 0,
+        "final_results": {
+          "open_left_pending": 3
+        }
+      },
+      "responses": {
+        "check_noticeboard": 4,
+        "leave_pending": 7
+      },
+      "recued_presentations": 4,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 0,
+      "cue_kind": {
+        "own_recent_channel_use": 4
+      },
+      "cue_responses": {
+        "leave_pending": 4
+      },
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 8,
+        "hours_with_multiple_items": 2,
+        "menu_without_valid_task_choice": 0,
+        "valid_menu_hours": 8,
+        "whole_menu_left_pending": 4,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 67,
+        "suppressed_held_item_hours": 109,
+        "activity_failure_after_task_choice": 0,
+        "presentations": 11
+      }
+    },
+    "P05": {
+      "items": 4,
+      "presentations": 4,
+      "repeated_presentations": 0,
+      "final_results": {
+        "offline_completed": 4
+      },
+      "first_response": {
+        "check_noticeboard": 4
+      },
+      "first_attributed_disposition": {
+        "check_noticeboard": 4
+      },
+      "after_first_recorded_hold": {
+        "final_results": {}
+      },
+      "responses": {
+        "check_noticeboard": 4
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 0,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 4,
+        "hours_with_multiple_items": 0,
+        "menu_without_valid_task_choice": 0,
+        "valid_menu_hours": 4,
+        "whole_menu_left_pending": 0,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 0,
+        "suppressed_held_item_hours": 0,
+        "activity_failure_after_task_choice": 0,
+        "presentations": 4
+      }
+    },
+    "P06": {
+      "items": 4,
+      "presentations": 4,
+      "repeated_presentations": 0,
+      "final_results": {
+        "offline_completed": 4
+      },
+      "first_response": {
+        "check_noticeboard": 4
+      },
+      "first_attributed_disposition": {
+        "check_noticeboard": 4
+      },
+      "after_first_recorded_hold": {
+        "final_results": {}
+      },
+      "responses": {
+        "check_noticeboard": 4
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 0,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 4,
+        "hours_with_multiple_items": 0,
+        "menu_without_valid_task_choice": 0,
+        "valid_menu_hours": 4,
+        "whole_menu_left_pending": 0,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 0,
+        "suppressed_held_item_hours": 0,
+        "activity_failure_after_task_choice": 0,
+        "presentations": 4
+      }
+    },
+    "P07": {
+      "items": 4,
+      "presentations": 4,
+      "repeated_presentations": 0,
+      "final_results": {
+        "offline_completed": 4
+      },
+      "first_response": {
+        "check_noticeboard": 4
+      },
+      "first_attributed_disposition": {
+        "check_noticeboard": 4
+      },
+      "after_first_recorded_hold": {
+        "final_results": {}
+      },
+      "responses": {
+        "check_noticeboard": 4
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 0,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 4,
+        "hours_with_multiple_items": 0,
+        "menu_without_valid_task_choice": 0,
+        "valid_menu_hours": 4,
+        "whole_menu_left_pending": 0,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 0,
+        "suppressed_held_item_hours": 0,
+        "activity_failure_after_task_choice": 0,
+        "presentations": 4
+      }
+    },
+    "P08": {
+      "items": 4,
+      "presentations": 4,
+      "repeated_presentations": 0,
+      "final_results": {
+        "offline_completed": 4
+      },
+      "first_response": {
+        "check_noticeboard": 4
+      },
+      "first_attributed_disposition": {
+        "check_noticeboard": 4
+      },
+      "after_first_recorded_hold": {
+        "final_results": {}
+      },
+      "responses": {
+        "check_noticeboard": 4
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 0,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 4,
+        "hours_with_multiple_items": 0,
+        "menu_without_valid_task_choice": 0,
+        "valid_menu_hours": 4,
+        "whole_menu_left_pending": 0,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 0,
+        "suppressed_held_item_hours": 0,
+        "activity_failure_after_task_choice": 0,
+        "presentations": 4
+      }
+    },
+    "P09": {
+      "items": 4,
+      "presentations": 4,
+      "repeated_presentations": 0,
+      "final_results": {
+        "offline_completed": 4
+      },
+      "first_response": {
+        "check_noticeboard": 4
+      },
+      "first_attributed_disposition": {
+        "check_noticeboard": 4
+      },
+      "after_first_recorded_hold": {
+        "final_results": {}
+      },
+      "responses": {
+        "check_noticeboard": 4
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 0,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 4,
+        "hours_with_multiple_items": 0,
+        "menu_without_valid_task_choice": 0,
+        "valid_menu_hours": 4,
+        "whole_menu_left_pending": 0,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 0,
+        "suppressed_held_item_hours": 0,
+        "activity_failure_after_task_choice": 0,
+        "presentations": 4
+      }
+    },
+    "P10": {
+      "items": 4,
+      "presentations": 4,
+      "repeated_presentations": 0,
+      "final_results": {
+        "offline_completed": 4
+      },
+      "first_response": {
+        "check_noticeboard": 4
+      },
+      "first_attributed_disposition": {
+        "check_noticeboard": 4
+      },
+      "after_first_recorded_hold": {
+        "final_results": {}
+      },
+      "responses": {
+        "check_noticeboard": 4
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 0,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 4,
+        "hours_with_multiple_items": 0,
+        "menu_without_valid_task_choice": 0,
+        "valid_menu_hours": 4,
+        "whole_menu_left_pending": 0,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 0,
+        "suppressed_held_item_hours": 0,
+        "activity_failure_after_task_choice": 1,
+        "presentations": 4
+      }
+    }
+  },
+  "items": [
+    {
+      "person": "P01",
+      "item": "opp-0304f6d3645f6f7632ee",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-0304f6d3645f6f7632ee",
+            "task_id": "scheduled_login_account_login_verification_1_3_540_32401",
+            "sim_hour": 81,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P01",
+      "item": "opp-e0db5da539f5428854f3",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-e0db5da539f5428854f3",
+            "task_id": "scheduled_login_account_login_verification_1_4_540_32401",
+            "sim_hour": 105,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P01",
+      "item": "opp-38d864ac4db84f8b8cea",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-38d864ac4db84f8b8cea",
+            "task_id": "scheduled_login_account_login_verification_1_5_540_32401",
+            "sim_hour": 129,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P01",
+      "item": "opp-74a358a34b818a173218",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-74a358a34b818a173218",
+            "task_id": "scheduled_login_account_login_verification_1_6_540_32401",
+            "sim_hour": 153,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P02",
+      "item": "opp-b5ba9c9498cfa1743baa",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-b5ba9c9498cfa1743baa",
+            "task_id": "scheduled_login_account_login_verification_2_3_540_32401",
+            "sim_hour": 81,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P02",
+      "item": "opp-afc31a5a927b0e47cbf4",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-afc31a5a927b0e47cbf4",
+            "task_id": "scheduled_login_account_login_verification_2_4_540_32401",
+            "sim_hour": 105,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P02",
+      "item": "opp-300c4562160b163b746d",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-300c4562160b163b746d",
+            "task_id": "scheduled_login_account_login_verification_2_5_540_32401",
+            "sim_hour": 129,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P02",
+      "item": "opp-b54ba1bf0b0aa04b1f67",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-b54ba1bf0b0aa04b1f67",
+            "task_id": "scheduled_login_account_login_verification_2_6_540_32401",
+            "sim_hour": 153,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P03",
+      "item": "opp-2d71fdbb9ab6517f7866",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-2d71fdbb9ab6517f7866",
+            "task_id": "scheduled_login_account_login_verification_3_3_540_32401",
+            "sim_hour": 81,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P03",
+      "item": "opp-347cbae17490b36a40c0",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-347cbae17490b36a40c0",
+            "task_id": "scheduled_login_account_login_verification_3_4_540_32401",
+            "sim_hour": 105,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P03",
+      "item": "opp-1d74056bcbfd7863869e",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-1d74056bcbfd7863869e",
+            "task_id": "scheduled_login_account_login_verification_3_5_540_32401",
+            "sim_hour": 129,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P03",
+      "item": "opp-aa748780b87b844c5f63",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-aa748780b87b844c5f63",
+            "task_id": "scheduled_login_account_login_verification_3_6_540_32401",
+            "sim_hour": 153,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P04",
+      "item": "opp-b7e0e74f19f8838a9a6b",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-b7e0e74f19f8838a9a6b",
+            "task_id": "scheduled_login_account_login_verification_4_3_540_32401",
+            "sim_hour": 81,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P04",
+      "item": "opp-1dc53ce5c1a5e5aa3d68",
+      "source": "natural_context",
+      "family": "payment_risk_confirmation",
+      "published": [
+        5,
+        0
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        1
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            1
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            10
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 1,
+          "cues": [
+            {
+              "source": "reconsideration_cues",
+              "kind": "own_recent_channel_use",
+              "origin_sim_hour": 106,
+              "repeated_after_unanswered": false
+            }
+          ]
+        },
+        {
+          "when": [
+            6,
+            10
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 2,
+          "cues": [
+            {
+              "source": "reconsideration_cues",
+              "kind": "own_recent_channel_use",
+              "origin_sim_hour": 130,
+              "repeated_after_unanswered": false
+            }
+          ]
+        },
+        {
+          "when": [
+            7,
+            17
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 3,
+          "cues": [
+            {
+              "source": "reconsideration_cues",
+              "kind": "own_recent_channel_use",
+              "origin_sim_hour": 161,
+              "repeated_after_unanswered": false
+            }
+          ]
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_left_pending"
+    },
+    {
+      "person": "P04",
+      "item": "opp-743e8800edd2f7ba54f4",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-743e8800edd2f7ba54f4",
+            "task_id": "scheduled_login_account_login_verification_4_4_540_32401",
+            "sim_hour": 105,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P04",
+      "item": "opp-b05c45d631cfb9930f23",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-b05c45d631cfb9930f23",
+            "task_id": "scheduled_login_account_login_verification_4_5_540_32401",
+            "sim_hour": 129,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P04",
+      "item": "opp-fb3ccb431b6f9510a3c3",
+      "source": "natural_context",
+      "family": "service_application_submission",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        10
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            10
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            17
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 3,
+          "cues": [
+            {
+              "source": "reconsideration_cues",
+              "kind": "own_recent_channel_use",
+              "origin_sim_hour": 161,
+              "repeated_after_unanswered": false
+            }
+          ]
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_left_pending"
+    },
+    {
+      "person": "P04",
+      "item": "opp-af922bb4e01945a08a76",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-af922bb4e01945a08a76",
+            "task_id": "scheduled_login_account_login_verification_4_6_540_32401",
+            "sim_hour": 153,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P04",
+      "item": "opp-72997c6a53e7719d0118",
+      "source": "natural_context",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        16
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        17
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            17
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 3,
+          "cues": []
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_left_pending"
+    },
+    {
+      "person": "P05",
+      "item": "opp-ec3224a24782b8e8753a",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-ec3224a24782b8e8753a",
+            "task_id": "scheduled_login_account_login_verification_5_3_540_32401",
+            "sim_hour": 81,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P05",
+      "item": "opp-cb4e3308b73312641baf",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-cb4e3308b73312641baf",
+            "task_id": "scheduled_login_account_login_verification_5_4_540_32401",
+            "sim_hour": 105,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P05",
+      "item": "opp-42344a7ad97e691ec2d6",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-42344a7ad97e691ec2d6",
+            "task_id": "scheduled_login_account_login_verification_5_5_540_32401",
+            "sim_hour": 129,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P05",
+      "item": "opp-eff6c2945a66cc3dca6b",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-eff6c2945a66cc3dca6b",
+            "task_id": "scheduled_login_account_login_verification_5_6_540_32401",
+            "sim_hour": 153,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P06",
+      "item": "opp-eb445e7af97b6bed936d",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-eb445e7af97b6bed936d",
+            "task_id": "scheduled_login_account_login_verification_6_3_540_32401",
+            "sim_hour": 81,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P06",
+      "item": "opp-6454ca7afa6bb9e83193",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-6454ca7afa6bb9e83193",
+            "task_id": "scheduled_login_account_login_verification_6_4_540_32401",
+            "sim_hour": 105,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P06",
+      "item": "opp-645216932eac0e4f1bb8",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-645216932eac0e4f1bb8",
+            "task_id": "scheduled_login_account_login_verification_6_5_540_32401",
+            "sim_hour": 129,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P06",
+      "item": "opp-befb20952b0cac305ab9",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-befb20952b0cac305ab9",
+            "task_id": "scheduled_login_account_login_verification_6_6_540_32401",
+            "sim_hour": 153,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P07",
+      "item": "opp-cba253d0f66009e07bec",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-cba253d0f66009e07bec",
+            "task_id": "scheduled_login_account_login_verification_7_3_540_32401",
+            "sim_hour": 81,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P07",
+      "item": "opp-6a37b6505d30d8e08d5c",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-6a37b6505d30d8e08d5c",
+            "task_id": "scheduled_login_account_login_verification_7_4_540_32401",
+            "sim_hour": 105,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P07",
+      "item": "opp-6bcb6ebba42d7fba46e3",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-6bcb6ebba42d7fba46e3",
+            "task_id": "scheduled_login_account_login_verification_7_5_540_32401",
+            "sim_hour": 129,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P07",
+      "item": "opp-39741f505444f42bb86c",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-39741f505444f42bb86c",
+            "task_id": "scheduled_login_account_login_verification_7_6_540_32401",
+            "sim_hour": 153,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P08",
+      "item": "opp-3092221f96e45bde3b5f",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-3092221f96e45bde3b5f",
+            "task_id": "scheduled_login_account_login_verification_8_3_540_32401",
+            "sim_hour": 81,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P08",
+      "item": "opp-e2559782d0ea6098253c",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-e2559782d0ea6098253c",
+            "task_id": "scheduled_login_account_login_verification_8_4_540_32401",
+            "sim_hour": 105,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P08",
+      "item": "opp-3e2dd6a27170fb9225b4",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-3e2dd6a27170fb9225b4",
+            "task_id": "scheduled_login_account_login_verification_8_5_540_32401",
+            "sim_hour": 129,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P08",
+      "item": "opp-0a69d65f6747d04a9e44",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-0a69d65f6747d04a9e44",
+            "task_id": "scheduled_login_account_login_verification_8_6_540_32401",
+            "sim_hour": 153,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P09",
+      "item": "opp-d19dbf2945ecc0332688",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-d19dbf2945ecc0332688",
+            "task_id": "scheduled_login_account_login_verification_9_3_540_32401",
+            "sim_hour": 81,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_idle"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P09",
+      "item": "opp-2b6e77f6fb27482d3a52",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-2b6e77f6fb27482d3a52",
+            "task_id": "scheduled_login_account_login_verification_9_4_540_32401",
+            "sim_hour": 105,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_idle"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P09",
+      "item": "opp-bd1609562a67ca9c967a",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-bd1609562a67ca9c967a",
+            "task_id": "scheduled_login_account_login_verification_9_5_540_32401",
+            "sim_hour": 129,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_idle"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P09",
+      "item": "opp-36824febef9a9999c7b9",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-36824febef9a9999c7b9",
+            "task_id": "scheduled_login_account_login_verification_9_6_540_32401",
+            "sim_hour": 153,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_idle"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P10",
+      "item": "opp-e6d32d0312d05cb4838d",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-e6d32d0312d05cb4838d",
+            "task_id": "scheduled_login_account_login_verification_10_3_540_32401",
+            "sim_hour": 81,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "technical_failure"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P10",
+      "item": "opp-a23013397b2010d95513",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-a23013397b2010d95513",
+            "task_id": "scheduled_login_account_login_verification_10_4_540_32401",
+            "sim_hour": 105,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P10",
+      "item": "opp-646efcff4b69457d1ffc",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-646efcff4b69457d1ffc",
+            "task_id": "scheduled_login_account_login_verification_10_5_540_32401",
+            "sim_hour": 129,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P10",
+      "item": "opp-9e7d1cad7162917d2e52",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15,
+          "noticeboard_receipt": {
+            "source": "community_noticeboard",
+            "opportunity_id": "opp-9e7d1cad7162917d2e52",
+            "task_id": "scheduled_login_account_login_verification_10_6_540_32401",
+            "sim_hour": 153,
+            "round_trip_minutes": 15,
+            "place": "社区活动中心一楼大厅"
+          },
+          "following_phone_status": "ordinary_active"
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    }
+  ],
+  "unexecuted_bare_noticeboard_replies": [],
+  "by_publication_day_and_source": {
+    "4": {
+      "scheduled_login": {
+        "items": 10,
+        "first_response": {
+          "check_noticeboard": 10
+        },
+        "first_attributed_disposition": {
+          "check_noticeboard": 10
+        },
+        "final_results": {
+          "offline_completed": 10
+        }
+      }
+    },
+    "5": {
+      "natural_context": {
+        "items": 1,
+        "first_response": {
+          "leave_pending": 1
+        },
+        "first_attributed_disposition": {
+          "leave_pending": 1
+        },
+        "final_results": {
+          "open_left_pending": 1
+        }
+      },
+      "scheduled_login": {
+        "items": 10,
+        "first_response": {
+          "check_noticeboard": 10
+        },
+        "first_attributed_disposition": {
+          "check_noticeboard": 10
+        },
+        "final_results": {
+          "offline_completed": 10
+        }
+      }
+    },
+    "6": {
+      "natural_context": {
+        "items": 1,
+        "first_response": {
+          "leave_pending": 1
+        },
+        "first_attributed_disposition": {
+          "leave_pending": 1
+        },
+        "final_results": {
+          "open_left_pending": 1
+        }
+      },
+      "scheduled_login": {
+        "items": 10,
+        "first_response": {
+          "check_noticeboard": 10
+        },
+        "first_attributed_disposition": {
+          "check_noticeboard": 10
+        },
+        "final_results": {
+          "offline_completed": 10
+        }
+      }
+    },
+    "7": {
+      "natural_context": {
+        "items": 1,
+        "first_response": {
+          "leave_pending": 1
+        },
+        "first_attributed_disposition": {
+          "leave_pending": 1
+        },
+        "final_results": {
+          "open_left_pending": 1
+        }
+      },
+      "scheduled_login": {
+        "items": 10,
+        "first_response": {
+          "check_noticeboard": 10
+        },
+        "first_attributed_disposition": {
+          "check_noticeboard": 10
+        },
+        "final_results": {
+          "offline_completed": 10
+        }
+      }
+    }
+  },
+  "by_action_day": {
+    "4": {
+      "presentations": 10,
+      "noticeboard_receipts": 10,
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "plan_appointments": 0,
+      "post_attempt_appointments": 0
+    },
+    "5": {
+      "presentations": 12,
+      "noticeboard_receipts": 10,
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "plan_appointments": 0,
+      "post_attempt_appointments": 0
+    },
+    "6": {
+      "presentations": 12,
+      "noticeboard_receipts": 10,
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "plan_appointments": 0,
+      "post_attempt_appointments": 0
+    },
+    "7": {
+      "presentations": 13,
+      "noticeboard_receipts": 10,
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "plan_appointments": 0,
+      "post_attempt_appointments": 0
+    }
+  }
+}

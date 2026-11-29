@@ -1,0 +1,1602 @@
+{
+  "run": "scheduled_login_20261129_095956_83a8c0",
+  "population": {
+    "cohort": 10,
+    "synthetic_age_range": [
+      63,
+      75
+    ],
+    "reference_device_user_age_range": [
+      46,
+      65
+    ],
+    "reference_device_user_age_at_least_60": 2
+  },
+  "archived_source_sha256": "110dbbb24212e1374f061b9d6ff39ca32b72a9edf00dc6792ad6100206159888",
+  "archived_input_sha256": {
+    "heldout.csv": "3fefe64fd82192fdfd43c490ae82ae4a0fcbde2760b9cc294c3724ef58ce7f31",
+    "replay.csv": "de012e766b9bac526bd12a9d73bb00c6d36f6e46235e275108fd229eb45747c4",
+    "devices.csv": "13cb32d3751ad02ae7d7fd1b39356e6ac01f052545f68f8e40aaeb30222457b5",
+    "profiles.json": "aafd7e0fbf87b642b570f1758a4a77a0d2f0d57fa524381de82963aec78b9ba5"
+  },
+  "run_complete": true,
+  "acceptance_ok": true,
+  "exports_complete": true,
+  "replay_D1_3": {
+    "expected_hours": 720,
+    "verified_hours": 720
+  },
+  "replay_source_to_sqlite": {
+    "source_device_hours_matched_to_sqlite": 720,
+    "checked_values": [
+      "active_flag",
+      "exposure_count",
+      "category_counts",
+      "primary_context"
+    ],
+    "method": "Compared successive day-end SQLite habit totals at each clock hour with each archived device hour."
+  },
+  "continuous_D4_7": {
+    "expected_hours": 960,
+    "accounted_hours": 960,
+    "valid_hours": 956,
+    "error_hours_count": 4
+  },
+  "observed_hour_rate_gate": {
+    "cohort_at_least_95pct": {
+      "valid": 956,
+      "expected": 960,
+      "rate": 0.9958333333333333,
+      "minimum": 0.95,
+      "passes_rate": true
+    },
+    "people_at_or_above_90pct": 10,
+    "people": 10
+  },
+  "completeness_gates": {
+    "valid_plan_rate": {
+      "cohort": {
+        "minimum_95pct": {
+          "valid": 957,
+          "expected": 960,
+          "rate": 0.996875,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 957,
+          "expected": 960,
+          "rate": 0.996875,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "people_at_or_above_90pct": 10,
+      "people_at_or_above_95pct": 10
+    },
+    "scorable_phone_rate": {
+      "cohort": {
+        "minimum_95pct": {
+          "valid": 956,
+          "expected": 960,
+          "rate": 0.9958333333333333,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 956,
+          "expected": 960,
+          "rate": 0.9958333333333333,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "people_at_or_above_90pct": 10,
+      "people_at_or_above_95pct": 10
+    }
+  },
+  "official_gate": {
+    "valid_decisions": 957,
+    "expected_hours": 960,
+    "valid_decision_rate": 0.996875,
+    "minimum_valid_rate": 0.95,
+    "eligible_by_technical_stability": true,
+    "blockers": []
+  },
+  "device_method": "Active means positive exported App exposure count. The baseline predicts activity if at least two of the same person’s first three same-clock device hours were active. Simulated and habit predictions use the same valid D4–7 person-hours. Technical and missing hours have no generated activity to score. The 95% cohort and 90% individual coverage checks are descriptive. The native project gate evaluates hourly plans and additional participant checks.",
+  "by_person": {
+    "P01": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 96,
+        "expected": 96,
+        "rate": 1.0,
+        "minimum": 0.9,
+        "passes_rate": true
+      },
+      "valid_plan_rate": {
+        "minimum_95pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "scorable_phone_rate": {
+        "minimum_95pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "official_stability_gate_passed": true,
+      "technical_failure": 0,
+      "missing": 0,
+      "by_point_of_failure": {},
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 87,
+        "all_reference_idle": 9,
+        "valid": 96,
+        "unscored": {},
+        "reference_active_on_valid": 87,
+        "reference_idle_on_valid": 9,
+        "habit_on_all_reference_hours": {
+          "correct_active": 85,
+          "correct_idle": 2,
+          "correct_overall": 87,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 71,
+          "correct_idle": 4,
+          "correct_overall": 75,
+          "accuracy": 0.78125,
+          "predicted_active": 76,
+          "predicted_idle": 20,
+          "correct_primary_context": 74,
+          "exposure_count_mae": 2.8645833333333335,
+          "active_recall": 0.8160919540229885,
+          "idle_recall": 0.4444444444444444,
+          "balanced_accuracy": 0.6302681992337165
+        },
+        "habit": {
+          "correct_active": 85,
+          "correct_idle": 2,
+          "correct_overall": 87,
+          "accuracy": 0.90625,
+          "predicted_active": 92,
+          "predicted_idle": 4,
+          "correct_primary_context": 84,
+          "exposure_count_mae": 1.3645833333333333,
+          "active_recall": 0.9770114942528736,
+          "idle_recall": 0.2222222222222222,
+          "balanced_accuracy": 0.5996168582375478
+        },
+        "paired_activity_correctness": {
+          "both_correct": 73,
+          "simulation_only": 2,
+          "habit_only": 14,
+          "both_wrong": 7
+        }
+      }
+    },
+    "P02": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 96,
+        "expected": 96,
+        "rate": 1.0,
+        "minimum": 0.9,
+        "passes_rate": true
+      },
+      "valid_plan_rate": {
+        "minimum_95pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "scorable_phone_rate": {
+        "minimum_95pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "official_stability_gate_passed": true,
+      "technical_failure": 0,
+      "missing": 0,
+      "by_point_of_failure": {},
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 67,
+        "all_reference_idle": 29,
+        "valid": 96,
+        "unscored": {},
+        "reference_active_on_valid": 67,
+        "reference_idle_on_valid": 29,
+        "habit_on_all_reference_hours": {
+          "correct_active": 61,
+          "correct_idle": 10,
+          "correct_overall": 71,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 45,
+          "correct_idle": 11,
+          "correct_overall": 56,
+          "accuracy": 0.5833333333333334,
+          "predicted_active": 63,
+          "predicted_idle": 33,
+          "correct_primary_context": 16,
+          "exposure_count_mae": 9.635416666666666,
+          "active_recall": 0.6716417910447762,
+          "idle_recall": 0.3793103448275862,
+          "balanced_accuracy": 0.5254760679361812
+        },
+        "habit": {
+          "correct_active": 61,
+          "correct_idle": 10,
+          "correct_overall": 71,
+          "accuracy": 0.7395833333333334,
+          "predicted_active": 80,
+          "predicted_idle": 16,
+          "correct_primary_context": 21,
+          "exposure_count_mae": 17.0625,
+          "active_recall": 0.9104477611940298,
+          "idle_recall": 0.3448275862068966,
+          "balanced_accuracy": 0.6276376737004632
+        },
+        "paired_activity_correctness": {
+          "both_correct": 51,
+          "simulation_only": 5,
+          "habit_only": 20,
+          "both_wrong": 20
+        }
+      }
+    },
+    "P03": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 96,
+        "expected": 96,
+        "rate": 1.0,
+        "minimum": 0.9,
+        "passes_rate": true
+      },
+      "valid_plan_rate": {
+        "minimum_95pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "scorable_phone_rate": {
+        "minimum_95pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "official_stability_gate_passed": true,
+      "technical_failure": 0,
+      "missing": 0,
+      "by_point_of_failure": {},
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 78,
+        "all_reference_idle": 18,
+        "valid": 96,
+        "unscored": {},
+        "reference_active_on_valid": 78,
+        "reference_idle_on_valid": 18,
+        "habit_on_all_reference_hours": {
+          "correct_active": 72,
+          "correct_idle": 10,
+          "correct_overall": 82,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 60,
+          "correct_idle": 6,
+          "correct_overall": 66,
+          "accuracy": 0.6875,
+          "predicted_active": 72,
+          "predicted_idle": 24,
+          "correct_primary_context": 6,
+          "exposure_count_mae": 28.979166666666668,
+          "active_recall": 0.7692307692307693,
+          "idle_recall": 0.3333333333333333,
+          "balanced_accuracy": 0.5512820512820513
+        },
+        "habit": {
+          "correct_active": 72,
+          "correct_idle": 10,
+          "correct_overall": 82,
+          "accuracy": 0.8541666666666666,
+          "predicted_active": 80,
+          "predicted_idle": 16,
+          "correct_primary_context": 52,
+          "exposure_count_mae": 16.645833333333332,
+          "active_recall": 0.9230769230769231,
+          "idle_recall": 0.5555555555555556,
+          "balanced_accuracy": 0.7393162393162394
+        },
+        "paired_activity_correctness": {
+          "both_correct": 62,
+          "simulation_only": 4,
+          "habit_only": 20,
+          "both_wrong": 10
+        }
+      }
+    },
+    "P04": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 93,
+        "expected": 96,
+        "rate": 0.96875,
+        "minimum": 0.9,
+        "passes_rate": true
+      },
+      "valid_plan_rate": {
+        "minimum_95pct": {
+          "valid": 93,
+          "expected": 96,
+          "rate": 0.96875,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 93,
+          "expected": 96,
+          "rate": 0.96875,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "scorable_phone_rate": {
+        "minimum_95pct": {
+          "valid": 93,
+          "expected": 96,
+          "rate": 0.96875,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 93,
+          "expected": 96,
+          "rate": 0.96875,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "official_stability_gate_passed": true,
+      "technical_failure": 3,
+      "missing": 0,
+      "by_point_of_failure": {
+        "app_plan_failed": 3
+      },
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 73,
+        "all_reference_idle": 23,
+        "valid": 93,
+        "unscored": {
+          "technical_failure_reference_active": 2,
+          "technical_failure_reference_idle": 1
+        },
+        "reference_active_on_valid": 71,
+        "reference_idle_on_valid": 22,
+        "habit_on_all_reference_hours": {
+          "correct_active": 61,
+          "correct_idle": 12,
+          "correct_overall": 73,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 51,
+          "correct_idle": 11,
+          "correct_overall": 62,
+          "accuracy": 0.6666666666666666,
+          "predicted_active": 62,
+          "predicted_idle": 31,
+          "correct_primary_context": 13,
+          "exposure_count_mae": 65.44086021505376,
+          "active_recall": 0.7183098591549296,
+          "idle_recall": 0.5,
+          "balanced_accuracy": 0.6091549295774648
+        },
+        "habit": {
+          "correct_active": 59,
+          "correct_idle": 12,
+          "correct_overall": 71,
+          "accuracy": 0.7634408602150538,
+          "predicted_active": 69,
+          "predicted_idle": 24,
+          "correct_primary_context": 51,
+          "exposure_count_mae": 41.956989247311824,
+          "active_recall": 0.8309859154929577,
+          "idle_recall": 0.5454545454545454,
+          "balanced_accuracy": 0.6882202304737516
+        },
+        "paired_activity_correctness": {
+          "both_correct": 55,
+          "simulation_only": 7,
+          "habit_only": 16,
+          "both_wrong": 15
+        }
+      }
+    },
+    "P05": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 96,
+        "expected": 96,
+        "rate": 1.0,
+        "minimum": 0.9,
+        "passes_rate": true
+      },
+      "valid_plan_rate": {
+        "minimum_95pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "scorable_phone_rate": {
+        "minimum_95pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "official_stability_gate_passed": true,
+      "technical_failure": 0,
+      "missing": 0,
+      "by_point_of_failure": {},
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 67,
+        "all_reference_idle": 29,
+        "valid": 96,
+        "unscored": {},
+        "reference_active_on_valid": 67,
+        "reference_idle_on_valid": 29,
+        "habit_on_all_reference_hours": {
+          "correct_active": 58,
+          "correct_idle": 19,
+          "correct_overall": 77,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 52,
+          "correct_idle": 15,
+          "correct_overall": 67,
+          "accuracy": 0.6979166666666666,
+          "predicted_active": 66,
+          "predicted_idle": 30,
+          "correct_primary_context": 15,
+          "exposure_count_mae": 24.989583333333332,
+          "active_recall": 0.7761194029850746,
+          "idle_recall": 0.5172413793103449,
+          "balanced_accuracy": 0.6466803911477097
+        },
+        "habit": {
+          "correct_active": 58,
+          "correct_idle": 19,
+          "correct_overall": 77,
+          "accuracy": 0.8020833333333334,
+          "predicted_active": 68,
+          "predicted_idle": 28,
+          "correct_primary_context": 43,
+          "exposure_count_mae": 16.989583333333332,
+          "active_recall": 0.8656716417910447,
+          "idle_recall": 0.6551724137931034,
+          "balanced_accuracy": 0.7604220277920741
+        },
+        "paired_activity_correctness": {
+          "both_correct": 62,
+          "simulation_only": 5,
+          "habit_only": 15,
+          "both_wrong": 14
+        }
+      }
+    },
+    "P06": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 96,
+        "expected": 96,
+        "rate": 1.0,
+        "minimum": 0.9,
+        "passes_rate": true
+      },
+      "valid_plan_rate": {
+        "minimum_95pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "scorable_phone_rate": {
+        "minimum_95pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "official_stability_gate_passed": true,
+      "technical_failure": 0,
+      "missing": 0,
+      "by_point_of_failure": {},
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 64,
+        "all_reference_idle": 32,
+        "valid": 96,
+        "unscored": {},
+        "reference_active_on_valid": 64,
+        "reference_idle_on_valid": 32,
+        "habit_on_all_reference_hours": {
+          "correct_active": 62,
+          "correct_idle": 22,
+          "correct_overall": 84,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 52,
+          "correct_idle": 19,
+          "correct_overall": 71,
+          "accuracy": 0.7395833333333334,
+          "predicted_active": 65,
+          "predicted_idle": 31,
+          "correct_primary_context": 19,
+          "exposure_count_mae": 17.260416666666668,
+          "active_recall": 0.8125,
+          "idle_recall": 0.59375,
+          "balanced_accuracy": 0.703125
+        },
+        "habit": {
+          "correct_active": 62,
+          "correct_idle": 22,
+          "correct_overall": 84,
+          "accuracy": 0.875,
+          "predicted_active": 72,
+          "predicted_idle": 24,
+          "correct_primary_context": 73,
+          "exposure_count_mae": 10.729166666666666,
+          "active_recall": 0.96875,
+          "idle_recall": 0.6875,
+          "balanced_accuracy": 0.828125
+        },
+        "paired_activity_correctness": {
+          "both_correct": 71,
+          "simulation_only": 0,
+          "habit_only": 13,
+          "both_wrong": 12
+        }
+      }
+    },
+    "P07": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 96,
+        "expected": 96,
+        "rate": 1.0,
+        "minimum": 0.9,
+        "passes_rate": true
+      },
+      "valid_plan_rate": {
+        "minimum_95pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "scorable_phone_rate": {
+        "minimum_95pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "official_stability_gate_passed": true,
+      "technical_failure": 0,
+      "missing": 0,
+      "by_point_of_failure": {},
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 58,
+        "all_reference_idle": 38,
+        "valid": 96,
+        "unscored": {},
+        "reference_active_on_valid": 58,
+        "reference_idle_on_valid": 38,
+        "habit_on_all_reference_hours": {
+          "correct_active": 49,
+          "correct_idle": 7,
+          "correct_overall": 56,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 43,
+          "correct_idle": 16,
+          "correct_overall": 59,
+          "accuracy": 0.6145833333333334,
+          "predicted_active": 65,
+          "predicted_idle": 31,
+          "correct_primary_context": 16,
+          "exposure_count_mae": 7.125,
+          "active_recall": 0.7413793103448276,
+          "idle_recall": 0.42105263157894735,
+          "balanced_accuracy": 0.5812159709618875
+        },
+        "habit": {
+          "correct_active": 49,
+          "correct_idle": 7,
+          "correct_overall": 56,
+          "accuracy": 0.5833333333333334,
+          "predicted_active": 80,
+          "predicted_idle": 16,
+          "correct_primary_context": 53,
+          "exposure_count_mae": 6.489583333333333,
+          "active_recall": 0.8448275862068966,
+          "idle_recall": 0.18421052631578946,
+          "balanced_accuracy": 0.514519056261343
+        },
+        "paired_activity_correctness": {
+          "both_correct": 43,
+          "simulation_only": 16,
+          "habit_only": 13,
+          "both_wrong": 24
+        }
+      }
+    },
+    "P08": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 96,
+        "expected": 96,
+        "rate": 1.0,
+        "minimum": 0.9,
+        "passes_rate": true
+      },
+      "valid_plan_rate": {
+        "minimum_95pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "scorable_phone_rate": {
+        "minimum_95pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "official_stability_gate_passed": true,
+      "technical_failure": 0,
+      "missing": 0,
+      "by_point_of_failure": {},
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 75,
+        "all_reference_idle": 21,
+        "valid": 96,
+        "unscored": {},
+        "reference_active_on_valid": 75,
+        "reference_idle_on_valid": 21,
+        "habit_on_all_reference_hours": {
+          "correct_active": 68,
+          "correct_idle": 17,
+          "correct_overall": 85,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 60,
+          "correct_idle": 14,
+          "correct_overall": 74,
+          "accuracy": 0.7708333333333334,
+          "predicted_active": 67,
+          "predicted_idle": 29,
+          "correct_primary_context": 15,
+          "exposure_count_mae": 32.958333333333336,
+          "active_recall": 0.8,
+          "idle_recall": 0.6666666666666666,
+          "balanced_accuracy": 0.7333333333333334
+        },
+        "habit": {
+          "correct_active": 68,
+          "correct_idle": 17,
+          "correct_overall": 85,
+          "accuracy": 0.8854166666666666,
+          "predicted_active": 72,
+          "predicted_idle": 24,
+          "correct_primary_context": 80,
+          "exposure_count_mae": 33.03125,
+          "active_recall": 0.9066666666666666,
+          "idle_recall": 0.8095238095238095,
+          "balanced_accuracy": 0.858095238095238
+        },
+        "paired_activity_correctness": {
+          "both_correct": 72,
+          "simulation_only": 2,
+          "habit_only": 13,
+          "both_wrong": 9
+        }
+      }
+    },
+    "P09": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 96,
+        "expected": 96,
+        "rate": 1.0,
+        "minimum": 0.9,
+        "passes_rate": true
+      },
+      "valid_plan_rate": {
+        "minimum_95pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "scorable_phone_rate": {
+        "minimum_95pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "official_stability_gate_passed": true,
+      "technical_failure": 0,
+      "missing": 0,
+      "by_point_of_failure": {},
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 91,
+        "all_reference_idle": 5,
+        "valid": 96,
+        "unscored": {},
+        "reference_active_on_valid": 91,
+        "reference_idle_on_valid": 5,
+        "habit_on_all_reference_hours": {
+          "correct_active": 75,
+          "correct_idle": 0,
+          "correct_overall": 75,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 72,
+          "correct_idle": 1,
+          "correct_overall": 73,
+          "accuracy": 0.7604166666666666,
+          "predicted_active": 76,
+          "predicted_idle": 20,
+          "correct_primary_context": 1,
+          "exposure_count_mae": 6.489583333333333,
+          "active_recall": 0.7912087912087912,
+          "idle_recall": 0.2,
+          "balanced_accuracy": 0.4956043956043956
+        },
+        "habit": {
+          "correct_active": 75,
+          "correct_idle": 0,
+          "correct_overall": 75,
+          "accuracy": 0.78125,
+          "predicted_active": 80,
+          "predicted_idle": 16,
+          "correct_primary_context": 67,
+          "exposure_count_mae": 3.03125,
+          "active_recall": 0.8241758241758241,
+          "idle_recall": 0.0,
+          "balanced_accuracy": 0.41208791208791207
+        },
+        "paired_activity_correctness": {
+          "both_correct": 63,
+          "simulation_only": 10,
+          "habit_only": 12,
+          "both_wrong": 11
+        }
+      }
+    },
+    "P10": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 95,
+        "expected": 96,
+        "rate": 0.9895833333333334,
+        "minimum": 0.9,
+        "passes_rate": true
+      },
+      "valid_plan_rate": {
+        "minimum_95pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 96,
+          "expected": 96,
+          "rate": 1.0,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "scorable_phone_rate": {
+        "minimum_95pct": {
+          "valid": 95,
+          "expected": 96,
+          "rate": 0.9895833333333334,
+          "minimum": 0.95,
+          "passes_rate": true
+        },
+        "minimum_90pct": {
+          "valid": 95,
+          "expected": 96,
+          "rate": 0.9895833333333334,
+          "minimum": 0.9,
+          "passes_rate": true
+        }
+      },
+      "official_stability_gate_passed": true,
+      "technical_failure": 1,
+      "missing": 0,
+      "by_point_of_failure": {
+        "ordinary_activity_after_valid_task_choice_failed": 1
+      },
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 82,
+        "all_reference_idle": 14,
+        "valid": 95,
+        "unscored": {
+          "technical_failure_reference_active": 1
+        },
+        "reference_active_on_valid": 81,
+        "reference_idle_on_valid": 14,
+        "habit_on_all_reference_hours": {
+          "correct_active": 62,
+          "correct_idle": 12,
+          "correct_overall": 74,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 49,
+          "correct_idle": 10,
+          "correct_overall": 59,
+          "accuracy": 0.6210526315789474,
+          "predicted_active": 53,
+          "predicted_idle": 42,
+          "correct_primary_context": 10,
+          "exposure_count_mae": 2.8947368421052633,
+          "active_recall": 0.6049382716049383,
+          "idle_recall": 0.7142857142857143,
+          "balanced_accuracy": 0.6596119929453264
+        },
+        "habit": {
+          "correct_active": 61,
+          "correct_idle": 12,
+          "correct_overall": 73,
+          "accuracy": 0.7684210526315789,
+          "predicted_active": 63,
+          "predicted_idle": 32,
+          "correct_primary_context": 73,
+          "exposure_count_mae": 1.7894736842105263,
+          "active_recall": 0.7530864197530864,
+          "idle_recall": 0.8571428571428571,
+          "balanced_accuracy": 0.8051146384479717
+        },
+        "paired_activity_correctness": {
+          "both_correct": 56,
+          "simulation_only": 3,
+          "habit_only": 17,
+          "both_wrong": 19
+        }
+      }
+    }
+  },
+  "all_device_hours": {
+    "expected_hours": 960,
+    "all_reference_active": 742,
+    "all_reference_idle": 218,
+    "valid": 956,
+    "unscored": {
+      "technical_failure_reference_active": 3,
+      "technical_failure_reference_idle": 1
+    },
+    "reference_active_on_valid": 739,
+    "reference_idle_on_valid": 217,
+    "habit_on_all_reference_hours": {
+      "correct_active": 653,
+      "correct_idle": 111,
+      "correct_overall": 764,
+      "evaluated": 960
+    },
+    "simulated": {
+      "correct_active": 555,
+      "correct_idle": 107,
+      "correct_overall": 662,
+      "accuracy": 0.6924686192468619,
+      "predicted_active": 665,
+      "predicted_idle": 291,
+      "correct_primary_context": 185,
+      "exposure_count_mae": 19.738493723849373,
+      "active_recall": 0.7510148849797023,
+      "idle_recall": 0.4930875576036866,
+      "balanced_accuracy": 0.6220512212916944
+    },
+    "habit": {
+      "correct_active": 650,
+      "correct_idle": 111,
+      "correct_overall": 761,
+      "accuracy": 0.7960251046025104,
+      "predicted_active": 756,
+      "predicted_idle": 200,
+      "correct_primary_context": 597,
+      "exposure_count_mae": 14.837866108786612,
+      "active_recall": 0.8795669824086604,
+      "idle_recall": 0.511520737327189,
+      "balanced_accuracy": 0.6955438598679247
+    },
+    "paired_activity_correctness": {
+      "both_correct": 608,
+      "simulation_only": 54,
+      "habit_only": 153,
+      "both_wrong": 141
+    }
+  },
+  "by_simulated_day": {
+    "4": {
+      "expected_hours": 240,
+      "all_reference_active": 190,
+      "all_reference_idle": 50,
+      "valid": 237,
+      "unscored": {
+        "technical_failure_reference_active": 3
+      },
+      "reference_active_on_valid": 187,
+      "reference_idle_on_valid": 50,
+      "habit_on_all_reference_hours": {
+        "correct_active": 174,
+        "correct_idle": 34,
+        "correct_overall": 208,
+        "evaluated": 240
+      },
+      "simulated": {
+        "correct_active": 139,
+        "correct_idle": 29,
+        "correct_overall": 168,
+        "accuracy": 0.7088607594936709,
+        "predicted_active": 160,
+        "predicted_idle": 77,
+        "correct_primary_context": 54,
+        "exposure_count_mae": 20.37552742616034,
+        "active_recall": 0.7433155080213903,
+        "idle_recall": 0.58,
+        "balanced_accuracy": 0.6616577540106952
+      },
+      "habit": {
+        "correct_active": 171,
+        "correct_idle": 34,
+        "correct_overall": 205,
+        "accuracy": 0.8649789029535865,
+        "predicted_active": 187,
+        "predicted_idle": 50,
+        "correct_primary_context": 167,
+        "exposure_count_mae": 12.172995780590718,
+        "active_recall": 0.9144385026737968,
+        "idle_recall": 0.68,
+        "balanced_accuracy": 0.7972192513368984
+      },
+      "paired_activity_correctness": {
+        "both_correct": 160,
+        "simulation_only": 8,
+        "habit_only": 45,
+        "both_wrong": 24
+      }
+    },
+    "5": {
+      "expected_hours": 240,
+      "all_reference_active": 197,
+      "all_reference_idle": 43,
+      "valid": 240,
+      "unscored": {},
+      "reference_active_on_valid": 197,
+      "reference_idle_on_valid": 43,
+      "habit_on_all_reference_hours": {
+        "correct_active": 163,
+        "correct_idle": 16,
+        "correct_overall": 179,
+        "evaluated": 240
+      },
+      "simulated": {
+        "correct_active": 144,
+        "correct_idle": 14,
+        "correct_overall": 158,
+        "accuracy": 0.6583333333333333,
+        "predicted_active": 173,
+        "predicted_idle": 67,
+        "correct_primary_context": 36,
+        "exposure_count_mae": 23.045833333333334,
+        "active_recall": 0.7309644670050761,
+        "idle_recall": 0.32558139534883723,
+        "balanced_accuracy": 0.5282729311769567
+      },
+      "habit": {
+        "correct_active": 163,
+        "correct_idle": 16,
+        "correct_overall": 179,
+        "accuracy": 0.7458333333333333,
+        "predicted_active": 190,
+        "predicted_idle": 50,
+        "correct_primary_context": 146,
+        "exposure_count_mae": 16.958333333333332,
+        "active_recall": 0.8274111675126904,
+        "idle_recall": 0.37209302325581395,
+        "balanced_accuracy": 0.5997520953842521
+      },
+      "paired_activity_correctness": {
+        "both_correct": 145,
+        "simulation_only": 13,
+        "habit_only": 34,
+        "both_wrong": 48
+      }
+    },
+    "6": {
+      "expected_hours": 240,
+      "all_reference_active": 175,
+      "all_reference_idle": 65,
+      "valid": 239,
+      "unscored": {
+        "technical_failure_reference_idle": 1
+      },
+      "reference_active_on_valid": 175,
+      "reference_idle_on_valid": 64,
+      "habit_on_all_reference_hours": {
+        "correct_active": 154,
+        "correct_idle": 29,
+        "correct_overall": 183,
+        "evaluated": 240
+      },
+      "simulated": {
+        "correct_active": 133,
+        "correct_idle": 28,
+        "correct_overall": 161,
+        "accuracy": 0.6736401673640168,
+        "predicted_active": 169,
+        "predicted_idle": 70,
+        "correct_primary_context": 44,
+        "exposure_count_mae": 20.188284518828453,
+        "active_recall": 0.76,
+        "idle_recall": 0.4375,
+        "balanced_accuracy": 0.59875
+      },
+      "habit": {
+        "correct_active": 154,
+        "correct_idle": 29,
+        "correct_overall": 183,
+        "accuracy": 0.7656903765690377,
+        "predicted_active": 189,
+        "predicted_idle": 50,
+        "correct_primary_context": 134,
+        "exposure_count_mae": 16.702928870292887,
+        "active_recall": 0.88,
+        "idle_recall": 0.453125,
+        "balanced_accuracy": 0.6665625
+      },
+      "paired_activity_correctness": {
+        "both_correct": 143,
+        "simulation_only": 18,
+        "habit_only": 40,
+        "both_wrong": 38
+      }
+    },
+    "7": {
+      "expected_hours": 240,
+      "all_reference_active": 180,
+      "all_reference_idle": 60,
+      "valid": 240,
+      "unscored": {},
+      "reference_active_on_valid": 180,
+      "reference_idle_on_valid": 60,
+      "habit_on_all_reference_hours": {
+        "correct_active": 162,
+        "correct_idle": 32,
+        "correct_overall": 194,
+        "evaluated": 240
+      },
+      "simulated": {
+        "correct_active": 139,
+        "correct_idle": 36,
+        "correct_overall": 175,
+        "accuracy": 0.7291666666666666,
+        "predicted_active": 163,
+        "predicted_idle": 77,
+        "correct_primary_context": 51,
+        "exposure_count_mae": 15.354166666666666,
+        "active_recall": 0.7722222222222223,
+        "idle_recall": 0.6,
+        "balanced_accuracy": 0.6861111111111111
+      },
+      "habit": {
+        "correct_active": 162,
+        "correct_idle": 32,
+        "correct_overall": 194,
+        "accuracy": 0.8083333333333333,
+        "predicted_active": 190,
+        "predicted_idle": 50,
+        "correct_primary_context": 150,
+        "exposure_count_mae": 13.491666666666667,
+        "active_recall": 0.9,
+        "idle_recall": 0.5333333333333333,
+        "balanced_accuracy": 0.7166666666666667
+      },
+      "paired_activity_correctness": {
+        "both_correct": 160,
+        "simulation_only": 15,
+        "habit_only": 34,
+        "both_wrong": 31
+      }
+    }
+  },
+  "by_menu_opportunity": {
+    "free": {
+      "expected_hours": 916,
+      "all_reference_active": 703,
+      "all_reference_idle": 213,
+      "valid": 913,
+      "unscored": {
+        "technical_failure_reference_active": 2,
+        "technical_failure_reference_idle": 1
+      },
+      "reference_active_on_valid": 701,
+      "reference_idle_on_valid": 212,
+      "habit_on_all_reference_hours": {
+        "correct_active": 619,
+        "correct_idle": 111,
+        "correct_overall": 730,
+        "evaluated": 916
+      },
+      "simulated": {
+        "correct_active": 522,
+        "correct_idle": 107,
+        "correct_overall": 629,
+        "accuracy": 0.6889375684556407,
+        "predicted_active": 627,
+        "predicted_idle": 286,
+        "correct_primary_context": 181,
+        "exposure_count_mae": 19.48630887185104,
+        "active_recall": 0.7446504992867332,
+        "idle_recall": 0.5047169811320755,
+        "balanced_accuracy": 0.6246837402094043
+      },
+      "habit": {
+        "correct_active": 617,
+        "correct_idle": 111,
+        "correct_overall": 728,
+        "accuracy": 0.7973713033953997,
+        "predicted_active": 718,
+        "predicted_idle": 195,
+        "correct_primary_context": 575,
+        "exposure_count_mae": 14.522453450164294,
+        "active_recall": 0.8801711840228246,
+        "idle_recall": 0.5235849056603774,
+        "balanced_accuracy": 0.701878044841601
+      },
+      "paired_activity_correctness": {
+        "both_correct": 575,
+        "simulation_only": 54,
+        "habit_only": 153,
+        "both_wrong": 131
+      }
+    },
+    "actionable": {
+      "expected_hours": 44,
+      "all_reference_active": 39,
+      "all_reference_idle": 5,
+      "valid": 43,
+      "unscored": {
+        "technical_failure_reference_active": 1
+      },
+      "reference_active_on_valid": 38,
+      "reference_idle_on_valid": 5,
+      "habit_on_all_reference_hours": {
+        "correct_active": 34,
+        "correct_idle": 0,
+        "correct_overall": 34,
+        "evaluated": 44
+      },
+      "simulated": {
+        "correct_active": 33,
+        "correct_idle": 0,
+        "correct_overall": 33,
+        "accuracy": 0.7674418604651163,
+        "predicted_active": 38,
+        "predicted_idle": 5,
+        "correct_primary_context": 4,
+        "exposure_count_mae": 25.093023255813954,
+        "active_recall": 0.868421052631579,
+        "idle_recall": 0.0,
+        "balanced_accuracy": 0.4342105263157895
+      },
+      "habit": {
+        "correct_active": 33,
+        "correct_idle": 0,
+        "correct_overall": 33,
+        "accuracy": 0.7674418604651163,
+        "predicted_active": 38,
+        "predicted_idle": 5,
+        "correct_primary_context": 22,
+        "exposure_count_mae": 21.53488372093023,
+        "active_recall": 0.868421052631579,
+        "idle_recall": 0.0,
+        "balanced_accuracy": 0.4342105263157895
+      },
+      "paired_activity_correctness": {
+        "both_correct": 33,
+        "simulation_only": 0,
+        "habit_only": 0,
+        "both_wrong": 10
+      }
+    },
+    "unobserved": {
+      "expected_hours": 0,
+      "all_reference_active": 0,
+      "all_reference_idle": 0,
+      "valid": 0,
+      "unscored": {},
+      "reference_active_on_valid": 0,
+      "reference_idle_on_valid": 0,
+      "habit_on_all_reference_hours": {
+        "correct_active": 0,
+        "correct_idle": 0,
+        "correct_overall": 0,
+        "evaluated": 0
+      },
+      "simulated": {
+        "correct_active": 0,
+        "correct_idle": 0,
+        "correct_overall": 0,
+        "accuracy": null,
+        "predicted_active": 0,
+        "predicted_idle": 0,
+        "correct_primary_context": 0,
+        "exposure_count_mae": null,
+        "active_recall": null,
+        "idle_recall": null,
+        "balanced_accuracy": null
+      },
+      "habit": {
+        "correct_active": 0,
+        "correct_idle": 0,
+        "correct_overall": 0,
+        "accuracy": null,
+        "predicted_active": 0,
+        "predicted_idle": 0,
+        "correct_primary_context": 0,
+        "exposure_count_mae": null,
+        "active_recall": null,
+        "idle_recall": null,
+        "balanced_accuracy": null
+      },
+      "paired_activity_correctness": {
+        "both_correct": 0,
+        "simulation_only": 0,
+        "habit_only": 0,
+        "both_wrong": 0
+      }
+    }
+  },
+  "error_trace_audit": {
+    "hourly_technical_failures": 4,
+    "by_point_of_failure": {
+      "app_plan_failed": 3,
+      "ordinary_activity_after_valid_task_choice_failed": 1,
+      "digital_needs_failed_before_plan": 0
+    },
+    "digital_needs_final_parse_status": {},
+    "failed_needs_wire_input_scope": {},
+    "failed_needs_output_check_by_attempt": {},
+    "app_plan_terminal_failures": {
+      "action_token_or_target_not_in_menu": 3
+    },
+    "failed_plan_by_observed_action_and_menu": [
+      {
+        "validation_error": "action_token_or_target_not_in_menu",
+        "noticeboard_options": 0,
+        "initial_action": "habitual_app_qualified_unlisted",
+        "repair_action": "habitual_app_qualified_unlisted",
+        "hours": 3
+      }
+    ],
+    "post_task_phone_terminal_failures": {
+      "incorrect_output_fields": 1
+    },
+    "native_D4_7_parser_results": {
+      "app_needs": {
+        "initial/invalid_schema": 1,
+        "initial/ok": 954,
+        "initial/parse_failed": 5,
+        "repair/ok_repaired": 6
+      },
+      "app_plan": {
+        "initial/invalid_intent": 3,
+        "initial/ok": 944,
+        "initial/parse_failed": 13,
+        "repair/invalid_intent": 3,
+        "repair/ok_repaired": 13
+      },
+      "task_phone_activity": {
+        "initial/ok": 38,
+        "initial/technical_failure": 1
+      }
+    }
+  },
+  "provider": {
+    "group": "scheduled_login_20261129_095956_83a8c0",
+    "http_sends": 2964,
+    "http_answered": 2964,
+    "http_success": 2964,
+    "http_statuses": {
+      "200": 2964
+    },
+    "sdk_retries": 0,
+    "without_response": 0,
+    "prompt_tokens": 4823170,
+    "completion_tokens": 300498,
+    "total_tokens": 5123668,
+    "usage_source": "per-response provider receipts",
+    "native_database": {
+      "prompt_tokens": 4823170,
+      "completion_tokens": 300498,
+      "total_tokens": 5123668
+    },
+    "native_matches_provider": true,
+    "provider_minus_native": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "wall_minutes": 37.84,
+    "verified_unique_successful_response_ids": 2964,
+    "model_by_http_send": {
+      "glm-4-flashx": 2964
+    },
+    "native_trace_request_rows": {
+      "D1-3": 191,
+      "D4-7": 1981
+    },
+    "native_trace_request_rows_phase_repair": {
+      "D1-3": 2,
+      "D4-7": 22
+    },
+    "instrumented_requests_by_module_phase": {
+      "D1-3": {
+        "attribution/initial": 29,
+        "helper/initial": 19,
+        "strategy/initial": 61,
+        "strategy/repair": 2,
+        "support_preference/initial": 19,
+        "task_appraisal/initial": 61
+      },
+      "D4-7": {
+        "app_needs/initial": 960,
+        "app_needs/repair": 6,
+        "app_plan/initial": 960,
+        "app_plan/repair": 16,
+        "task_phone_activity/initial": 39
+      }
+    },
+    "wire_matched_instrumented_requests": 2172,
+    "D4_7_transport": {
+      "mode": "record",
+      "verified_model_exchanges": 2336,
+      "wire_matched_recorded_exchange_messages": 2336,
+      "by_zero_based_engine_day": {
+        "3": 496,
+        "4": 495,
+        "5": 493,
+        "6": 497,
+        "7": 355
+      },
+      "records_sha256": "fd2453c8de5ad8e4873854b70531a84864975395831842641157aaaebe683ace"
+    }
+  },
+  "meter_scope": "HTTP sends and per-response provider usage cover the full week. The receipt and message-count check for recorded model exchanges covers the post-D3 period including end-of-week calls. Trace phase=repair counts instrumented logical follow-up calls and overlaps HTTP sends. SDK retries come from each send’s SDK retry header. Wire matching uses canonicalized message content and requires sufficient send multiplicity.",
+  "comparison_on_hours_valid_in_both_live_runs": {
+    "earlier_run": "scheduled_login_20261129_024337_7e737b",
+    "comparison_method": "Matched resident, date index, clock hour and archived reference data. Each live trajectory had its own execution and sampled model replies.",
+    "input_sha256_and_reference_rows_verified_identical": true,
+    "common_valid_hours": 616,
+    "reference_active": 471,
+    "reference_idle": 145,
+    "earlier_simulated": {
+      "correct_active": 352,
+      "correct_idle": 81,
+      "correct_overall": 433,
+      "accuracy": 0.702922077922078,
+      "predicted_active": 416,
+      "predicted_idle": 200,
+      "correct_primary_context": 157,
+      "exposure_count_mae": 14.488636363636363,
+      "active_recall": 0.7473460721868365,
+      "idle_recall": 0.5586206896551724,
+      "balanced_accuracy": 0.6529833809210044
+    },
+    "current_simulated": {
+      "correct_active": 350,
+      "correct_idle": 81,
+      "correct_overall": 431,
+      "accuracy": 0.6996753246753247,
+      "predicted_active": 414,
+      "predicted_idle": 202,
+      "correct_primary_context": 156,
+      "exposure_count_mae": 14.491883116883116,
+      "active_recall": 0.7430997876857749,
+      "idle_recall": 0.5586206896551724,
+      "balanced_accuracy": 0.6508602386704736
+    },
+    "habit": {
+      "correct_active": 406,
+      "correct_idle": 93,
+      "correct_overall": 499,
+      "accuracy": 0.810064935064935,
+      "predicted_active": 458,
+      "predicted_idle": 158,
+      "correct_primary_context": 395,
+      "exposure_count_mae": 12.420454545454545,
+      "active_recall": 0.861995753715499,
+      "idle_recall": 0.6413793103448275,
+      "balanced_accuracy": 0.7516875320301633
+    }
+  }
+}

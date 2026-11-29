@@ -1,0 +1,1393 @@
+{
+  "run": "scheduled_login_20261129_095956_83a8c0",
+  "source_sha256": "110dbbb24212e1374f061b9d6ff39ca32b72a9edf00dc6792ad6100206159888",
+  "simulation": {
+    "people": 10,
+    "reference_replay_days": [
+      1,
+      2,
+      3
+    ],
+    "autonomous_days": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "resident_hours": 960,
+    "actual_initial_plan_menus": 960
+  },
+  "scope": "Each board opportunity is one resident-hour with at least one check_noticeboard action in the initial model request. Items are linked by exact opportunity and task IDs internally and published as rank, assignment day, hour and source. History uses a dated previous activity entry.",
+  "D4_09_to_10": [
+    {
+      "person": "P01",
+      "scheduled_item": "P01-D4-09-login",
+      "menu_09": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1"
+      ],
+      "first_09": "check_noticeboard@o1",
+      "resolution_09": "explicit_target_first",
+      "executed_09": "check_noticeboard",
+      "receipt_for_scheduled_09": true,
+      "round_trip_minutes_09": 15,
+      "menu_10": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:device_tool_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:media_entertainment_context"
+      ],
+      "target_items_10": [],
+      "first_10": "habitual_app@open:communication_social_context",
+      "executed_10": "habitual_app",
+      "same_item_selectable_10": false,
+      "same_item_executed_10": false,
+      "same_receipt_reissued_10": false,
+      "defer_windows_09_sim_hour": {
+        "o1": [
+          82,
+          105
+        ]
+      },
+      "defer_windows_10_sim_hour": {},
+      "09_activity_in_10_history": "intention_check_noticeboard",
+      "09_ids_in_10_input_fields": []
+    },
+    {
+      "person": "P02",
+      "scheduled_item": "P02-D4-09-login",
+      "menu_09": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1"
+      ],
+      "first_09": "check_noticeboard@o1",
+      "resolution_09": "explicit_target_first",
+      "executed_09": "check_noticeboard",
+      "receipt_for_scheduled_09": true,
+      "round_trip_minutes_09": 15,
+      "menu_10": [
+        "no_app"
+      ],
+      "target_items_10": [],
+      "first_10": "no_app",
+      "executed_10": "no_app",
+      "same_item_selectable_10": false,
+      "same_item_executed_10": false,
+      "same_receipt_reissued_10": false,
+      "defer_windows_09_sim_hour": {
+        "o1": [
+          82,
+          105
+        ]
+      },
+      "defer_windows_10_sim_hour": {},
+      "09_activity_in_10_history": "intention_check_noticeboard",
+      "09_ids_in_10_input_fields": []
+    },
+    {
+      "person": "P03",
+      "scheduled_item": "P03-D4-09-login",
+      "menu_09": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1"
+      ],
+      "first_09": "check_noticeboard@o1",
+      "resolution_09": "explicit_target_first",
+      "executed_09": "check_noticeboard",
+      "receipt_for_scheduled_09": true,
+      "round_trip_minutes_09": 15,
+      "menu_10": [
+        "no_app"
+      ],
+      "target_items_10": [],
+      "first_10": "no_app",
+      "executed_10": "no_app",
+      "same_item_selectable_10": false,
+      "same_item_executed_10": false,
+      "same_receipt_reissued_10": false,
+      "defer_windows_09_sim_hour": {
+        "o1": [
+          82,
+          105
+        ]
+      },
+      "defer_windows_10_sim_hour": {},
+      "09_activity_in_10_history": "intention_check_noticeboard",
+      "09_ids_in_10_input_fields": []
+    },
+    {
+      "person": "P04",
+      "scheduled_item": "P04-D4-09-login",
+      "menu_09": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1"
+      ],
+      "first_09": "check_noticeboard@o1",
+      "resolution_09": "explicit_target_first",
+      "executed_09": "check_noticeboard",
+      "receipt_for_scheduled_09": true,
+      "round_trip_minutes_09": 15,
+      "menu_10": [
+        "habitual_app@open:device_tool_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:health_service_context",
+        "habitual_app@open:navigation_transport_context",
+        "habitual_app@open:shopping_lifestyle_context"
+      ],
+      "target_items_10": [],
+      "first_10": "habitual_app@open:communication_social_context",
+      "executed_10": null,
+      "same_item_selectable_10": false,
+      "same_item_executed_10": false,
+      "same_receipt_reissued_10": false,
+      "defer_windows_09_sim_hour": {
+        "o1": [
+          82,
+          105
+        ]
+      },
+      "defer_windows_10_sim_hour": {},
+      "09_activity_in_10_history": "intention_check_noticeboard",
+      "09_ids_in_10_input_fields": [],
+      "errors": {
+        "09": null,
+        "10": "plan"
+      }
+    },
+    {
+      "person": "P05",
+      "scheduled_item": "P05-D4-09-login",
+      "menu_09": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1"
+      ],
+      "first_09": "check_noticeboard@o1",
+      "resolution_09": "explicit_target_first",
+      "executed_09": "check_noticeboard",
+      "receipt_for_scheduled_09": true,
+      "round_trip_minutes_09": 15,
+      "menu_10": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:device_tool_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:media_entertainment_context",
+        "habitual_app@open:navigation_transport_context"
+      ],
+      "target_items_10": [],
+      "first_10": "habitual_app@open:communication_social_context",
+      "executed_10": "habitual_app",
+      "same_item_selectable_10": false,
+      "same_item_executed_10": false,
+      "same_receipt_reissued_10": false,
+      "defer_windows_09_sim_hour": {
+        "o1": [
+          82,
+          105
+        ]
+      },
+      "defer_windows_10_sim_hour": {},
+      "09_activity_in_10_history": "intention_check_noticeboard",
+      "09_ids_in_10_input_fields": []
+    },
+    {
+      "person": "P06",
+      "scheduled_item": "P06-D4-09-login",
+      "menu_09": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1"
+      ],
+      "first_09": "check_noticeboard@o1",
+      "resolution_09": "explicit_target_first",
+      "executed_09": "check_noticeboard",
+      "receipt_for_scheduled_09": true,
+      "round_trip_minutes_09": 15,
+      "menu_10": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:media_entertainment_context",
+        "habitual_app@open:navigation_transport_context",
+        "habitual_app@open:shopping_lifestyle_context"
+      ],
+      "target_items_10": [],
+      "first_10": "habitual_app@open:communication_social_context",
+      "executed_10": "habitual_app",
+      "same_item_selectable_10": false,
+      "same_item_executed_10": false,
+      "same_receipt_reissued_10": false,
+      "defer_windows_09_sim_hour": {
+        "o1": [
+          82,
+          105
+        ]
+      },
+      "defer_windows_10_sim_hour": {},
+      "09_activity_in_10_history": "intention_check_noticeboard",
+      "09_ids_in_10_input_fields": []
+    },
+    {
+      "person": "P07",
+      "scheduled_item": "P07-D4-09-login",
+      "menu_09": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1"
+      ],
+      "first_09": "check_noticeboard@o1",
+      "resolution_09": "explicit_target_first",
+      "executed_09": "check_noticeboard",
+      "receipt_for_scheduled_09": true,
+      "round_trip_minutes_09": 15,
+      "menu_10": [
+        "no_app"
+      ],
+      "target_items_10": [],
+      "first_10": "no_app",
+      "executed_10": "no_app",
+      "same_item_selectable_10": false,
+      "same_item_executed_10": false,
+      "same_receipt_reissued_10": false,
+      "defer_windows_09_sim_hour": {
+        "o1": [
+          82,
+          105
+        ]
+      },
+      "defer_windows_10_sim_hour": {},
+      "09_activity_in_10_history": "intention_check_noticeboard",
+      "09_ids_in_10_input_fields": []
+    },
+    {
+      "person": "P08",
+      "scheduled_item": "P08-D4-09-login",
+      "menu_09": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1"
+      ],
+      "first_09": "check_noticeboard@o1",
+      "resolution_09": "explicit_target_first",
+      "executed_09": "check_noticeboard",
+      "receipt_for_scheduled_09": true,
+      "round_trip_minutes_09": 15,
+      "menu_10": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:media_entertainment_context",
+        "habitual_app@open:navigation_transport_context",
+        "habitual_app@open:shopping_lifestyle_context"
+      ],
+      "target_items_10": [],
+      "first_10": "habitual_app@open:media_entertainment_context",
+      "executed_10": "habitual_app",
+      "same_item_selectable_10": false,
+      "same_item_executed_10": false,
+      "same_receipt_reissued_10": false,
+      "defer_windows_09_sim_hour": {
+        "o1": [
+          82,
+          105
+        ]
+      },
+      "defer_windows_10_sim_hour": {},
+      "09_activity_in_10_history": "intention_check_noticeboard",
+      "09_ids_in_10_input_fields": []
+    },
+    {
+      "person": "P09",
+      "scheduled_item": "P09-D4-09-login",
+      "menu_09": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1"
+      ],
+      "first_09": "check_noticeboard@o1",
+      "resolution_09": "explicit_target_first",
+      "executed_09": "check_noticeboard",
+      "receipt_for_scheduled_09": true,
+      "round_trip_minutes_09": 15,
+      "menu_10": [
+        "habitual_app@open:communication_social_context",
+        "habitual_app@open:finance_context",
+        "habitual_app@open:shopping_lifestyle_context"
+      ],
+      "target_items_10": [],
+      "first_10": "habitual_app@open:communication_social_context",
+      "executed_10": "habitual_app",
+      "same_item_selectable_10": false,
+      "same_item_executed_10": false,
+      "same_receipt_reissued_10": false,
+      "defer_windows_09_sim_hour": {
+        "o1": [
+          82,
+          105
+        ]
+      },
+      "defer_windows_10_sim_hour": {},
+      "09_activity_in_10_history": "intention_check_noticeboard",
+      "09_ids_in_10_input_fields": []
+    },
+    {
+      "person": "P10",
+      "scheduled_item": "P10-D4-09-login",
+      "menu_09": [
+        "leave_pending",
+        "engage_goal@o1@open:public_service_context",
+        "drop_goal@o1",
+        "check_noticeboard@o1"
+      ],
+      "first_09": "check_noticeboard@o1",
+      "resolution_09": "explicit_target_first",
+      "executed_09": "check_noticeboard",
+      "receipt_for_scheduled_09": true,
+      "round_trip_minutes_09": 15,
+      "menu_10": [
+        "no_app"
+      ],
+      "target_items_10": [],
+      "first_10": "no_app",
+      "executed_10": "no_app",
+      "same_item_selectable_10": false,
+      "same_item_executed_10": false,
+      "same_receipt_reissued_10": false,
+      "defer_windows_09_sim_hour": {
+        "o1": [
+          82,
+          105
+        ]
+      },
+      "defer_windows_10_sim_hour": {},
+      "09_activity_in_10_history": null,
+      "09_ids_in_10_input_fields": [],
+      "errors": {
+        "09": "ordinary_phone_after_task",
+        "10": null
+      }
+    }
+  ],
+  "board_menu_hours": 40,
+  "board_first_answers": {
+    "bare": 0,
+    "explicit": 40,
+    "other": 0
+  },
+  "board_resolutions": {
+    "unique_match_first": 0,
+    "unique_match_repair": 0,
+    "explicit_target_first": 40,
+    "explicit_target_repair": 0,
+    "clarified_repair": 0,
+    "target_unresolved": 0,
+    "other_task_choice": 0,
+    "plan_failure": 0
+  },
+  "multi_board_target_hours": 0,
+  "hour_errors_after_receipt": 1,
+  "errors_all_hours": {
+    "upstream_no_plan": 0,
+    "plan": 3,
+    "unresolved_target": 0,
+    "ordinary_phone_after_task": 1
+  },
+  "failed_hour_records": [
+    {
+      "person": "P04",
+      "time": "D4 08",
+      "stage": "plan",
+      "detail": "action must match an available token with its exact target"
+    },
+    {
+      "person": "P04",
+      "time": "D4 10",
+      "stage": "plan",
+      "detail": "action must match an available token with its exact target"
+    },
+    {
+      "person": "P04",
+      "time": "D6 08",
+      "stage": "plan",
+      "detail": "action must match an available token with its exact target"
+    },
+    {
+      "person": "P10",
+      "time": "D4 09",
+      "stage": "ordinary_phone_after_task",
+      "detail": "expected action, additional_apps and reason"
+    }
+  ],
+  "board_answer_with_no_board_option": [],
+  "receipt_types": [
+    {
+      "place": "社区活动中心一楼大厅",
+      "round_trip_minutes": 15,
+      "receipts": 40
+    }
+  ],
+  "after_completion": {
+    "distinct_completed_items": 40,
+    "completed_items_with_later_actual_menu": 40,
+    "subsequent_actual_menus": 860,
+    "item_menu_pairs_checked": 2000,
+    "selectable_again": 0,
+    "executed_again": 0,
+    "repeat_receipt": 0,
+    "repeat_online_completion": 0,
+    "violations": []
+  },
+  "item_results": {
+    "offline_completed": 40,
+    "open_left_pending": 3
+  },
+  "items": [
+    {
+      "item": "P01-D4-09-login",
+      "id_pair_sha256_prefix": "c5b6845421dd4c47",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D4 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P01-D5-09-login",
+      "id_pair_sha256_prefix": "b5bcdcea94be4b15",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D5 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P01-D6-09-login",
+      "id_pair_sha256_prefix": "b1c19643406df6a7",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D6 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P01-D7-09-login",
+      "id_pair_sha256_prefix": "ed9f827ce58a2ca3",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D7 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P02-D4-09-login",
+      "id_pair_sha256_prefix": "b792dbad3eb055b5",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D4 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P02-D5-09-login",
+      "id_pair_sha256_prefix": "a607ca3d2f08ea9c",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D5 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P02-D6-09-login",
+      "id_pair_sha256_prefix": "8e3123e62e6b82ad",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D6 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P02-D7-09-login",
+      "id_pair_sha256_prefix": "12c1cafd5535cf46",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D7 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P03-D4-09-login",
+      "id_pair_sha256_prefix": "2a2b3138df5c8314",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D4 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P03-D5-09-login",
+      "id_pair_sha256_prefix": "ee89d2b7862453b3",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D5 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P03-D6-09-login",
+      "id_pair_sha256_prefix": "345c11454d6a7e61",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D6 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P03-D7-09-login",
+      "id_pair_sha256_prefix": "6e462fdd375ba484",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D7 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P04-D4-09-login",
+      "id_pair_sha256_prefix": "a2f23d8eee80ed64",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D4 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P04-D5-00-natural_context",
+      "id_pair_sha256_prefix": "c67459d630a39814",
+      "source": "natural_context",
+      "menu_responses": [
+        [
+          "D5 01",
+          "leave_pending"
+        ],
+        [
+          "D5 10",
+          "leave_pending"
+        ],
+        [
+          "D6 10",
+          "leave_pending"
+        ],
+        [
+          "D7 17",
+          "leave_pending"
+        ]
+      ],
+      "result": "open_left_pending"
+    },
+    {
+      "item": "P04-D5-09-login",
+      "id_pair_sha256_prefix": "eba7a088e15a3211",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D5 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P04-D6-09-login",
+      "id_pair_sha256_prefix": "c409ffa611b3c20b",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D6 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P04-D6-09-natural_context",
+      "id_pair_sha256_prefix": "8ce755b03ea06a4f",
+      "source": "natural_context",
+      "menu_responses": [
+        [
+          "D6 10",
+          "leave_pending"
+        ],
+        [
+          "D7 17",
+          "leave_pending"
+        ]
+      ],
+      "result": "open_left_pending"
+    },
+    {
+      "item": "P04-D7-09-login",
+      "id_pair_sha256_prefix": "dd440e771ffcc387",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D7 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P04-D7-16-natural_context",
+      "id_pair_sha256_prefix": "0b2d94ac426c9e67",
+      "source": "natural_context",
+      "menu_responses": [
+        [
+          "D7 17",
+          "leave_pending"
+        ]
+      ],
+      "result": "open_left_pending"
+    },
+    {
+      "item": "P05-D4-09-login",
+      "id_pair_sha256_prefix": "8def1fea5ee2e291",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D4 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P05-D5-09-login",
+      "id_pair_sha256_prefix": "297d879601bd198a",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D5 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P05-D6-09-login",
+      "id_pair_sha256_prefix": "4cbf8663b77c509d",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D6 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P05-D7-09-login",
+      "id_pair_sha256_prefix": "26e4847d6c1b3f33",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D7 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P06-D4-09-login",
+      "id_pair_sha256_prefix": "fd2bb1acbf1e5fd3",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D4 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P06-D5-09-login",
+      "id_pair_sha256_prefix": "8dd6a48d8e7040f4",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D5 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P06-D6-09-login",
+      "id_pair_sha256_prefix": "c144d0d98c234c76",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D6 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P06-D7-09-login",
+      "id_pair_sha256_prefix": "1911d79c74f48939",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D7 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P07-D4-09-login",
+      "id_pair_sha256_prefix": "a922436d204c1feb",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D4 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P07-D5-09-login",
+      "id_pair_sha256_prefix": "c30f56543b82367b",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D5 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P07-D6-09-login",
+      "id_pair_sha256_prefix": "ac6ea51d97172c4f",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D6 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P07-D7-09-login",
+      "id_pair_sha256_prefix": "be03e7bc3a398962",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D7 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P08-D4-09-login",
+      "id_pair_sha256_prefix": "dc9db1080f819000",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D4 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P08-D5-09-login",
+      "id_pair_sha256_prefix": "33a583566a5adf9b",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D5 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P08-D6-09-login",
+      "id_pair_sha256_prefix": "85e11ba17da1e87d",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D6 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P08-D7-09-login",
+      "id_pair_sha256_prefix": "df2615079ce7b04f",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D7 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P09-D4-09-login",
+      "id_pair_sha256_prefix": "a198737431bc914c",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D4 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P09-D5-09-login",
+      "id_pair_sha256_prefix": "f35d2e0dab90ca85",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D5 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P09-D6-09-login",
+      "id_pair_sha256_prefix": "4180847e7e692ae3",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D6 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P09-D7-09-login",
+      "id_pair_sha256_prefix": "b3a8cebca320da2c",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D7 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P10-D4-09-login",
+      "id_pair_sha256_prefix": "10cd88cc284d13e3",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D4 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P10-D5-09-login",
+      "id_pair_sha256_prefix": "898f3b29524307eb",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D5 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P10-D6-09-login",
+      "id_pair_sha256_prefix": "45b5ad4d85c93032",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D6 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    },
+    {
+      "item": "P10-D7-09-login",
+      "id_pair_sha256_prefix": "c1fed3cc62b5ba22",
+      "source": "scheduled_login",
+      "menu_responses": [
+        [
+          "D7 09",
+          "check_noticeboard"
+        ]
+      ],
+      "result": "offline_completed"
+    }
+  ],
+  "board_decisions": [
+    {
+      "person": "P01",
+      "time": "D4 09",
+      "items": [
+        "P01-D4-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P01-D4-09-login"
+    },
+    {
+      "person": "P01",
+      "time": "D5 09",
+      "items": [
+        "P01-D5-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P01-D5-09-login"
+    },
+    {
+      "person": "P01",
+      "time": "D6 09",
+      "items": [
+        "P01-D6-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P01-D6-09-login"
+    },
+    {
+      "person": "P01",
+      "time": "D7 09",
+      "items": [
+        "P01-D7-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P01-D7-09-login"
+    },
+    {
+      "person": "P02",
+      "time": "D4 09",
+      "items": [
+        "P02-D4-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P02-D4-09-login"
+    },
+    {
+      "person": "P02",
+      "time": "D5 09",
+      "items": [
+        "P02-D5-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P02-D5-09-login"
+    },
+    {
+      "person": "P02",
+      "time": "D6 09",
+      "items": [
+        "P02-D6-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P02-D6-09-login"
+    },
+    {
+      "person": "P02",
+      "time": "D7 09",
+      "items": [
+        "P02-D7-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P02-D7-09-login"
+    },
+    {
+      "person": "P03",
+      "time": "D4 09",
+      "items": [
+        "P03-D4-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P03-D4-09-login"
+    },
+    {
+      "person": "P03",
+      "time": "D5 09",
+      "items": [
+        "P03-D5-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P03-D5-09-login"
+    },
+    {
+      "person": "P03",
+      "time": "D6 09",
+      "items": [
+        "P03-D6-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P03-D6-09-login"
+    },
+    {
+      "person": "P03",
+      "time": "D7 09",
+      "items": [
+        "P03-D7-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P03-D7-09-login"
+    },
+    {
+      "person": "P04",
+      "time": "D4 09",
+      "items": [
+        "P04-D4-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P04-D4-09-login"
+    },
+    {
+      "person": "P04",
+      "time": "D5 09",
+      "items": [
+        "P04-D5-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P04-D5-09-login"
+    },
+    {
+      "person": "P04",
+      "time": "D6 09",
+      "items": [
+        "P04-D6-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P04-D6-09-login"
+    },
+    {
+      "person": "P04",
+      "time": "D7 09",
+      "items": [
+        "P04-D7-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P04-D7-09-login"
+    },
+    {
+      "person": "P05",
+      "time": "D4 09",
+      "items": [
+        "P05-D4-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P05-D4-09-login"
+    },
+    {
+      "person": "P05",
+      "time": "D5 09",
+      "items": [
+        "P05-D5-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P05-D5-09-login"
+    },
+    {
+      "person": "P05",
+      "time": "D6 09",
+      "items": [
+        "P05-D6-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P05-D6-09-login"
+    },
+    {
+      "person": "P05",
+      "time": "D7 09",
+      "items": [
+        "P05-D7-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P05-D7-09-login"
+    },
+    {
+      "person": "P06",
+      "time": "D4 09",
+      "items": [
+        "P06-D4-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P06-D4-09-login"
+    },
+    {
+      "person": "P06",
+      "time": "D5 09",
+      "items": [
+        "P06-D5-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P06-D5-09-login"
+    },
+    {
+      "person": "P06",
+      "time": "D6 09",
+      "items": [
+        "P06-D6-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P06-D6-09-login"
+    },
+    {
+      "person": "P06",
+      "time": "D7 09",
+      "items": [
+        "P06-D7-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P06-D7-09-login"
+    },
+    {
+      "person": "P07",
+      "time": "D4 09",
+      "items": [
+        "P07-D4-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P07-D4-09-login"
+    },
+    {
+      "person": "P07",
+      "time": "D5 09",
+      "items": [
+        "P07-D5-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P07-D5-09-login"
+    },
+    {
+      "person": "P07",
+      "time": "D6 09",
+      "items": [
+        "P07-D6-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P07-D6-09-login"
+    },
+    {
+      "person": "P07",
+      "time": "D7 09",
+      "items": [
+        "P07-D7-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P07-D7-09-login"
+    },
+    {
+      "person": "P08",
+      "time": "D4 09",
+      "items": [
+        "P08-D4-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P08-D4-09-login"
+    },
+    {
+      "person": "P08",
+      "time": "D5 09",
+      "items": [
+        "P08-D5-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P08-D5-09-login"
+    },
+    {
+      "person": "P08",
+      "time": "D6 09",
+      "items": [
+        "P08-D6-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P08-D6-09-login"
+    },
+    {
+      "person": "P08",
+      "time": "D7 09",
+      "items": [
+        "P08-D7-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P08-D7-09-login"
+    },
+    {
+      "person": "P09",
+      "time": "D4 09",
+      "items": [
+        "P09-D4-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P09-D4-09-login"
+    },
+    {
+      "person": "P09",
+      "time": "D5 09",
+      "items": [
+        "P09-D5-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P09-D5-09-login"
+    },
+    {
+      "person": "P09",
+      "time": "D6 09",
+      "items": [
+        "P09-D6-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P09-D6-09-login"
+    },
+    {
+      "person": "P09",
+      "time": "D7 09",
+      "items": [
+        "P09-D7-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P09-D7-09-login"
+    },
+    {
+      "person": "P10",
+      "time": "D4 09",
+      "items": [
+        "P10-D4-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P10-D4-09-login",
+      "hour_error": "ordinary_phone_after_task"
+    },
+    {
+      "person": "P10",
+      "time": "D5 09",
+      "items": [
+        "P10-D5-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P10-D5-09-login"
+    },
+    {
+      "person": "P10",
+      "time": "D6 09",
+      "items": [
+        "P10-D6-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P10-D6-09-login"
+    },
+    {
+      "person": "P10",
+      "time": "D7 09",
+      "items": [
+        "P10-D7-09-login"
+      ],
+      "first": "check_noticeboard@o1",
+      "resolution": "explicit_target_first",
+      "selected": "P10-D7-09-login"
+    }
+  ]
+}

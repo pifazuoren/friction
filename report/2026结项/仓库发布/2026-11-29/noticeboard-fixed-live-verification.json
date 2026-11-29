@@ -1,0 +1,88 @@
+{
+  "source_run": "scheduled_login_20261129_095956_83a8c0",
+  "previous_run": "scheduled_login_20261129_024337_7e737b",
+  "source_commit": "a908d5e5ea11677933752c88183045faebbd9427",
+  "unique_inputs_equal": true,
+  "independent_day3_checkpoints": true,
+  "day3": {
+    "group": "scheduled_login_20261129_095956_83a8c0",
+    "archive": "572083030d052dc5ed252f0d26b4bf93475124298660ca75d54343cfb40d4892",
+    "source": "110dbbb24212e1374f061b9d6ff39ca32b72a9edf00dc6792ad6100206159888",
+    "residents": 10,
+    "families": 10,
+    "reciprocal_family_links": 10,
+    "steps": 72,
+    "prefix_daily": 30,
+    "sqlite_prefix_exact_match": true,
+    "each_device_hour_compared": [
+      "active",
+      "exposure_total",
+      "category_counts",
+      "primary_category"
+    ],
+    "frozen_source_and_input_hashes_match": true,
+    "zero_generated_hours_at_checkpoint": true,
+    "hours": 720,
+    "device_active_hours": 548,
+    "device_inactive_hours": 172,
+    "distinct_baseline_tasks": 48,
+    "baseline_decisions": 61,
+    "baseline_residents_with_decisions": 6,
+    "baseline_outcomes": {
+      "abandon_midway": 20,
+      "avoid_without_attempt": 19,
+      "success_with_help": 9,
+      "success_self": 4,
+      "failure_after_attempt": 8,
+      "failure_even_with_help": 1
+    },
+    "baseline_days": {
+      "2": 27,
+      "3": 23,
+      "1": 11
+    },
+    "continuation": {
+      "proto_pending_review_policy": {
+        "control": "event_v1",
+        "treatment": "every_hour"
+      }
+    }
+  },
+  "common_scored_phone_hours": 616,
+  "actual_active": 471,
+  "former_simulation": {
+    "correct": 433,
+    "predicted_active": 416,
+    "correct_idle": 81
+  },
+  "current_simulation": {
+    "correct": 431,
+    "predicted_active": 414,
+    "correct_idle": 81
+  },
+  "habit": {
+    "correct": 499,
+    "predicted_active": 458,
+    "correct_idle": 93
+  },
+  "strict_replay": {
+    "residents": 10,
+    "matched_hours": 960,
+    "verified_model_exchanges": 2336,
+    "event_counts": {
+      "app_entry/entry": 960,
+      "app_needs/phone_use_resolution": 916,
+      "hourly_intention/hourly_intention": 960,
+      "hourly_intention/opportunity_published": 43
+    },
+    "model_replay": "all recorded exchanges consumed without a new model call",
+    "scope": "unchanged digital decision workflow, days 4 through 7",
+    "matched_daily_status_rows": 50,
+    "folder": "scheduled_login_20261129_103809_93c16c",
+    "elapsed_s": 29.2,
+    "runner_returncode": 0,
+    "provider_meter_rows": 0,
+    "meter_dir_created": true,
+    "origin_digest": "572083030d052dc5ed252f0d26b4bf93475124298660ca75d54343cfb40d4892"
+  }
+}
