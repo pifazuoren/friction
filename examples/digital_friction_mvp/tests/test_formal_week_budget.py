@@ -164,7 +164,7 @@ asyncio.run(die())
     assert s['seeds']['101']['uncertain_reserved_tokens']==MODEL_CONTEXT+16 and s['seeds']['102']['confirmed_tokens']==9
 
 
-def test_branch_replays_sqlite_response_when_local_jsonl_ended_at_send(tmp_path, monkeypatch):
+def test_branch_replays_sqlite_response_when_local_jsonl_ended_at_send(tmp_path):
     path = tmp_path/'campaign.sqlite'
     make_db(path)
     budget = FormalBudget(path,101,'branches')
@@ -206,3 +206,66 @@ def test_concurrent_reservations_observe_one_shared_aggregate_cap(tmp_path):
     assert sum(isinstance(x,FormalBudgetStopped) for x in got)==7
     report=budget_status(path)['campaign']
     assert report['successes']==report['http_attempts']==3 and report['confirmed_tokens']==27
+
+
+def test_native_openai_sdk_and_outer_actor_retry_loop_stop_on_account_error(tmp_path,monkeypatch):
+    # Invoke the production Ray actor implementation locally with the actual OpenAI SDK. Replace only the wire.
+    from types import SimpleNamespace
+    from agentsociety.llm.llm import LLMActor
+    import openai._base_client as sdk
+
+    path=tmp_path/'campaign.sqlite'
+    make_db(path)
+    monkeypatch.setenv(DB_ENV,str(path))
+    monkeypatch.setenv(SEED_ENV,'101')
+    monkeypatch.setenv('FRICTION_FORMAL_PREFIX_MODE','production')
+    monkeypatch.setenv('AGENTSOCIETY_LLM_HTTP_METER_DIR',str(tmp_path/'native'))
+    requests=[]
+    def reject(request):
+        requests.append(request)
+        return httpx.Response(429,json={'error':{'code':'1113','message':'余额不足'}})
+    monkeypatch.setattr(httpx,'AsyncHTTPTransport',lambda **kwargs:httpx.MockTransport(reject))
+    monkeypatch.setattr(sdk.BaseClient,'_calculate_retry_timeout',lambda *args,**kwargs:0)
+    async def exercise():
+        actor=LLMActor.__ray_metadata__.modified_class()
+        cfg=SimpleNamespace(api_key='mock-test-key',timeout=3,base_url=ENDPOINT.removesuffix('chat/completions'),model=MODEL)
+        try:
+            with pytest.raises(FormalBudgetStopped,match='insufficient_balance'):
+                await actor.call(cfg,QUESTION,retries=3)
+        finally:
+            await actor._http_client.aclose()
+    asyncio.run(exercise())
+    assert len(requests)==1 and budget_status(path)['campaign']['http_attempts']==1
+
+
+@pytest.mark.parametrize('seed',(101,102,103))
+def test_native_cli_freezes_both_seeds_and_forwards_seed_to_world_runner(tmp_path,seed):
+    example=Path(__file__).resolve().parents[1]
+    data=example.parents[1]/'agentsociety_data/elderly/27person_v1'
+    if not data.is_dir():
+        pytest.skip('Private 27-device native integration bundle is absent')
+    # Stop at the child process boundary. No simulator/provider is started.
+    code="""
+import json, pathlib, sys
+sys.path.insert(0,sys.argv.pop(1))
+import run_social_memory_week as week
+class Captured(Exception): pass
+def capture(command,**kwargs):
+    folder=pathlib.Path(command[command.index('--analysis-dir')+1]); expected=sys.argv[sys.argv.index('--experiment-seed')+1]
+    cfg=json.loads((folder/'resolved_config.json').read_bytes())
+    assert cfg['settings']['EXP_SEED']==cfg['settings']['PROTO_PAIRED_ENVIRONMENT_SEED']==expected
+    assert command[command.index('--seed-list')+1]==expected
+    assert folder.parent.resolve()==pathlib.Path(sys.argv[sys.argv.index('--output-dir')+1]).resolve()
+    raise Captured
+week.subprocess.Popen=capture
+try: week.main()
+except Captured: pass
+else: raise AssertionError('native runner was not reached')
+"""
+    args=[sys.executable,'-c',code,str(example),'--scheduled-login','--clinic-prefix',str(tmp_path/'certificate'),
+          '--experiment-seed',str(seed),'--paired-environment-seed',str(seed),'--output-dir',str(tmp_path/'native'),
+          '--agents','2','--data-dir',str(data),'--profiles',str(example/'cohorts/27person_v1/profiles_27.json')]
+    env={**os.environ,'LLM_API_KEY':'offline-integration-test-key'}
+    env.pop('FRICTION_FORMAL_PREFIX_MODE',None)
+    result=subprocess.run(args,env=env,capture_output=True,text=True,timeout=20)
+    assert result.returncode==0, result.stderr
