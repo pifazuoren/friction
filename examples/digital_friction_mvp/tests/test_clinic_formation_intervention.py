@@ -80,3 +80,47 @@ def test_helper_and_resident_must_receive_the_same_environment(world):
     world._id2agent[12].environment = Environment()
     with pytest.raises(ValueError, match="did not receive"):
         apply_environment(world, ARMS[1], 4)
+
+
+@pytest.mark.parametrize("arm", ARMS)
+def test_formal_week_preserves_history_and_checks_report_and_community_service(world, arm):
+    import formal_week_intervention as week
+
+    person, helper = world._id2agent.values()
+    helper.provide_support = lambda _: None
+    person._support_helper_registry = {helper.id: helper}
+    person.status["family_helper_agent_id"] = helper.id
+    offers = []
+    for day in week.DAYS:
+        change = week.apply_environment(world, arm, day)
+        preset = arm if day < 7 else ARMS[0]
+        assert change["environment"] == week.ENVIRONMENTS[preset]
+        assert set(change["environment"]) == set(LEVELS)
+        previous_memory = deepcopy(person.status["event_log"])
+        offer = asyncio.run(week.publish_booking(person, day))
+        assert offer["mapped_helper_id"] == helper.id
+        assert offer["preexisting_active_goal"] is None
+        assert offer["offer"]["visible_description"] == week.DESCRIPTIONS[day]
+        assert offer["offer"]["known_deadline_sim_hour"] == day * 24 - 1
+        assert offer["visible_opportunity_ids"] == [offer["opportunity_id"]]
+        assert person.status["event_log"] == previous_memory
+        person.status["event_log"].append({"day": day, "outcome": "unrelated prior activity"})
+        offers.append(offer)
+    assert len({o["opportunity_id"] for o in offers}) == 4
+    assert len(person.status["event_log"]) == 5
+    assert [(o["offer"]["task_family"], o["offer"]["required_channel"]) for o in offers] == [
+        ("service_application_submission", "health_service_context"),
+        ("service_application_submission", "health_service_context"),
+        ("information_search_judgment", "health_service_context"),
+        ("profile_form_upload", "public_service_context"),
+    ]
+    with pytest.raises(ValueError, match="Duplicate"):
+        asyncio.run(week.publish_booking(person, 7))
+    with pytest.raises(ValueError, match="09:00"):
+        asyncio.run(week.publish_booking(person, 7, hour=8))
+    del person._support_helper_registry[helper.id]
+    other_day = deepcopy(person.status)
+    other_day.pop("proto_goal_state_json")
+    person.status = other_day
+    with pytest.raises(ValueError, match="reachable"):
+        asyncio.run(week.publish_booking(person, 4))

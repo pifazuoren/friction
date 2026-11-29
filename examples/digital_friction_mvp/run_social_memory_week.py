@@ -172,6 +172,9 @@ def main():
     parser.add_argument("--check", action="store_true", help="Verify local resources without making model requests")
     parser.add_argument("--meter-http", action="store_true",
                         help="Record private HTTP request messages, retry counts and provider token usage")
+    parser.add_argument("--experiment-seed", type=int, default=int(SEED), help="Seed the native simulator and world runner")
+    parser.add_argument("--formal-budget-db", type=Path, help="Prepared campaign budget for a live formal prefix")
+    parser.add_argument("--output-dir", type=Path, help="Parent of the newly generated native run directory")
     parser.add_argument("--scheduled-login", action="store_true",
                         help="Offer a login daily from 09:00 on day four through the final day")
     parser.add_argument("--scheduled-login-scenario", choices=SCHEDULED_LOGIN_SCENARIOS, default="original",
@@ -225,6 +228,22 @@ def main():
     parser.add_argument("--verify-replay-source", type=Path,
                         help="Verify the old source archive in an offline unchanged replay before certifying a new decoder")
     args = parser.parse_args()
+    formal_mode = os.environ.get('FRICTION_FORMAL_PREFIX_MODE')
+    if formal_mode == 'production' and not args.formal_budget_db:
+        parser.error('A live formal prefix requires --formal-budget-db')
+    if args.formal_budget_db:
+        if not args.clinic_prefix or args.paired_environment_seed != args.experiment_seed or formal_mode == 'offline':
+            parser.error('A formal provider budget requires a live native prefix and matching experiment and paired seeds')
+        from agentsociety.llm.formal_budget import DB_ENV, SEED_ENV, FormalBudget
+        budget = FormalBudget(args.formal_budget_db, args.experiment_seed, 'prefix')
+        budget.check_open()
+        os.environ[DB_ENV] = str(budget.path)
+        os.environ[SEED_ENV] = str(budget.seed)
+    else:
+        os.environ.pop('AGENTSOCIETY_FORMAL_BUDGET_DB', None)
+        os.environ.pop('AGENTSOCIETY_FORMAL_BUDGET_SEED', None)
+    if args.output_dir:
+        args.output_dir = args.output_dir.resolve()
     if args.clinic_prefix:
         args.clinic_prefix = args.clinic_prefix.resolve()
         if args.record_branch_replies or args.replay_branch_replies or args.match_branch_replies or args.days:
@@ -306,7 +325,7 @@ def main():
             del os.environ[key]
     days = 3 if args.clinic_prefix else args.days or (5 if args.scheduled_login else 7)
     settings = SETTINGS.copy()
-    settings.update(DIGITAL_FRICTION_PROFILES_PATH=str(inputs.profiles),
+    settings.update(EXP_SEED=str(args.experiment_seed), DIGITAL_FRICTION_PROFILES_PATH=str(inputs.profiles),
                     PROTO_APP_ENTRY_REPLAY_DEVICE_PATH=str(inputs.devices),
                     PROTO_APP_ENTRY_REPLAY_BUNDLE_PATH=str(inputs.reference))
     settings["PROTO_NOTICEBOARD_TARGET_CONTRACT"] = (
@@ -364,7 +383,8 @@ def main():
     os.environ["PYTHONUNBUFFERED"] = "1"
     label = "scheduled_login" if args.scheduled_login else "social_memory"
     group = label + "_" + datetime.now().strftime("%Y%m%d_%H%M%S") + "_" + uuid4().hex[:6]
-    folder = DATA / "runs" / ("scheduled_login" if args.scheduled_login else "social_memory_7d") / group
+    parent = args.output_dir or DATA / "runs" / ("scheduled_login" if args.scheduled_login else "social_memory_7d")
+    folder = parent / group
     if args.meter_http or args.clinic_prefix:
         os.environ["AGENTSOCIETY_LLM_HTTP_METER_DIR"] = str(folder / "provider-http")
     os.environ["PARALLEL_GROUP_NAME"] = group
@@ -429,6 +449,8 @@ def main():
     key = ("local-reply-tape" if args.replay_branch_replies else
            os.environ.get("LLM_API_KEY") or os.environ.get("ZHIPUAI_API_KEY"))
     if not key or not key.strip() or key.strip() == "<YOUR-API-KEY>":
+        if formal_mode == 'production' and not sys.stdin.isatty():
+            parser.exit(2, '当前正式实验进程没有可用的智谱密钥，也没有可供隐藏输入的终端。\n')
         key = getpass("智谱 API Key（输入隐藏，回车开始实验）：").strip()
     if not key or key == "<YOUR-API-KEY>":
         parser.exit(2, "未输入有效密钥，实验未启动。\n")
@@ -455,7 +477,13 @@ def main():
     sources.extend((EXAMPLE / "proto").rglob("*.py"))
     if args.clinic_prefix:
         sources.extend(EXAMPLE / name for name in ("certify_clinic_prefix.py", "audit_week_provider.py"))
+        if os.environ.get("FRICTION_FORMAL_PREFIX_MODE") in ("offline", "production"):
+            sources.extend(EXAMPLE / name for name in ("formal_week_prefix.py", "formal_week_fixture.py",
+                                                        "formal_week_intervention.py"))
     sources.extend(ROOT / "packages/agentsociety/agentsociety/llm" / name for name in ("llm.py", "http_meter.py"))
+    if formal_mode or args.formal_budget_db:
+        sources.append(ROOT / "packages/agentsociety/agentsociety/llm/formal_budget.py")
+        sources.append(EXAMPLE / "formal_week_budget.py")
     if args.scheduled_login:
         sources.append(EXAMPLE / "check_scheduled_login.py")
     if args.hourly_intention_mode == "opportunity_v1":
@@ -472,11 +500,16 @@ def main():
         "profiles_sha256": frozen_hashes["profiles.json"],
         "task_priors_sha256": file_sha256(config.proto_task_occurrence_prior_path),
         "source_sha256": file_sha256(code_archive),
+        **({'formal_provider_budget': {'database': str(budget.path), 'seed':budget.seed,
+                                      'per_seed':budget.plan['per_seed'], 'campaign':budget.plan['campaign']}}
+           if args.formal_budget_db else {}),
     }
     (folder / "resolved_config.json").write_text(json.dumps(snapshot, indent=2, ensure_ascii=False))
     os.environ["PROTO_RUN_SOURCE_SHA256"] = snapshot["source_sha256"]
     runner = [sys.executable, str(EXAMPLE / "world_runner.py"), "--group-id", group,
-              "--seed-list", SEED, "--world-batch", WORLD, "--analysis-dir", str(folder)]
+              "--seed-list", str(args.experiment_seed), "--world-batch", WORLD, "--analysis-dir", str(folder)]
+    if args.clinic_prefix and os.environ.get("FRICTION_FORMAL_PREFIX_MODE") == "offline":
+        runner.extend(("--script-path", str(EXAMPLE / "formal_week_fixture.py")))
     if not args.clinic_prefix:
         runner.append("--summarize")
     with (folder / "run.log").open("w") as log, subprocess.Popen(

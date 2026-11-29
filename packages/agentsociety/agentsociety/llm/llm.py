@@ -18,7 +18,8 @@ from openai.types.chat import (
 from pydantic import BaseModel, Field, field_serializer, model_validator
 
 from ..logger import get_logger
-from .http_meter import usage_hooks
+from .formal_budget import FormalBudget
+from .http_meter import FormalNativeTransport, reject_offline_send, usage_hooks
 
 os.environ["GRPC_VERBOSITY"] = "ERROR"
 
@@ -93,17 +94,28 @@ class LLMActor:
     """
 
     def __init__(self):
+        self._formal_budget = FormalBudget.from_environment()
+        meter = os.getenv("AGENTSOCIETY_LLM_HTTP_METER_DIR")
+        limits = httpx.Limits(max_keepalive_connections=20, max_connections=100, keepalive_expiry=30.0)
+        formal_mode = os.getenv('FRICTION_FORMAL_PREFIX_MODE')
+        if formal_mode == 'offline':
+            audit = {'transport': httpx.MockTransport(reject_offline_send), 'trust_env': False}
+        elif self._formal_budget:
+            audit = {'transport': FormalNativeTransport(httpx.AsyncHTTPTransport(limits=limits), meter, self._formal_budget),
+                     'trust_env': False}
+        elif formal_mode == 'production':
+            raise ValueError('A production prefix worker must have its prepared formal budget')
+        else:
+            audit = {'event_hooks': usage_hooks(meter)}
         self._http_client = httpx.AsyncClient(
-            event_hooks=usage_hooks(os.getenv("AGENTSOCIETY_LLM_HTTP_METER_DIR")),
+            **audit,
             timeout=httpx.Timeout(
                 connect=min(30.0, MAX_TIMEOUT / 4),  # 连接超时时间
                 read=MAX_TIMEOUT,  # 读取超时时间
                 write=MAX_TIMEOUT,  # 写入超时时间
                 pool=MAX_TIMEOUT,  # 连接池超时时间
             ),
-            limits=httpx.Limits(
-                max_keepalive_connections=20, max_connections=100, keepalive_expiry=30.0
-            ),
+            limits=limits,
         )
 
     async def call(
@@ -170,6 +182,8 @@ class LLMActor:
             http_client=self._http_client,
         )
         for attempt in range(retries):
+            if self._formal_budget:
+                self._formal_budget.check_open()
             response = None
             try:
                 response = await client.chat.completions.create(
@@ -201,6 +215,8 @@ class LLMActor:
                         raise ValueError("No content in response")
                     return content, log
             except APIConnectionError as e:
+                if self._formal_budget:
+                    self._formal_budget.check_open()
                 get_logger().warning(
                     f"API connection error: `{e}` for request {dialog} {tools} {tool_choice}. original response: `{response}`. Retry {attempt+1} of {retries}"
                 )
@@ -211,6 +227,8 @@ class LLMActor:
                 else:
                     raise e
             except OpenAIError as e:
+                if self._formal_budget:
+                    self._formal_budget.check_open()
                 error_message = str(e)
                 get_logger().warning(
                     f"OpenAIError: {error_message} for request {dialog} {tools} {tool_choice}. original response: `{response}`. Retry {attempt+1} of {retries}"

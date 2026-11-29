@@ -1680,6 +1680,9 @@ async def init_status(simulation: AgentSociety):
 
 async def nudge_mobility_if_stuck(simulation: AgentSociety):
     if EXPERIMENT_ENGINE == "proto":
+        if _FORMAL_PREFIX and os.environ.get("AGENTSOCIETY_FORMAL_BUDGET_DB"):
+            from formal_week_prefix import check_campaign_budget
+            check_campaign_budget()
         return
     db_writer = getattr(simulation, "_database_writer", None)
     day, t = simulation.environment.get_datetime()
@@ -2429,6 +2432,10 @@ if (
     workflow_steps.append(
         WorkflowStepConfig(type=WorkflowType.FUNCTION, func=init_family_helper_mapping)
     )
+_FORMAL_PREFIX = _CLINIC_PREFIX_ONLY and os.environ.get("FRICTION_FORMAL_PREFIX_MODE") in ("offline", "production")
+if _FORMAL_PREFIX:
+    from formal_week_prefix import capture_prefix_psychology
+    workflow_steps.append(WorkflowStepConfig(type=WorkflowType.FUNCTION, func=capture_prefix_psychology))
 if ECONOMY_BLOCK_ENABLED:
     workflow_steps.append(
         WorkflowStepConfig(type=WorkflowType.FUNCTION, func=audit_economy_bindings)
@@ -2483,6 +2490,8 @@ for stage_idx, stage_cfg in enumerate(STAGE_PLAN, start=1):
         workflow_steps.append(
             WorkflowStepConfig(type=WorkflowType.FUNCTION, func=log_step_status)
         )
+        if _FORMAL_PREFIX:
+            workflow_steps.append(WorkflowStepConfig(type=WorkflowType.FUNCTION, func=capture_prefix_psychology))
         if _CAPTURE_DAY3 and simulation_day == 2:
             workflow_steps.append(WorkflowStepConfig(type=WorkflowType.FUNCTION, func=day3_boundary))
     if _CLINIC_PREFIX_ONLY:

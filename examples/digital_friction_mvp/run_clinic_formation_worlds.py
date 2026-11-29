@@ -62,8 +62,14 @@ def verify_slot(path, receipt):
         require(digest(path/filename) == sha, f'Committed {filename} checksum differs')
 
 
-async def run_branch(sim, out, arm, day3, tape, residents):
+async def run_branch(sim, out, arm, day3, tape, residents, *, protocol=None):
     import main
+    steps = protocol.STEPS if protocol else STEPS
+    offers = protocol.OFFER_HOURS if protocol else OFFER_HOURS
+    set_environment = protocol.apply_environment if protocol else apply_environment
+    publish = protocol.publish_booking if protocol else publish_booking
+    snapshot = protocol.psychology if protocol else psychology
+    hour_results = protocol.results if protocol else results
     city = day3['data']['city']
     actors = [sim._id2agent[i] for i in residents]
     directory = out/arm
@@ -72,7 +78,7 @@ async def run_branch(sim, out, arm, day3, tape, residents):
     if resume.exists():
         last = load_resume(resume)
         r = last['receipt']
-        require(r['arm'] == arm and r['step'] in STEPS and r['after_sha256'] == last['sha256'],
+        require(r['arm'] == arm and r['step'] in steps and r['after_sha256'] == last['sha256'],
                 'Restart is outside this formation branch')
         path = slot_dir(out, arm, 'main', r['step'])
         verify_slot(path, r)
@@ -81,8 +87,8 @@ async def run_branch(sim, out, arm, day3, tape, residents):
         first = r['step']+1
     else:
         state = await restore(sim,day3['data'],city)
-        first = STEPS[0]
-    for step in range(first,STEPS[-1]+1):
+        first = steps[0]
+    for step in range(first,steps[-1]+1):
         day, hour = clock(step)
         require((sim._total_steps, sim.environment.get_datetime()) == (step, (day-1,hour*3600+1)),
                 'An hour was skipped or repeated')
@@ -92,26 +98,32 @@ async def run_branch(sim, out, arm, day3, tape, residents):
         before = _digest(state)
         names = ['target.json','exchanges.jsonl']
         if hour == 0:
-            verify_file(path/'psychology-before.json', await psychology(actors))
-            verify_file(path/'environment.json', apply_environment(sim,arm,day))
+            verify_file(path/'psychology-before.json', await snapshot(actors))
+            verify_file(path/'environment.json', set_environment(sim,arm,day))
             names.extend(('psychology-before.json','environment.json'))
-        if step in OFFER_HOURS:
-            fixtures = [await publish_booking(actor,day=day,hour=hour) for actor in actors]
+        if step in offers:
+            if protocol:
+                verify_file(path/'psychology-preoffer.json', await snapshot(actors))
+                names.append('psychology-preoffer.json')
+            fixtures = [await publish(actor,day=day,hour=hour) for actor in actors]
             verify_file(path/'fixture.json',fixtures)
             names.append('fixture.json')
-        with patch.dict(os.environ, FOCAL_FLAGS if step in OFFER_HOURS else {}), tape.lane(arm,day,hour,'main',path):
+        with patch.dict(os.environ, FOCAL_FLAGS if step in offers else {}), tape.lane(arm,day,hour,'main',path):
             await main.nudge_mobility_if_stuck(sim)
             await sim.step(3600)
             if hour == 23:
                 await main.log_step_status(sim)
-            write_json(path/'target.json', await results(actors,day,hour))
-        if step == STEPS[-1]:
-            verify_file(path/'psychology-after.json', await psychology(actors))
+            write_json(path/'target.json', await hour_results(actors,day,hour))
+        if step == steps[-1] or (protocol and hour == 23):
+            verify_file(path/'psychology-after.json', await snapshot(actors))
             names.append('psychology-after.json')
         state = await _capture(sim)
         artifacts = {n:digest(path/n) for n in names}
         receipt = dict(arm=arm,day=day,hour=hour,step=step, before_sha256=before,after_sha256=_digest(state),
                        trace_sha256=trace_hash(path), target_sha256=artifacts['target.json'], artifacts=artifacts)
+        if protocol:
+            receipt['evidence_mode'] = tape.evidence_mode
+            receipt['native_experiment_id'] = str(sim.exp_id)
         for name in ('fixture','environment'):
             if f'{name}.json' in artifacts:
                 receipt[f'{name}_sha256'] = artifacts[f'{name}.json']
@@ -121,27 +133,32 @@ async def run_branch(sim, out, arm, day3, tape, residents):
             print(arm, f'D{day}-{hour:02}', 'settled', 'HTTP',tape.requests,flush=True)
 
 
-async def check_wiring(sim, day3, out, residents):
+async def check_wiring(sim, day3, out, residents, *, protocol=None):
     """Exercise native admission-menu construction offline; the clock offsets are fixtures only."""
+    days = protocol.DAYS if protocol else (4, 5)
+    set_environment = protocol.apply_environment if protocol else apply_environment
+    publish = protocol.publish_booking if protocol else publish_booking
+    descriptions = protocol.DESCRIPTIONS if protocol else DESCRIPTIONS
     checked = {}
     city, data = day3['data']['city'], day3['data']
     for arm in ARMS:
         checked[arm] = {}
-        for day in (4,5):
+        for day in days:
             await restore(sim,data,city)
             before = _digest(await _capture(sim))
-            day4_environment = apply_environment(sim,arm,4)
-            environment = day4_environment if day == 4 else apply_environment(sim,arm,5)
+            for effective_day in range(4, day + 1):
+                environment = set_environment(sim, arm, effective_day)
             # Native offers and prompts need a current 09:00 clock. Online arms always step through every hour.
             sim.environment._tick += ((day-4)*24+9)*3600
             sim._total_steps += (day-4)*24+9
             actors = [sim._id2agent[i] for i in residents]
-            fixtures = [await publish_booking(a,day=day) for a in actors]
+            fixtures = [await publish(a,day=day) for a in actors]
             path = out/'offline-wire'/arm/f'D{day}-09'
             fresh_trace(path)
             await sim._message_dispatch()
             wires = {}
-            for index in sorted({0, len(actors)-1}):
+            menus = {}
+            for index in (range(len(actors)) if protocol else sorted({0, len(actors)-1})):
                 fixture = FixtureNeeds()
                 sim.llm.atext_request = fixture.atext_request
                 try:
@@ -151,20 +168,35 @@ async def check_wiring(sim, day3, out, residents):
                 require(len(fixture.requests) == 2,'Probe failed to render Needs and Plan')
                 pkt = request_packet(fixture.requests[1])
                 aliases = {k for k,v in pkt['targets'].items() if v == fixtures[index]['opportunity_id']}
-                require(len(aliases) == 1 and DESCRIPTIONS[day] in str(fixture.requests[0]) and
-                        DESCRIPTIONS[day] in str(pkt), 'Focal task not supplied to both native prompts')
+                require(len(aliases) == 1 and descriptions[day] in str(fixture.requests[0]) and
+                        descriptions[day] in str(pkt), 'Focal task not supplied to both native prompts')
                 alias = next(iter(aliases))
                 require(any(s.startswith(f'engage_goal@{alias}@') for s in pkt['actions']) and
                         bool(pkt['defer_options'][alias]) and f'drop_goal@{alias}' in pkt['actions'] and
                         'no_app' in pkt['actions'], 'Native actor lacks a voluntary action, defer or refusal')
                 wires[str(actors[index].id)] = fingerprint(fixture.requests)
+                if protocol:
+                    channel = fixtures[index]['offer']['required_channel']
+                    require(pkt.get('confidence_contract') == 'annotate_v1' and
+                            f'engage_goal@{alias}@open:{channel}' in pkt['actions'] and
+                            any(a.startswith('habitual_app@open:') for a in pkt['actions']),
+                            'Native menu lost the registered channel, ordinary activity or confidence contract')
+                    for request in fixture.requests:
+                        cues = request_packet(request)['inputs']['environment_cues']
+                        require(all(cues[k] == v for k,v in environment['environment'].items()),
+                                'Incorrect environment in actual Needs or Plan')
+                    menus[str(actors[index].id)] = dict(target_alias=alias, actions=pkt['actions'],
+                                                       defer_options=pkt['defer_options'][alias])
             checked[arm][str(day)] = dict(before_sha256=before,environment=environment, fixtures=fixtures,
                                           wire_sha256_by_actor=wires)
-    reference = checked[ARMS[0]]['5']
+            if protocol:
+                checked[arm][str(day)]['menus'] = menus
+    reset_day = str(days[-1])
+    reference = checked[ARMS[0]][reset_day]
     for arm in ARMS[1:]:
-        treatment = checked[arm]['5']
+        treatment = checked[arm][reset_day]
         require(reference['fixtures'] == treatment['fixtures'] and reference['wire_sha256_by_actor'] == treatment['wire_sha256_by_actor'],
-                'Day 5 factual offer/menu differs when history is held fixed')
+                'Common-environment factual offer/menu differs when history is held fixed')
     await restore(sim,data,city)
     return checked
 
