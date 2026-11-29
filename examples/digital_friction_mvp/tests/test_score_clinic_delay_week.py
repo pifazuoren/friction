@@ -14,6 +14,17 @@ def wire(packet):
     return [{"role":"user","content":json.dumps(packet, ensure_ascii=False)}]
 
 
+def test_continue_menu_links_the_current_goal_to_its_own_opportunity():
+    menu = {"inputs": {"current_intention": {"opportunity_id": "booking", "goal_id": "active"}},
+            "targets": {"g1": "active", "o2": "other"},
+            "actions": ["leave_pending", "continue_goal@g1@open:health_service_context", "drop_goal@o2"]}
+    assert score.menu_has_booking(menu, "booking")
+    assert not score.menu_has_booking(menu, "other")
+    assert not score.menu_has_booking({**menu, "inputs": {}}, "booking")
+    assert not score.menu_has_booking({**menu, "actions": ["drop_goal@g1"]}, "booking")
+    assert score.menu_has_booking(None, "booking") is None
+
+
 def test_memory_exposure_requires_matching_facts_or_an_identifiable_reference():
     ep = previous_booking(1,"guided_success")
     req = lambda p: {"messages":wire(p)}

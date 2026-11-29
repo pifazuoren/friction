@@ -185,9 +185,12 @@ def publish(out, info, tables, command, reason):
         )
         info["figures"] = [p for _, p in plots]
         info["scoring_command"] = command
+        scorer = Path(__file__)
         info["scoring_source_sha256"] = {
             p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in [Path(__file__), *sorted((Path(__file__).parent / "formal_week_analysis").glob("*.py"))]
+            for p in [scorer, scorer.with_name("score_clinic_delay_week.py"),
+                      scorer.with_name("score_clinic_formation_worlds.py"),
+                      *sorted((scorer.parent / "formal_week_analysis").glob("*.py"))]
         }
         json_write(staging / "summary.json", info)
         (staging / "report.md").write_text(

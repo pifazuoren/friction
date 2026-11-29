@@ -113,7 +113,12 @@ def episode_exposure(request, episode):
 def menu_has_booking(packet, target):
     if packet is None:
         return None
-    aliases = {alias for alias, oid in packet.get("targets", {}).items() if oid == target}
+    target_ids = {target}
+    # Continuing a task uses the active goal ID on the wire. The input links it to the original offer.
+    goal = packet.get("inputs", {}).get("current_intention") or {}
+    if goal.get("opportunity_id") == target and goal.get("goal_id"):
+        target_ids.add(goal["goal_id"])
+    aliases = {alias for alias, identifier in packet.get("targets", {}).items() if identifier in target_ids}
     return any(len(parts := action.split("@")) >= 2 and parts[0] in ADMISSIONS and parts[1] in aliases
                for action in packet["actions"])
 
