@@ -1,0 +1,844 @@
+{
+  "run": "scheduled_login_20261129_024337_7e737b",
+  "population": {
+    "cohort": 10,
+    "synthetic_age_range": [
+      63,
+      75
+    ],
+    "reference_device_user_age_range": [
+      46,
+      65
+    ],
+    "reference_device_user_age_at_least_60": 2
+  },
+  "archived_source_sha256": "6ef52cc3ed2c218fbb0bb5bdce28b85fd863162b4753779d4a6d24ac9b10e8c0",
+  "archived_input_sha256": {
+    "heldout.csv": "3fefe64fd82192fdfd43c490ae82ae4a0fcbde2760b9cc294c3724ef58ce7f31",
+    "replay.csv": "de012e766b9bac526bd12a9d73bb00c6d36f6e46235e275108fd229eb45747c4",
+    "devices.csv": "13cb32d3751ad02ae7d7fd1b39356e6ac01f052545f68f8e40aaeb30222457b5",
+    "profiles.json": "aafd7e0fbf87b642b570f1758a4a77a0d2f0d57fa524381de82963aec78b9ba5"
+  },
+  "replay_D1_3": {
+    "expected_hours": 720,
+    "verified_hours": 720
+  },
+  "continuous_D4_7": {
+    "expected_hours": 960,
+    "accounted_hours": 960,
+    "valid_hours": 617,
+    "error_hours_count": 343
+  },
+  "observed_hour_rate_gate": {
+    "cohort_at_least_95pct": {
+      "valid": 617,
+      "expected": 960,
+      "rate": 0.6427083333333333,
+      "minimum": 0.95,
+      "passes_rate": false
+    },
+    "people_at_or_above_90pct": 4,
+    "people": 10
+  },
+  "official_gate": {
+    "valid_decisions": 619,
+    "expected_hours": 960,
+    "valid_decision_rate": 0.6447916666666667,
+    "minimum_valid_rate": 0.95,
+    "eligible_by_technical_stability": false,
+    "blockers": [
+      "valid decision rate below the 95% project threshold",
+      "at least one resident failed the individual technical stability checks"
+    ]
+  },
+  "device_method": "Activity is positive exported App exposure count. The habit baseline predicts activity if at least two of the first three same-clock device hours were active. All methods are scored on identical valid hours only.",
+  "by_person": {
+    "P01": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 94,
+        "expected": 96,
+        "rate": 0.9791666666666666,
+        "minimum": 0.9,
+        "passes_rate": true
+      },
+      "technical_failure": 2,
+      "missing": 0,
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 87,
+        "all_reference_idle": 9,
+        "valid": 94,
+        "unscored": {
+          "technical_failure_reference_active": 1,
+          "technical_failure_reference_idle": 1
+        },
+        "reference_active_on_valid": 86,
+        "reference_idle_on_valid": 8,
+        "habit_on_all_reference_hours": {
+          "correct_active": 85,
+          "correct_idle": 2,
+          "correct_overall": 87,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 70,
+          "correct_idle": 4,
+          "correct_overall": 74,
+          "accuracy": 0.7872340425531915,
+          "predicted_active": 74,
+          "predicted_idle": 20
+        },
+        "habit": {
+          "correct_active": 84,
+          "correct_idle": 2,
+          "correct_overall": 86,
+          "accuracy": 0.9148936170212766,
+          "predicted_active": 90,
+          "predicted_idle": 4
+        }
+      }
+    },
+    "P02": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 96,
+        "expected": 96,
+        "rate": 1.0,
+        "minimum": 0.9,
+        "passes_rate": true
+      },
+      "technical_failure": 0,
+      "missing": 0,
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 67,
+        "all_reference_idle": 29,
+        "valid": 96,
+        "unscored": {},
+        "reference_active_on_valid": 67,
+        "reference_idle_on_valid": 29,
+        "habit_on_all_reference_hours": {
+          "correct_active": 61,
+          "correct_idle": 10,
+          "correct_overall": 71,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 45,
+          "correct_idle": 11,
+          "correct_overall": 56,
+          "accuracy": 0.5833333333333334,
+          "predicted_active": 63,
+          "predicted_idle": 33
+        },
+        "habit": {
+          "correct_active": 61,
+          "correct_idle": 10,
+          "correct_overall": 71,
+          "accuracy": 0.7395833333333334,
+          "predicted_active": 80,
+          "predicted_idle": 16
+        }
+      }
+    },
+    "P03": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 61,
+        "expected": 96,
+        "rate": 0.6354166666666666,
+        "minimum": 0.9,
+        "passes_rate": false
+      },
+      "technical_failure": 35,
+      "missing": 0,
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 78,
+        "all_reference_idle": 18,
+        "valid": 61,
+        "unscored": {
+          "technical_failure_reference_active": 34,
+          "technical_failure_reference_idle": 1
+        },
+        "reference_active_on_valid": 44,
+        "reference_idle_on_valid": 17,
+        "habit_on_all_reference_hours": {
+          "correct_active": 72,
+          "correct_idle": 10,
+          "correct_overall": 82,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 34,
+          "correct_idle": 6,
+          "correct_overall": 40,
+          "accuracy": 0.6557377049180327,
+          "predicted_active": 45,
+          "predicted_idle": 16
+        },
+        "habit": {
+          "correct_active": 38,
+          "correct_idle": 10,
+          "correct_overall": 48,
+          "accuracy": 0.7868852459016393,
+          "predicted_active": 45,
+          "predicted_idle": 16
+        }
+      }
+    },
+    "P04": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 33,
+        "expected": 96,
+        "rate": 0.34375,
+        "minimum": 0.9,
+        "passes_rate": false
+      },
+      "technical_failure": 63,
+      "missing": 0,
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 73,
+        "all_reference_idle": 23,
+        "valid": 33,
+        "unscored": {
+          "technical_failure_reference_active": 56,
+          "technical_failure_reference_idle": 7
+        },
+        "reference_active_on_valid": 17,
+        "reference_idle_on_valid": 16,
+        "habit_on_all_reference_hours": {
+          "correct_active": 61,
+          "correct_idle": 12,
+          "correct_overall": 73,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 13,
+          "correct_idle": 8,
+          "correct_overall": 21,
+          "accuracy": 0.6363636363636364,
+          "predicted_active": 21,
+          "predicted_idle": 12
+        },
+        "habit": {
+          "correct_active": 16,
+          "correct_idle": 10,
+          "correct_overall": 26,
+          "accuracy": 0.7878787878787878,
+          "predicted_active": 22,
+          "predicted_idle": 11
+        }
+      }
+    },
+    "P05": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 42,
+        "expected": 96,
+        "rate": 0.4375,
+        "minimum": 0.9,
+        "passes_rate": false
+      },
+      "technical_failure": 54,
+      "missing": 0,
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 67,
+        "all_reference_idle": 29,
+        "valid": 42,
+        "unscored": {
+          "technical_failure_reference_active": 38,
+          "technical_failure_reference_idle": 16
+        },
+        "reference_active_on_valid": 29,
+        "reference_idle_on_valid": 13,
+        "habit_on_all_reference_hours": {
+          "correct_active": 58,
+          "correct_idle": 19,
+          "correct_overall": 77,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 21,
+          "correct_idle": 10,
+          "correct_overall": 31,
+          "accuracy": 0.7380952380952381,
+          "predicted_active": 24,
+          "predicted_idle": 18
+        },
+        "habit": {
+          "correct_active": 21,
+          "correct_idle": 13,
+          "correct_overall": 34,
+          "accuracy": 0.8095238095238095,
+          "predicted_active": 21,
+          "predicted_idle": 21
+        }
+      }
+    },
+    "P06": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 35,
+        "expected": 96,
+        "rate": 0.3645833333333333,
+        "minimum": 0.9,
+        "passes_rate": false
+      },
+      "technical_failure": 61,
+      "missing": 0,
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 64,
+        "all_reference_idle": 32,
+        "valid": 35,
+        "unscored": {
+          "technical_failure_reference_active": 51,
+          "technical_failure_reference_idle": 10
+        },
+        "reference_active_on_valid": 13,
+        "reference_idle_on_valid": 22,
+        "habit_on_all_reference_hours": {
+          "correct_active": 62,
+          "correct_idle": 22,
+          "correct_overall": 84,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 11,
+          "correct_idle": 15,
+          "correct_overall": 26,
+          "accuracy": 0.7428571428571429,
+          "predicted_active": 18,
+          "predicted_idle": 17
+        },
+        "habit": {
+          "correct_active": 12,
+          "correct_idle": 17,
+          "correct_overall": 29,
+          "accuracy": 0.8285714285714286,
+          "predicted_active": 17,
+          "predicted_idle": 18
+        }
+      }
+    },
+    "P07": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 21,
+        "expected": 96,
+        "rate": 0.21875,
+        "minimum": 0.9,
+        "passes_rate": false
+      },
+      "technical_failure": 75,
+      "missing": 0,
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 58,
+        "all_reference_idle": 38,
+        "valid": 21,
+        "unscored": {
+          "technical_failure_reference_idle": 33,
+          "technical_failure_reference_active": 42
+        },
+        "reference_active_on_valid": 16,
+        "reference_idle_on_valid": 5,
+        "habit_on_all_reference_hours": {
+          "correct_active": 49,
+          "correct_idle": 7,
+          "correct_overall": 56,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 12,
+          "correct_idle": 3,
+          "correct_overall": 15,
+          "accuracy": 0.7142857142857143,
+          "predicted_active": 14,
+          "predicted_idle": 7
+        },
+        "habit": {
+          "correct_active": 14,
+          "correct_idle": 2,
+          "correct_overall": 16,
+          "accuracy": 0.7619047619047619,
+          "predicted_active": 17,
+          "predicted_idle": 4
+        }
+      }
+    },
+    "P08": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 88,
+        "expected": 96,
+        "rate": 0.9166666666666666,
+        "minimum": 0.9,
+        "passes_rate": true
+      },
+      "technical_failure": 8,
+      "missing": 0,
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 75,
+        "all_reference_idle": 21,
+        "valid": 88,
+        "unscored": {
+          "technical_failure_reference_active": 8
+        },
+        "reference_active_on_valid": 67,
+        "reference_idle_on_valid": 21,
+        "habit_on_all_reference_hours": {
+          "correct_active": 68,
+          "correct_idle": 17,
+          "correct_overall": 85,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 51,
+          "correct_idle": 14,
+          "correct_overall": 65,
+          "accuracy": 0.7386363636363636,
+          "predicted_active": 58,
+          "predicted_idle": 30
+        },
+        "habit": {
+          "correct_active": 60,
+          "correct_idle": 17,
+          "correct_overall": 77,
+          "accuracy": 0.875,
+          "predicted_active": 64,
+          "predicted_idle": 24
+        }
+      }
+    },
+    "P09": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 53,
+        "expected": 96,
+        "rate": 0.5520833333333334,
+        "minimum": 0.9,
+        "passes_rate": false
+      },
+      "technical_failure": 43,
+      "missing": 0,
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 91,
+        "all_reference_idle": 5,
+        "valid": 53,
+        "unscored": {
+          "technical_failure_reference_active": 38,
+          "technical_failure_reference_idle": 5
+        },
+        "reference_active_on_valid": 53,
+        "reference_idle_on_valid": 0,
+        "habit_on_all_reference_hours": {
+          "correct_active": 75,
+          "correct_idle": 0,
+          "correct_overall": 75,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 48,
+          "correct_idle": 0,
+          "correct_overall": 48,
+          "accuracy": 0.9056603773584906,
+          "predicted_active": 48,
+          "predicted_idle": 5
+        },
+        "habit": {
+          "correct_active": 41,
+          "correct_idle": 0,
+          "correct_overall": 41,
+          "accuracy": 0.7735849056603774,
+          "predicted_active": 41,
+          "predicted_idle": 12
+        }
+      }
+    },
+    "P10": {
+      "replay_verified": 72,
+      "valid_hour_rate": {
+        "valid": 94,
+        "expected": 96,
+        "rate": 0.9791666666666666,
+        "minimum": 0.9,
+        "passes_rate": true
+      },
+      "technical_failure": 2,
+      "missing": 0,
+      "device_comparison": {
+        "expected_hours": 96,
+        "all_reference_active": 82,
+        "all_reference_idle": 14,
+        "valid": 94,
+        "unscored": {
+          "technical_failure_reference_active": 2
+        },
+        "reference_active_on_valid": 80,
+        "reference_idle_on_valid": 14,
+        "habit_on_all_reference_hours": {
+          "correct_active": 62,
+          "correct_idle": 12,
+          "correct_overall": 74,
+          "evaluated": 96
+        },
+        "simulated": {
+          "correct_active": 48,
+          "correct_idle": 10,
+          "correct_overall": 58,
+          "accuracy": 0.6170212765957447,
+          "predicted_active": 52,
+          "predicted_idle": 42
+        },
+        "habit": {
+          "correct_active": 60,
+          "correct_idle": 12,
+          "correct_overall": 72,
+          "accuracy": 0.7659574468085106,
+          "predicted_active": 62,
+          "predicted_idle": 32
+        }
+      }
+    }
+  },
+  "all_device_hours": {
+    "expected_hours": 960,
+    "all_reference_active": 742,
+    "all_reference_idle": 218,
+    "valid": 617,
+    "unscored": {
+      "technical_failure_reference_active": 270,
+      "technical_failure_reference_idle": 73
+    },
+    "reference_active_on_valid": 472,
+    "reference_idle_on_valid": 145,
+    "habit_on_all_reference_hours": {
+      "correct_active": 653,
+      "correct_idle": 111,
+      "correct_overall": 764,
+      "evaluated": 960
+    },
+    "simulated": {
+      "correct_active": 353,
+      "correct_idle": 81,
+      "correct_overall": 434,
+      "accuracy": 0.7034035656401945,
+      "predicted_active": 417,
+      "predicted_idle": 200
+    },
+    "habit": {
+      "correct_active": 407,
+      "correct_idle": 93,
+      "correct_overall": 500,
+      "accuracy": 0.8103727714748784,
+      "predicted_active": 459,
+      "predicted_idle": 158
+    }
+  },
+  "by_simulated_day": {
+    "4": {
+      "expected_hours": 240,
+      "all_reference_active": 190,
+      "all_reference_idle": 50,
+      "valid": 168,
+      "unscored": {
+        "technical_failure_reference_active": 64,
+        "technical_failure_reference_idle": 8
+      },
+      "reference_active_on_valid": 126,
+      "reference_idle_on_valid": 42,
+      "habit_on_all_reference_hours": {
+        "correct_active": 174,
+        "correct_idle": 34,
+        "correct_overall": 208,
+        "evaluated": 240
+      },
+      "simulated": {
+        "correct_active": 97,
+        "correct_idle": 28,
+        "correct_overall": 125,
+        "accuracy": 0.7440476190476191,
+        "predicted_active": 111,
+        "predicted_idle": 57
+      },
+      "habit": {
+        "correct_active": 112,
+        "correct_idle": 32,
+        "correct_overall": 144,
+        "accuracy": 0.8571428571428571,
+        "predicted_active": 122,
+        "predicted_idle": 46
+      }
+    },
+    "5": {
+      "expected_hours": 240,
+      "all_reference_active": 197,
+      "all_reference_idle": 43,
+      "valid": 138,
+      "unscored": {
+        "technical_failure_reference_active": 78,
+        "technical_failure_reference_idle": 24
+      },
+      "reference_active_on_valid": 119,
+      "reference_idle_on_valid": 19,
+      "habit_on_all_reference_hours": {
+        "correct_active": 163,
+        "correct_idle": 16,
+        "correct_overall": 179,
+        "evaluated": 240
+      },
+      "simulated": {
+        "correct_active": 85,
+        "correct_idle": 5,
+        "correct_overall": 90,
+        "accuracy": 0.6521739130434783,
+        "predicted_active": 99,
+        "predicted_idle": 39
+      },
+      "habit": {
+        "correct_active": 96,
+        "correct_idle": 10,
+        "correct_overall": 106,
+        "accuracy": 0.7681159420289855,
+        "predicted_active": 105,
+        "predicted_idle": 33
+      }
+    },
+    "6": {
+      "expected_hours": 240,
+      "all_reference_active": 175,
+      "all_reference_idle": 65,
+      "valid": 148,
+      "unscored": {
+        "technical_failure_reference_idle": 30,
+        "technical_failure_reference_active": 62
+      },
+      "reference_active_on_valid": 113,
+      "reference_idle_on_valid": 35,
+      "habit_on_all_reference_hours": {
+        "correct_active": 154,
+        "correct_idle": 29,
+        "correct_overall": 183,
+        "evaluated": 240
+      },
+      "simulated": {
+        "correct_active": 85,
+        "correct_idle": 16,
+        "correct_overall": 101,
+        "accuracy": 0.6824324324324325,
+        "predicted_active": 104,
+        "predicted_idle": 44
+      },
+      "habit": {
+        "correct_active": 100,
+        "correct_idle": 19,
+        "correct_overall": 119,
+        "accuracy": 0.8040540540540541,
+        "predicted_active": 116,
+        "predicted_idle": 32
+      }
+    },
+    "7": {
+      "expected_hours": 240,
+      "all_reference_active": 180,
+      "all_reference_idle": 60,
+      "valid": 163,
+      "unscored": {
+        "technical_failure_reference_active": 66,
+        "technical_failure_reference_idle": 11
+      },
+      "reference_active_on_valid": 114,
+      "reference_idle_on_valid": 49,
+      "habit_on_all_reference_hours": {
+        "correct_active": 162,
+        "correct_idle": 32,
+        "correct_overall": 194,
+        "evaluated": 240
+      },
+      "simulated": {
+        "correct_active": 86,
+        "correct_idle": 32,
+        "correct_overall": 118,
+        "accuracy": 0.7239263803680982,
+        "predicted_active": 103,
+        "predicted_idle": 60
+      },
+      "habit": {
+        "correct_active": 99,
+        "correct_idle": 32,
+        "correct_overall": 131,
+        "accuracy": 0.803680981595092,
+        "predicted_active": 116,
+        "predicted_idle": 47
+      }
+    }
+  },
+  "by_menu_opportunity": {
+    "free": {
+      "expected_hours": 583,
+      "all_reference_active": 444,
+      "all_reference_idle": 139,
+      "valid": 581,
+      "unscored": {
+        "technical_failure_reference_active": 2
+      },
+      "reference_active_on_valid": 442,
+      "reference_idle_on_valid": 139,
+      "habit_on_all_reference_hours": {
+        "correct_active": 379,
+        "correct_idle": 92,
+        "correct_overall": 471,
+        "evaluated": 583
+      },
+      "simulated": {
+        "correct_active": 323,
+        "correct_idle": 80,
+        "correct_overall": 403,
+        "accuracy": 0.693631669535284,
+        "predicted_active": 382,
+        "predicted_idle": 199
+      },
+      "habit": {
+        "correct_active": 377,
+        "correct_idle": 92,
+        "correct_overall": 469,
+        "accuracy": 0.8072289156626506,
+        "predicted_active": 424,
+        "predicted_idle": 157
+      }
+    },
+    "actionable": {
+      "expected_hours": 369,
+      "all_reference_active": 290,
+      "all_reference_idle": 79,
+      "valid": 36,
+      "unscored": {
+        "technical_failure_reference_active": 260,
+        "technical_failure_reference_idle": 73
+      },
+      "reference_active_on_valid": 30,
+      "reference_idle_on_valid": 6,
+      "habit_on_all_reference_hours": {
+        "correct_active": 266,
+        "correct_idle": 19,
+        "correct_overall": 285,
+        "evaluated": 369
+      },
+      "simulated": {
+        "correct_active": 30,
+        "correct_idle": 1,
+        "correct_overall": 31,
+        "accuracy": 0.8611111111111112,
+        "predicted_active": 35,
+        "predicted_idle": 1
+      },
+      "habit": {
+        "correct_active": 30,
+        "correct_idle": 1,
+        "correct_overall": 31,
+        "accuracy": 0.8611111111111112,
+        "predicted_active": 35,
+        "predicted_idle": 1
+      }
+    },
+    "unobserved": {
+      "expected_hours": 8,
+      "all_reference_active": 8,
+      "all_reference_idle": 0,
+      "valid": 0,
+      "unscored": {
+        "technical_failure_reference_active": 8
+      },
+      "reference_active_on_valid": 0,
+      "reference_idle_on_valid": 0,
+      "habit_on_all_reference_hours": {
+        "correct_active": 8,
+        "correct_idle": 0,
+        "correct_overall": 8,
+        "evaluated": 8
+      },
+      "simulated": {
+        "correct_active": 0,
+        "correct_idle": 0,
+        "correct_overall": 0,
+        "accuracy": null,
+        "predicted_active": 0,
+        "predicted_idle": 0
+      },
+      "habit": {
+        "correct_active": 0,
+        "correct_idle": 0,
+        "correct_overall": 0,
+        "accuracy": null,
+        "predicted_active": 0,
+        "predicted_idle": 0
+      }
+    }
+  },
+  "error_trace_audit": {
+    "hourly_technical_failures": 343,
+    "by_point_of_failure": {
+      "plan_action_token_did_not_match_menu": 332,
+      "ordinary_activity_after_valid_task_choice_failed": 2,
+      "digital_needs_failed": 8,
+      "other_invalid_intent": 1
+    },
+    "menu_match_failed_and_both_replies_said_bare_check_noticeboard": 330,
+    "of_those_by_number_of_matching_offline_options_in_wire_menu": {
+      "1": 318,
+      "2": 12
+    },
+    "of_those_with_exactly_one_task_and_one_matching_offline_option_in_wire_menu": 306
+  },
+  "provider": {
+    "group": "scheduled_login_20261129_024337_7e737b",
+    "http_sends": 3366,
+    "http_answered": 3366,
+    "http_success": 3366,
+    "http_statuses": {
+      "200": 3366
+    },
+    "sdk_retries": 0,
+    "without_response": 0,
+    "prompt_tokens": 5468515,
+    "completion_tokens": 316461,
+    "total_tokens": 5784976,
+    "usage_source": "per-response provider receipts",
+    "native_database": {
+      "prompt_tokens": 5468515,
+      "completion_tokens": 316461,
+      "total_tokens": 5784976
+    },
+    "native_matches_provider": true,
+    "provider_minus_native": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "wall_minutes": 37.68,
+    "verified_unique_successful_response_ids": 3366,
+    "model_by_http_send": {
+      "glm-4-flashx": 3366
+    },
+    "native_trace_request_rows": {
+      "D1-3": 202,
+      "D4-7": 2300
+    },
+    "native_trace_request_rows_phase_repair": {
+      "D1-3": 3,
+      "D4-7": 351
+    },
+    "D4_7_transport": {
+      "mode": "record",
+      "verified_model_exchanges": 2673
+    }
+  },
+  "meter_scope": "HTTP sends and provider usage cover the whole run. Separate D4-7 transport records cover only the post-replay branch. Native phase=repair counts are instrumented app-level repair calls, separate from HTTP SDK retries."
+}

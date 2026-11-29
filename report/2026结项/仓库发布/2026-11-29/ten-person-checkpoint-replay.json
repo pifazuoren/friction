@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "source_group": "scheduled_login_20261129_024337_7e737b",
+  "offline_replay_group": "scheduled_login_20261129_032145_7c956d",
+  "scope": "同一实验、相同输入与模型答复下的离线复现。",
+  "frozen_day3": {
+    "residents": 10,
+    "paired_family_helpers": 10,
+    "checkpoint_sha256": "9208347c244513b9c5c7d890f7fa6b3efaa1012faa122edecd351000089c7bd5",
+    "identically_anchored_to_preday4": true,
+    "replay_person_hours": 720,
+    "reference_app_active_hours": 548,
+    "reference_app_inactive_hours": 172,
+    "device_activity_and_category_comparison": "720/720 人小时与冻结的前三天设备输入一致",
+    "matched_sqlite_daily_status_rows": 30,
+    "synthetic_baseline_decisions": 67,
+    "synthetic_baseline_tasks": 48,
+    "synthetic_baseline_residents": 6
+  },
+  "strict_replay": {
+    "restored_checkpoint_sha256": "9208347c244513b9c5c7d890f7fa6b3efaa1012faa122edecd351000089c7bd5",
+    "new_treatment_settings": {},
+    "source_and_replay_native_runs_completed": true,
+    "matched_hours": 960,
+    "matched_daily_rows_day3_to_7": 50,
+    "events": {
+      "app_entry/entry": 960,
+      "app_needs/phone_use_resolution": 583,
+      "hourly_intention/hourly_intention": 960,
+      "hourly_intention/opportunity_published": 41
+    },
+    "verified_recorded_model_exchanges": 2673,
+    "recordings_sha256": "79cb250d57dc01953da965f327c9ba4845bedde7b6e11f85c66ed51f505d8ce6",
+    "provider_http_meter_enabled": true,
+    "provider_http_sends": 0,
+    "provider_http_responses": 0
+  }
+}

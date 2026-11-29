@@ -1,0 +1,8576 @@
+{
+  "run": "scheduled_login_20261129_024337_7e737b",
+  "days": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "people": 10,
+  "pending_review_policy": [
+    "event_v1"
+  ],
+  "totals": {
+    "items": 41,
+    "presentations": 400,
+    "repeated_presentations": 359,
+    "final_results": {
+      "offline_completed": 23,
+      "open_left_pending": 15,
+      "open_other": 3
+    },
+    "first_response": {
+      "no_valid_task_choice": 27,
+      "check_noticeboard": 14
+    },
+    "first_attributed_disposition": {
+      "check_noticeboard": 23,
+      "leave_pending": 15,
+      "no_attributable_choice": 3
+    },
+    "after_first_recorded_hold": {
+      "items": 15,
+      "later_actionable_again": 1,
+      "later_with_observed_cue": 1,
+      "later_operation_started": 0,
+      "final_results": {
+        "open_left_pending": 15
+      }
+    },
+    "responses": {
+      "no_valid_task_choice": 355,
+      "check_noticeboard": 23,
+      "leave_pending": 16,
+      "another_item_selected": 6
+    },
+    "recued_presentations": 1,
+    "next_hour_repeated_without_cue_after_no_valid_task_choice": 344,
+    "cue_kind": {
+      "own_recent_channel_use": 1
+    },
+    "cue_responses": {
+      "leave_pending": 1
+    },
+    "unchanged_tomorrow_after_publication_day": 143,
+    "items_with_unchanged_tomorrow_after_publication_day": 4,
+    "explicit_plan_appointments": 0,
+    "lower_review": {},
+    "entered": 0,
+    "started": 0,
+    "help_requested": 0,
+    "help_delivered": 0,
+    "lower_technical_failures": 0,
+    "settled_outcome": {},
+    "hours": {
+      "hours": 960,
+      "hours_with_menu": 369,
+      "menu_without_valid_task_choice": 331,
+      "valid_menu_hours": 38,
+      "presentations": 400,
+      "whole_menu_left_pending": 15,
+      "hours_with_suppressed_held_item": 270,
+      "suppressed_held_item_hours": 509,
+      "hours_with_multiple_items": 31,
+      "activity_failure_after_task_choice": 2,
+      "no_plan_request": 8
+    }
+  },
+  "by_source": {
+    "natural_context": {
+      "items": 1,
+      "presentations": 14,
+      "repeated_presentations": 13,
+      "final_results": {
+        "open_left_pending": 1
+      },
+      "first_response": {
+        "no_valid_task_choice": 1
+      },
+      "first_attributed_disposition": {
+        "leave_pending": 1
+      },
+      "after_first_recorded_hold": {
+        "items": 1,
+        "later_actionable_again": 1,
+        "later_with_observed_cue": 1,
+        "later_operation_started": 0,
+        "final_results": {
+          "open_left_pending": 1
+        }
+      },
+      "responses": {
+        "no_valid_task_choice": 12,
+        "leave_pending": 2
+      },
+      "recued_presentations": 1,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 12,
+      "cue_kind": {
+        "own_recent_channel_use": 1
+      },
+      "cue_responses": {
+        "leave_pending": 1
+      },
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {}
+    },
+    "scheduled_login": {
+      "items": 40,
+      "presentations": 386,
+      "repeated_presentations": 346,
+      "final_results": {
+        "offline_completed": 23,
+        "open_left_pending": 14,
+        "open_other": 3
+      },
+      "first_response": {
+        "no_valid_task_choice": 26,
+        "check_noticeboard": 14
+      },
+      "first_attributed_disposition": {
+        "check_noticeboard": 23,
+        "leave_pending": 14,
+        "no_attributable_choice": 3
+      },
+      "after_first_recorded_hold": {
+        "items": 14,
+        "later_actionable_again": 0,
+        "later_with_observed_cue": 0,
+        "later_operation_started": 0,
+        "final_results": {
+          "open_left_pending": 14
+        }
+      },
+      "responses": {
+        "no_valid_task_choice": 343,
+        "check_noticeboard": 23,
+        "leave_pending": 14,
+        "another_item_selected": 6
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 332,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 143,
+      "items_with_unchanged_tomorrow_after_publication_day": 4,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {}
+    }
+  },
+  "by_person": {
+    "P01": {
+      "items": 4,
+      "presentations": 6,
+      "repeated_presentations": 2,
+      "final_results": {
+        "offline_completed": 4
+      },
+      "first_response": {
+        "no_valid_task_choice": 2,
+        "check_noticeboard": 2
+      },
+      "first_attributed_disposition": {
+        "check_noticeboard": 4
+      },
+      "after_first_recorded_hold": {
+        "final_results": {}
+      },
+      "responses": {
+        "no_valid_task_choice": 2,
+        "check_noticeboard": 4
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 2,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 6,
+        "hours_with_multiple_items": 0,
+        "menu_without_valid_task_choice": 2,
+        "valid_menu_hours": 4,
+        "whole_menu_left_pending": 0,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 0,
+        "suppressed_held_item_hours": 0,
+        "activity_failure_after_task_choice": 0,
+        "presentations": 6
+      }
+    },
+    "P02": {
+      "items": 4,
+      "presentations": 4,
+      "repeated_presentations": 0,
+      "final_results": {
+        "offline_completed": 4
+      },
+      "first_response": {
+        "check_noticeboard": 4
+      },
+      "first_attributed_disposition": {
+        "check_noticeboard": 4
+      },
+      "after_first_recorded_hold": {
+        "final_results": {}
+      },
+      "responses": {
+        "check_noticeboard": 4
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 0,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 4,
+        "hours_with_multiple_items": 0,
+        "menu_without_valid_task_choice": 0,
+        "valid_menu_hours": 4,
+        "whole_menu_left_pending": 0,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 0,
+        "suppressed_held_item_hours": 0,
+        "activity_failure_after_task_choice": 0,
+        "presentations": 4
+      }
+    },
+    "P03": {
+      "items": 4,
+      "presentations": 39,
+      "repeated_presentations": 35,
+      "final_results": {
+        "open_left_pending": 4
+      },
+      "first_response": {
+        "no_valid_task_choice": 4
+      },
+      "first_attributed_disposition": {
+        "leave_pending": 4
+      },
+      "after_first_recorded_hold": {
+        "items": 4,
+        "later_actionable_again": 0,
+        "later_with_observed_cue": 0,
+        "later_operation_started": 0,
+        "final_results": {
+          "open_left_pending": 4
+        }
+      },
+      "responses": {
+        "no_valid_task_choice": 35,
+        "leave_pending": 4
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 35,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 39,
+        "hours_with_multiple_items": 0,
+        "menu_without_valid_task_choice": 35,
+        "valid_menu_hours": 4,
+        "whole_menu_left_pending": 4,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 73,
+        "suppressed_held_item_hours": 165,
+        "activity_failure_after_task_choice": 0,
+        "presentations": 39
+      }
+    },
+    "P04": {
+      "items": 5,
+      "presentations": 81,
+      "repeated_presentations": 76,
+      "final_results": {
+        "open_left_pending": 3,
+        "offline_completed": 2
+      },
+      "first_response": {
+        "no_valid_task_choice": 3,
+        "check_noticeboard": 2
+      },
+      "first_attributed_disposition": {
+        "leave_pending": 3,
+        "check_noticeboard": 2
+      },
+      "after_first_recorded_hold": {
+        "items": 3,
+        "later_actionable_again": 1,
+        "later_with_observed_cue": 1,
+        "later_operation_started": 0,
+        "final_results": {
+          "open_left_pending": 3
+        }
+      },
+      "responses": {
+        "no_valid_task_choice": 73,
+        "another_item_selected": 2,
+        "leave_pending": 4,
+        "check_noticeboard": 2
+      },
+      "recued_presentations": 1,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 73,
+      "cue_kind": {
+        "own_recent_channel_use": 1
+      },
+      "cue_responses": {
+        "leave_pending": 1
+      },
+      "unchanged_tomorrow_after_publication_day": 47,
+      "items_with_unchanged_tomorrow_after_publication_day": 1,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 66,
+        "hours_with_multiple_items": 15,
+        "menu_without_valid_task_choice": 61,
+        "valid_menu_hours": 5,
+        "whole_menu_left_pending": 3,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 25,
+        "suppressed_held_item_hours": 61,
+        "activity_failure_after_task_choice": 1,
+        "presentations": 81
+      }
+    },
+    "P05": {
+      "items": 4,
+      "presentations": 58,
+      "repeated_presentations": 54,
+      "final_results": {
+        "offline_completed": 2,
+        "open_left_pending": 1,
+        "open_other": 1
+      },
+      "first_response": {
+        "no_valid_task_choice": 3,
+        "check_noticeboard": 1
+      },
+      "first_attributed_disposition": {
+        "check_noticeboard": 2,
+        "leave_pending": 1,
+        "no_attributable_choice": 1
+      },
+      "after_first_recorded_hold": {
+        "items": 1,
+        "later_actionable_again": 0,
+        "later_with_observed_cue": 0,
+        "later_operation_started": 0,
+        "final_results": {
+          "open_left_pending": 1
+        }
+      },
+      "responses": {
+        "no_valid_task_choice": 54,
+        "check_noticeboard": 2,
+        "another_item_selected": 1,
+        "leave_pending": 1
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 53,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 24,
+      "items_with_unchanged_tomorrow_after_publication_day": 1,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 57,
+        "hours_with_multiple_items": 1,
+        "menu_without_valid_task_choice": 54,
+        "valid_menu_hours": 3,
+        "whole_menu_left_pending": 1,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 24,
+        "suppressed_held_item_hours": 24,
+        "activity_failure_after_task_choice": 0,
+        "presentations": 58
+      }
+    },
+    "P06": {
+      "items": 4,
+      "presentations": 76,
+      "repeated_presentations": 72,
+      "final_results": {
+        "open_left_pending": 2,
+        "offline_completed": 1,
+        "open_other": 1
+      },
+      "first_response": {
+        "no_valid_task_choice": 4
+      },
+      "first_attributed_disposition": {
+        "leave_pending": 2,
+        "check_noticeboard": 1,
+        "no_attributable_choice": 1
+      },
+      "after_first_recorded_hold": {
+        "items": 2,
+        "later_actionable_again": 0,
+        "later_with_observed_cue": 0,
+        "later_operation_started": 0,
+        "final_results": {
+          "open_left_pending": 2
+        }
+      },
+      "responses": {
+        "no_valid_task_choice": 72,
+        "another_item_selected": 1,
+        "leave_pending": 2,
+        "check_noticeboard": 1
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 71,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 24,
+      "items_with_unchanged_tomorrow_after_publication_day": 1,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 64,
+        "hours_with_multiple_items": 12,
+        "menu_without_valid_task_choice": 61,
+        "valid_menu_hours": 3,
+        "whole_menu_left_pending": 2,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 48,
+        "suppressed_held_item_hours": 77,
+        "activity_failure_after_task_choice": 0,
+        "presentations": 76
+      }
+    },
+    "P07": {
+      "items": 4,
+      "presentations": 81,
+      "repeated_presentations": 77,
+      "final_results": {
+        "open_left_pending": 1,
+        "offline_completed": 2,
+        "open_other": 1
+      },
+      "first_response": {
+        "no_valid_task_choice": 3,
+        "check_noticeboard": 1
+      },
+      "first_attributed_disposition": {
+        "leave_pending": 1,
+        "check_noticeboard": 2,
+        "no_attributable_choice": 1
+      },
+      "after_first_recorded_hold": {
+        "items": 1,
+        "later_actionable_again": 0,
+        "later_with_observed_cue": 0,
+        "later_operation_started": 0,
+        "final_results": {
+          "open_left_pending": 1
+        }
+      },
+      "responses": {
+        "no_valid_task_choice": 76,
+        "another_item_selected": 2,
+        "leave_pending": 1,
+        "check_noticeboard": 2
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 75,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 48,
+      "items_with_unchanged_tomorrow_after_publication_day": 1,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 78,
+        "hours_with_multiple_items": 3,
+        "menu_without_valid_task_choice": 75,
+        "valid_menu_hours": 3,
+        "whole_menu_left_pending": 1,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 24,
+        "suppressed_held_item_hours": 24,
+        "activity_failure_after_task_choice": 0,
+        "presentations": 81
+      }
+    },
+    "P08": {
+      "items": 4,
+      "presentations": 12,
+      "repeated_presentations": 8,
+      "final_results": {
+        "offline_completed": 4
+      },
+      "first_response": {
+        "check_noticeboard": 1,
+        "no_valid_task_choice": 3
+      },
+      "first_attributed_disposition": {
+        "check_noticeboard": 4
+      },
+      "after_first_recorded_hold": {
+        "final_results": {}
+      },
+      "responses": {
+        "check_noticeboard": 4,
+        "no_valid_task_choice": 8
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 8,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 12,
+        "hours_with_multiple_items": 0,
+        "menu_without_valid_task_choice": 8,
+        "valid_menu_hours": 4,
+        "whole_menu_left_pending": 0,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 0,
+        "suppressed_held_item_hours": 0,
+        "activity_failure_after_task_choice": 0,
+        "presentations": 12
+      }
+    },
+    "P09": {
+      "items": 4,
+      "presentations": 38,
+      "repeated_presentations": 34,
+      "final_results": {
+        "open_left_pending": 4
+      },
+      "first_response": {
+        "no_valid_task_choice": 4
+      },
+      "first_attributed_disposition": {
+        "leave_pending": 4
+      },
+      "after_first_recorded_hold": {
+        "items": 4,
+        "later_actionable_again": 0,
+        "later_with_observed_cue": 0,
+        "later_operation_started": 0,
+        "final_results": {
+          "open_left_pending": 4
+        }
+      },
+      "responses": {
+        "no_valid_task_choice": 34,
+        "leave_pending": 4
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 26,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 38,
+        "hours_with_multiple_items": 0,
+        "menu_without_valid_task_choice": 34,
+        "valid_menu_hours": 4,
+        "whole_menu_left_pending": 4,
+        "no_plan_request": 8,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 76,
+        "suppressed_held_item_hours": 158,
+        "activity_failure_after_task_choice": 0,
+        "presentations": 38
+      }
+    },
+    "P10": {
+      "items": 4,
+      "presentations": 5,
+      "repeated_presentations": 1,
+      "final_results": {
+        "offline_completed": 4
+      },
+      "first_response": {
+        "check_noticeboard": 3,
+        "no_valid_task_choice": 1
+      },
+      "first_attributed_disposition": {
+        "check_noticeboard": 4
+      },
+      "after_first_recorded_hold": {
+        "final_results": {}
+      },
+      "responses": {
+        "check_noticeboard": 4,
+        "no_valid_task_choice": 1
+      },
+      "recued_presentations": 0,
+      "next_hour_repeated_without_cue_after_no_valid_task_choice": 1,
+      "cue_kind": {},
+      "cue_responses": {},
+      "unchanged_tomorrow_after_publication_day": 0,
+      "items_with_unchanged_tomorrow_after_publication_day": 0,
+      "explicit_plan_appointments": 0,
+      "lower_review": {},
+      "entered": 0,
+      "started": 0,
+      "help_requested": 0,
+      "help_delivered": 0,
+      "lower_technical_failures": 0,
+      "settled_outcome": {},
+      "hours": {
+        "hours": 96,
+        "hours_with_menu": 5,
+        "hours_with_multiple_items": 0,
+        "menu_without_valid_task_choice": 1,
+        "valid_menu_hours": 4,
+        "whole_menu_left_pending": 0,
+        "no_plan_request": 0,
+        "hours_with_explicit_helper_availability": 0,
+        "hours_with_suppressed_held_item": 0,
+        "suppressed_held_item_hours": 0,
+        "activity_failure_after_task_choice": 1,
+        "presentations": 5
+      }
+    }
+  },
+  "items": [
+    {
+      "person": "P01",
+      "item": "opp-0304f6d3645f6f7632ee",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            10
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P01",
+      "item": "opp-e0db5da539f5428854f3",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P01",
+      "item": "opp-38d864ac4db84f8b8cea",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            10
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P01",
+      "item": "opp-74a358a34b818a173218",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P02",
+      "item": "opp-b5ba9c9498cfa1743baa",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P02",
+      "item": "opp-afc31a5a927b0e47cbf4",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P02",
+      "item": "opp-300c4562160b163b746d",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P02",
+      "item": "opp-b54ba1bf0b0aa04b1f67",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P03",
+      "item": "opp-2d71fdbb9ab6517f7866",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            20
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            21
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            22
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 1,
+          "cues": []
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_left_pending"
+    },
+    {
+      "person": "P03",
+      "item": "opp-347cbae17490b36a40c0",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            12
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 1,
+          "cues": []
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_left_pending"
+    },
+    {
+      "person": "P03",
+      "item": "opp-1d74056bcbfd7863869e",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            14
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 1,
+          "cues": []
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_left_pending"
+    },
+    {
+      "person": "P03",
+      "item": "opp-aa748780b87b844c5f63",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            20
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            21
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            22
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            23
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 1,
+          "cues": []
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_left_pending"
+    },
+    {
+      "person": "P04",
+      "item": "opp-b7e0e74f19f8838a9a6b",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            20
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            21
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            22
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            23
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            0
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            1
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            2
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            3
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            4
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            5
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            6
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            7
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            8
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "another_item_selected",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            20
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            21
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            22
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            23
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            0
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            1
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            2
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            3
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            4
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            5
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            6
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            7
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            8
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "another_item_selected",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            20
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            21
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            22
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_left_pending"
+    },
+    {
+      "person": "P04",
+      "item": "opp-743e8800edd2f7ba54f4",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 2,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P04",
+      "item": "opp-b05c45d631cfb9930f23",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 2,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P04",
+      "item": "opp-fb3ccb431b6f9510a3c3",
+      "source": "natural_context",
+      "family": "service_application_submission",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        10
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            20
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            21
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            22
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            12
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 1,
+          "cues": [
+            {
+              "source": "reconsideration_cues",
+              "kind": "own_recent_channel_use",
+              "origin_sim_hour": 156,
+              "repeated_after_unanswered": false
+            }
+          ]
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_left_pending"
+    },
+    {
+      "person": "P04",
+      "item": "opp-af922bb4e01945a08a76",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            11
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 1,
+          "cues": []
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_left_pending"
+    },
+    {
+      "person": "P05",
+      "item": "opp-ec3224a24782b8e8753a",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            11
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P05",
+      "item": "opp-cb4e3308b73312641baf",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            20
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            21
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            22
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            23
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            0
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            1
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            2
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            3
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            4
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            5
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            6
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            7
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            8
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "another_item_selected",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            20
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            21
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            22
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            23
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_left_pending"
+    },
+    {
+      "person": "P05",
+      "item": "opp-42344a7ad97e691ec2d6",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 2,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P05",
+      "item": "opp-eff6c2945a66cc3dca6b",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            20
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            21
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            22
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            23
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_other"
+    },
+    {
+      "person": "P06",
+      "item": "opp-eb445e7af97b6bed936d",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            20
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            21
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            22
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            23
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            0
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            1
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            2
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            3
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            4
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            5
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            6
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            7
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            8
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            20
+          ],
+          "response": "another_item_selected",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            21
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            22
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            23
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_left_pending"
+    },
+    {
+      "person": "P06",
+      "item": "opp-6454ca7afa6bb9e83193",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            20
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 2,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P06",
+      "item": "opp-645216932eac0e4f1bb8",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            18
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 1,
+          "cues": []
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_left_pending"
+    },
+    {
+      "person": "P06",
+      "item": "opp-befb20952b0cac305ab9",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            20
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            21
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            22
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            23
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_other"
+    },
+    {
+      "person": "P07",
+      "item": "opp-cba253d0f66009e07bec",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            20
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            21
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            22
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            23
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            0
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            1
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            2
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            3
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            4
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            5
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            6
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            7
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            8
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "another_item_selected",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            20
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            21
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            22
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            5,
+            23
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            0
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            1
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            2
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            3
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            4
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            5
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            6
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            7
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            8
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            10
+          ],
+          "response": "another_item_selected",
+          "simultaneous_items": 2,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            20
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            21
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            22
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        },
+        {
+          "when": [
+            6,
+            23
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 1,
+          "cues": [],
+          "unchanged_tomorrow_wording_after_publication_day": true
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_left_pending"
+    },
+    {
+      "person": "P07",
+      "item": "opp-6a37b6505d30d8e08d5c",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 2,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P07",
+      "item": "opp-6bcb6ebba42d7fba46e3",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 2,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            10
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 2,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P07",
+      "item": "opp-39741f505444f42bb86c",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            12
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            20
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            21
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            22
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            23
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_other"
+    },
+    {
+      "person": "P08",
+      "item": "opp-3092221f96e45bde3b5f",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P08",
+      "item": "opp-e2559782d0ea6098253c",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            11
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P08",
+      "item": "opp-3e2dd6a27170fb9225b4",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            12
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P08",
+      "item": "opp-0a69d65f6747d04a9e44",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            10
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            12
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P09",
+      "item": "opp-d19dbf2945ecc0332688",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            4,
+            19
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 1,
+          "cues": []
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_left_pending"
+    },
+    {
+      "person": "P09",
+      "item": "opp-2b6e77f6fb27482d3a52",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            20
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            21
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            22
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            5,
+            23
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 1,
+          "cues": []
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_left_pending"
+    },
+    {
+      "person": "P09",
+      "item": "opp-bd1609562a67ca9c967a",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            16
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 1,
+          "cues": []
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_left_pending"
+    },
+    {
+      "person": "P09",
+      "item": "opp-36824febef9a9999c7b9",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            11
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            13
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            14
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            15
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            16
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            17
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            18
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            19
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            7,
+            20
+          ],
+          "response": "leave_pending",
+          "simultaneous_items": 1,
+          "cues": []
+        }
+      ],
+      "final_status": "offered",
+      "result": "open_left_pending"
+    },
+    {
+      "person": "P10",
+      "item": "opp-e6d32d0312d05cb4838d",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        4,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        4,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            4,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P10",
+      "item": "opp-a23013397b2010d95513",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        5,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        5,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            5,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P10",
+      "item": "opp-646efcff4b69457d1ffc",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        6,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        6,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            6,
+            9
+          ],
+          "response": "no_valid_task_choice",
+          "simultaneous_items": 1,
+          "cues": []
+        },
+        {
+          "when": [
+            6,
+            10
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    },
+    {
+      "person": "P10",
+      "item": "opp-9e7d1cad7162917d2e52",
+      "source": "scheduled_login",
+      "family": "account_login_verification",
+      "published": [
+        7,
+        9
+      ],
+      "deadline": null,
+      "first_plan_fact": [
+        7,
+        9
+      ],
+      "presentations": [
+        {
+          "when": [
+            7,
+            9
+          ],
+          "response": "check_noticeboard",
+          "simultaneous_items": 1,
+          "cues": [],
+          "round_trip_minutes": 15
+        }
+      ],
+      "final_status": "resolved_offline",
+      "result": "offline_completed"
+    }
+  ],
+  "unexecuted_bare_noticeboard_replies": [
+    {
+      "person": "P01",
+      "when": [
+        4,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-0304f6d3645f6f7632ee"
+    },
+    {
+      "person": "P01",
+      "when": [
+        6,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-38d864ac4db84f8b8cea"
+    },
+    {
+      "person": "P03",
+      "when": [
+        4,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2d71fdbb9ab6517f7866"
+    },
+    {
+      "person": "P03",
+      "when": [
+        4,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2d71fdbb9ab6517f7866"
+    },
+    {
+      "person": "P03",
+      "when": [
+        4,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2d71fdbb9ab6517f7866"
+    },
+    {
+      "person": "P03",
+      "when": [
+        4,
+        12
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2d71fdbb9ab6517f7866"
+    },
+    {
+      "person": "P03",
+      "when": [
+        4,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2d71fdbb9ab6517f7866"
+    },
+    {
+      "person": "P03",
+      "when": [
+        4,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2d71fdbb9ab6517f7866"
+    },
+    {
+      "person": "P03",
+      "when": [
+        4,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2d71fdbb9ab6517f7866"
+    },
+    {
+      "person": "P03",
+      "when": [
+        4,
+        16
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2d71fdbb9ab6517f7866"
+    },
+    {
+      "person": "P03",
+      "when": [
+        4,
+        17
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2d71fdbb9ab6517f7866"
+    },
+    {
+      "person": "P03",
+      "when": [
+        4,
+        18
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2d71fdbb9ab6517f7866"
+    },
+    {
+      "person": "P03",
+      "when": [
+        4,
+        19
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2d71fdbb9ab6517f7866"
+    },
+    {
+      "person": "P03",
+      "when": [
+        4,
+        20
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2d71fdbb9ab6517f7866"
+    },
+    {
+      "person": "P03",
+      "when": [
+        4,
+        21
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2d71fdbb9ab6517f7866"
+    },
+    {
+      "person": "P03",
+      "when": [
+        5,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-347cbae17490b36a40c0"
+    },
+    {
+      "person": "P03",
+      "when": [
+        5,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-347cbae17490b36a40c0"
+    },
+    {
+      "person": "P03",
+      "when": [
+        5,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-347cbae17490b36a40c0"
+    },
+    {
+      "person": "P03",
+      "when": [
+        6,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-1d74056bcbfd7863869e"
+    },
+    {
+      "person": "P03",
+      "when": [
+        6,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-1d74056bcbfd7863869e"
+    },
+    {
+      "person": "P03",
+      "when": [
+        6,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-1d74056bcbfd7863869e"
+    },
+    {
+      "person": "P03",
+      "when": [
+        6,
+        12
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-1d74056bcbfd7863869e"
+    },
+    {
+      "person": "P03",
+      "when": [
+        6,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-1d74056bcbfd7863869e"
+    },
+    {
+      "person": "P03",
+      "when": [
+        7,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-aa748780b87b844c5f63"
+    },
+    {
+      "person": "P03",
+      "when": [
+        7,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-aa748780b87b844c5f63"
+    },
+    {
+      "person": "P03",
+      "when": [
+        7,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-aa748780b87b844c5f63"
+    },
+    {
+      "person": "P03",
+      "when": [
+        7,
+        12
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-aa748780b87b844c5f63"
+    },
+    {
+      "person": "P03",
+      "when": [
+        7,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-aa748780b87b844c5f63"
+    },
+    {
+      "person": "P03",
+      "when": [
+        7,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-aa748780b87b844c5f63"
+    },
+    {
+      "person": "P03",
+      "when": [
+        7,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-aa748780b87b844c5f63"
+    },
+    {
+      "person": "P03",
+      "when": [
+        7,
+        16
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-aa748780b87b844c5f63"
+    },
+    {
+      "person": "P03",
+      "when": [
+        7,
+        17
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-aa748780b87b844c5f63"
+    },
+    {
+      "person": "P03",
+      "when": [
+        7,
+        18
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-aa748780b87b844c5f63"
+    },
+    {
+      "person": "P03",
+      "when": [
+        7,
+        19
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-aa748780b87b844c5f63"
+    },
+    {
+      "person": "P03",
+      "when": [
+        7,
+        20
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-aa748780b87b844c5f63"
+    },
+    {
+      "person": "P03",
+      "when": [
+        7,
+        21
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-aa748780b87b844c5f63"
+    },
+    {
+      "person": "P03",
+      "when": [
+        7,
+        22
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-aa748780b87b844c5f63"
+    },
+    {
+      "person": "P04",
+      "when": [
+        4,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        4,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        4,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        4,
+        12
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        4,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        4,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        4,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        4,
+        16
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        4,
+        17
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        4,
+        18
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        4,
+        19
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        4,
+        20
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        4,
+        21
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        4,
+        22
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        4,
+        23
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        0
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        1
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        2
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        3
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        4
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        5
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        6
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        7
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        8
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        12
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        16
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        17
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        18
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        19
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        20
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        21
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        22
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        5,
+        23
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        0
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        1
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        2
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        3
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        4
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        5
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        6
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        7
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        8
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        12
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        16
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        17
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        18
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        19
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        20
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        6,
+        21
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-b7e0e74f19f8838a9a6b"
+    },
+    {
+      "person": "P04",
+      "when": [
+        7,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-af922bb4e01945a08a76"
+    },
+    {
+      "person": "P04",
+      "when": [
+        7,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-af922bb4e01945a08a76"
+    },
+    {
+      "person": "P05",
+      "when": [
+        4,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-ec3224a24782b8e8753a"
+    },
+    {
+      "person": "P05",
+      "when": [
+        4,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-ec3224a24782b8e8753a"
+    },
+    {
+      "person": "P05",
+      "when": [
+        5,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        5,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        5,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        5,
+        12
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        5,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        5,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        5,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        5,
+        16
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        5,
+        17
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        5,
+        18
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        5,
+        19
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        5,
+        20
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        5,
+        21
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        5,
+        22
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        5,
+        23
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        0
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        1
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        2
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        3
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        4
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        5
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        6
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        7
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        8
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        12
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        16
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        17
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        18
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        19
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        20
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        21
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        6,
+        22
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cb4e3308b73312641baf"
+    },
+    {
+      "person": "P05",
+      "when": [
+        7,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eff6c2945a66cc3dca6b"
+    },
+    {
+      "person": "P05",
+      "when": [
+        7,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eff6c2945a66cc3dca6b"
+    },
+    {
+      "person": "P05",
+      "when": [
+        7,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eff6c2945a66cc3dca6b"
+    },
+    {
+      "person": "P05",
+      "when": [
+        7,
+        12
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eff6c2945a66cc3dca6b"
+    },
+    {
+      "person": "P05",
+      "when": [
+        7,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eff6c2945a66cc3dca6b"
+    },
+    {
+      "person": "P05",
+      "when": [
+        7,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eff6c2945a66cc3dca6b"
+    },
+    {
+      "person": "P05",
+      "when": [
+        7,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eff6c2945a66cc3dca6b"
+    },
+    {
+      "person": "P05",
+      "when": [
+        7,
+        16
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eff6c2945a66cc3dca6b"
+    },
+    {
+      "person": "P05",
+      "when": [
+        7,
+        17
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eff6c2945a66cc3dca6b"
+    },
+    {
+      "person": "P05",
+      "when": [
+        7,
+        18
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eff6c2945a66cc3dca6b"
+    },
+    {
+      "person": "P05",
+      "when": [
+        7,
+        19
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eff6c2945a66cc3dca6b"
+    },
+    {
+      "person": "P05",
+      "when": [
+        7,
+        20
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eff6c2945a66cc3dca6b"
+    },
+    {
+      "person": "P05",
+      "when": [
+        7,
+        21
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eff6c2945a66cc3dca6b"
+    },
+    {
+      "person": "P05",
+      "when": [
+        7,
+        22
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eff6c2945a66cc3dca6b"
+    },
+    {
+      "person": "P05",
+      "when": [
+        7,
+        23
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eff6c2945a66cc3dca6b"
+    },
+    {
+      "person": "P06",
+      "when": [
+        4,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        4,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        4,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        4,
+        12
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        4,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        4,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        4,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        4,
+        16
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        4,
+        17
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        4,
+        18
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        4,
+        19
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        4,
+        20
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        4,
+        21
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        4,
+        22
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        4,
+        23
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        0
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        1
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        2
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        3
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        4
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        5
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        6
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        7
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        8
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        9
+      ],
+      "eligible_targets": 2,
+      "first_reply_also_bare": true
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        10
+      ],
+      "eligible_targets": 2,
+      "first_reply_also_bare": true
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        11
+      ],
+      "eligible_targets": 2,
+      "first_reply_also_bare": true
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        12
+      ],
+      "eligible_targets": 2,
+      "first_reply_also_bare": true
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        13
+      ],
+      "eligible_targets": 2,
+      "first_reply_also_bare": true
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        14
+      ],
+      "eligible_targets": 2,
+      "first_reply_also_bare": true
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        15
+      ],
+      "eligible_targets": 2,
+      "first_reply_also_bare": true
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        16
+      ],
+      "eligible_targets": 2,
+      "first_reply_also_bare": true
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        17
+      ],
+      "eligible_targets": 2,
+      "first_reply_also_bare": true
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        18
+      ],
+      "eligible_targets": 2,
+      "first_reply_also_bare": true
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        19
+      ],
+      "eligible_targets": 2,
+      "first_reply_also_bare": true
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        21
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        5,
+        22
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-eb445e7af97b6bed936d"
+    },
+    {
+      "person": "P06",
+      "when": [
+        6,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-645216932eac0e4f1bb8"
+    },
+    {
+      "person": "P06",
+      "when": [
+        6,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-645216932eac0e4f1bb8"
+    },
+    {
+      "person": "P06",
+      "when": [
+        6,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-645216932eac0e4f1bb8"
+    },
+    {
+      "person": "P06",
+      "when": [
+        6,
+        12
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-645216932eac0e4f1bb8"
+    },
+    {
+      "person": "P06",
+      "when": [
+        6,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-645216932eac0e4f1bb8"
+    },
+    {
+      "person": "P06",
+      "when": [
+        6,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-645216932eac0e4f1bb8"
+    },
+    {
+      "person": "P06",
+      "when": [
+        6,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-645216932eac0e4f1bb8"
+    },
+    {
+      "person": "P06",
+      "when": [
+        6,
+        16
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-645216932eac0e4f1bb8"
+    },
+    {
+      "person": "P06",
+      "when": [
+        6,
+        17
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-645216932eac0e4f1bb8"
+    },
+    {
+      "person": "P06",
+      "when": [
+        7,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-befb20952b0cac305ab9"
+    },
+    {
+      "person": "P06",
+      "when": [
+        7,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-befb20952b0cac305ab9"
+    },
+    {
+      "person": "P06",
+      "when": [
+        7,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-befb20952b0cac305ab9"
+    },
+    {
+      "person": "P06",
+      "when": [
+        7,
+        12
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-befb20952b0cac305ab9"
+    },
+    {
+      "person": "P06",
+      "when": [
+        7,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-befb20952b0cac305ab9"
+    },
+    {
+      "person": "P06",
+      "when": [
+        7,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-befb20952b0cac305ab9"
+    },
+    {
+      "person": "P06",
+      "when": [
+        7,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-befb20952b0cac305ab9"
+    },
+    {
+      "person": "P06",
+      "when": [
+        7,
+        16
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-befb20952b0cac305ab9"
+    },
+    {
+      "person": "P06",
+      "when": [
+        7,
+        17
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-befb20952b0cac305ab9"
+    },
+    {
+      "person": "P06",
+      "when": [
+        7,
+        18
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-befb20952b0cac305ab9"
+    },
+    {
+      "person": "P06",
+      "when": [
+        7,
+        19
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-befb20952b0cac305ab9"
+    },
+    {
+      "person": "P06",
+      "when": [
+        7,
+        20
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-befb20952b0cac305ab9"
+    },
+    {
+      "person": "P06",
+      "when": [
+        7,
+        21
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-befb20952b0cac305ab9"
+    },
+    {
+      "person": "P06",
+      "when": [
+        7,
+        22
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-befb20952b0cac305ab9"
+    },
+    {
+      "person": "P06",
+      "when": [
+        7,
+        23
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-befb20952b0cac305ab9"
+    },
+    {
+      "person": "P07",
+      "when": [
+        4,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        4,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        4,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        4,
+        12
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        4,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        4,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        4,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        4,
+        16
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        4,
+        17
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        4,
+        18
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        4,
+        19
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        4,
+        20
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        4,
+        21
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        4,
+        22
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        4,
+        23
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        0
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        1
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        2
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        3
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        4
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        5
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        6
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        7
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        8
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        12
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        16
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        17
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        18
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        19
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        20
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        21
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        22
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        5,
+        23
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        0
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        1
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        2
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        3
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        4
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        5
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        6
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        7
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        8
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        9
+      ],
+      "eligible_targets": 2,
+      "first_reply_also_bare": true
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        12
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        16
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        17
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        18
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        19
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        20
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        21
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        6,
+        22
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-cba253d0f66009e07bec"
+    },
+    {
+      "person": "P07",
+      "when": [
+        7,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-39741f505444f42bb86c"
+    },
+    {
+      "person": "P07",
+      "when": [
+        7,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-39741f505444f42bb86c"
+    },
+    {
+      "person": "P07",
+      "when": [
+        7,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-39741f505444f42bb86c"
+    },
+    {
+      "person": "P07",
+      "when": [
+        7,
+        12
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-39741f505444f42bb86c"
+    },
+    {
+      "person": "P07",
+      "when": [
+        7,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-39741f505444f42bb86c"
+    },
+    {
+      "person": "P07",
+      "when": [
+        7,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-39741f505444f42bb86c"
+    },
+    {
+      "person": "P07",
+      "when": [
+        7,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-39741f505444f42bb86c"
+    },
+    {
+      "person": "P07",
+      "when": [
+        7,
+        16
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-39741f505444f42bb86c"
+    },
+    {
+      "person": "P07",
+      "when": [
+        7,
+        17
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-39741f505444f42bb86c"
+    },
+    {
+      "person": "P07",
+      "when": [
+        7,
+        18
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-39741f505444f42bb86c"
+    },
+    {
+      "person": "P07",
+      "when": [
+        7,
+        19
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-39741f505444f42bb86c"
+    },
+    {
+      "person": "P07",
+      "when": [
+        7,
+        20
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-39741f505444f42bb86c"
+    },
+    {
+      "person": "P07",
+      "when": [
+        7,
+        21
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-39741f505444f42bb86c"
+    },
+    {
+      "person": "P07",
+      "when": [
+        7,
+        22
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-39741f505444f42bb86c"
+    },
+    {
+      "person": "P07",
+      "when": [
+        7,
+        23
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-39741f505444f42bb86c"
+    },
+    {
+      "person": "P08",
+      "when": [
+        5,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-e2559782d0ea6098253c"
+    },
+    {
+      "person": "P08",
+      "when": [
+        5,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-e2559782d0ea6098253c"
+    },
+    {
+      "person": "P08",
+      "when": [
+        6,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-3e2dd6a27170fb9225b4"
+    },
+    {
+      "person": "P08",
+      "when": [
+        6,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-3e2dd6a27170fb9225b4"
+    },
+    {
+      "person": "P08",
+      "when": [
+        6,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-3e2dd6a27170fb9225b4"
+    },
+    {
+      "person": "P08",
+      "when": [
+        7,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-0a69d65f6747d04a9e44"
+    },
+    {
+      "person": "P08",
+      "when": [
+        7,
+        10
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-0a69d65f6747d04a9e44"
+    },
+    {
+      "person": "P08",
+      "when": [
+        7,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-0a69d65f6747d04a9e44"
+    },
+    {
+      "person": "P09",
+      "when": [
+        4,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-d19dbf2945ecc0332688"
+    },
+    {
+      "person": "P09",
+      "when": [
+        4,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-d19dbf2945ecc0332688"
+    },
+    {
+      "person": "P09",
+      "when": [
+        4,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-d19dbf2945ecc0332688"
+    },
+    {
+      "person": "P09",
+      "when": [
+        4,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-d19dbf2945ecc0332688"
+    },
+    {
+      "person": "P09",
+      "when": [
+        4,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-d19dbf2945ecc0332688"
+    },
+    {
+      "person": "P09",
+      "when": [
+        4,
+        16
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-d19dbf2945ecc0332688"
+    },
+    {
+      "person": "P09",
+      "when": [
+        4,
+        17
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-d19dbf2945ecc0332688"
+    },
+    {
+      "person": "P09",
+      "when": [
+        4,
+        18
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-d19dbf2945ecc0332688"
+    },
+    {
+      "person": "P09",
+      "when": [
+        5,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2b6e77f6fb27482d3a52"
+    },
+    {
+      "person": "P09",
+      "when": [
+        5,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2b6e77f6fb27482d3a52"
+    },
+    {
+      "person": "P09",
+      "when": [
+        5,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2b6e77f6fb27482d3a52"
+    },
+    {
+      "person": "P09",
+      "when": [
+        5,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2b6e77f6fb27482d3a52"
+    },
+    {
+      "person": "P09",
+      "when": [
+        5,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2b6e77f6fb27482d3a52"
+    },
+    {
+      "person": "P09",
+      "when": [
+        5,
+        16
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2b6e77f6fb27482d3a52"
+    },
+    {
+      "person": "P09",
+      "when": [
+        5,
+        17
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2b6e77f6fb27482d3a52"
+    },
+    {
+      "person": "P09",
+      "when": [
+        5,
+        18
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2b6e77f6fb27482d3a52"
+    },
+    {
+      "person": "P09",
+      "when": [
+        5,
+        19
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2b6e77f6fb27482d3a52"
+    },
+    {
+      "person": "P09",
+      "when": [
+        5,
+        20
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2b6e77f6fb27482d3a52"
+    },
+    {
+      "person": "P09",
+      "when": [
+        5,
+        21
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2b6e77f6fb27482d3a52"
+    },
+    {
+      "person": "P09",
+      "when": [
+        5,
+        22
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-2b6e77f6fb27482d3a52"
+    },
+    {
+      "person": "P09",
+      "when": [
+        6,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-bd1609562a67ca9c967a"
+    },
+    {
+      "person": "P09",
+      "when": [
+        6,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-bd1609562a67ca9c967a"
+    },
+    {
+      "person": "P09",
+      "when": [
+        6,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-bd1609562a67ca9c967a"
+    },
+    {
+      "person": "P09",
+      "when": [
+        6,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-bd1609562a67ca9c967a"
+    },
+    {
+      "person": "P09",
+      "when": [
+        6,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-bd1609562a67ca9c967a"
+    },
+    {
+      "person": "P09",
+      "when": [
+        7,
+        11
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-36824febef9a9999c7b9"
+    },
+    {
+      "person": "P09",
+      "when": [
+        7,
+        13
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-36824febef9a9999c7b9"
+    },
+    {
+      "person": "P09",
+      "when": [
+        7,
+        14
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-36824febef9a9999c7b9"
+    },
+    {
+      "person": "P09",
+      "when": [
+        7,
+        15
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-36824febef9a9999c7b9"
+    },
+    {
+      "person": "P09",
+      "when": [
+        7,
+        16
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-36824febef9a9999c7b9"
+    },
+    {
+      "person": "P09",
+      "when": [
+        7,
+        17
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-36824febef9a9999c7b9"
+    },
+    {
+      "person": "P09",
+      "when": [
+        7,
+        18
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-36824febef9a9999c7b9"
+    },
+    {
+      "person": "P09",
+      "when": [
+        7,
+        19
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-36824febef9a9999c7b9"
+    },
+    {
+      "person": "P10",
+      "when": [
+        6,
+        9
+      ],
+      "eligible_targets": 1,
+      "first_reply_also_bare": true,
+      "only_item": "opp-646efcff4b69457d1ffc"
+    }
+  ]
+}
