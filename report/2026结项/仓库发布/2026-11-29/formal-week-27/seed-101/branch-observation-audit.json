@@ -1,0 +1,47 @@
+{
+  "coverage": 9720,
+  "prefix": {
+    "physical_sends": 1556,
+    "confirmed_provider_answers": 1556,
+    "matched_native_calls": 509
+  },
+  "branches": {
+    "actual_http_attempts": 16894,
+    "verified_new_answers": 16893,
+    "http_error_receipts": 1,
+    "unconfirmed_dispatches": 0,
+    "physical_tokens": {
+      "prompt_tokens": 36006178,
+      "completion_tokens": 2280266,
+      "total_tokens": 38286444
+    },
+    "logical_origins": {
+      "new": 16893,
+      "shared": 366
+    },
+    "by_lane": {
+      "main": {
+        "new": 16893,
+        "shared": 366
+      }
+    },
+    "native_calls": {
+      "main/app_needs/initial": 7776,
+      "main/app_plan/initial": 7758,
+      "main/app_needs/repair": 111,
+      "main/task_appraisal/initial": 291,
+      "main/strategy/initial": 291,
+      "main/support_preference/initial": 109,
+      "main/helper/initial": 109,
+      "main/attribution/initial": 172,
+      "main/retry_review/initial": 215,
+      "main/app_plan/repair": 294,
+      "main/task_phone_activity/initial": 108,
+      "main/strategy/repair": 25
+    },
+    "other_logical_calls": 0
+  },
+  "first_contact_opportunities": 324,
+  "daily_focal_task_records": 324,
+  "period": "post-seed archive trace audit against certified D3 checkpoint and actual model wires"
+}

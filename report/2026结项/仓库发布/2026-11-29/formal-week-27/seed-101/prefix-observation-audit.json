@@ -1,0 +1,11 @@
+{
+  "snapshot_rows": 108,
+  "hour_rows": 1944,
+  "settled_episodes": 158,
+  "domain_states": 648,
+  "wire": {
+    "physical_sends": 1556,
+    "confirmed_provider_answers": 1556,
+    "matched_native_calls": 509
+  }
+}
