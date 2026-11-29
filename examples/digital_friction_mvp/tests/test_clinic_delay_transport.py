@@ -57,6 +57,7 @@ def test_archive_requires_same_actor_clock_request_and_lane(tmp_path):
     assert tape.summary()['http_attempts'] == len(http.requests) == 1
     resumed = WeekTransport(tmp_path, old, None, None, 1)
     assert run_hour(resumed, tmp_path/'b', 'condition_a', 'probe') == 'received'
+    assert resumed.summary()['observed_exchanges'] == {'historical':1, 'new':1, 'shared':1}
     assert len(read_lines(tmp_path/'b'/'exchanges.jsonl')) == 1
     with pytest.raises(LLMRunInterrupted):
         run_hour(tape, tmp_path/'d','condition_b','probe',[{'role':'user','content':'changed question'}])

@@ -50,7 +50,6 @@ class WeekTransport:
         self.semaphore = asyncio.Semaphore(10)
         self.active = None
         self.clock = None
-        self.totals = Counter()
 
     def attach(self, sim):
         require(self.active is None, 'Cannot change the simulation during a lane')
@@ -118,7 +117,6 @@ class WeekTransport:
         else:
             require(previous == row, 'Previously accepted logical response changed')
             context['used'].add(pos)
-        self.totals[origin] += 1
         return raw
 
     async def obtain(self, source_id, request, context):
@@ -166,6 +164,11 @@ class WeekTransport:
             raise LLMRunInterrupted('Provider attempts for this request exhausted')
 
     def summary(self):
+        # A resume may skip entire committed days. Read the durable logical receipts once at completion.
+        origins = Counter()
+        for journal in self.out.rglob('exchanges.jsonl'):
+            with journal.open(encoding='utf-8') as stream:
+                origins.update(json.loads(line)['origin'] for line in stream)
         return dict(http_attempts=self.requests, http_answered=len(self.answers), model=MODEL,
-                    observed_exchanges=dict(self.totals), total_tokens=sum(
+                    observed_exchanges=dict(origins), total_tokens=sum(
                         row['usage']['total_tokens'] for row in self.answers.values()))

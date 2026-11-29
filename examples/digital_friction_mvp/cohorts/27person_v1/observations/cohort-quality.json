@@ -1,0 +1,192 @@
+{
+  "source_schema_version": "talkingdata_elderly_59_event_app_context_v3",
+  "source_selected_device_count": 59,
+  "selected_device_count": 27,
+  "min_age": 50,
+  "selection": "All source devices with registered age >= min_age; numeric signed device_id ascending.",
+  "upstream_selection": [
+    "SeniorApp/TalkingData old cleaned active-app rows; is_active == 1; Day1-3 >= 36h and Day4-7 >= 48h"
+  ],
+  "upstream_coverage_thresholds_hours": {
+    "heldout": 48,
+    "reference": 36
+  },
+  "registered_demographics": {
+    "age_counts": {
+      "50": 5,
+      "51": 1,
+      "52": 4,
+      "53": 1,
+      "54": 2,
+      "55": 2,
+      "56": 2,
+      "58": 1,
+      "59": 3,
+      "61": 1,
+      "65": 2,
+      "66": 1,
+      "69": 1,
+      "72": 1
+    },
+    "gender_counts": {
+      "F": 4,
+      "M": 23
+    }
+  },
+  "overlap_with_10": [
+    {
+      "original_selected_rank": 7,
+      "participant_id": "P02"
+    },
+    {
+      "original_selected_rank": 9,
+      "participant_id": "P17"
+    },
+    {
+      "original_selected_rank": 5,
+      "participant_id": "P18"
+    },
+    {
+      "original_selected_rank": 8,
+      "participant_id": "P25"
+    },
+    {
+      "original_selected_rank": 10,
+      "participant_id": "P26"
+    }
+  ],
+  "phase_definition": {
+    "heldout_day_4_7": "2016-05-04 <= timestamp < 2016-05-08",
+    "replay_day_1_3": "2016-05-01 <= timestamp < 2016-05-04"
+  },
+  "behavior_profiles_input_days": [
+    1,
+    2,
+    3
+  ],
+  "cleaning_rules": {
+    "empty_hour": "active=false means zero observed active exposures; consult coverage_status for recording coverage.",
+    "hourly_primary": "Retain the upstream v3 top count; ties use first exposure row order.",
+    "mapping": "Use the same twelve strict v3 contexts and six task-eligible categories as 10person_v3.",
+    "metadata": "age refers to the registered device user; synthetic people and their ages are maintained separately.",
+    "source_time": "Group the 2016-05-01 to 2016-05-07 source timestamps as recorded; no timezone conversion.",
+    "unit": "One distinct (event_id, app_id) with is_active=1; app labels are not additional exposures."
+  },
+  "row_counts": {
+    "event_app_context": 73610,
+    "hourly_app_entry_bundle_rows": 4536,
+    "hourly_observed_active_rows": 2963,
+    "reference_day1_3_event_rows": 29863,
+    "reference_hourly_bundle_rows": 1944,
+    "selected_devices": 27,
+    "validation_day4_7_event_rows": 43747,
+    "validation_hourly_bundle_rows": 2592
+  },
+  "coverage_by_phase": {
+    "heldout_day_4_7": {
+      "no_raw_event_recorded": 831,
+      "recorded_active_app_exposure": 1706,
+      "recorded_events_no_app_details": 55,
+      "recorded_inactive_and_missing_app_details": 0,
+      "recorded_inactive_apps_only": 0
+    },
+    "replay_day_1_3": {
+      "no_raw_event_recorded": 657,
+      "recorded_active_app_exposure": 1257,
+      "recorded_events_no_app_details": 30,
+      "recorded_inactive_and_missing_app_details": 0,
+      "recorded_inactive_apps_only": 0
+    }
+  },
+  "quality": {
+    "active_hours": 2963,
+    "empty_category_exposures": 0,
+    "empty_label_id_exposures": 0,
+    "event_app_exposures": 73610,
+    "optional_event_fields_missing_rows": {
+      "is_installed": 0,
+      "latitude": 0,
+      "longitude": 0
+    },
+    "optional_metadata_missing_devices": {
+      "device_model": 0,
+      "gender": 0,
+      "launch_price_or_reference_cny": 3,
+      "normalized_phone_model": 0,
+      "phone_brand": 0,
+      "price_basis": 0,
+      "price_confidence": 0,
+      "talkingdata_group": 0
+    },
+    "optional_metadata_missing_exposures": {
+      "device_model": 0,
+      "gender": 0,
+      "launch_price_or_reference_cny": 2761,
+      "normalized_phone_model": 0,
+      "phone_brand": 0,
+      "price_basis": 0,
+      "price_confidence": 0,
+      "talkingdata_group": 0
+    },
+    "phases": {
+      "heldout_day_4_7": {
+        "active_hours": 1706,
+        "event_app_exposures": 43747,
+        "primary_context_tie_hours": 253,
+        "task_eligible_exposures": 19862,
+        "unique_apps": 505,
+        "unique_events": 3104,
+        "unknown_context_exposures": 2733
+      },
+      "replay_day_1_3": {
+        "active_hours": 1257,
+        "event_app_exposures": 29863,
+        "primary_context_tie_hours": 195,
+        "task_eligible_exposures": 13666,
+        "unique_apps": 480,
+        "unique_events": 2173,
+        "unknown_context_exposures": 1807
+      }
+    },
+    "primary_context_tie_hours": 448,
+    "selected_devices": 27,
+    "source_manifest_sha256": "b1438996a267ed1ace8e96be4e4bf98e66acd81e2a665d771e340f12b371a92a",
+    "source_registry_metadata_verified": true,
+    "source_registry_sha256": "49d33d911e98ff37858b78921b0413d2a1e2971e7aca44a32fb74686dfe96bec",
+    "source_schema_version": "talkingdata_elderly_59_event_app_context_v3",
+    "status": "passed",
+    "taxonomy_only_exposures": 17919,
+    "unique_event_app_pairs": 73610,
+    "unique_events": 5277,
+    "unknown_context_exposures": 4540,
+    "zero_coordinate_events": 3615,
+    "zero_coordinate_exposures": 47079
+  },
+  "source_manifest_sha256": "d4b5a14f4753f6a5e6ac87bce5e9a739adc1eeae1eb7cebf1e95eaccd3a6f079",
+  "published_files": {
+    "day1-3.csv": {
+      "sha256": "e64237fa9835c34afb820ae58b744eeb7d76930326ef803f9df38363360ac92f",
+      "source_file": "talkingdata_elderly_27_reference_hourly_bundle_day1_3.csv",
+      "source_sha256": "a7cb690237e42da7f41890db5b6d327f96fbca52575905901b41557ced671932",
+      "rows": 1944
+    },
+    "day4-7.csv": {
+      "sha256": "5c0d2dd12d1a7b7df0e4dd8371e0b146928eab5bfcfeba6e1f5cb0d4a28af5cf",
+      "source_file": "talkingdata_elderly_27_validation_hourly_bundle_day4_7.csv",
+      "source_sha256": "016c0403e4211c5e34e0451c7aec7a471308bb17167141856371edf62cb3f4cd",
+      "rows": 2592
+    },
+    "behavior-day1-3.json": {
+      "sha256": "fbe077515ac1661b84b24ebdc257d87985ae4b0b9f9cf646e29db27b4828fed2",
+      "source_file": "talkingdata_elderly_27_behavior_profiles.json",
+      "source_sha256": "6ddc2836ad09dd17013e4e7fb88e5615e6d1200a8d2a5f0a9a2d02fe379da694",
+      "residents": 27
+    },
+    "category-distribution.csv": {
+      "sha256": "2f0db908224d2585dac8b44f3d74897d39a5608e8816e51a589a5ec63f93e6a4",
+      "source_file": "talkingdata_elderly_27_app_context_distribution.csv",
+      "source_sha256": "2f0db908224d2585dac8b44f3d74897d39a5608e8816e51a589a5ec63f93e6a4",
+      "rows": 22
+    }
+  }
+}

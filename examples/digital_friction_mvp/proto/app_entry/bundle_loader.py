@@ -115,6 +115,8 @@ class HourlyBundleReplaySource:
                 bundle = HourlyAppEntryBundle.from_row(row)
                 if int(bundle.day) not in self.replay_days:
                     continue
+                if row.get("phase") == "heldout_day_4_7" or row.get("split_role") == "heldout_validation":
+                    raise ValueError("held-out validation rows cannot be used as replay input")
                 key = (bundle.device_id, int(bundle.day), int(bundle.hour))
                 if key in index:
                     raise ValueError(f"duplicate replay bundle row: {key}")

@@ -1,4 +1,5 @@
 import json
+from collections import Counter
 from itertools import product
 
 import pytest
@@ -78,7 +79,6 @@ def test_count_repeated_exposure_by_resident_hours_without_double_counting_modul
 
 
 def test_individual_coverage_adds_common_hours_and_uses_exact_thresholds():
-    from collections import Counter
     ledger = {}
     for actor in score.IDS:
         ledger["common",actor] = Counter(accepted=9)
@@ -91,3 +91,71 @@ def test_individual_coverage_adds_common_hours_and_uses_exact_thresholds():
     assert result["by_person"]["P04"]["accepted"] == 86 and not result["by_person"]["P04"]["meets_90_percent"]
     assert result["by_person"]["P05"]["meets_90_percent"] and not result["by_person"]["P05"]["meets_95_percent"]
     assert result["residents_meeting_95_percent"] == 8 and result["residents_meeting_90_percent"] == 9
+
+
+@pytest.mark.parametrize("size", [1, 10, 27, 30])
+def test_delayed_comparisons_and_coverage_use_the_assigned_panel(size):
+    # Sparse IDs leave helper IDs between residents. Rank order is shared across arms.
+    people = tuple(2 * rank for rank in range(1, size + 1))
+    ledger = {("common", p): Counter(accepted=9) for p in people}
+    ledger.update({(arm, p): Counter(accepted=87) for arm, p in product(score.ARMS, people)})
+    ledger["self_failure", people[-1]] = Counter(accepted=77, technical_failure=10)
+    coverage = score.resident_coverage(ledger, people)["self_failure"]
+    assert coverage["overall"]["scheduled"] == 96 * size
+    assert coverage["overall"]["accepted"] == 96 * size - 10
+    assert coverage["residents_meeting_90_percent"] == size - 1
+
+    rows = []
+    for day, arm, person in product(score.DAYS, score.ARMS, people):
+        unknown = day == 5 and arm == "self_failure" and person == people[-1]
+        endpoints = {k: (None if unknown else arm == "guided_success") for k in score.ENDPOINTS}
+        rows.append(dict(day=day, arm=arm, agent_id=person, exposure={}, samples={}, strategy_source=None,
+                         technical_failure=unknown, measurement_status="fixture", target_actionable=True,
+                         settlement=None, **endpoints))
+    report = score.paired(rows, people)
+    assert report["5"]["by_experience"]["self_failure"]["scheduled"] == size
+    assert report["5"]["paired"]["self_failure_to_guided_success"]["success"]["comparable"] == size - 1
+    assert score.delay_comparison(rows, people)["change_in_paired_arm_contrast"][
+        "self_failure_to_guided_success"]["success"]["complete_people"] == size - 1
+
+    rows[-1]["agent_id"] = people[-1] + 1
+    with pytest.raises(LLMRunInterrupted, match="Incomplete"):
+        score.delay_comparison(rows, people)
+    ledger["self_failure", people[-1] + 1] = ledger.pop(("self_failure", people[-1]))
+    with pytest.raises(LLMRunInterrupted, match="Incomplete"):
+        score.resident_coverage(ledger, people)
+
+
+def test_hourly_evidence_requires_all_residents_and_keeps_helpers_out_of_the_panel(tmp_path):
+    trace = tmp_path / "trace"
+    trace.mkdir()
+    path = trace / "native.jsonl"
+    residents, helpers = (11, 28), (3, 8)
+    rows = [dict(agent_id=i, talkingdata_day=5, hour=9, module="hourly_intention", code_hash="sealed")
+            for i in residents]
+    helper = dict(agent_id=8, talkingdata_day=5, hour=9, module="helper", code_hash="sealed")
+
+    def write(records):
+        path.write_text("".join(json.dumps(row) + "\n" for row in records))
+
+    write([*rows, helper])
+    assert set(score.people_rows(tmp_path, 5, 9, residents, helpers, source_hash="sealed")) == set(residents)
+    write([rows[0], helper])
+    with pytest.raises(LLMRunInterrupted, match="does not cover"):
+        score.people_rows(tmp_path, 5, 9, residents, helpers)
+    write([*rows, {**helper, "module": "hourly_intention"}])
+    with pytest.raises(LLMRunInterrupted, match="outside"):
+        score.people_rows(tmp_path, 5, 9, residents, helpers)
+    with pytest.raises(LLMRunInterrupted, match="Missing native ledger"):
+        score.index_residents([{"id": 11}, {"id": 11}], residents, "Missing native ledger export", key="id")
+
+
+def test_empty_certified_tape_has_zero_physical_costs(tmp_path):
+    from proto.branch_replies import _digest
+    tape = tmp_path / "answers.jsonl"
+    tape.write_text(json.dumps(dict(completed_requests=0, records_sha256=_digest([]))) + "\n")
+    provider = score.ProviderAccounting(tmp_path, tape, (11, 28), historical_record_count=0).result()
+    assert provider["physical_tokens"] == dict(prompt_tokens=0, completion_tokens=0, total_tokens=0)
+    assert provider["actual_http_attempts"] == provider["verified_new_answers"] == 0
+    with pytest.raises(LLMRunInterrupted, match="record count"):
+        score.ProviderAccounting(tmp_path, tape, (11, 28), historical_record_count=1)

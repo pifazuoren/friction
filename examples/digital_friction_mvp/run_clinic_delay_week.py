@@ -1,32 +1,39 @@
-"""10-person seven-day continuations with isolated 24 h and 72 h clinic-booking opportunities."""
+"""Seven-day continuations of one certified cohort with isolated 24 h and 72 h booking opportunities."""
 import argparse
 import ast
 import asyncio
+from dataclasses import asdict
 import fcntl
 from getpass import getpass
 import gzip
+import hashlib
 import json
 import os
 from pathlib import Path
 from unittest.mock import patch
-from zipfile import ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile
 
+from certify_clinic_prefix import verify_origin
 from clinic_delay_intervention import EXPERIENCES, install_experience, publish_booking
+from config_runtime import load_runtime_config
+from experiment_cohort import MAX_RESIDENTS, resident_ids
 from frozen_login_value_world import EXAMPLE, REPO, _capture, _configure, _read, _world
 from proto.agent_checkpoint import restore_agent, restore_worker_state
-from proto.world_checkpoint import _digest, _freeze_city, _restore_engine
+from proto.world_checkpoint import _digest, _freeze_city, _restore_engine, checkpoint_runtime
 from run_habit_execution_probe import digest, write_json
 from run_login_value_pairs import require
 
 RUNS = REPO / 'agentsociety_data/runs'
 CERT = RUNS / 'behavior_validation/week10-board-fix-live-20261129'
 SOURCE = RUNS / 'scheduled_login/scheduled_login_20261129_095956_83a8c0'
-SEED = 101
 MAX_HTTP = 8500
 HOURS = tuple(range(72, 168))
 FORK = 81
 PROBES = {105, 153}
-RESIDENTS = tuple(range(1, 11))
+CONTINUATION_FLAGS = dict(PROTO_SCHEDULED_LOGIN_HOUR='', PROTO_SCHEDULED_LOGIN_SCENARIO='original',
+                          PROTO_LOGIN_DIFFICULTY_ARM='', PROTO_TASK_PHONE_POLICY='separate',
+                          PROTO_GOAL_CONTINUITY='persistent', PROTO_PENDING_REVIEW_POLICY='event_v1',
+                          PROTO_NEEDS_SEES_ACTIONABLE_TASKS='true')
 PROBE_FLAGS = dict(PROTO_TASK_PHONE_POLICY='combined', PROTO_NEEDS_SEES_ACTIONABLE_TASKS='true',
                    PROTO_PENDING_REVIEW_POLICY='every_hour', PROTO_LLM_PSYCHOLOGY_CACHE_ENABLED='false',
                    PROTO_LLM_UNCONTROLLABILITY_CACHE_ENABLED='false')
@@ -64,21 +71,61 @@ def load_resume(path):
     return record
 
 
-def make_design(out):
-    cfg = _read(SOURCE/'resolved_config.json')
-    data = _read(CERT/'day3.json')
-    cert = _read(CERT/'day3-prefix-check.json')
-    require(data['sha256'] == _digest(data['data']) == cert['archive'] and
-            cert['group'] == SOURCE.name and cert['hours'] == 720 and cert['zero_generated_hours_at_checkpoint']
-            and cert['sqlite_prefix_exact_match'] and cert['frozen_source_and_input_hashes_match']
-            and cert['reciprocal_family_links'] == len(RESIDENTS), 'Unexpected ten-person D3 certificate')
-    require(cfg['source_sha256'] == cert['source'] == digest(SOURCE/'experiment_source.zip') and
-            cfg['original_reference_hash'] == cfg['reference_hash'] == digest(SOURCE/'inputs/replay.csv')[:16] and
-            cfg['profiles_sha256'] == digest(SOURCE/'inputs/profiles.json') and
-            cfg['device_mapping_hash'] == digest(SOURCE/'inputs/devices.csv')[:16], 'Frozen inputs changed')
-    with ZipFile(SOURCE/'experiment_source.zip') as archive:
+def study_arguments(parser, default_limit):
+    parser.add_argument('--source-run', type=Path, default=SOURCE, help='Native scheduled-login source directory')
+    parser.add_argument('--certificate-dir', type=Path, default=CERT, help='Matching day3.json, day3-prefix-check.json and answers.jsonl')
+    parser.add_argument('--agents', type=int, choices=range(1, MAX_RESIDENTS+1), metavar='N',
+                        help='Require exactly N participants in the supplied checkpoint')
+    parser.add_argument('--max-http', type=int, help=f'Lower the physical HTTP attempt cap, including retries. '
+                        f'Default {default_limit//10} times the verified resident count.')
+
+
+def http_budget(n, requested, ten_person_limit, sealed=None):
+    maximum = n * (ten_person_limit//10)
+    if requested is None and sealed is not None and sealed.is_file():
+        requested = _read(sealed)['max_http']
+    limit = maximum if requested is None else requested
+    require(1 <= limit <= maximum, f'HTTP cap must be between 1 and {maximum} for {n} residents')
+    return limit
+
+
+def confirmed_replay(cert_dir, day3_sha, n, records):
+    confirmation = cert_dir/'offline-replay-confirmation.json'
+    comparison = cert_dir/'unchanged-replay.json'
+    if not records or not confirmation.is_file() or not comparison.is_file():
+        return False
+    receipt, evidence = _read(confirmation), _read(comparison)
+    return (receipt.get('origin_digest') == day3_sha and receipt.get('runner_returncode') == 0 and
+            receipt.get('provider_meter_rows') == 0 and evidence.get('residents') == n and
+            evidence.get('matched_hours') == 96*n and evidence.get('verified_model_exchanges') == records)
+
+
+def configure_world(source, scratch, source_hash, checkpoint_design):
+    _configure(source, scratch, source_hash)
+    os.environ.pop('PROTO_CLINIC_PREFIX_ONLY', None)
+    priors = Path(_read(source/'resolved_config.json')['runtime']['proto_task_occurrence_prior_path'])
+    map_path = Path(os.environ['MAP_FILE_PATH'])
+    if not map_path.is_file():
+        map_path = REPO/'agentsociety_data/beijing.pb'
+    os.environ.update(DIGITAL_FRICTION_PROFILES_PATH=str(source/'inputs/profiles.json'),
+                      PROTO_APP_ENTRY_REPLAY_BUNDLE_PATH=str(source/'inputs/replay.csv'),
+                      PROTO_APP_ENTRY_REPLAY_DEVICE_PATH=str(source/'inputs/devices.csv'),
+                      PROTO_TASK_OCCURRENCE_PRIOR_PATH=str(REPO/priors), MAP_FILE_PATH=str(map_path),
+                      STAGE_DAYS='7')
+    actual = checkpoint_runtime(asdict(load_runtime_config()))
+    require(_digest(actual) == _digest(checkpoint_design['runtime']) and
+            digest(Path(os.environ['MAP_FILE_PATH'])) == checkpoint_design['map_sha256'],
+            'Native runtime, map or task priors differ from the frozen source')
+
+
+def origin_design(out, source, cert_dir, expected_agents, entry_point):
+    data, cert, cfg = verify_origin(source, cert_dir, expected_agents)
+    with ZipFile(source/'experiment_source.zip') as archive:
         names = set(archive.namelist())
-        pending = [Path(__file__), EXAMPLE/'clinic_delay_transport.py']
+        require(len(names) == len(archive.namelist()) and all(
+            not Path(name).is_absolute() and '..' not in Path(name).parts for name in names
+        ), 'Ambiguous or non-relative archived source path')
+        pending = [entry_point.resolve()]
         visited = set()
         while pending:
             file = pending.pop()
@@ -97,26 +144,28 @@ def make_design(out):
         hashes = {name:digest(REPO/name) for name in names}
     bundle = out/'experiment_source.zip'
     if not bundle.exists():
-        from zipfile import ZIP_DEFLATED
         temp = bundle.with_suffix('.partial')
         with ZipFile(temp, 'w', compression=ZIP_DEFLATED) as archive:
             for name in names:
                 archive.write(REPO/name, name)
         temp.replace(bundle)
-    import hashlib
     with ZipFile(bundle) as archive:
         require(sorted(archive.namelist()) == names and
                 all(hashlib.sha256(archive.read(n)).hexdigest() == hashes[n] for n in names),
                 'Experiment sources changed after sealing')
-    design = dict(arms=list(EXPERIENCES), cohort=cfg['cohort'], certified_prefix_hours=720,
-                  day3_sha256=data['sha256'], replay_inputs_sha256=digest(SOURCE/'inputs/replay.csv'),
-                  historical_answers_sha256=digest(CERT/'answers.jsonl'), original_group=SOURCE.name,
-                  common_main_steps=list(range(72,FORK)), arm_main_steps=list(range(FORK,168)),
-                  probe_steps=sorted(PROBES), installation_step=FORK, seed=SEED, max_http=MAX_HTTP,
-                  source_sha256=digest(bundle), disabled_postprefix_scheduled_login=True, probe_flags=PROBE_FLAGS)
+    return data, dict(cohort=cfg['cohort'], certified_prefix_hours=cert['hours'], day3_sha256=data['sha256'],
+                      replay_inputs_sha256=digest(source/'inputs/replay.csv'), historical_answers_sha256=digest(cert_dir/'answers.jsonl'),
+                      original_group=source.name, seed=data['data']['design']['runtime']['proto_paired_environment_seed'],
+                      source_sha256=digest(bundle))
+
+
+def make_design(out, source=SOURCE, cert_dir=CERT, expected_agents=None, max_http=None):
+    data, origin = origin_design(out, source, cert_dir, expected_agents, Path(__file__))
+    design = dict(**origin, arms=list(EXPERIENCES), common_main_steps=list(range(72,FORK)), arm_main_steps=list(range(FORK,168)),
+                  probe_steps=sorted(PROBES), installation_step=FORK,
+                  max_http=http_budget(len(origin['cohort']), max_http, MAX_HTTP, out/'design.json'), disabled_postprefix_scheduled_login=True,
+                  continuation_flags=CONTINUATION_FLAGS, probe_flags=PROBE_FLAGS)
     verify_file(out/'design.json', design)
-    require([(c['agent_id'],c['profile_id']) for c in cfg['cohort']] == [(i,i) for i in RESIDENTS]
-            and cfg['settings']['PROTO_PAIRED_ENVIRONMENT_SEED'] == str(SEED), 'Unexpected cohort or seed')
     return data, design
 
 
@@ -190,9 +239,9 @@ async def test_probe(sim, actors, tape, out, arm, step, before, city):
                 fixture_sha256=digest(path/'fixture.json'),target_sha256=digest(path/'target.json')))
 
 
-async def portion(sim, tape, out, arm, first, end, initial, city):
+async def portion(sim, tape, out, arm, first, end, initial, city, residents):
     import main
-    actors = [sim._id2agent[i] for i in RESIDENTS]
+    actors = [sim._id2agent[i] for i in residents]
     path = out/arm
     path.mkdir(parents=True,exist_ok=True)
     resume = path/'resume.json.gz'
@@ -239,13 +288,16 @@ async def portion(sim, tape, out, arm, first, end, initial, city):
     return state
 
 
-async def execute(out,online,max_http):
+async def execute(out, online, max_http=None, source=SOURCE, cert_dir=CERT, expected_agents=None):
     import httpx
     from clinic_delay_transport import WeekTransport
-    day3, design = make_design(out)
+    day3, design = make_design(out, source, cert_dir, expected_agents, max_http)
+    residents = resident_ids(design['cohort'])
+    n = len(residents)
+    print(f'{n} residents. Live provider HTTP attempt cap including retries: {design["max_http"]}.', flush=True)
     setup = out/f"world-{1+len(list(out.glob('world-*')))}"
-    _configure(SOURCE,setup,design['source_sha256'])
-    os.environ.update(PROTO_SCHEDULED_LOGIN_HOUR='',PROTO_SCHEDULED_LOGIN_SCENARIO='original',PROTO_LOGIN_DIFFICULTY_ARM='')
+    configure_world(source,setup,design['source_sha256'],day3['data']['design'])
+    os.environ.update(CONTINUATION_FLAGS)
     import main
     require(main.RUNTIME_CONFIG.proto_scheduled_login_hour is None and main.RUNTIME_CONFIG.proto_task_phone_policy=='separate'
             and main.EVENT_DECISION_INTERVAL_TICKS==3600,'Unexpected runtime at study start')
@@ -257,32 +309,43 @@ async def execute(out,online,max_http):
         await main.init_status(sim)
         await main.init_family_helper_mapping(sim)
         state = await restore(sim,day3['data'],day3['data']['city'])
-        tape = WeekTransport(out,CERT/'answers.jsonl',http,token,max_http if online else 0)
+        tape = WeekTransport(out,cert_dir/'answers.jsonl',http,token,design['max_http'] if online else 0)
         tape.attach(sim)
-        shared = await portion(sim,tape,out,'common',72,FORK,state,day3['data']['city'])
-        require(sim._total_steps==FORK,'Common D4 pre-intervention world did not reach 09:00')
-        verify_file(out/'common-end.json',dict(steps=9,person_hours=90,day=4,hour=9,state_sha256=_digest(shared),
-                                              day3_sha256=day3['sha256']))
         city = day3['data']['city']
+        # A complete unchanged-control replay can also verify the nine pre-intervention hours.
+        # Other valid recordings may contain only a subset of this continuation's prompts.
+        replay_common = confirmed_replay(cert_dir, day3['sha256'], n, len(tape.historical))
+        if online or replay_common:
+            shared = await portion(sim,tape,out,'common',72,FORK,state,city,residents)
+            require(sim._total_steps==FORK,'Common D4 pre-intervention world did not reach 09:00')
+            verify_file(out/'common-end.json',dict(steps=FORK-72,person_hours=n*(FORK-72),day=4,hour=9,
+                                                  state_sha256=_digest(shared),day3_sha256=day3['sha256']))
+        else:
+            # Test installation on a discarded clock fixture. The live arm will step the nine
+            # common hours exactly once and reuse identical requests from this origin when available.
+            sim.environment._tick += (FORK-72)*3600
+            sim._total_steps += FORK-72
+            shared = await _capture(sim)
         if not online:
-            actors=[sim._id2agent[i] for i in RESIDENTS]
+            actors=[sim._id2agent[i] for i in residents]
             for arm in EXPERIENCES:
                 a=await restore(sim,shared,city)
-                # Verify the actual native stores can accept the intervention; restore before proceeding.
                 rows=[await install_experience(person,arm,day=4,hour=9) for person in actors]
-                require(len({row['agent_id'] for row in rows})==10 and _digest(a)==_digest(shared),
+                require([row['agent_id'] for row in rows]==list(residents) and _digest(a)==_digest(shared),
                         'Preflight exposure failed')
-            await restore(sim,shared,city)
+            await restore(sim,day3['data'],city)
+            scope = 'replayed_common_hours' if replay_common else 'clock_only_at_intervention'
             verify_file(out/'preflight.json',dict(design_sha256=digest(out/'design.json'),
-                        common_state_sha256=_digest(shared),provider_requests=0,checked_people=10,checked_arms=list(EXPERIENCES)))
-            print('10-person D3 prefix and 9 common native D4 hours verified offline.',flush=True)
+                        scope=scope, checked_state_sha256=_digest(shared),provider_requests=0,checked_people=n,checked_arms=list(EXPERIENCES)))
+            print(f'Verified {n} residents and {len(EXPERIENCES)} interventions offline ({scope}).',flush=True)
             return
         for arm in EXPERIENCES:
-            await portion(sim,tape,out,arm,FORK,168,shared,city)
+            await portion(sim,tape,out,arm,FORK,168,shared,city,residents)
             print('Completed',arm,flush=True)
         write_json(out/'run-complete.json',dict(design_sha256=digest(out/'design.json'),source_sha256=design['source_sha256'],
                    day3_sha256=day3['sha256'],common_state_sha256=_digest(shared),arms=list(EXPERIENCES),
-                   common_main_person_hours=90,unique_postprefix_main_person_hours=2700,probe_person_hours=60,
+                   common_main_person_hours=(FORK-72)*n,unique_postprefix_main_person_hours=((FORK-72)+len(EXPERIENCES)*(168-FORK))*n,
+                   probe_person_hours=len(PROBES)*len(EXPERIENCES)*n,
                    transport=tape.summary()))
 
 
@@ -290,12 +353,11 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('action',choices=('check','run'))
     p.add_argument('out',type=Path)
-    p.add_argument('--max-http',type=int,default=MAX_HTTP)
+    study_arguments(p, MAX_HTTP)
     args=p.parse_args()
-    require(1<=args.max_http<=MAX_HTTP,'Invalid HTTP request cap')
     os.umask(0o077)
     out=args.out.resolve()
     out.mkdir(parents=True,exist_ok=True)
     with (out/'run.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
-        asyncio.run(execute(out,args.action=='run',args.max_http))
+        asyncio.run(execute(out,args.action=='run',args.max_http,args.source_run.resolve(),args.certificate_dir.resolve(),args.agents))

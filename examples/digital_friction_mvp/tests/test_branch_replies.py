@@ -6,6 +6,7 @@ import pytest
 
 from proto.branch_replies import attach_branch_replies
 from proto.llm_trace import LLMRunInterrupted
+from proto.world_checkpoint import _digest
 
 
 def world(calls):
@@ -20,6 +21,28 @@ def world(calls):
         agents[aid] = SimpleNamespace(id=aid, llm=llm, run=run)
     return SimpleNamespace(llm=llm, _id2agent=agents,
                            environment=SimpleNamespace(get_datetime=lambda: (3, 1)))
+
+
+def test_empty_recording_only_finishes_on_the_designated_native_boundary(tmp_path, monkeypatch):
+    path = tmp_path/'answers.jsonl'
+    monkeypatch.setenv('PROTO_BRANCH_RECORD_REPLIES', str(path))
+    monkeypatch.setenv('PARALLEL_GROUP_NAME', 'test-only')
+    monkeypatch.setenv('PROTO_LLM_TRACE_DIR', str(tmp_path/'trace'))
+    step = tmp_path/'day3.json'
+    data = dict(engine=dict(steps=72, tick=259201),parent_group='test-only')
+    step.write_text(json.dumps(dict(data=data,sha256=_digest(data))))
+    sim = world([])
+    tape = attach_branch_replies(sim)
+    with pytest.raises(ValueError, match='No post-boundary'):
+        tape.finish()
+    monkeypatch.setenv('PARALLEL_GROUP_NAME', 'foreign')
+    with pytest.raises(ValueError, match='Unverified'):
+        tape.finish(prefix_checkpoint=step)
+    monkeypatch.setenv('PARALLEL_GROUP_NAME', 'test-only')
+    tape.finish(prefix_checkpoint=step)
+    receipt = json.loads((tmp_path/'day4_model_replies.json').read_bytes())
+    assert receipt['verified_model_exchanges'] == 0 and receipt['stopped_at_step'] == 72
+    assert receipt['checkpoint_sha256'] == _digest(data)
 
 
 def test_each_person_gets_their_own_reply_without_a_second_dispatch(tmp_path, monkeypatch):

@@ -1,6 +1,7 @@
 import json
 import sys
 from pathlib import Path
+from shutil import copyfile
 from types import SimpleNamespace
 
 import pytest
@@ -15,31 +16,50 @@ from config_runtime import load_runtime_config
     (["--days", "7"], 7, "standard", {}, "legacy_exact"),
     (["--days", "7"], 7, "standard", {"proto_noticeboard_target_contract": "menu_target_v1"}, "menu_target_v1"),
 ])
-def test_week_launcher_replaces_stale_overrides_before_agent_configuration(tmp_path, monkeypatch, days_option,
+def test_week_launcher_replaces_stale_overrides_before_agent_configuration(tmp_path, monkeypatch, replay_files, days_option,
                                                                            total_days, arm, saved, board_contract):
     # --check stops before credentials, experiment creation or model access.
     data = tmp_path / "data"
     data.mkdir()
     sim = data / "agentsociety-sim-oss"
     sim.touch(mode=0o700)
-    for name in ("map.pb", "profiles.json", "prior.json"):
+    for name in ("map.pb", "prior.json"):
         (data / name).write_text("{}")
+    profiles = data / "profiles.json"
+    profiles.write_text(json.dumps([{"id": 1}]))
+    for source in map(Path, replay_files.values()):
+        copyfile(source, data / source.name)
+    bundle = data / Path(replay_files["bundle_path"]).name
+    devices = data / Path(replay_files["device_mapping_path"]).name
+    heldout = data / bundle.name.replace("reference_hourly_bundle_day1_3", "validation_hourly_bundle_day4_7")
+    heldout.write_text("device_id,day_index,hour\n" + "".join(
+        f"synthetic-1,{day},{hour}\n" for day in range(4, 8) for hour in range(24)))
     monkeypatch.setattr(week, "DATA", data)
     monkeypatch.setitem(week.SETTINGS, "MAP_FILE_PATH", str(data / "map.pb"))
-    monkeypatch.setitem(week.SETTINGS, "DIGITAL_FRICTION_PROFILES_PATH", str(data / "profiles.json"))
     monkeypatch.setitem(week.SETTINGS, "PROTO_TASK_OCCURRENCE_PRIOR_PATH", str(data / "prior.json"))
     monkeypatch.setenv("PROTO_HOURLY_INTENTION_MODE", "stale")
     monkeypatch.setenv("PROTO_LOGIN_DIFFICULTY_ARM", "elevated")
     monkeypatch.setenv("PROTO_NOTICEBOARD_TARGET_CONTRACT", "stale")
     if saved is not None:
+        from proto.world_checkpoint import FORMAT, _digest
+        runtime = dict(saved, proto_app_entry_replay_device_path=week.file_sha256(devices),
+                       proto_app_entry_replay_bundle_path=week.file_sha256(bundle))
+        data_at_boundary = {"version": FORMAT, "design": {"runtime": runtime, "settings": {"AGENT_COUNT": "1"},
+                                                        "profiles_sha256": week.file_sha256(profiles)}}
         checkpoint = tmp_path / "day3.json"
-        checkpoint.write_text(json.dumps({"data": {"design": {"runtime": saved}}}))
+        checkpoint.write_text(json.dumps({"sha256": _digest(data_at_boundary), "data": data_at_boundary}))
         days_option = [*days_option, "--resume-day3", str(checkpoint)]
     monkeypatch.setattr(sys, "argv", ["week", "--scheduled-login", "--check", "--hourly-intention-mode",
                                       "opportunity_v1", "--max-defer-hours", "12", "--paired-environment-seed", "0",
-                                      *days_option])
+                                      "--profiles", str(profiles), "--data-dir", str(data), *days_option])
     captured = []
-    monkeypatch.setattr(week, "checked_replay", lambda config: (captured.append(config), "test-device"))
+    check_replay = week.checked_replay
+
+    def capture_config(config):
+        captured.append(config)
+        return check_replay(config)
+
+    monkeypatch.setattr(week, "checked_replay", capture_config)
     # The launcher intentionally mutates its process environment for children; isolate it in this test.
     monkeypatch.setattr(week.os, "environ", week.os.environ.copy())
     monkeypatch.setattr(week.os, "umask", lambda _: None)

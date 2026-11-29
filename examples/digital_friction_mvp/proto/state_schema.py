@@ -601,6 +601,7 @@ def build_initial_proto_status(
     digital_experience: float,
     vision_limit: float,
     past_fraud_experience: float,
+    persona: str | None = None,
 ) -> dict[str, Any]:
     scores = derive_initial_proto_scores(
         digital_experience=digital_experience,
@@ -615,7 +616,7 @@ def build_initial_proto_status(
         vision_limit=float(scores["vision_limit"]),
         past_fraud_experience=float(scores["past_fraud_experience"]),
     )
-    return {
+    status = {
         "digital_experience": float(scores["digital_experience"]),
         "vision_limit": float(scores["vision_limit"]),
         "past_fraud_experience": float(scores["past_fraud_experience"]),
@@ -719,6 +720,10 @@ def build_initial_proto_status(
         "proto_stage_interview_history": [],
         "proto_final_interview": {},
     }
+    # AgentSociety's native resident memory calls the experiment profile's persona "personality".
+    if isinstance(persona, str) and persona.strip():
+        status["personality"] = persona.strip()
+    return status
 
 
 def build_survey_measurement_updates(

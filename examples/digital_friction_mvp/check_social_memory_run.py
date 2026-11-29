@@ -11,6 +11,7 @@ import sqlite3
 from uuid import UUID
 
 from check_hourly_intention_run import support_exchange_facts, support_exchange_matches
+from experiment_cohort import MAX_RESIDENTS, validate_bindings
 from proto.app_entry.bundle_loader import get_replay_source
 from proto.app_entry.intention_contract import DAILY_OPENING_VERSIONS, parse_compact_reply, stated_open_channel
 from proto.metrics import attempt_rows_table_name
@@ -571,33 +572,40 @@ def check_cohort_mapping(folder, snapshot, replays, count):
     # Resolve against the archived input directory so copied runs remain auditable.
     def archived_input(key):
         configured = Path(settings[key])
-        local = folder / "inputs" / configured.name
-        return local if local.is_file() else configured
+        inputs = folder / "inputs"
+        return inputs / configured.name if inputs.is_dir() or "input_sha256" in snapshot else configured
 
     profiles_path = archived_input("DIGITAL_FRICTION_PROFILES_PATH")
     if hashlib.sha256(profiles_path.read_bytes()).hexdigest() != snapshot["profiles_sha256"]:
         raise ValueError("archived profile hash mismatch")
-    profiles = json.loads(profiles_path.read_text())[:count]
+    if "input_sha256" in snapshot:
+        names = {"profiles.json", "devices.csv", "replay.csv"}
+        if "evaluation_heldout_sha256" in snapshot:
+            names.add("heldout.csv")
+        if snapshot.get("history_shuffle_seed") is not None:
+            names.add("original_replay.csv")
+        hashes = {name: hashlib.sha256((folder / "inputs" / name).read_bytes()).hexdigest() for name in names}
+        if (hashes != snapshot["input_sha256"] or hashes.get("heldout.csv") != snapshot.get("evaluation_heldout_sha256")
+                or hashes.get("original_replay.csv", hashes["replay.csv"])[:16] != snapshot["original_reference_hash"]):
+            raise ValueError("frozen input checksums disagree with the run snapshot")
     source = get_replay_source(bundle_path=str(archived_input("PROTO_APP_ENTRY_REPLAY_BUNDLE_PATH")),
                                device_mapping_path=str(archived_input("PROTO_APP_ENTRY_REPLAY_DEVICE_PATH")),
                                replay_days=(1, 2, 3))
     if (source.bundle_hash, source.device_mapping_hash) != (snapshot["reference_hash"], snapshot["device_mapping_hash"]):
         raise ValueError("archived replay input hashes disagree")
-    assigned = source.assignments_for_agent_ids([profile["id"] for profile in profiles])
-    expected_cohort = {key: (item.selected_rank, item.device_id, key) for key, item in assigned.items()}
-    archived_cohort = {int(row["agent_id"]): (int(row["selected_rank"]), str(row["device_id"]), int(row["profile_id"]))
-                       for row in snapshot["cohort"]}
-    if (len(assigned) != count or len(snapshot["cohort"]) != count or archived_cohort != expected_cohort
-            or set(replays) != {str(agent) for agent in assigned}):
+    assigned = validate_bindings(source, profiles_path, count)
+    if (assigned != sorted(snapshot["cohort"], key=lambda row: row["selected_rank"])
+            or set(replays) != {str(person["agent_id"]) for person in assigned}):
         raise ValueError("exported residents or archived cohort disagree with the input profiles and device ranks")
-    for agent, row in replays.items():
-        rank, device, _ = expected_cohort[int(agent)]
+    for person in assigned:
+        agent = str(person["agent_id"])
+        row = replays[agent]
         if (int(row["selected_rank"]), row["device_id"], row["replay_bundle_hash"], row["device_mapping_hash"]) != (
-                rank, device, source.bundle_hash, source.device_mapping_hash):
+                person["selected_rank"], person["device_id"], source.bundle_hash, source.device_mapping_hash):
             raise ValueError(f"resident {agent} replay export disagrees with the archived device mapping")
 
 
-def summarize_residents(report, agents, expected_hours):
+def summarize_residents(report, agents, expected_hours, scheduled):
     report["agents"] = agents
     statuses = Counter(r["cross_day_status"] for r in agents.values())
     report["cross_day_status_counts"] = dict(statuses)
@@ -633,18 +641,22 @@ def summarize_residents(report, agents, expected_hours):
                   "phone_use_resolved_counts", "free_hour_execution_counts"):
         if any(field in i for i in intentions):
             report["hourly_intention"][field] = dict(sum((Counter(i.get(field)) for i in intentions), Counter()))
-    report["hourly_intention"]["expected_scheduled_login_opportunities"] = (expected_hours // 24) * len(agents)
+    report["hourly_intention"]["expected_scheduled_login_opportunities"] = (expected_hours // 24) * len(agents) if scheduled else 0
     report["run_complete"] = not report["issues"] and all(r["run_complete"] for r in agents.values())
     report["exports_complete"] = not report["issues"] and all(r.get("exports_complete") for r in agents.values())
     for agent, resident in agents.items():
         report["issues"].extend(f"resident {agent}: {issue}" for issue in resident["issues"])
 
 
-def check_run(folder, group, db, trace, expected_days=7, expected_agents=1):
+def check_run(folder, group, db, trace, expected_days=7, expected_agents=None):
     report = empty_report(group)
     try:
         expected_hours = rollout_hours(expected_days)
         manifest, = json.loads((folder / f"exp_group_manifest_{group}.json").read_text(encoding="utf-8"))
+        if expected_agents is None:
+            expected_agents = manifest["agent_count"]
+        if type(expected_agents) is not int or not 1 <= expected_agents <= MAX_RESIDENTS:
+            raise ValueError(f"expected_agents must be between 1 and {MAX_RESIDENTS}")
         exp = str(UUID(manifest["exp_id"]))
         expected = dict(group_id=group, world_name=WORLD, status="ok", agent_count=expected_agents, return_code=0,
                         qc_config_match=1, stage_mode="single", stage_count=1, stage_days=expected_days,
@@ -660,16 +672,21 @@ def check_run(folder, group, db, trace, expected_days=7, expected_agents=1):
             report["issues"].append("manifest mismatch: " + ", ".join(mismatch))
         replay_rows = load_rows(folder, "app_entry_replay_summary", group)
         replays = {row["agent_id"]: row for row in replay_rows}
-        if (expected_agents < 1 or len(replay_rows) != expected_agents or len(replays) != expected_agents
+        if (len(replay_rows) != expected_agents or len(replays) != expected_agents
                 or len({row["device_id"] for row in replay_rows}) != expected_agents):
             raise ValueError("expected one replay summary and one distinct device per resident")
+        scheduled_hour = snapshot.get("runtime", {}).get("proto_scheduled_login_hour")
         if expected_agents > 1:
-            if (manifest.get("proto_hourly_intention_mode") != "opportunity_v1"
-                    or snapshot["runtime"]["proto_scheduled_login_hour"] != 9):
-                raise ValueError("cohort audit requires the scheduled opportunity-mode design")
-            if expected_days == 7 and (snapshot["runtime"].get("proto_login_difficulty_arm") != "standard"
-                                       or snapshot["settings"].get("PROTO_LOGIN_DIFFICULTY_ARM") != "standard"):
-                raise ValueError("seven-day cohort requires the archived standard daily login schedule")
+            if manifest.get("proto_hourly_intention_mode") != "opportunity_v1" or scheduled_hour not in (None, 9):
+                raise ValueError("cohort audit requires the natural or scheduled opportunity-mode design")
+            settings = snapshot["settings"]
+            if "PROTO_SCHEDULED_LOGIN_HOUR" in settings and int(settings["PROTO_SCHEDULED_LOGIN_HOUR"]) != scheduled_hour:
+                raise ValueError("archived scheduled-login hour disagrees with the runtime")
+            expected_arm = "standard" if scheduled_hour == 9 and expected_days == 7 else None
+            if (snapshot["runtime"].get("proto_login_difficulty_arm"), settings.get("PROTO_LOGIN_DIFFICULTY_ARM")) != (
+                    expected_arm, expected_arm):
+                raise ValueError("archived login difficulty disagrees with the cohort schedule")
+        if expected_agents > 1 or "cohort" in snapshot:
             check_cohort_mapping(folder, snapshot, replays, expected_agents)
         rollout = defaultdict(list)
         errors = defaultdict(list)
@@ -696,7 +713,7 @@ def check_run(folder, group, db, trace, expected_days=7, expected_agents=1):
                 resident.update(agent_id=int(agent), selected_rank=int(replay["selected_rank"]),
                                 device_id=replay["device_id"])
                 agents[agent] = resident
-        summarize_residents(report, agents, len(expected_hours))
+        summarize_residents(report, agents, len(expected_hours), scheduled_hour is not None)
     except AUDIT_ERRORS as exc:
         report["issues"].append(f"{type(exc).__name__}: {exc}")
     return finish_report(report)
@@ -708,7 +725,7 @@ def main():
         parser.add_argument(f"--{flag}", required=True, type=Path)
     parser.add_argument("--group-id", required=True)
     parser.add_argument("--expected-days", type=int, choices=SUPPORTED_DAYS, default=7)
-    parser.add_argument("--expected-agents", type=int, default=1)
+    parser.add_argument("--expected-agents", type=int, help="Override the resident count taken from the run manifest")
     args = parser.parse_args()
     report = check_run(args.run_dir, args.group_id, args.db, args.trace, args.expected_days, args.expected_agents)
     args.output.parent.mkdir(parents=True, exist_ok=True)

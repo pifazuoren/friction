@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import csv
+
 import pytest
 
 from proto.app_entry.bundle_loader import get_replay_source
@@ -59,6 +61,22 @@ def test_replay_loader_rejects_validation_paths() -> None:
             device_mapping_path="unused_mapping.csv",
             replay_days=(1, 2, 3),
         )
+
+
+@pytest.mark.parametrize(("field", "marker"), [("phase", "heldout_day_4_7"), ("split_role", "heldout_validation")])
+def test_heldout_rows_in_a_renamed_bundle_cannot_enter_memory(replay_files, tmp_path, field, marker) -> None:
+    with open(replay_files["bundle_path"], encoding="utf-8-sig", newline="") as handle:
+        records = list(csv.DictReader(handle))
+    heldout_row = {**records[0], field: marker, "day_index": "4"}
+    path = tmp_path / "week.csv"
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=heldout_row.keys())
+        writer.writeheader()
+        writer.writerows([*records, heldout_row])
+    args = {**replay_files, "bundle_path": str(path)}
+    assert len(get_replay_source(**args, replay_days=(1, 2, 3)).selected_devices) == 10
+    with pytest.raises(ValueError, match="held-out validation rows"):
+        get_replay_source(**args, replay_days=(4,))
 
 
 def test_replay_loader_cache_uses_hash_key(replay_files) -> None:

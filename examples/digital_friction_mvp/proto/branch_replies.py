@@ -115,8 +115,19 @@ class BranchReplies:
             self.saved[pos] = row
         return reply
 
-    def finish(self):
-        if self.fault or not self.saved:
+    def finish(self, *, prefix_checkpoint=None):
+        stop = {}
+        if prefix_checkpoint is not None:
+            if self.replay or self.match or self.saved or self.live or self.clock() != (3, 1):
+                raise ValueError("A prefix-only tape must stop before the first Day 4 exchange")
+            checkpoint = json.loads(Path(prefix_checkpoint).read_bytes())
+            data = checkpoint["data"]
+            group = os.environ["PARALLEL_GROUP_NAME"]
+            if (checkpoint["sha256"] != _digest(data) or data["parent_group"] != group or
+                    data["engine"]["steps"] != 72 or data["engine"]["tick"] != 72 * 3600 + 1):
+                raise ValueError("Unverified native Day 3 boundary for the empty recording")
+            stop = dict(stopped_at_step=72, group=group, checkpoint_sha256=checkpoint["sha256"])
+        if self.fault or not (self.saved or stop):
             raise ValueError(self.fault or "No post-boundary model requests were recorded")
         responses_hash = _digest(sorted(_digest(row) for row in self.saved.values()))
         if self.replay:
@@ -127,7 +138,7 @@ class BranchReplies:
         trace = os.getenv("PROTO_LLM_TRACE_DIR")
         if trace:
             receipt = dict(mode="replay" if self.replay else "record", records_sha256=responses_hash,
-                           verified_model_exchanges=len(self.saved))
+                           verified_model_exchanges=len(self.saved), **stop)
             if self.match:
                 receipt = dict(mode="match", records_sha256=responses_hash, baseline_records=len(self.saved),
                                reused=len(self.used), live=self.live, errors=self.errors,

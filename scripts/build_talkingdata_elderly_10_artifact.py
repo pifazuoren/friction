@@ -5,6 +5,8 @@ import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
 from typing import Any
 
 import pandas as pd
@@ -13,9 +15,17 @@ import pandas as pd
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT_DIR = REPO_ROOT / "agentsociety_data" / "elderly"
 DEFAULT_OUTPUT_DIR = REPO_ROOT / "agentsociety_data" / "elderly" / "10person"
+STRICT_INPUT_DIR = DEFAULT_INPUT_DIR.with_name("elderly_v3")
+LEGACY_V3_DIR = DEFAULT_INPUT_DIR / "10person_v3"
+EVENT_COVERAGE_CSV = REPO_ROOT / "outputs/talkingdata_59_phone_prices/talkingdata_59_event_time_summary.csv"
+
+# Also support invoking the file directly, outside the repository working directory.
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 REFERENCE_DATES = ("2016-05-01", "2016-05-02", "2016-05-03")
 VALIDATION_DATES = ("2016-05-04", "2016-05-05", "2016-05-06", "2016-05-07")
+ALL_DATES = REFERENCE_DATES + VALIDATION_DATES
 TASK_ELIGIBLE_CONTEXTS = {
     "finance_context",
     "public_service_context",
@@ -28,33 +38,34 @@ TASK_ELIGIBLE_CONTEXTS = {
 SELECTION_NAME = "talkingdata_elderly_10_selected_devices.csv"
 
 
-def _load_selection(input_dir: Path, output_dir: Path, selection_csv: Path | None) -> pd.DataFrame:
+def _load_selection(input_dir: Path, output_dir: Path, selection_csv: Path | None, count: int = 10) -> pd.DataFrame:
     if selection_csv is None:
-        candidates = (
-            output_dir / SELECTION_NAME,
-            input_dir / "10person" / SELECTION_NAME,
-            DEFAULT_OUTPUT_DIR / SELECTION_NAME,
-            DEFAULT_INPUT_DIR / "10person_v3" / SELECTION_NAME,
-        )
+        candidates = [output_dir / f"talkingdata_elderly_{count}_selected_devices.csv"]
+        if count == 10:
+            candidates.extend((
+                input_dir / "10person" / SELECTION_NAME,
+                DEFAULT_OUTPUT_DIR / SELECTION_NAME,
+                LEGACY_V3_DIR / SELECTION_NAME,
+            ))
         selection_csv = next((path for path in candidates if path.is_file()), None)
     if selection_csv is None or not selection_csv.is_file():
         raise FileNotFoundError(
-            "Supply the local 10-device cohort with --selection-csv. Required columns: "
-            "device_id, selection_role, selection_reason. Optional: selected_rank (1..10)."
+            f"Supply the local {count}-device cohort with --selection-csv. Required columns: "
+            f"device_id, selection_role, selection_reason. Optional: selected_rank (1..{count})."
         )
     columns = ["device_id", "selection_role", "selection_reason"]
     selected = pd.read_csv(selection_csv, encoding="utf-8-sig", dtype=str, keep_default_na=False)
     if not set(columns).issubset(selected):
         raise ValueError(f"--selection-csv requires columns: {', '.join(columns)}")
-    if len(selected) != 10 or selected["device_id"].nunique() != 10 or (selected["device_id"] == "").any():
-        raise ValueError("--selection-csv must contain 10 distinct nonempty device_id values")
+    if len(selected) != count or selected["device_id"].nunique() != count or (selected["device_id"] == "").any():
+        raise ValueError(f"--selection-csv must contain {count} distinct nonempty device_id values")
     if "selected_rank" in selected:
         selected["selected_rank"] = selected["selected_rank"].map(int)
-        if sorted(selected["selected_rank"]) != list(range(1, 11)):
-            raise ValueError("--selection-csv ranks must contain each integer from 1 to 10 once")
+        if sorted(selected["selected_rank"]) != list(range(1, count + 1)):
+            raise ValueError(f"--selection-csv ranks must contain each integer from 1 to {count} once")
         selected = selected.sort_values("selected_rank")
     else:
-        selected["selected_rank"] = range(1, 11)
+        selected["selected_rank"] = range(1, count + 1)
     return selected[["selected_rank", *columns]]
 
 
@@ -106,16 +117,17 @@ def _subset_by_device(df: pd.DataFrame, selected_ids: set[str]) -> pd.DataFrame:
     return df[df["device_id"].astype("string").isin(selected_ids)].copy()
 
 
-def _build_full_hourly_bundle(hourly_observed: pd.DataFrame, selected_order: list[str]) -> pd.DataFrame:
+def _build_full_hourly_bundle(
+    hourly_observed: pd.DataFrame, selected_order: list[str], *, dates: tuple[str, ...] = ALL_DATES
+) -> pd.DataFrame:
     rows: list[dict[str, Any]] = []
     observed_by_key = {
         (str(row.device_id), str(row.hour_key)): row
         for row in hourly_observed.itertuples(index=False)
     }
-    all_dates = (*REFERENCE_DATES, *VALIDATION_DATES)
-
     for device_id in selected_order:
-        for day_index, date in enumerate(all_dates, start=1):
+        for date in dates:
+            day_index = ALL_DATES.index(date) + 1
             phase = "replay_day_1_3" if day_index <= 3 else "heldout_day_4_7"
             split_role = "calibration_replay" if day_index <= 3 else "heldout_validation"
             for hour in range(24):
@@ -207,120 +219,119 @@ def _load_source_manifest(input_dir: Path) -> dict[str, Any]:
     return _json_loads(manifest_path.read_text(encoding="utf-8"), {})
 
 
-def build_artifacts(
-    input_dir: Path, output_dir: Path, selection_csv: Path | None = None
+def _build_package(
+    input_dir: Path, output_dir: Path, selection_csv: Path | None,
+    device_count: int, min_age: int | None, legacy_selection_csv: Path, coverage_csv: Path,
 ) -> dict[str, Any]:
-    selected_meta = _load_selection(input_dir, output_dir, selection_csv)
+    source_manifest = _load_source_manifest(input_dir)
+    source_paths = {key: input_dir / f"talkingdata_elderly_59_{key}.csv" for key in
+                    ("device_summary", "event_app_context", "reference_day1_3", "validation_day4_7", "hourly_summary")}
+
+    def read_source(key: str) -> pd.DataFrame:
+        if min_age is None:
+            return _read_csv(source_paths[key])
+        return pd.read_csv(source_paths[key], encoding="utf-8-sig", dtype=str, keep_default_na=False)
+
+    population = read_source("device_summary")
+    if min_age is None:
+        selected_meta = _load_selection(input_dir, output_dir, selection_csv, device_count)
+    else:
+        from scripts.talkingdata_age_cohort import age_selection
+        selected_meta = age_selection(population, source_manifest, min_age, device_count)
     selected_order = selected_meta["device_id"].tolist()
     selected_ids = set(selected_order)
-    source_manifest = _load_source_manifest(input_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    device_summary_59 = _read_csv(input_dir / "talkingdata_elderly_59_device_summary.csv")
-    missing = sorted(selected_ids - set(device_summary_59["device_id"].astype("string")))
+    missing = sorted(selected_ids - set(population["device_id"]))
     if missing:
         raise ValueError(f"Selected device_id values not found in 59-person summary: {missing}")
 
-    device_summary_10 = (
-        device_summary_59[device_summary_59["device_id"].astype("string").isin(selected_ids)]
-        .copy()
-        .merge(selected_meta, on="device_id", how="left")
+    summary = (
+        _subset_by_device(population, selected_ids)
+        .merge(selected_meta, on="device_id", validate="one_to_one")
         .sort_values("selected_rank")
     )
-    device_summary_10["reference_primary_context"] = device_summary_10[
-        "reference_top_app_contexts_json"
-    ].map(_top_context)
-    device_summary_10["validation_primary_context"] = device_summary_10[
-        "validation_top_app_contexts_json"
-    ].map(_top_context)
+    for split in ("reference", "validation"):
+        summary[f"{split}_primary_context"] = summary[f"{split}_top_app_contexts_json"].map(_top_context)
 
-    event_all_59 = _read_csv(input_dir / "talkingdata_elderly_59_event_app_context.csv")
-    reference_59 = _read_csv(input_dir / "talkingdata_elderly_59_reference_day1_3.csv")
-    validation_59 = _read_csv(input_dir / "talkingdata_elderly_59_validation_day4_7.csv")
-    hourly_59 = _read_csv(input_dir / "talkingdata_elderly_59_hourly_summary.csv")
+    events = _subset_by_device(read_source("event_app_context"), selected_ids)
+    reference_events = _subset_by_device(read_source("reference_day1_3"), selected_ids)
+    heldout_events = _subset_by_device(read_source("validation_day4_7"), selected_ids)
+    observed = _subset_by_device(read_source("hourly_summary"), selected_ids).sort_values(["device_id", "hour_key"])
+    if min_age is not None:
+        from scripts.talkingdata_cohort_quality import audit_cleaned_cohort, load_hour_coverage
+        quality = audit_cleaned_cohort(selected_meta, events, reference_events, heldout_events, observed,
+                                       summary, input_dir=input_dir)
+        coverage = load_hour_coverage(coverage_csv, events, selected_ids, source_manifest=source_manifest)
 
-    event_all_10 = _subset_by_device(event_all_59, selected_ids)
-    reference_10 = _subset_by_device(reference_59, selected_ids)
-    validation_10 = _subset_by_device(validation_59, selected_ids)
-    hourly_observed_10 = _subset_by_device(hourly_59, selected_ids).sort_values(
-        ["device_id", "hour_key"]
-    )
-    hourly_observed_10["active"] = "true"
-    hourly_observed_10["primary_context"] = hourly_observed_10["top_app_context"]
-    hourly_observed_10["source"] = "talkingdata_observed_active_hour"
+    observed["active"] = "true"
+    observed["primary_context"] = observed["top_app_context"]
+    observed["source"] = "talkingdata_observed_active_hour"
 
-    hourly_bundle_10 = _build_full_hourly_bundle(hourly_observed_10, selected_order)
-    reference_hourly_bundle_10 = hourly_bundle_10[hourly_bundle_10["day_index"] <= 3].copy()
-    validation_hourly_bundle_10 = hourly_bundle_10[hourly_bundle_10["day_index"] >= 4].copy()
+    def build_split(dates: tuple[str, ...]) -> pd.DataFrame:
+        grid = _build_full_hourly_bundle(observed[observed["date"].isin(dates)], selected_order, dates=dates)
+        if min_age is not None:
+            from scripts.talkingdata_age_cohort import add_coverage
+            return add_coverage(grid, coverage[coverage["hour_key"].str[:10].isin(dates)])
+        return grid
 
-    context_distribution_10 = (
-        event_all_10.groupby(["phase", "app_context"], dropna=False)
+    reference = build_split(REFERENCE_DATES)
+    heldout = build_split(VALIDATION_DATES)
+    # Full bundle retains the frozen ten-person device-major ordering.
+    hourly = pd.concat([reference, heldout], ignore_index=True)
+    rank = hourly["device_id"].map(dict(zip(selected_order, range(device_count))))
+    hourly = hourly.assign(_rank=rank).sort_values(["_rank", "hour_index"]).drop(columns="_rank")
+
+    context_distribution = (
+        events.groupby(["phase", "app_context"], dropna=False)
         .size()
         .reset_index(name="active_event_app_exposures")
     )
-    phase_totals = context_distribution_10.groupby("phase")["active_event_app_exposures"].transform(
+    phase_totals = context_distribution.groupby("phase")["active_event_app_exposures"].transform(
         "sum"
     )
-    context_distribution_10["share"] = (
-        context_distribution_10["active_event_app_exposures"] / phase_totals
+    context_distribution["share"] = (
+        context_distribution["active_event_app_exposures"] / phase_totals
     ).round(6)
 
-    paths = {
-        "selected_devices": output_dir / "talkingdata_elderly_10_selected_devices.csv",
-        "device_summary": output_dir / "talkingdata_elderly_10_device_summary.csv",
-        "event_app_context": output_dir / "talkingdata_elderly_10_event_app_context.csv",
-        "reference_day1_3": output_dir / "talkingdata_elderly_10_reference_day1_3.csv",
-        "validation_day4_7": output_dir / "talkingdata_elderly_10_validation_day4_7.csv",
-        "hourly_observed": output_dir / "talkingdata_elderly_10_hourly_observed.csv",
-        "hourly_app_entry_bundle": output_dir
-        / "talkingdata_elderly_10_hourly_app_entry_bundle.csv",
-        "hourly_app_entry_bundle_jsonl": output_dir
-        / "talkingdata_elderly_10_hourly_app_entry_bundle.jsonl",
-        "reference_hourly_bundle_day1_3": output_dir
-        / "talkingdata_elderly_10_reference_hourly_bundle_day1_3.csv",
-        "validation_hourly_bundle_day4_7": output_dir
-        / "talkingdata_elderly_10_validation_hourly_bundle_day4_7.csv",
-        "app_context_distribution": output_dir
-        / "talkingdata_elderly_10_app_context_distribution.csv",
-        "manifest": output_dir / "talkingdata_elderly_10_manifest.json",
-        "readme": output_dir / "talkingdata_elderly_10_README.md",
+    identity_columns = ["selected_rank", "device_id", "selection_role", "selection_reason",
+                        "gender", "age", "talkingdata_group", "phone_brand", "device_model",
+                        "launch_price_or_reference_cny"]
+    if min_age is None:
+        identity_columns.extend(["day1_3_active_hours_cleaned", "day4_7_active_hours_cleaned",
+                                 "day1_3_active_event_app_exposures", "day4_7_active_event_app_exposures",
+                                 "reference_primary_context", "validation_primary_context"])
+    else:
+        identity_columns.insert(1, "participant_id")
+    selected_devices = summary[identity_columns]
+    prefix = f"talkingdata_elderly_{device_count}_"
+    tables = {
+        "selected_devices": selected_devices, "device_summary": summary, "event_app_context": events,
+        "reference_day1_3": reference_events, "validation_day4_7": heldout_events, "hourly_observed": observed,
+        "hourly_app_entry_bundle": hourly, "reference_hourly_bundle_day1_3": reference,
+        "validation_hourly_bundle_day4_7": heldout, "app_context_distribution": context_distribution,
     }
+    paths = {key: output_dir / f"{prefix}{key}.csv" for key in tables}
+    paths.update(hourly_app_entry_bundle_jsonl=output_dir / f"{prefix}hourly_app_entry_bundle.jsonl",
+                 manifest=output_dir / f"{prefix}manifest.json", readme=output_dir / f"{prefix}README.md")
+    for key, table in tables.items():
+        _write_csv(table, paths[key])
+    _write_jsonl(hourly, paths["hourly_app_entry_bundle_jsonl"])
 
-    selected_devices = device_summary_10[
-        [
-            "selected_rank",
-            "device_id",
-            "selection_role",
-            "selection_reason",
-            "gender",
-            "age",
-            "talkingdata_group",
-            "phone_brand",
-            "device_model",
-            "launch_price_or_reference_cny",
-            "day1_3_active_hours_cleaned",
-            "day4_7_active_hours_cleaned",
-            "day1_3_active_event_app_exposures",
-            "day4_7_active_event_app_exposures",
-            "reference_primary_context",
-            "validation_primary_context",
-        ]
-    ]
-
-    _write_csv(selected_devices, paths["selected_devices"])
-    _write_csv(device_summary_10, paths["device_summary"])
-    _write_csv(event_all_10, paths["event_app_context"])
-    _write_csv(reference_10, paths["reference_day1_3"])
-    _write_csv(validation_10, paths["validation_day4_7"])
-    _write_csv(hourly_observed_10, paths["hourly_observed"])
-    _write_csv(hourly_bundle_10, paths["hourly_app_entry_bundle"])
-    _write_jsonl(hourly_bundle_10, paths["hourly_app_entry_bundle_jsonl"])
-    _write_csv(reference_hourly_bundle_10, paths["reference_hourly_bundle_day1_3"])
-    _write_csv(validation_hourly_bundle_10, paths["validation_hourly_bundle_day4_7"])
-    _write_csv(context_distribution_10, paths["app_context_distribution"])
+    row_counts = {
+        "selected_devices": len(selected_devices), "event_app_context": len(events),
+        "reference_day1_3_event_rows": len(reference_events), "validation_day4_7_event_rows": len(heldout_events),
+        "hourly_observed_active_rows": len(observed), "hourly_app_entry_bundle_rows": len(hourly),
+        "reference_hourly_bundle_rows": len(reference), "validation_hourly_bundle_rows": len(heldout),
+    }
+    if min_age is not None:
+        from scripts.talkingdata_age_cohort import finish_age_package
+        basis = population["selection_basis"].unique().tolist()
+        return finish_age_package(paths, source_paths, source_manifest, legacy_selection_csv, coverage_csv,
+                                  selected_devices, min_age, reference, heldout, quality, row_counts, basis)
 
     manifest = {
-        "schema_version": "talkingdata_elderly_10_app_entry_bundle_v1",
+        "schema_version": f"talkingdata_elderly_{device_count}_app_entry_bundle_v1",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "input_dir": str(input_dir),
         "output_dir": str(output_dir),
@@ -336,13 +347,13 @@ def build_artifacts(
             "Prefer devices with sufficient Day 1-3 and Day 4-7 active-hour coverage.",
             "Cover multiple behavioral types: social, finance, navigation/transport, multi-context/taxonomy-heavy, and one low-mapping-confidence control.",
             "Avoid selecting only the cleanest or most finance-heavy cases, so validation remains more honest.",
-        ],
+        ] if device_count == 10 else ["Membership, role and ordering follow the supplied device selection CSV."],
         "phase_definition": {
             "replay_day_1_3": "2016-05-01 through 2016-05-03; intended for replay/calibration.",
             "heldout_day_4_7": "2016-05-04 through 2016-05-07; intended for held-out baseline validation.",
         },
         "hourly_bundle_schema": {
-            "unit": "one row per device_id per hour for a complete 10 devices x 7 days x 24 hours grid",
+            "unit": f"one row per device_id per hour for a complete {device_count} devices x 7 days x 24 hours grid",
             "active": "true when TalkingData records at least one active event-app exposure in this hour",
             "active_event_app_exposures": "count of event_id + app_id rows with is_active == 1",
             "app_context_counts_json": "all observed app-context exposure counts within the hour",
@@ -351,16 +362,7 @@ def build_artifacts(
             "app_entry_bundle_json": "runtime-friendly nested representation of the same hourly app-entry bundle",
         },
         "no_leakage_note": "Day 4-7 rows are included only as held-out validation labels. A baseline simulation should not read these rows while generating app entries.",
-        "row_counts": {
-            "selected_devices": int(len(selected_devices)),
-            "event_app_context": int(len(event_all_10)),
-            "reference_day1_3_event_rows": int(len(reference_10)),
-            "validation_day4_7_event_rows": int(len(validation_10)),
-            "hourly_observed_active_rows": int(len(hourly_observed_10)),
-            "hourly_app_entry_bundle_rows": int(len(hourly_bundle_10)),
-            "reference_hourly_bundle_rows": int(len(reference_hourly_bundle_10)),
-            "validation_hourly_bundle_rows": int(len(validation_hourly_bundle_10)),
-        },
+        "row_counts": row_counts,
         "outputs": {key: str(path) for key, path in paths.items() if key not in {"manifest", "readme"}},
     }
     paths["manifest"].write_text(
@@ -372,16 +374,16 @@ def build_artifacts(
         paths["readme"].write_text(
             "\n".join(
                 [
-                    "# TalkingData Elderly 10-Person App Entry Artifact",
+                    f"# TalkingData Elderly {device_count}-Person App Entry Artifact",
                     "",
-                    "This folder contains a frozen 10-person subset derived from the cleaned 59-person TalkingData elderly artifacts.",
+                    f"This folder contains a frozen {device_count}-person subset derived from the cleaned 59-person TalkingData elderly artifacts.",
                     "",
                     "Use Day 1-3 files for replay/calibration and Day 4-7 files only for held-out app-entry validation.",
                     "",
                     "Key runtime file:",
                     "",
-                    "- `talkingdata_elderly_10_hourly_app_entry_bundle.csv`: complete 10 x 7 x 24 hourly grid.",
-                    "- `talkingdata_elderly_10_hourly_app_entry_bundle.jsonl`: JSONL version of the same bundle.",
+                    f"- `{prefix}hourly_app_entry_bundle.csv`: complete {device_count} x 7 x 24 hourly grid.",
+                    f"- `{prefix}hourly_app_entry_bundle.jsonl`: JSONL version of the same bundle.",
                     "",
                     "No-leakage rule: Day 4-7 rows are validation labels, not generation inputs.",
                     "",
@@ -393,21 +395,67 @@ def build_artifacts(
     return manifest
 
 
+def build_artifacts(
+    input_dir: Path, output_dir: Path, selection_csv: Path | None = None, *,
+    device_count: int = 10, min_age: int | None = None,
+    legacy_selection_csv: Path | None = None, coverage_csv: Path | None = None,
+) -> dict[str, Any]:
+    """Build an explicitly ranked cohort or all devices meeting an inclusive age threshold."""
+    if type(device_count) is not int or device_count < 1:
+        raise ValueError("device_count must be a positive integer")
+    if min_age is not None and (type(min_age) is not int or min_age < 0 or selection_csv is not None):
+        raise ValueError("min_age must be a nonnegative integer and cannot be combined with selection_csv")
+    input_dir, output_dir = Path(input_dir), Path(output_dir)
+    legacy = Path(legacy_selection_csv) if legacy_selection_csv is not None else LEGACY_V3_DIR / SELECTION_NAME
+    coverage = Path(coverage_csv) if coverage_csv is not None else EVENT_COVERAGE_CSV
+    if min_age is not None or device_count != 10:
+        dest = output_dir.resolve()
+        if any(dest.is_relative_to(p.resolve()) for p in (DEFAULT_OUTPUT_DIR, LEGACY_V3_DIR)):
+            raise ValueError("A new cohort cannot be written into an original ten-device directory")
+    if min_age is None:
+        if (output_dir / "SHA256SUMS").is_file() and any(output_dir.glob("talkingdata_elderly_*_behavior_profiles.json")):
+            raise ValueError("This output contains an age-selected pack; use its --min-age or a separate output directory")
+        return _build_package(input_dir, output_dir, selection_csv, device_count, None, legacy, coverage)
+
+    from scripts.talkingdata_age_cohort import install_package
+    output_dir.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output_dir.parent, prefix=f".{output_dir.name}-") as tmp:
+        staging = Path(tmp) / "package"
+        manifest = _build_package(input_dir, staging, None, device_count, min_age, legacy, coverage)
+        install_package(staging, output_dir, manifest)
+    return manifest
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--input-dir", type=Path, default=DEFAULT_INPUT_DIR)
-    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
-    parser.add_argument(
+    parser.add_argument("--input-dir", type=Path, help="Cleaned 59-device directory (age selection defaults to elderly_v3).")
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--device-count", type=int, default=10, help="Expected cohort size; age selection never truncates.")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument(
         "--selection-csv", type=Path,
         help="Local cohort metadata; defaults to the existing 10-device selection CSV.",
     )
+    group.add_argument("--min-age", type=int, help="Include every device at or above this registered age (v3).")
+    parser.add_argument("--legacy-selection-csv", type=Path, help="Original ten-device map for the overlap audit.")
+    parser.add_argument("--coverage-csv", type=Path,
+                        help="Complete source-population event ledger, including events without App rows.")
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
-    manifest = build_artifacts(args.input_dir, args.output_dir, args.selection_csv)
-    print(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True))
+    input_dir = args.input_dir or (STRICT_INPUT_DIR if args.min_age is not None else DEFAULT_INPUT_DIR)
+    suffix = "person_v1" if args.min_age is not None else "person"
+    output_dir = args.output_dir or DEFAULT_INPUT_DIR / f"{args.device_count}{suffix}"
+    manifest = build_artifacts(input_dir, output_dir, args.selection_csv, device_count=args.device_count,
+                               min_age=args.min_age, legacy_selection_csv=args.legacy_selection_csv,
+                               coverage_csv=args.coverage_csv)
+    if args.min_age is None:
+        print(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True))
+    else:
+        print(output_dir)
+        print(json.dumps(manifest["row_counts"], ensure_ascii=False, sort_keys=True))
 
 
 if __name__ == "__main__":

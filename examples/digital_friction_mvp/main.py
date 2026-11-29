@@ -183,6 +183,10 @@ WORLD_BATCH = RUNTIME_CONFIG.world_batch
 PARALLEL_GROUP_NAME = RUNTIME_CONFIG.parallel_group_name
 
 STAGE_DAYS = int(os.getenv("STAGE_DAYS", "4"))
+_CLINIC_PREFIX_ONLY = os.getenv("PROTO_CLINIC_PREFIX_ONLY") == "true"
+if _CLINIC_PREFIX_ONLY and (STAGE_DAYS != 3 or len(STAGE_PLAN) != 1 or not os.getenv("PROTO_CAPTURE_DAY3")
+                            or not os.getenv("PROTO_BRANCH_RECORD_REPLIES")):
+    raise ValueError("The clinic prefix records one three-day stage, a checkpoint and a reply receipt")
 _STAGE_NAME_TO_INDEX = {
     str(stage_cfg.get("name", f"stage_{idx + 1}")).strip(): idx
     for idx, stage_cfg in enumerate(STAGE_PLAN)
@@ -207,6 +211,7 @@ if (
     RUNTIME_CONFIG.proto_task_entry_mode
     == "app_context_replay_then_llm_rollout"
     and (STAGE_DAYS < 4 or STAGE_DAYS > 7)
+    and not _CLINIC_PREFIX_ONLY
 ):
     raise ValueError("combined app-entry mode requires STAGE_DAYS in range 4..7")
 EVENT_DECISION_INTERVAL_TICKS = EVENT_DECISION_INTERVAL_MINUTES * 60
@@ -1630,6 +1635,7 @@ async def init_status(simulation: AgentSociety):
             digital_experience=digital_experience,
             vision_limit=vision_limit,
             past_fraud_experience=past_fraud,
+            persona=profile.get("persona"),
         )
         home_position = _normalize_aoi_position(
             profile.get("home"),
@@ -2479,6 +2485,8 @@ for stage_idx, stage_cfg in enumerate(STAGE_PLAN, start=1):
         )
         if _CAPTURE_DAY3 and simulation_day == 2:
             workflow_steps.append(WorkflowStepConfig(type=WorkflowType.FUNCTION, func=day3_boundary))
+    if _CLINIC_PREFIX_ONLY:
+        break
     workflow_steps.append(
         WorkflowStepConfig(type=WorkflowType.FUNCTION, func=stage_settlement)
     )
@@ -2538,7 +2546,7 @@ for stage_idx, stage_cfg in enumerate(STAGE_PLAN, start=1):
             WorkflowStepConfig(type=WorkflowType.FUNCTION, func=sync_interview_feedback)
         )
 
-if RUNTIME_CONFIG.proto_llm_final_interview_enabled:
+if RUNTIME_CONFIG.proto_llm_final_interview_enabled and not _CLINIC_PREFIX_ONLY:
     workflow_steps.append(
         WorkflowStepConfig(
             type=WorkflowType.INTERVIEW,
@@ -2991,7 +2999,7 @@ async def main():
             tape = attach_branch_replies(agentsociety)
         await agentsociety.run()
         if tape is not None:
-            tape.finish()
+            tape.finish(prefix_checkpoint=Path(_CAPTURE_DAY3) if _CLINIC_PREFIX_ONLY else None)
         run_status = "ok"
     except Exception as exc:
         run_error_message = str(exc)

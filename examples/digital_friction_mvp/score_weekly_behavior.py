@@ -11,7 +11,7 @@ from uuid import UUID
 
 from analysis_entry_calibration_comparison import build_history, load_model, load_observations
 from analysis_five_day_cohort import heldout_activity
-from check_social_memory_run import load_rows, request_packet
+from check_social_memory_run import check_cohort_mapping, load_rows, request_packet
 from proto.app_entry.intention_contract import TASK_DISPOSITION_VERSION, has_actionable_target
 
 
@@ -162,12 +162,10 @@ def build(folder, db):
             raise ValueError(f"Input checksum mismatch for {name}")
     people = config["cohort"]
     ids = {p["agent_id"]: p for p in people}
-    if len(ids) != len(people) or len({p["device_id"] for p in people}) != len(people):
-        raise ValueError("Expected separate agent and reference device per resident")
     replay = load_rows(folder, "app_entry_replay_summary", group)
-    if {(r["device_id"], int(r["agent_id"]), int(r["selected_rank"])) for r in replay} != {
-            (p["device_id"], p["agent_id"], p["selected_rank"]) for p in people}:
-        raise ValueError("Source ranks differ between cohort and replay")
+    if len(replay) != manifest["agent_count"]:
+        raise ValueError("Expected one replay summary per configured resident")
+    check_cohort_mapping(folder, config, {r["agent_id"]: r for r in replay}, manifest["agent_count"])
     native = heldout_activity(folder, folder / "inputs/heldout.csv", manifest, replay, DAYS)
     if native != read(folder / "seven_day_cohort_report.json")["heldout_activity"]:
         raise ValueError("Native activity summary disagrees with source exports")
@@ -216,7 +214,7 @@ def build(folder, db):
                             reads.append({"person": row["person"], "settlement": source, "read_at": [day,hour],
                                           "choice": row["choice"], "request_sha256": digest(plans[0]["messages"])})
     totals = scores(rows)
-    if (totals["scored"] != native["total"]["scored_hours"] or
+    if (totals["scored"] != native["total"].get("scored_hours", 0) or
             totals["simulated"]["correct_idle"] != native["total"].get("observed_idle_simulated_idle", 0)):
         raise ValueError("Scored hours disagree with native validation")
     roster = [(r["person"],r["day"],r["hour"],r["split"]) for r in rows]
