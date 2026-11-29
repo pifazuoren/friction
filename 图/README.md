@@ -1,0 +1,21 @@
+# 种子 101 的论文图表
+
+这一组图表使用提交 `f6e00d8` 发布的种子 101 数据。PDF 供论文排版，PNG 供预览，LaTeX 文件含图注和表格。种子 102、103 与三种子的合并分析各有独立图表。[四页图表 PDF](figures_and_table.pdf) · [LaTeX 插入文件](paper_inserts.tex) · [三种子正式结果](../report/2026结项/仓库发布/2026-11-29/formal-week-27/README.md)
+
+| 内容 | 矢量图 | 预览 |
+|---|---|---|
+| 第 4–6 天办理、动手、中途退出与办成 | [PDF](fig1_process_d4_d6.pdf) | [PNG](fig1_process_d4_d6.png) |
+| 第 7 天 27 人分别怎样选择 | [PDF](fig2_day7_person_choices.pdf) | [PNG](fig2_day7_person_choices.png) |
+| 四项模拟心理状态的七天轨迹 | [PDF](fig3_psychology_trajectories.pdf) | [PNG](fig3_psychology_trajectories.png) |
+| 人物配对差异与描述性区间 | [PDF](table1_paired_effects.pdf) | [PNG](table1_paired_effects.png) |
+
+论文的模型构建章节另有一张可编辑的总体框架图。[数字抵触仿真模型总体框架（SVG）](图3-1_数字抵触仿真模型总体框架.svg)
+
+在仓库根目录使用装有 NumPy、pandas、Matplotlib 和中文字体的 Python 环境，可直接从公开 CSV 重新绘图。使用 TTC/OTC 字体需要 fontTools，合并多页 PDF 需要 PyMuPDF。默认抽取人物 50,000 次生成论文配对表的区间。正式评分报告采用 4,000 次人物重采样。
+
+```sh
+data='report/2026结项/仓库发布/2026-11-29/formal-week-27/seed-101'
+out='outputs/seed-101-paper'
+python 图/reproduce_seed101.py --data "$data" --out "$out"
+python 图/audit_mechanisms.py --data "$data" --out "$out/derived/mechanism"
+```

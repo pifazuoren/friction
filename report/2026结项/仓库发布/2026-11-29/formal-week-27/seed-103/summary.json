@@ -1,0 +1,180 @@
+{
+  "protocol": "formal-seven-day-v1",
+  "evidence_mode": "production",
+  "seeds": [
+    {
+      "seed": 103,
+      "evidence_mode": "production",
+      "assigned_people": 27,
+      "run": "agentsociety_data/runs/formal-week-27-20261129/registered/seed-103/worlds",
+      "prefix_source": "agentsociety_data/runs/formal-week-27-20261129/registered/seed-103/native/scheduled_login_20261129_225441_5800bc",
+      "certified_prefix_hours": 1944,
+      "complete": true,
+      "committed_branch_hours": {
+        "baseline_low_friction": 2592,
+        "high_friction_low_assist": 2592,
+        "low_friction_high_assist": 2592
+      },
+      "expected_unique_person_hours": 9720,
+      "reference_sha256": "a7cb690237e42da7f41890db5b6d327f96fbca52575905901b41557ced671932",
+      "heldout_sha256": "016c0403e4211c5e34e0451c7aec7a471308bb17167141856371edf62cb3f4cd",
+      "profile_audit_sha256": "9f6d63c432163acc001f55b8d930c1bfc12a739c7125c0e04909ace51076812f",
+      "design_sha256": "3e1e03e1c9ee30770f4f3d25e2d30f380cb26e4fc2ac4bb97e2b0faa2c8cee80",
+      "source_sha256": "567d421d5e8ad5a0d251fcd61050252d43cb0e3d20b9b48014e663542022c83c",
+      "prefix_provenance": {
+        "mode": "production",
+        "seed": 103,
+        "group": "scheduled_login_20261129_225441_5800bc",
+        "checkpoint_sha256": "8f89b25c8060126ba82beb8073daa33d886725e9d13ff71c0f337c272e58cb9d",
+        "source_sha256": "fdcd0ccbf244e2196779033a89fd58e296c03685b8ecfbe225698cdd0dffe592",
+        "prefix_hours": 1944,
+        "bindings_sha256": "5531ccbae85c86ef71a6e4edbe7603879ff2d22866814527720a005ba319dbab",
+        "initialization_and_daily_sha256": {
+          "D1-initial.json": "eb912f243f985d967a496bdee2d5db93325f24656cff6175a3546fd69a606963",
+          "D1-end.json": "1056209defdf1a2bb9899018549aa1d4479f96b1fa87bf694f58ff60909df88e",
+          "D2-end.json": "65716915c0c761292727def82966a259842766af04b8be8d1f6dbfbeac89d090",
+          "D3-end.json": "3892bf33560ff48c63934e3c9c076097a00227c07ba5b94cb725e403ed5dc816"
+        },
+        "physical_http_attempts": 1512,
+        "provider_answered": 1512,
+        "total_tokens": 1794867
+      },
+      "day3_sha256": "8f89b25c8060126ba82beb8073daa33d886725e9d13ff71c0f337c272e58cb9d",
+      "prefix_wire": {
+        "physical_sends": 1512,
+        "confirmed_provider_answers": 1512,
+        "matched_native_calls": 471
+      },
+      "branch_provider": {
+        "actual_http_attempts": 16540,
+        "verified_new_answers": 16540,
+        "http_error_receipts": 0,
+        "unconfirmed_dispatches": 0,
+        "physical_tokens": {
+          "prompt_tokens": 34821580,
+          "completion_tokens": 2201929,
+          "total_tokens": 37023509
+        },
+        "logical_origins": {
+          "new": 16540,
+          "shared": 513
+        },
+        "by_lane": {
+          "main": {
+            "new": 16540,
+            "shared": 513
+          }
+        },
+        "native_calls": {
+          "main/app_needs/initial": 7776,
+          "main/app_plan/initial": 7752,
+          "main/task_phone_activity/initial": 133,
+          "main/app_needs/repair": 93,
+          "main/task_appraisal/initial": 278,
+          "main/strategy/initial": 278,
+          "main/support_preference/initial": 70,
+          "main/helper/initial": 70,
+          "main/retry_review/initial": 207,
+          "main/attribution/initial": 146,
+          "main/strategy/repair": 20,
+          "main/app_plan/repair": 230
+        },
+        "other_logical_calls": 0
+      },
+      "observed_unique_person_hours": 9720
+    }
+  ],
+  "independent_people": 27,
+  "registered_age_60_or_more": [
+    "P02",
+    "P10",
+    "P14",
+    "P16",
+    "P17",
+    "P27"
+  ],
+  "pending_registered_seeds": [
+    101,
+    102
+  ],
+  "blocked_reason": null,
+  "expected_plan_validity": 0.95,
+  "bootstrap": {
+    "unit": "person",
+    "seed": 20261129,
+    "resamples": 4000
+  },
+  "table_dictionary": {
+    "person_day": "已提交小时的观察次数。全天无已提交小时时计数为空。每日机会按新发布去重，重试另计进入。",
+    "world_day": "按世界和种子分别累计。成功率分母为实际开始操作。共同回放每种子只计一次。",
+    "reliability": "有效计划、任务记录完整、进入后的结算、技术缺失及未提交。在共同回放期计划有效率不适用。",
+    "hours": "原生居民时钟、行为最小计数、模型计划以及技术状态。缺失行动不会记作失败或回避。",
+    "first_contact": "逐日焦点任务的发布与首次可办理时点。首次行为须有可见菜单且早先候选时点可核对。",
+    "focal_daily": "每个发布机会截至23时的累计已观察动作、终了账本状态及可判定性。重试可以重复发生。",
+    "focal_hours": "每个焦点任务的发布至当日结束逐小时证据，含策略原始分数、抽样、支持和实际操作。",
+    "decision_chain": "一般及正式任务的原生轨迹、源请求摘要、行动、结算及进入后续记忆的经历编号。",
+    "memory_reads": "已实际发出的四类初始请求，逐条核验前一天结算事实。提供请求摘要与经历编号。",
+    "psychology": "原生快照。六个任务领域自我效能等权平均。原始数字情绪成员分别保留。",
+    "domain_efficacy": "按人物、时点与原生办事领域细分的自我效能原值。",
+    "snapshot_index": "原生心理与记忆快照的私有路径及指纹。完整情境、经历和表述保存在原始档案中。",
+    "phone_hours": "前三天回放与后四天模拟分别标记。真实观测和同钟点习惯按设备绑定，技术失败保持空值。",
+    "phone_coverage": "每个世界与个人，各种记录覆盖状态下真实、模拟及习惯的暴露强度和主类别误差。",
+    "paired_person": "每人世界间差，先在相同种子配对，再在人物内对配对种子等权。",
+    "paired_effects": "人物等权的方向、效应量和以人物为单位的95%描述性重采样区间。",
+    "subgroups": "第7天分别按年龄、既定合成数字经验、既定合成家庭联系等级描述。",
+    "age60_person_day": "登记年龄≥60岁者的逐日行为及覆盖，保持同一人物编号。",
+    "age60_psychology": "登记年龄≥60岁者的初始、任务前及日末状态。",
+    "strategy_summary": "逐日分别列原始LLM评分、模型归一化概率、规则概率、最终概率、实际抽样/行动计数及比例。",
+    "environment": "实际请求中的环境参数核验按居民、钟点与模块记录。",
+    "profiles": "登记年龄与性别、合成数字经验、家庭背景及分层。原始设备标识保存在私有绑定清单。"
+  },
+  "table_rows": {
+    "hours": 9720,
+    "psychology": 1080,
+    "domain_efficacy": 6480,
+    "snapshot_index": 1080,
+    "memory_reads": 16378,
+    "decision_chain": 635,
+    "environment": 15876,
+    "focal_hours": 4860,
+    "first_contact": 324,
+    "focal_daily": 324,
+    "phone_hours": 9720,
+    "profiles": 27,
+    "person_day": 405,
+    "reliability": 112,
+    "world_day": 15,
+    "paired_person": 7459,
+    "paired_effects": 552,
+    "subgroups": 264,
+    "phone_coverage": 378,
+    "strategy_summary": 377,
+    "age60_person_day": 90,
+    "age60_psychology": 240
+  },
+  "figures": [
+    "figures/psychology.png",
+    "figures/domain_efficacy.png",
+    "figures/individual_helplessness_score.png",
+    "figures/individual_trust_in_apps.png",
+    "figures/individual_avoidance_tendency.png",
+    "figures/individual_mean_domain_efficacy.png",
+    "figures/daily_behavior.png",
+    "figures/success_rate.png",
+    "figures/day7_first.png",
+    "figures/day7_subgroups.png",
+    "figures/phone_habit.png"
+  ],
+  "scoring_command": "python examples/digital_friction_mvp/score_formal_week_worlds.py --runs agentsociety_data/runs/formal-week-27-20261129/registered/seed-103 --database agentsociety_data/runs/formal-week-27-20261129/registered/observations.sqlite --output 'report/2026结项/正式七天27人/种子103'",
+  "scoring_source_sha256": {
+    "score_formal_week_worlds.py": "c1de93da883ba565845d953541e345aba5fbc6770adfe8d620032a0254239c22",
+    "score_clinic_delay_week.py": "e6b234975c9865c2481637a4d867db8e364418b63a10e277d426f55f4ae25721",
+    "score_clinic_formation_worlds.py": "91ae1723c56c57829e5cc1e7388ea62c7d056583c2fb23b8ae947f965607ba20",
+    "archive.py": "18a972b0f4c3179af93bf5e8df0cdc4524097c671946e3a211686d683d957753",
+    "evidence.py": "f1eeec4b80d3737b71678be1c41a16e5ac4c2135d3d8c48fb81b9f6996e97f15",
+    "plots.py": "05ed81d105e7e1eb361ec5ad0ebf63cf88186f5d115a6635412f4480f64201ed",
+    "report.py": "926d97f919e93939488e675e4df071768b61d157760d715d84b9232085370bd2",
+    "statistics.py": "ada8bdcb080d8b5df50cd6d337df8ad3f10ceb1161828991d2d75094bf7437c1",
+    "wire.py": "4447e656a9bb760719718a2bb88bfbabc606e6d53d45287aaaccded7604808eb"
+  }
+}

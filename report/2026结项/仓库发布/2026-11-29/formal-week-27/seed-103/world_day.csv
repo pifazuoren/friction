@@ -1,0 +1,16 @@
+﻿seed,arm,day,assigned_people,observed_people,committed_hours,expected_hours,opportunities,entered,operation_started,independent_start,help_sent,help_delivered,assisted_start,left_pending,scheduled_defer,explicit_drop,retry_scheduled,retry_dropped,lower_avoid,midway_exit,success,failure,success_per_start
+103,common,1,27,27,648,648,41,45,36,26,10,10,10,0,0,0,0,0,9,13,16,7,0.4444444444444444
+103,common,2,27,27,648,648,38,47,35,16,19,19,19,0,0,0,0,0,12,17,15,3,0.42857142857142855
+103,common,3,27,27,648,648,43,55,39,16,23,23,23,0,0,0,0,0,16,22,11,6,0.28205128205128205
+103,baseline_low_friction,4,27,27,648,648,29,22,19,12,7,7,7,15,0,0,1,0,3,8,10,1,0.5263157894736842
+103,baseline_low_friction,5,27,27,648,648,27,25,20,14,6,6,6,8,6,0,1,0,5,8,7,5,0.35
+103,baseline_low_friction,6,27,27,648,648,28,21,15,8,7,7,7,12,0,0,0,0,6,6,4,5,0.26666666666666666
+103,baseline_low_friction,7,27,27,648,648,27,24,19,15,4,4,4,6,0,0,0,0,5,12,4,3,0.21052631578947367
+103,high_friction_low_assist,4,27,27,648,648,28,22,17,12,5,5,5,17,1,0,2,0,5,9,5,3,0.29411764705882354
+103,high_friction_low_assist,5,27,27,648,648,27,27,19,14,5,5,5,4,1,0,2,0,8,12,3,4,0.15789473684210525
+103,high_friction_low_assist,6,27,27,648,648,30,23,13,9,4,4,4,19,0,0,0,0,10,9,1,3,0.07692307692307693
+103,high_friction_low_assist,7,27,27,648,648,28,22,17,15,2,2,2,17,0,0,0,0,5,11,3,3,0.17647058823529413
+103,low_friction_high_assist,4,27,27,648,648,29,23,20,12,8,8,8,11,0,0,0,0,3,7,13,0,0.65
+103,low_friction_high_assist,5,27,27,648,648,27,26,22,13,9,9,9,6,0,0,1,0,4,8,9,5,0.4090909090909091
+103,low_friction_high_assist,6,27,27,648,648,31,20,16,8,8,8,8,20,0,0,0,0,4,5,7,4,0.4375
+103,low_friction_high_assist,7,27,27,648,648,29,23,20,15,5,5,5,16,0,0,0,0,3,12,5,3,0.25

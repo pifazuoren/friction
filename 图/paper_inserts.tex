@@ -1,0 +1,24 @@
+% 需要 graphicx、booktabs、ctex（或已有中文排版配置）。
+% 三图均为矢量PDF；正文路径按项目目录调整。
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{fig1_process_d4_d6.pdf}
+\caption{第4--6天三个世界的办理过程。每个世界安排27人每天一项任务，共81个人物--任务日。柱高为已观察到的事件次数，柱顶分数为事件次数除以该指标可判定机会数；技术未知单列，不按未发生处理。进入、开始、中途退出与成功并非四种互斥行动，中途退出和成功为开始后的不同结局；本轮每个人日最多一次实际进入。来源：focal\_daily.csv 的 ascertainable\_events 字段。第4--6天任务内容不同，因此日间变化不能单独解释为经历积累。 所有图均使用固定提交 f6e00d8 的种子101数据。}
+\label{fig:process}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{fig2_day7_person_choices.pdf}
+\caption{第7天首次接触新任务时的逐人实际选择。同一行是同一人物，三列依次保留正常、高摩擦低辅助、低摩擦高辅助的历史。第7天当前环境均恢复为相同条件，首次接触均在09时，81个选择均可判定。求助后办表示请求已送达并开始操作；进入后未动手不等于中途退出；日常活动表示本次未接下任务。粗体人物至少在一个世界改变选择，列下列出四类人数。本图不把首次选择等同于全天结局。来源：first\_contact.csv 的 action 字段。 所有图均使用固定提交 f6e00d8 的种子101数据。}
+\label{fig:day7}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{fig3_psychology_trajectories.pdf}
+\caption{七天心理内部状态轨迹。各点为27位半合成人物的均值；初始点为第1天开始前，其他点为日末。前三天仅画一条共同轨迹，第3天末分叉后第4--6天采用三种环境，第7天恢复相同外部环境但不重置状态。自我效能为六任务领域算术均值，各小图纵轴范围不同。分数由程序根据模拟经历更新，不是独立测量到的真实老人心理变化。来源：psychology.csv 的 initial、end 快照；平均领域效能经 domain\_efficacy.csv 交叉复算。 所有图均使用固定提交 f6e00d8 的种子101数据。}
+\label{fig:psychology}
+\end{figure}
+
+\input{table1_paired_effects.tex}

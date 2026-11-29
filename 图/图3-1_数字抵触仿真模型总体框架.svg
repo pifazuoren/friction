@@ -1,0 +1,316 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" width="1774" height="887" viewBox="0 0 1774 887" role="img" aria-labelledby="title desc">
+<title id="title">图 3-1 数字抵触仿真模型总体框架</title>
+<desc id="desc">数据与人物构建、LLM 驱动的智能体决策循环、七天三平行世界实验设计，以及评估与输出。所有文字和主要图形均为独立 SVG 矢量对象。</desc>
+<defs>
+<linearGradient id="headLavender" x2="0" y2="1"><stop stop-color="#f5f2fb"/><stop offset="1" stop-color="#ded9ef"/></linearGradient>
+<linearGradient id="headBlue" x2="0" y2="1"><stop stop-color="#d1e5f6"/><stop offset="1" stop-color="#e1effb"/></linearGradient>
+<linearGradient id="headState" x2="0" y2="1"><stop stop-color="#c5e1f4"/><stop offset="1" stop-color="#d5e9f7"/></linearGradient>
+<linearGradient id="headPurple" x2="0" y2="1"><stop stop-color="#927db8"/><stop offset="1" stop-color="#a393c5"/></linearGradient>
+<linearGradient id="headGreen" x2="0" y2="1"><stop stop-color="#e3f2cd"/><stop offset="1" stop-color="#eef8de"/></linearGradient>
+<linearGradient id="headOrange" x2="0" y2="1"><stop stop-color="#fff1d1"/><stop offset="1" stop-color="#fff6e5"/></linearGradient>
+<linearGradient id="cardBlue" x2="0" y2="1"><stop stop-color="#f3f9fd"/><stop offset="1" stop-color="#eaf4fa"/></linearGradient>
+<linearGradient id="cardOrange" x2="0" y2="1"><stop stop-color="#fffbf3"/><stop offset="1" stop-color="#fff7ed"/></linearGradient>
+<linearGradient id="cardPurple" x2="0" y2="1"><stop stop-color="#fbfaff"/><stop offset="1" stop-color="#f7f5fd"/></linearGradient>
+<linearGradient id="cardGreen" x2="0" y2="1"><stop stop-color="#fbfdf7"/><stop offset="1" stop-color="#f8fcf2"/></linearGradient>
+<linearGradient id="cardRed" x2="0" y2="1"><stop stop-color="#fff6f4"/><stop offset="1" stop-color="#fff1ee"/></linearGradient>
+<linearGradient id="feedbackFill" x2="0" y2="1"><stop stop-color="#f6f0fc"/><stop offset="1" stop-color="#eee4f7"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="1774" height="887" rx="0" fill="#fff" stroke="none" stroke-width="1" />
+<text x="887" y="54" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="43" font-weight="bold" fill="#080808" >图 3-1  数字抵触仿真模型总体框架</text>
+<g id="section_a" data-name="(a) 数据与人物构建">
+<rect x="24" y="89" width="1725" height="151" rx="16" fill="#fff" stroke="#4c4578" stroke-width="1.5" />
+<path d="M40 89 H1733 Q1749 89 1749 105 V133 H24 V105 Q24 89 40 89 Z" fill="url(#headLavender)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="55" y="123" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="29" font-weight="bold" fill="#080808" >(a) 数据与人物构建</text>
+</g>
+<g id="section_a_content" data-name="数据与人物构建流程">
+<rect x="78" y="141" width="322" height="89" rx="14" fill="url(#cardBlue)" stroke="#5d80a0" stroke-width="1.4" />
+<g id="icon_database_127_161" data-name="数据库" transform="translate(127 161) scale(0.96)">
+<path d="M0 10 C0 -1 48 -1 48 10 V44 C48 56 0 56 0 44 Z" fill="#b9dcf4" stroke="#145484" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<ellipse cx="24" cy="10" rx="24" ry="9" fill="#f5fbff" stroke="#145484" stroke-width="2.4" />
+<path d="M0 25 C8 36 40 36 48 25 M0 38 C8 49 40 49 48 38" fill="none" stroke="#145484" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="206" y="177" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="25" font-weight="bold" fill="#080808" >真实调研数据</text>
+<text x="219" y="210" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="21" font-weight="normal" fill="#080808" >（28 份问卷）</text>
+<text x="432" y="199" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="normal" fill="#080808" >+</text>
+<rect x="464" y="141" width="451" height="89" rx="14" fill="url(#cardOrange)" stroke="#df9945" stroke-width="1.4" />
+<g id="icon_person_511_148" data-name="老年人肖像" transform="translate(511 148) scale(0.76)">
+<path d="M4 71 C6 60 16 56 30 55 H40 C54 55 65 61 67 71 L68 76 H3 Z" fill="#eab313" stroke="#181818" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M26 53 L34 61 L42 53 V65 H26 Z" fill="#f9d9b6" stroke="#171717" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M10 31 C2 32 2 46 12 47 L14 39 Z" fill="#f6d1ad" stroke="#191919" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M59 31 C68 31 69 44 59 47 L56 39 Z" fill="#f6d1ad" stroke="#191919" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<ellipse cx="35" cy="33" rx="25" ry="28" fill="#f8d2ad" stroke="#171717" stroke-width="2.5" />
+<path d="M9 34 C7 25 9 11 19 7 C25 1 38 2 45 7 C58 5 62 16 62 29 L57 32 C54 24 48 18 44 16 C34 25 24 21 15 26 L12 36 Z" fill="#dadada" stroke="#171717" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="13" cy="36" r="3" fill="#f5c9a6" stroke="#171717" stroke-width="1.6" />
+<circle cx="58" cy="36" r="3" fill="#f5c9a6" stroke="#171717" stroke-width="1.6" />
+<circle cx="25" cy="34" r="7.2" fill="#fff" stroke="#171717" stroke-width="2.3" />
+<circle cx="45" cy="34" r="7.2" fill="#fff" stroke="#171717" stroke-width="2.3" />
+<path d="M32 34 H38 M18 33 L14 32 M52 33 L57 32" fill="none" stroke="#171717" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="25" cy="34" r="1.8" fill="#171717" stroke="none" stroke-width="1" />
+<circle cx="45" cy="34" r="1.8" fill="#171717" stroke="none" stroke-width="1" />
+<path d="M31 45 Q35 49 39 45" fill="none" stroke="#171717" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="590" y="177" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="25" font-weight="bold" fill="#080808" >合成老人人物画像</text>
+<text x="589" y="210" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="18" font-weight="normal" fill="#080808" >（年龄、数字经验、视力、家庭支持等）</text>
+<g id="arrow_930_970_186">
+<path d="M930 186 H959" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M958 179 L970 186 L958 193" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="984" y="141" width="355" height="89" rx="14" fill="url(#cardPurple)" stroke="#8474a6" stroke-width="1.4" />
+<g id="icon_calendar_1014_163" data-name="日历" transform="translate(1014 163) scale(0.94)">
+<rect x="0" y="6" width="48" height="43" rx="5" fill="#f9fcff" stroke="#14549a" stroke-width="2.7" />
+<path d="M0 19 H48 M12 0 V12 M36 0 V12" fill="none" stroke="#14549a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="14" cy="29" r="2.8" fill="#14549a" stroke="none" stroke-width="1" />
+<circle cx="14" cy="40" r="2.8" fill="#14549a" stroke="none" stroke-width="1" />
+<circle cx="32" cy="29" r="2.8" fill="#14549a" stroke="none" stroke-width="1" />
+<circle cx="32" cy="40" r="2.8" fill="#14549a" stroke="none" stroke-width="1" />
+</g>
+<text x="1097" y="177" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="25" font-weight="bold" fill="#080808" >第 1–3 天</text>
+<text x="1097" y="210" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="20" font-weight="normal" fill="#080808" >真实用机回放与共同历史</text>
+<g id="arrow_1354_1392_186">
+<path d="M1354 186 H1381" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1380 179 L1392 186 L1380 193" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="1407" y="141" width="323" height="89" rx="14" fill="url(#cardPurple)" stroke="#8172a6" stroke-width="1.4" />
+<g id="icon_folder_1437_158" data-name="文件夹" transform="translate(1437 158) scale(0.95)">
+<path d="M1 11 Q1 5 7 5 H22 L29 13 H47 Q52 13 52 18 V48 Q52 51 48 51 H4 Q1 51 1 47 Z" fill="#a4c4f3" stroke="#174d90" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M6 19 Q6 16 10 16 H50 Q54 16 54 20 V47 Q54 51 50 51 H4 Z" fill="#dfeaff" stroke="#174d90" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1515" y="178" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="25" font-weight="bold" fill="#080808" >27 位老年智能体</text>
+<text x="1547" y="211" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="20" font-weight="normal" fill="#080808" >(LLM Agent)</text>
+</g>
+<g id="section_b" data-name="(b) LLM 驱动的智能体决策循环（按小时）">
+<rect x="24" y="257" width="1725" height="351" rx="16" fill="#fff" stroke="#315c83" stroke-width="1.5" />
+<path d="M40 257 H1733 Q1749 257 1749 273 V304 H24 V273 Q24 257 40 257 Z" fill="url(#headBlue)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="55" y="291" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="29" font-weight="bold" fill="#080808" >(b) LLM 驱动的智能体决策循环（按小时）</text>
+</g>
+<g id="section_b_content" data-name="智能体决策循环">
+<g id="icon_person_65_352" data-name="老年人肖像" transform="translate(65 352) scale(1.15)">
+<path d="M4 71 C6 60 16 56 30 55 H40 C54 55 65 61 67 71 L68 76 H3 Z" fill="#eab313" stroke="#181818" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M26 53 L34 61 L42 53 V65 H26 Z" fill="#f9d9b6" stroke="#171717" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M10 31 C2 32 2 46 12 47 L14 39 Z" fill="#f6d1ad" stroke="#191919" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M59 31 C68 31 69 44 59 47 L56 39 Z" fill="#f6d1ad" stroke="#191919" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<ellipse cx="35" cy="33" rx="25" ry="28" fill="#f8d2ad" stroke="#171717" stroke-width="2.5" />
+<path d="M9 34 C7 25 9 11 19 7 C25 1 38 2 45 7 C58 5 62 16 62 29 L57 32 C54 24 48 18 44 16 C34 25 24 21 15 26 L12 36 Z" fill="#dadada" stroke="#171717" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="13" cy="36" r="3" fill="#f5c9a6" stroke="#171717" stroke-width="1.6" />
+<circle cx="58" cy="36" r="3" fill="#f5c9a6" stroke="#171717" stroke-width="1.6" />
+<circle cx="25" cy="34" r="7.2" fill="#fff" stroke="#171717" stroke-width="2.3" />
+<circle cx="45" cy="34" r="7.2" fill="#fff" stroke="#171717" stroke-width="2.3" />
+<path d="M32 34 H38 M18 33 L14 32 M52 33 L57 32" fill="none" stroke="#171717" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="25" cy="34" r="1.8" fill="#171717" stroke="none" stroke-width="1" />
+<circle cx="45" cy="34" r="1.8" fill="#171717" stroke="none" stroke-width="1" />
+<path d="M31 45 Q35 49 39 45" fill="none" stroke="#171717" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="50" y="447" width="112" height="80" rx="13" fill="#fff" stroke="#111" stroke-width="1.7" />
+<text x="106" y="485" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="25" font-weight="bold" fill="#080808" >老年人</text>
+<text x="106" y="514" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="25" font-weight="bold" fill="#080808" >智能体</text>
+<path d="M163 498 H170 V374 H193" fill="none" stroke="#111" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="193" y="329" width="327" height="210" rx="16" fill="url(#cardBlue)" stroke="#3d82b4" stroke-width="1.4" />
+<path d="M209 329 H504 Q520 329 520 345 V373 H193 V345 Q193 329 209 329 Z" fill="url(#headState)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M193 373 H520" fill="none" stroke="#7ab2d8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="344" y="360" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="28" font-weight="bold" fill="#080808" >状态与画像</text>
+<text x="425" y="359" text-anchor="start" font-family="Times New Roman,serif" font-size="24" font-weight="bold" fill="#080808" font-style="italic">sₜ</text>
+<g id="icon_profile_223_388" data-name="人物画像" transform="translate(223 388) scale(0.92)">
+<rect x="0" y="0" width="35" height="39" rx="2" fill="#f8fcff" stroke="#145585" stroke-width="2.5" />
+<circle cx="9" cy="11" r="2.5" fill="#145585" stroke="none" stroke-width="1" />
+<path d="M4 21 Q9 15 14 21 M4 31 Q9 25 14 31 M20 11 H29 M20 19 H29 M20 27 H29 M20 34 H29" fill="none" stroke="#145585" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="275" y="411" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="19" font-weight="normal" fill="#080808" >人物画像（年龄、经验等）</text>
+<g id="icon_bars_222_443" data-name="柱状图" transform="translate(222 443) scale(0.76)">
+<rect x="0" y="29" width="10" height="16" rx="0" fill="#f6fbff" stroke="#165787" stroke-width="2.4" />
+<rect x="15" y="16" width="10" height="29" rx="0" fill="#f6fbff" stroke="#165787" stroke-width="2.4" />
+<rect x="30" y="0" width="10" height="45" rx="0" fill="#f6fbff" stroke="#165787" stroke-width="2.4" />
+</g>
+<text x="275" y="465" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="19" font-weight="normal" fill="#080808" >心理状态（无助感、信任等）</text>
+<g id="icon_layers_221_493" data-name="层叠记忆" transform="translate(221 493) scale(0.8)">
+<path d="M0 15 L22 2 L44 15 L22 28 Z" fill="#f7fbff" stroke="#1a5b8c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 25 L22 38 L44 25 M0 33 L22 46 L44 33" fill="none" stroke="#1a5b8c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="275" y="517" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="18" font-weight="normal" fill="#080808" >经历记忆（成功 / 失败 / 帮助）</text>
+<g id="arrow_530_565_444">
+<path d="M530 444 H554" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M553 437 L565 444 L553 451" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="573" y="329" width="514" height="210" rx="16" fill="url(#cardPurple)" stroke="#927db5" stroke-width="1.4" />
+<path d="M589 329 H1071 Q1087 329 1087 345 V373 H573 V345 Q573 329 589 329 Z" fill="url(#headPurple)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="812" y="360" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="27" font-weight="bold" fill="#fff" >情境理解与行为决策</text>
+<text x="956" y="359" text-anchor="start" font-family="Times New Roman,serif" font-size="25" font-weight="bold" fill="#fff" font-style="italic">πₜ</text>
+<rect x="590" y="389" width="125" height="126" rx="15" fill="#fcfbff" stroke="#9480b9" stroke-width="1.4" />
+<g id="icon_needs_639_399" data-name="需求对话" transform="translate(639 399) scale(0.86)">
+<path d="M5 1 H35 Q39 1 39 5 V27 Q39 31 35 31 H18 L10 39 V31 H5 Q1 31 1 27 V5 Q1 1 5 1 Z" fill="#fff" stroke="#5b568c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="11" cy="16" r="2.1" fill="#5b568c" stroke="none" stroke-width="1" />
+<circle cx="20" cy="16" r="2.1" fill="#5b568c" stroke="none" stroke-width="1" />
+<circle cx="29" cy="16" r="2.1" fill="#5b568c" stroke="none" stroke-width="1" />
+</g>
+<text x="653" y="463" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="22" font-weight="bold" fill="#080808" >需求判断</text>
+<text x="653" y="492" text-anchor="middle" font-family="Times New Roman,serif" font-size="21" font-weight="normal" fill="#080808" >Needs</text>
+<g id="arrow_725_759_455">
+<path d="M725 455 H748" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M747 448 L759 455 L747 462" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="769" y="389" width="114" height="126" rx="15" fill="#fcfbff" stroke="#9480b9" stroke-width="1.4" />
+<g id="icon_plan_813_402" data-name="计划清单" transform="translate(813 402) scale(0.81)">
+<circle cx="3" cy="6" r="2.1" fill="#53588d" stroke="none" stroke-width="1" />
+<path d="M10 3 H31 V11 H10" fill="none" stroke="#53588d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="3" cy="20" r="2.1" fill="#53588d" stroke="none" stroke-width="1" />
+<path d="M10 17 H31 V25 H10" fill="none" stroke="#53588d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="3" cy="34" r="2.1" fill="#53588d" stroke="none" stroke-width="1" />
+<path d="M10 31 H31 V39 H10" fill="none" stroke="#53588d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="826" y="464" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="22" font-weight="bold" fill="#080808" >任务计划</text>
+<text x="826" y="492" text-anchor="middle" font-family="Times New Roman,serif" font-size="21" font-weight="normal" fill="#080808" >Plan</text>
+<g id="arrow_892_927_455">
+<path d="M892 455 H916" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M915 448 L927 455 L915 462" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="935" y="388" width="139" height="135" rx="15" fill="#fcfbff" stroke="#9480b9" stroke-width="1.4" />
+<g id="icon_strategy_984_397" data-name="策略分支" transform="translate(984 397) scale(0.9)">
+<path d="M21 7 L5 29 M21 7 L36 29" fill="none" stroke="#55548a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="21" cy="5" r="4.1" fill="#fff" stroke="#55548a" stroke-width="2.4" />
+<circle cx="4" cy="31" r="4.1" fill="#fff" stroke="#55548a" stroke-width="2.4" />
+<circle cx="37" cy="31" r="4.1" fill="#fff" stroke="#55548a" stroke-width="2.4" />
+</g>
+<text x="1004" y="458" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="22" font-weight="bold" fill="#080808" >策略选择</text>
+<text x="1004" y="485" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="19" font-weight="normal" fill="#080808" >（自主 / 求助 /</text>
+<text x="1004" y="510" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="19" font-weight="normal" fill="#080808" >延期 / 放弃）</text>
+<g id="arrow_1095_1127_444">
+<path d="M1095 444 H1116" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1115 437 L1127 444 L1115 451" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="1134" y="329" width="287" height="210" rx="16" fill="url(#cardGreen)" stroke="#87ab51" stroke-width="1.4" />
+<path d="M1150 329 H1405 Q1421 329 1421 345 V373 H1134 V345 Q1134 329 1150 329 Z" fill="url(#headGreen)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1265" y="360" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="28" font-weight="bold" fill="#080808" >执行与结果</text>
+<text x="1348" y="359" text-anchor="start" font-family="Times New Roman,serif" font-size="24" font-weight="bold" fill="#080808" font-style="italic">oₜ</text>
+<g id="icon_task_1178_396" data-name="任务执行" transform="translate(1178 396) scale(0.9)">
+<path d="M0 0 H23 V27 H0 Z M0 0 L23 13 L0 27" fill="none" stroke="#336e47" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1245" y="410" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="23" font-weight="bold" fill="#080808" >任务执行</text>
+<text x="1245" y="437" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="19" font-weight="normal" fill="#080808" >（如挂号、缴费等）</text>
+<g id="icon_feedback_1154_464" data-name="结局反馈" transform="translate(1154 464) scale(0.94)">
+<circle cx="14" cy="14" r="14" fill="#fff" stroke="#285c3b" stroke-width="2.3" />
+<path d="M7 14 L12 19 L22 9" fill="none" stroke="#285c3b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="56" cy="14" r="14" fill="#fff" stroke="#285c3b" stroke-width="2.3" />
+<path d="M50 8 L62 20 M62 8 L50 20" fill="none" stroke="#285c3b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1245" y="482" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="23" font-weight="bold" fill="#080808" >结局反馈</text>
+<text x="1245" y="509" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="19" font-weight="normal" fill="#080808" >（成功 / 失败 / 退出）</text>
+<g id="arrow_1429_1461_444">
+<path d="M1429 444 H1450" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1449 437 L1461 444 L1449 451" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="1467" y="329" width="264" height="210" rx="16" fill="url(#cardOrange)" stroke="#e1a04c" stroke-width="1.4" />
+<path d="M1483 329 H1715 Q1731 329 1731 345 V373 H1467 V345 Q1467 329 1483 329 Z" fill="url(#headOrange)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1599" y="360" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="29" font-weight="bold" fill="#080808" >状态更新</text>
+<text x="1678" y="359" text-anchor="start" font-family="Times New Roman,serif" font-size="24" font-weight="bold" fill="#080808" font-style="italic">sₜ₊₁</text>
+<g id="icon_heart_1505_387" data-name="心理状态" transform="translate(1505 387) scale(0.89)">
+<path d="M20 37 C8 27 1 20 1 12 C1 3 12 -1 20 8 C28 -1 39 3 39 12 C39 20 32 27 20 37 Z" fill="#fff" stroke="#bd771d" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1572" y="411" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="22" font-weight="normal" fill="#080808" >心理状态调整</text>
+<g id="icon_diary_1505_443" data-name="经历记忆" transform="translate(1505 443) scale(0.89)">
+<rect x="0" y="0" width="40" height="31" rx="2" fill="#fff" stroke="#bd7518" stroke-width="2.4" />
+<path d="M6 7 H12 M17 7 H34" fill="none" stroke="#bd7518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M6 16 H12 M17 16 H34" fill="none" stroke="#bd7518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M6 25 H12 M17 25 H34" fill="none" stroke="#bd7518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1572" y="465" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="22" font-weight="normal" fill="#080808" >经历记忆写入</text>
+<g id="icon_layers_1506_490" data-name="层叠记忆" transform="translate(1506 490) scale(0.78)">
+<path d="M0 15 L22 2 L44 15 L22 28 Z" fill="#f7fbff" stroke="#bb741b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 25 L22 38 L44 25 M0 33 L22 46 L44 33" fill="none" stroke="#bb741b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1572" y="516" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="22" font-weight="normal" fill="#080808" >自我效能更新</text>
+<g id="feedback_loop" data-name="跨小时反馈回路">
+<path d="M1599 540 V561 Q1599 578 1583 578 H368 Q351 578 351 562 V548" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M343 557 L351 545 L359 557" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="710" y="557" width="479" height="41" rx="14" fill="url(#feedbackFill)" stroke="#ab8ed0" stroke-width="1.4" />
+<text x="950" y="584" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="22" font-weight="bold" fill="#080808" >经历记忆与状态反馈（影响下一次决策）</text>
+</g>
+</g>
+<g id="section_c" data-name="(c) 实验设计：三平行世界的连续演进（7 天）">
+<rect x="24" y="626" width="1725" height="156" rx="16" fill="#fff" stroke="#315c83" stroke-width="1.5" />
+<path d="M40 626 H1733 Q1749 626 1749 642 V665 H24 V642 Q24 626 40 626 Z" fill="url(#headBlue)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="55" y="660" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="29" font-weight="bold" fill="#080808" >(c) 实验设计：三平行世界的连续演进（7 天）</text>
+</g>
+<g id="section_c_content" data-name="七天实验设计">
+<rect x="64" y="676" width="266" height="93" rx="15" fill="url(#cardBlue)" stroke="#7999b4" stroke-width="1.4" />
+<g id="icon_calendar_94_700" data-name="日历" transform="translate(94 700) scale(0.96)">
+<rect x="0" y="6" width="48" height="43" rx="5" fill="#f9fcff" stroke="#195681" stroke-width="2.7" />
+<path d="M0 19 H48 M12 0 V12 M36 0 V12" fill="none" stroke="#195681" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="14" cy="29" r="2.8" fill="#195681" stroke="none" stroke-width="1" />
+<circle cx="14" cy="40" r="2.8" fill="#195681" stroke="none" stroke-width="1" />
+<circle cx="32" cy="29" r="2.8" fill="#195681" stroke="none" stroke-width="1" />
+<circle cx="32" cy="40" r="2.8" fill="#195681" stroke="none" stroke-width="1" />
+</g>
+<text x="250" y="703" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="25" font-weight="bold" fill="#080808" >第 1–3 天</text>
+<text x="250" y="735" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="21" font-weight="normal" fill="#080808" >共同环境</text>
+<text x="250" y="759" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="19" font-weight="normal" fill="#080808" >（建立共同历史）</text>
+<g id="arrow_349_389_724">
+<path d="M349 724 H378" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M377 717 L389 724 L377 731" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="401" y="672" width="1008" height="105" rx="20" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="8 6"/>
+<text x="907" y="696" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="23" font-weight="bold" fill="#080808" >第 4–6 天：三种平行世界（干预环境）</text>
+<rect x="431" y="706" width="284" height="63" rx="12" fill="url(#cardBlue)" stroke="#3a84b8" stroke-width="1.4" />
+<g id="icon_mountain_452_717" data-name="正常环境" transform="translate(452 717) scale(0.86)">
+<path d="M1 33 L16 8 L25 20 L33 5 L47 33 Z" fill="#a5cfed" stroke="#286ba2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M16 8 L23 21 L28 15 M33 5 L39 16" fill="none" stroke="#286ba2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="600" y="733" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="22" font-weight="bold" fill="#080808" >正常环境</text>
+<text x="600" y="759" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="17" font-weight="normal" fill="#080808" >（正常摩擦，正常辅助）</text>
+<rect x="747" y="706" width="333" height="63" rx="12" fill="url(#cardRed)" stroke="#d16660" stroke-width="1.4" />
+<g id="icon_warning_769_718" data-name="高摩擦低辅助" transform="translate(769 718) scale(0.81)">
+<path d="M22 1 Q25 1 27 5 L44 34 Q46 38 41 38 H3 Q-2 38 1 34 L18 5 Q20 1 22 1 Z" fill="#fff" stroke="#bf4031" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M22 12 V24" fill="none" stroke="#bf4031" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="22" cy="31" r="2" fill="#bf4031" stroke="none" stroke-width="1" />
+</g>
+<text x="932" y="733" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="22" font-weight="bold" fill="#080808" >高摩擦低辅助</text>
+<text x="940" y="759" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="16" font-weight="normal" fill="#080808" >（流程更复杂，提示不清，支持较少）</text>
+<rect x="1110" y="706" width="285" height="63" rx="12" fill="url(#cardGreen)" stroke="#87ae4f" stroke-width="1.4" />
+<g id="icon_handshake_1131_718" data-name="低摩擦高辅助" transform="translate(1131 718) scale(0.83)">
+<path d="M0 12 L9 3 L17 7 L11 18 Z M48 12 L39 3 L31 7 L37 18 Z" fill="#fff" stroke="#628627" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M11 18 L19 10 Q23 7 27 10 L36 19 L28 28 L18 20 M15 22 L25 32 M20 27 L29 35 M25 32 L33 36 L40 26 L37 18" fill="none" stroke="#628627" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1273" y="733" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="22" font-weight="bold" fill="#080808" >低摩擦高辅助</text>
+<text x="1282" y="759" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="16" font-weight="normal" fill="#080808" >（流程简化，提示清晰，支持充分）</text>
+<g id="arrow_1421_1460_724">
+<path d="M1421 724 H1449" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1448 717 L1460 724 L1448 731" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="1467" y="676" width="261" height="93" rx="15" fill="url(#cardBlue)" stroke="#7999b4" stroke-width="1.4" />
+<g id="icon_calendar_1499_699" data-name="日历" transform="translate(1499 699) scale(0.96)">
+<rect x="0" y="6" width="48" height="43" rx="5" fill="#f9fcff" stroke="#195681" stroke-width="2.7" />
+<path d="M0 19 H48 M12 0 V12 M36 0 V12" fill="none" stroke="#195681" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="14" cy="29" r="2.8" fill="#195681" stroke="none" stroke-width="1" />
+<circle cx="14" cy="40" r="2.8" fill="#195681" stroke="none" stroke-width="1" />
+<circle cx="32" cy="29" r="2.8" fill="#195681" stroke="none" stroke-width="1" />
+<circle cx="32" cy="40" r="2.8" fill="#195681" stroke="none" stroke-width="1" />
+</g>
+<text x="1617" y="703" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="25" font-weight="bold" fill="#080808" >第 7 天</text>
+<text x="1617" y="735" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="21" font-weight="normal" fill="#080808" >统一环境</text>
+<text x="1617" y="759" text-anchor="middle" font-family="Songti SC,STSong,SimSun,serif" font-size="19" font-weight="normal" fill="#080808" >（相同新任务）</text>
+</g>
+<g id="section_d" data-name="(d) 评估与输出">
+<rect x="24" y="799" width="1725" height="79" rx="14" fill="#fff" stroke="#315c83" stroke-width="1.5" />
+<rect x="37" y="800" width="244" height="60" rx="13" fill="url(#headBlue)" stroke="none" stroke-width="1" />
+<text x="56" y="847" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="28" font-weight="bold" fill="#080808" >(d) 评估与输出</text>
+<rect x="302" y="809" width="447" height="60" rx="12" fill="url(#cardBlue)" stroke="#6c8eaf" stroke-width="1.4" />
+<g id="icon_bars_335_820" data-name="柱状图" transform="translate(335 820) scale(0.96)">
+<rect x="0" y="29" width="10" height="16" rx="0" fill="#f6fbff" stroke="#165787" stroke-width="2.4" />
+<rect x="15" y="16" width="10" height="29" rx="0" fill="#f6fbff" stroke="#165787" stroke-width="2.4" />
+<rect x="30" y="0" width="10" height="45" rx="0" fill="#f6fbff" stroke="#165787" stroke-width="2.4" />
+</g>
+<text x="421" y="836" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="25" font-weight="bold" fill="#080808" >行为结果</text>
+<text x="421" y="859" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="19" font-weight="normal" fill="#080808" >（进入办理、实际开始、求助、成功）</text>
+<rect x="790" y="809" width="448" height="60" rx="12" fill="url(#cardPurple)" stroke="#777da9" stroke-width="1.4" />
+<g id="icon_trend_823_820" data-name="心廓轨迹" transform="translate(823 820) scale(0.94)">
+<path d="M0 0 V43 H48 M4 38 L16 24 L24 28 L34 16 L40 19 L50 7 M45 7 H50 V12" fill="none" stroke="#555a8d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="900" y="836" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="25" font-weight="bold" fill="#080808" >心摩轨迹</text>
+<text x="900" y="859" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="19" font-weight="normal" fill="#080808" >（无助感、信任、回避倾向、自我效能）</text>
+<rect x="1279" y="809" width="443" height="60" rx="12" fill="url(#cardPurple)" stroke="#777da9" stroke-width="1.4" />
+<g id="icon_layers_1320_818" data-name="层叠记忆" transform="translate(1320 818) scale(0.94)">
+<path d="M0 15 L22 2 L44 15 L22 28 Z" fill="#f7fbff" stroke="#565b8e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 25 L22 38 L44 25 M0 33 L22 46 L44 33" fill="none" stroke="#565b8e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1405" y="836" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="25" font-weight="bold" fill="#080808" >机制分析</text>
+<text x="1405" y="859" text-anchor="start" font-family="Songti SC,STSong,SimSun,serif" font-size="19" font-weight="normal" fill="#080808" >（环境效应、持续性与个体差异）</text>
+</g>
+</svg>

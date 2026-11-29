@@ -1,6 +1,6 @@
 # Digital Friction Simulation
 
-[27 人七天三世界正式实验 · 种子 101 的数据、结果解读和图表](report/2026结项/仓库发布/2026-11-29/formal-week-27/seed-101/README.md)
+[27 人七天三世界正式实验 · 种子 101、102、103 的汇总结果、逐人数据和图表](report/2026结项/仓库发布/2026-11-29/formal-week-27/README.md)
 
 [结项论文写作材料｜学校要求、项目组早期汇报与实验依据](docs/thesis/README.md)
 

@@ -1,0 +1,608 @@
+{
+  "protocol": "formal-seven-day-v1",
+  "evidence_mode": "production",
+  "seeds": [
+    {
+      "seed": 101,
+      "evidence_mode": "production",
+      "assigned_people": 27,
+      "run": "agentsociety_data/runs/formal-week-27-20261129/registered/seed-101/worlds",
+      "prefix_source": "agentsociety_data/runs/formal-week-27-20261129/registered/seed-101/native/scheduled_login_20261129_184923_8c4104",
+      "certified_prefix_hours": 1944,
+      "complete": true,
+      "committed_branch_hours": {
+        "baseline_low_friction": 2592,
+        "high_friction_low_assist": 2592,
+        "low_friction_high_assist": 2592
+      },
+      "expected_unique_person_hours": 9720,
+      "reference_sha256": "a7cb690237e42da7f41890db5b6d327f96fbca52575905901b41557ced671932",
+      "heldout_sha256": "016c0403e4211c5e34e0451c7aec7a471308bb17167141856371edf62cb3f4cd",
+      "profile_audit_sha256": "9f6d63c432163acc001f55b8d930c1bfc12a739c7125c0e04909ace51076812f",
+      "design_sha256": "d170859223cccdfc02128e2ac981c65ccd5b01f76bcc0708cbe2131e6256ad5d",
+      "source_sha256": "567d421d5e8ad5a0d251fcd61050252d43cb0e3d20b9b48014e663542022c83c",
+      "prefix_provenance": {
+        "mode": "production",
+        "seed": 101,
+        "group": "scheduled_login_20261129_184923_8c4104",
+        "checkpoint_sha256": "fac9885bd5b3a92688763a0bee6ffa152d24735b1058207d1f3035267da350ae",
+        "source_sha256": "fdcd0ccbf244e2196779033a89fd58e296c03685b8ecfbe225698cdd0dffe592",
+        "prefix_hours": 1944,
+        "bindings_sha256": "5531ccbae85c86ef71a6e4edbe7603879ff2d22866814527720a005ba319dbab",
+        "initialization_and_daily_sha256": {
+          "D1-initial.json": "eb912f243f985d967a496bdee2d5db93325f24656cff6175a3546fd69a606963",
+          "D1-end.json": "b2660b613ca1172004b174e134a4f79eadc84a6610f507bc65bf281e8955fdd3",
+          "D2-end.json": "1a09cac36ac25f1fb52f3b40b7f5e1029ca9db98e475ec9ecdd1637ad1a1895a",
+          "D3-end.json": "0d428d9bfe8e00cb7902317741425efc5343f4fdfc500bf25980f13fbf8ef618"
+        },
+        "physical_http_attempts": 1556,
+        "provider_answered": 1556,
+        "total_tokens": 1907548
+      },
+      "day3_sha256": "fac9885bd5b3a92688763a0bee6ffa152d24735b1058207d1f3035267da350ae",
+      "prefix_wire": {
+        "physical_sends": 1556,
+        "confirmed_provider_answers": 1556,
+        "matched_native_calls": 509
+      },
+      "branch_provider": {
+        "actual_http_attempts": 16894,
+        "verified_new_answers": 16893,
+        "http_error_receipts": 1,
+        "unconfirmed_dispatches": 0,
+        "physical_tokens": {
+          "prompt_tokens": 36006178,
+          "completion_tokens": 2280266,
+          "total_tokens": 38286444
+        },
+        "logical_origins": {
+          "new": 16893,
+          "shared": 366
+        },
+        "by_lane": {
+          "main": {
+            "new": 16893,
+            "shared": 366
+          }
+        },
+        "native_calls": {
+          "main/app_needs/initial": 7776,
+          "main/app_plan/initial": 7758,
+          "main/app_needs/repair": 111,
+          "main/task_appraisal/initial": 291,
+          "main/strategy/initial": 291,
+          "main/support_preference/initial": 109,
+          "main/helper/initial": 109,
+          "main/attribution/initial": 172,
+          "main/retry_review/initial": 215,
+          "main/app_plan/repair": 294,
+          "main/task_phone_activity/initial": 108,
+          "main/strategy/repair": 25
+        },
+        "other_logical_calls": 0
+      },
+      "observed_unique_person_hours": 9720
+    },
+    {
+      "seed": 102,
+      "evidence_mode": "production",
+      "assigned_people": 27,
+      "run": "agentsociety_data/runs/formal-week-27-20261129/registered/seed-102/worlds",
+      "prefix_source": "agentsociety_data/runs/formal-week-27-20261129/registered/seed-102/native/scheduled_login_20261129_205436_552481",
+      "certified_prefix_hours": 1944,
+      "complete": true,
+      "committed_branch_hours": {
+        "baseline_low_friction": 2592,
+        "high_friction_low_assist": 2592,
+        "low_friction_high_assist": 2592
+      },
+      "expected_unique_person_hours": 9720,
+      "reference_sha256": "a7cb690237e42da7f41890db5b6d327f96fbca52575905901b41557ced671932",
+      "heldout_sha256": "016c0403e4211c5e34e0451c7aec7a471308bb17167141856371edf62cb3f4cd",
+      "profile_audit_sha256": "9f6d63c432163acc001f55b8d930c1bfc12a739c7125c0e04909ace51076812f",
+      "design_sha256": "5f682531f429dad58f7ce981fed2926a88e7770c0066f216d8643bd5b1d28f2c",
+      "source_sha256": "567d421d5e8ad5a0d251fcd61050252d43cb0e3d20b9b48014e663542022c83c",
+      "prefix_provenance": {
+        "mode": "production",
+        "seed": 102,
+        "group": "scheduled_login_20261129_205436_552481",
+        "checkpoint_sha256": "3a2d82e3b64ed65b00e3013948969ac234c3d88dce965628acc84b288a035f60",
+        "source_sha256": "fdcd0ccbf244e2196779033a89fd58e296c03685b8ecfbe225698cdd0dffe592",
+        "prefix_hours": 1944,
+        "bindings_sha256": "5531ccbae85c86ef71a6e4edbe7603879ff2d22866814527720a005ba319dbab",
+        "initialization_and_daily_sha256": {
+          "D1-initial.json": "eb912f243f985d967a496bdee2d5db93325f24656cff6175a3546fd69a606963",
+          "D1-end.json": "73d51942c733fa2e1712f592ba27fe80bfc3c7aeee184809409aa684afff5b08",
+          "D2-end.json": "7951c5dc3a40559fa66effbd7c109855fa1106311751598ba1a026df3f8b27b6",
+          "D3-end.json": "4ef9886d9aeae67bb8c3b3334fe5e4a5884c4c2fbf3284a220497ab408ebf713"
+        },
+        "physical_http_attempts": 1459,
+        "provider_answered": 1459,
+        "total_tokens": 1713636
+      },
+      "day3_sha256": "3a2d82e3b64ed65b00e3013948969ac234c3d88dce965628acc84b288a035f60",
+      "prefix_wire": {
+        "physical_sends": 1459,
+        "confirmed_provider_answers": 1459,
+        "matched_native_calls": 456
+      },
+      "branch_provider": {
+        "actual_http_attempts": 16891,
+        "verified_new_answers": 16891,
+        "http_error_receipts": 0,
+        "unconfirmed_dispatches": 0,
+        "physical_tokens": {
+          "prompt_tokens": 36221002,
+          "completion_tokens": 2287146,
+          "total_tokens": 38508148
+        },
+        "logical_origins": {
+          "new": 16891,
+          "shared": 378
+        },
+        "by_lane": {
+          "main": {
+            "new": 16891,
+            "shared": 378
+          }
+        },
+        "native_calls": {
+          "main/app_needs/initial": 7776,
+          "main/app_plan/initial": 7751,
+          "main/app_plan/repair": 312,
+          "main/task_appraisal/initial": 291,
+          "main/strategy/initial": 291,
+          "main/strategy/repair": 25,
+          "main/support_preference/initial": 106,
+          "main/helper/initial": 106,
+          "main/attribution/initial": 137,
+          "main/retry_review/initial": 220,
+          "main/app_needs/repair": 108,
+          "main/task_phone_activity/initial": 146
+        },
+        "other_logical_calls": 0
+      },
+      "observed_unique_person_hours": 9720
+    },
+    {
+      "seed": 103,
+      "evidence_mode": "production",
+      "assigned_people": 27,
+      "run": "agentsociety_data/runs/formal-week-27-20261129/registered/seed-103/worlds",
+      "prefix_source": "agentsociety_data/runs/formal-week-27-20261129/registered/seed-103/native/scheduled_login_20261129_225441_5800bc",
+      "certified_prefix_hours": 1944,
+      "complete": true,
+      "committed_branch_hours": {
+        "baseline_low_friction": 2592,
+        "high_friction_low_assist": 2592,
+        "low_friction_high_assist": 2592
+      },
+      "expected_unique_person_hours": 9720,
+      "reference_sha256": "a7cb690237e42da7f41890db5b6d327f96fbca52575905901b41557ced671932",
+      "heldout_sha256": "016c0403e4211c5e34e0451c7aec7a471308bb17167141856371edf62cb3f4cd",
+      "profile_audit_sha256": "9f6d63c432163acc001f55b8d930c1bfc12a739c7125c0e04909ace51076812f",
+      "design_sha256": "3e1e03e1c9ee30770f4f3d25e2d30f380cb26e4fc2ac4bb97e2b0faa2c8cee80",
+      "source_sha256": "567d421d5e8ad5a0d251fcd61050252d43cb0e3d20b9b48014e663542022c83c",
+      "prefix_provenance": {
+        "mode": "production",
+        "seed": 103,
+        "group": "scheduled_login_20261129_225441_5800bc",
+        "checkpoint_sha256": "8f89b25c8060126ba82beb8073daa33d886725e9d13ff71c0f337c272e58cb9d",
+        "source_sha256": "fdcd0ccbf244e2196779033a89fd58e296c03685b8ecfbe225698cdd0dffe592",
+        "prefix_hours": 1944,
+        "bindings_sha256": "5531ccbae85c86ef71a6e4edbe7603879ff2d22866814527720a005ba319dbab",
+        "initialization_and_daily_sha256": {
+          "D1-initial.json": "eb912f243f985d967a496bdee2d5db93325f24656cff6175a3546fd69a606963",
+          "D1-end.json": "1056209defdf1a2bb9899018549aa1d4479f96b1fa87bf694f58ff60909df88e",
+          "D2-end.json": "65716915c0c761292727def82966a259842766af04b8be8d1f6dbfbeac89d090",
+          "D3-end.json": "3892bf33560ff48c63934e3c9c076097a00227c07ba5b94cb725e403ed5dc816"
+        },
+        "physical_http_attempts": 1512,
+        "provider_answered": 1512,
+        "total_tokens": 1794867
+      },
+      "day3_sha256": "8f89b25c8060126ba82beb8073daa33d886725e9d13ff71c0f337c272e58cb9d",
+      "prefix_wire": {
+        "physical_sends": 1512,
+        "confirmed_provider_answers": 1512,
+        "matched_native_calls": 471
+      },
+      "branch_provider": {
+        "actual_http_attempts": 16540,
+        "verified_new_answers": 16540,
+        "http_error_receipts": 0,
+        "unconfirmed_dispatches": 0,
+        "physical_tokens": {
+          "prompt_tokens": 34821580,
+          "completion_tokens": 2201929,
+          "total_tokens": 37023509
+        },
+        "logical_origins": {
+          "new": 16540,
+          "shared": 513
+        },
+        "by_lane": {
+          "main": {
+            "new": 16540,
+            "shared": 513
+          }
+        },
+        "native_calls": {
+          "main/app_needs/initial": 7776,
+          "main/app_plan/initial": 7752,
+          "main/task_phone_activity/initial": 133,
+          "main/app_needs/repair": 93,
+          "main/task_appraisal/initial": 278,
+          "main/strategy/initial": 278,
+          "main/support_preference/initial": 70,
+          "main/helper/initial": 70,
+          "main/retry_review/initial": 207,
+          "main/attribution/initial": 146,
+          "main/strategy/repair": 20,
+          "main/app_plan/repair": 230
+        },
+        "other_logical_calls": 0
+      },
+      "observed_unique_person_hours": 9720
+    }
+  ],
+  "independent_people": 27,
+  "registered_age_60_or_more": [
+    "P02",
+    "P10",
+    "P14",
+    "P16",
+    "P17",
+    "P27"
+  ],
+  "pending_registered_seeds": [],
+  "blocked_reason": null,
+  "expected_plan_validity": 0.95,
+  "bootstrap": {
+    "unit": "person",
+    "seed": 20261129,
+    "resamples": 4000
+  },
+  "table_dictionary": {
+    "person_day": "已提交小时的观察次数。全天无已提交小时时计数为空。每日机会按新发布去重，重试另计进入。",
+    "world_day": "按世界和种子分别累计。成功率分母为实际开始操作。共同回放每种子只计一次。",
+    "reliability": "有效计划、任务记录完整、进入后的结算、技术缺失及未提交。在共同回放期计划有效率不适用。",
+    "hours": "原生居民时钟、行为最小计数、模型计划以及技术状态。缺失行动不会记作失败或回避。",
+    "first_contact": "逐日焦点任务的发布与首次可办理时点。首次行为须有可见菜单且早先候选时点可核对。",
+    "focal_daily": "每个发布机会截至23时的累计已观察动作、终了账本状态及可判定性。重试可以重复发生。",
+    "focal_hours": "每个焦点任务的发布至当日结束逐小时证据，含策略原始分数、抽样、支持和实际操作。",
+    "decision_chain": "一般及正式任务的原生轨迹、源请求摘要、行动、结算及进入后续记忆的经历编号。",
+    "memory_reads": "已实际发出的四类初始请求，逐条核验前一天结算事实。提供请求摘要与经历编号。",
+    "psychology": "原生快照。六个任务领域自我效能等权平均。原始数字情绪成员分别保留。",
+    "domain_efficacy": "按人物、时点与原生办事领域细分的自我效能原值。",
+    "snapshot_index": "原生心理与记忆快照的私有路径及指纹。完整情境、经历和表述保存在原始档案中。",
+    "phone_hours": "前三天回放与后四天模拟分别标记。真实观测和同钟点习惯按设备绑定，技术失败保持空值。",
+    "phone_coverage": "每个世界与个人，各种记录覆盖状态下真实、模拟及习惯的暴露强度和主类别误差。",
+    "paired_person": "每人世界间差，先在相同种子配对，再在人物内对配对种子等权。",
+    "paired_effects": "人物等权的方向、效应量和以人物为单位的95%描述性重采样区间。",
+    "subgroups": "第7天分别按年龄、既定合成数字经验、既定合成家庭联系等级描述。",
+    "age60_person_day": "登记年龄≥60岁者的逐日行为及覆盖，保持同一人物编号。",
+    "age60_psychology": "登记年龄≥60岁者的初始、任务前及日末状态。",
+    "strategy_summary": "逐日分别列原始LLM评分、模型归一化概率、规则概率、最终概率、实际抽样/行动计数及比例。",
+    "environment": "实际请求中的环境参数核验按居民、钟点与模块记录。",
+    "profiles": "登记年龄与性别、合成数字经验、家庭背景及分层。原始设备标识保存在私有绑定清单。"
+  },
+  "table_rows": {
+    "hours": 29160,
+    "psychology": 3240,
+    "domain_efficacy": 19440,
+    "snapshot_index": 3240,
+    "memory_reads": 49201,
+    "decision_chain": 1890,
+    "environment": 47734,
+    "focal_hours": 14580,
+    "first_contact": 972,
+    "focal_daily": 972,
+    "phone_hours": 29160,
+    "profiles": 27,
+    "person_day": 1215,
+    "reliability": 336,
+    "world_day": 45,
+    "paired_person": 7676,
+    "paired_effects": 552,
+    "subgroups": 792,
+    "phone_coverage": 1134,
+    "strategy_summary": 1141,
+    "age60_person_day": 270,
+    "age60_psychology": 720
+  },
+  "budget": {
+    "model": "glm-4-flashx",
+    "currency": "CNY",
+    "plan": {
+      "campaign": {
+        "cost_cny": "19.50",
+        "http_attempts": 75000,
+        "total_tokens": 195000000
+      },
+      "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+      "evidence": {
+        "branches": {
+          "completion_sha256": "828a9c65abea5abfa0345970f8befaa27031b95338cd3064819c26e58c497860",
+          "completion_tokens": 360577,
+          "group": "clinic-formation-10x5",
+          "http_attempts": 2689,
+          "logical_origins": {
+            "historical": 183,
+            "new": 2689,
+            "shared": 322
+          },
+          "logical_replies": 3194,
+          "physical_journal_sha256": "6c88bcced4b3c2de241f9e34c86d2f14b33cbb7b2d17625d48d202b387494aad",
+          "prompt_tokens": 5668752,
+          "resident_hours": 1440,
+          "successful_receipts": 2689,
+          "total_tokens": 6029329
+        },
+        "prefix": {
+          "completion_tokens": 30777,
+          "group": "scheduled_login_20261129_095956_83a8c0",
+          "http_attempts": 628,
+          "matched_postprefix_requests": 2336,
+          "native_meter_sha256": {
+            "worker-59022-c24618661e3346659eabe19e45604f01.jsonl": "a6366531a75d024064597c41953912aa98752189a384b4ae0120a81bdbace837",
+            "worker-59023-33b0261fe819434d8f16d0579ab9ec4f.jsonl": "d65242fc4e7b32f6e7a62a93a3f83d3d019e87f86d55e54d24c90a424c940047",
+            "worker-59024-b4626df538784637babedc911b550ce0.jsonl": "6970df9717da89d6ec994a7b16402ad5f5b38825ef19f33b7f76157b2a766828",
+            "worker-59025-d295199cc64b4717b7d760a3662e7faa.jsonl": "e3429c1e62ddcc8bf105ac9802f1eb3f2e5b8967e3830cd383381acca4b69fd0",
+            "worker-59026-e41bf3c9dc1d4e44962f6bc3256e8245.jsonl": "594cf29c2424ae0f2fbe81eb2c7db4ab0b5afb5e843757734818cc1c9c733565",
+            "worker-59027-db8da8e283224be78e8611a186a4c7cb.jsonl": "64417511f6ed1682fb471eb51729770dd081b068b9fd021c9d05b914cd58f3a9",
+            "worker-59028-ac357c6f5242428fb08b4244ea420629.jsonl": "2f62e2f5fa7e4263ea386a46adfe0d485d641d25a8ebb9188e787b15d6873521",
+            "worker-59029-f5edd4efc3bc471eacafbd1f26f7e2dc.jsonl": "9643422da8f1bb1b90c1f10616246ccaa45c5daed99d231f0fbdaf1c970fe6ab"
+          },
+          "prompt_tokens": 717026,
+          "resident_hours": 720,
+          "successful_receipts": 628,
+          "tape_sha256": "feaf5190392fac64dcc7302dd8c9817839cb2a69e6f6b72029a52d1860b2e6d7",
+          "total_tokens": 747803
+        }
+      },
+      "model": "glm-4-flashx",
+      "per_seed": {
+        "cost_cny": "6.50",
+        "http_attempts": 25000,
+        "total_tokens": 65000000
+      },
+      "pricing": {
+        "cached_input_cny_per_million": "0.05",
+        "cost_basis": "List-price estimate for the documented FlashX family applied to the existing production alias. All input is costed at cache-miss price. Invoice, credits and provider routing are not observed.",
+        "currency": "CNY",
+        "error_source": "https://docs.bigmodel.cn/cn/api/api-code",
+        "input_cny_per_million": "0.1",
+        "model_source": "https://docs.bigmodel.cn/cn/guide/start/model-overview",
+        "output_cny_per_million": "0.1",
+        "price_source": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+        "published_model": "GLM-4-FlashX-250414",
+        "request_model": "glm-4-flashx",
+        "verified_on": "2026-11-29"
+      },
+      "projection": {
+        "branches": {
+          "completion_tokens": 2312789,
+          "http_attempts": 17248,
+          "prompt_tokens": 36360122
+        },
+        "method": "Scale the observed native prefix by resident-hours. Scale clinic physical usage by resident-hours and by logical/physical count, allowing every prior reused answer to need a new call. Repairs, prompt lengths and choices may differ.",
+        "per_seed": {
+          "completion_tokens": 2395887,
+          "http_attempts": 18944,
+          "list_cost_cny": "4.0691980",
+          "prompt_tokens": 38296093,
+          "total_tokens": 40691980
+        },
+        "prefix": {
+          "completion_tokens": 83098,
+          "http_attempts": 1696,
+          "prompt_tokens": 1935971
+        }
+      },
+      "reservation": "Before each physical send reserve 128 Ki input tokens plus the requested output maximum (up to 16 Ki). A lost response keeps its reservation. Each provider receipt settles verified token counts. Pending reservations and confirmed usage both consume the cap.",
+      "schema": "formal-provider-budget-v1",
+      "seeds": [
+        101,
+        102,
+        103
+      ]
+    },
+    "campaign": {
+      "http_attempts": 54852,
+      "successes": 54851,
+      "http_errors": 1,
+      "pending_attempts": 0,
+      "uncertain_or_invalid_attempts": 0,
+      "prompt_tokens": 112229595,
+      "completion_tokens": 7004557,
+      "confirmed_tokens": 119234152,
+      "confirmed_cost_upper_cny": "11.9234152",
+      "uncertain_reserved_tokens": 131632,
+      "cost_upper_including_reservations_cny": "11.9365784",
+      "stop_reason": null
+    },
+    "seeds": {
+      "101": {
+        "http_attempts": 18450,
+        "successes": 18449,
+        "http_errors": 1,
+        "pending_attempts": 0,
+        "uncertain_or_invalid_attempts": 0,
+        "prompt_tokens": 37832199,
+        "completion_tokens": 2361793,
+        "confirmed_tokens": 40193992,
+        "confirmed_cost_upper_cny": "4.0193992",
+        "uncertain_reserved_tokens": 131632,
+        "cost_upper_including_reservations_cny": "4.0325624",
+        "stop_reason": null,
+        "stages": {
+          "prefix": {
+            "http_attempts": 1556,
+            "successes": 1556,
+            "http_errors": 0,
+            "pending_attempts": 0,
+            "uncertain_or_invalid_attempts": 0,
+            "prompt_tokens": 1826021,
+            "completion_tokens": 81527,
+            "confirmed_tokens": 1907548,
+            "confirmed_cost_upper_cny": "0.1907548",
+            "uncertain_reserved_tokens": 0,
+            "cost_upper_including_reservations_cny": "0.1907548",
+            "stop_reason": null
+          },
+          "branches": {
+            "http_attempts": 16894,
+            "successes": 16893,
+            "http_errors": 1,
+            "pending_attempts": 0,
+            "uncertain_or_invalid_attempts": 0,
+            "prompt_tokens": 36006178,
+            "completion_tokens": 2280266,
+            "confirmed_tokens": 38286444,
+            "confirmed_cost_upper_cny": "3.8286444",
+            "uncertain_reserved_tokens": 131632,
+            "cost_upper_including_reservations_cny": "3.8418076",
+            "stop_reason": null
+          }
+        },
+        "returned_models": [
+          {
+            "model": "glm-4-flashx",
+            "system_fingerprint": null,
+            "responses": 18449
+          }
+        ]
+      },
+      "102": {
+        "http_attempts": 18350,
+        "successes": 18350,
+        "http_errors": 0,
+        "pending_attempts": 0,
+        "uncertain_or_invalid_attempts": 0,
+        "prompt_tokens": 37858652,
+        "completion_tokens": 2363132,
+        "confirmed_tokens": 40221784,
+        "confirmed_cost_upper_cny": "4.0221784",
+        "uncertain_reserved_tokens": 0,
+        "cost_upper_including_reservations_cny": "4.0221784",
+        "stop_reason": null,
+        "stages": {
+          "prefix": {
+            "http_attempts": 1459,
+            "successes": 1459,
+            "http_errors": 0,
+            "pending_attempts": 0,
+            "uncertain_or_invalid_attempts": 0,
+            "prompt_tokens": 1637650,
+            "completion_tokens": 75986,
+            "confirmed_tokens": 1713636,
+            "confirmed_cost_upper_cny": "0.1713636",
+            "uncertain_reserved_tokens": 0,
+            "cost_upper_including_reservations_cny": "0.1713636",
+            "stop_reason": null
+          },
+          "branches": {
+            "http_attempts": 16891,
+            "successes": 16891,
+            "http_errors": 0,
+            "pending_attempts": 0,
+            "uncertain_or_invalid_attempts": 0,
+            "prompt_tokens": 36221002,
+            "completion_tokens": 2287146,
+            "confirmed_tokens": 38508148,
+            "confirmed_cost_upper_cny": "3.8508148",
+            "uncertain_reserved_tokens": 0,
+            "cost_upper_including_reservations_cny": "3.8508148",
+            "stop_reason": null
+          }
+        },
+        "returned_models": [
+          {
+            "model": "glm-4-flashx",
+            "system_fingerprint": null,
+            "responses": 18350
+          }
+        ]
+      },
+      "103": {
+        "http_attempts": 18052,
+        "successes": 18052,
+        "http_errors": 0,
+        "pending_attempts": 0,
+        "uncertain_or_invalid_attempts": 0,
+        "prompt_tokens": 36538744,
+        "completion_tokens": 2279632,
+        "confirmed_tokens": 38818376,
+        "confirmed_cost_upper_cny": "3.8818376",
+        "uncertain_reserved_tokens": 0,
+        "cost_upper_including_reservations_cny": "3.8818376",
+        "stop_reason": null,
+        "stages": {
+          "prefix": {
+            "http_attempts": 1512,
+            "successes": 1512,
+            "http_errors": 0,
+            "pending_attempts": 0,
+            "uncertain_or_invalid_attempts": 0,
+            "prompt_tokens": 1717164,
+            "completion_tokens": 77703,
+            "confirmed_tokens": 1794867,
+            "confirmed_cost_upper_cny": "0.1794867",
+            "uncertain_reserved_tokens": 0,
+            "cost_upper_including_reservations_cny": "0.1794867",
+            "stop_reason": null
+          },
+          "branches": {
+            "http_attempts": 16540,
+            "successes": 16540,
+            "http_errors": 0,
+            "pending_attempts": 0,
+            "uncertain_or_invalid_attempts": 0,
+            "prompt_tokens": 34821580,
+            "completion_tokens": 2201929,
+            "confirmed_tokens": 37023509,
+            "confirmed_cost_upper_cny": "3.7023509",
+            "uncertain_reserved_tokens": 0,
+            "cost_upper_including_reservations_cny": "3.7023509",
+            "stop_reason": null
+          }
+        },
+        "returned_models": [
+          {
+            "model": "glm-4-flashx",
+            "system_fingerprint": null,
+            "responses": 18052
+          }
+        ]
+      }
+    },
+    "attempt_basis": "Every physical send is reserved before dispatch. A crash in that interval can leave an unconfirmed reservation.",
+    "stops": []
+  },
+  "figures": [
+    "figures/psychology.png",
+    "figures/domain_efficacy.png",
+    "figures/individual_helplessness_score.png",
+    "figures/individual_trust_in_apps.png",
+    "figures/individual_avoidance_tendency.png",
+    "figures/individual_mean_domain_efficacy.png",
+    "figures/daily_behavior.png",
+    "figures/success_rate.png",
+    "figures/day7_first.png",
+    "figures/day7_subgroups.png",
+    "figures/phone_habit.png"
+  ],
+  "scoring_command": "python examples/digital_friction_mvp/score_formal_week_worlds.py --runs agentsociety_data/runs/formal-week-27-20261129/registered/seed-101 agentsociety_data/runs/formal-week-27-20261129/registered/seed-102 agentsociety_data/runs/formal-week-27-20261129/registered/seed-103 --database agentsociety_data/runs/formal-week-27-20261129/registered/observations.sqlite --budget-db agentsociety_data/runs/formal-week-27-20261129/registered/budget.sqlite --output 'report/2026结项/正式七天27人'",
+  "scoring_source_sha256": {
+    "score_formal_week_worlds.py": "c1de93da883ba565845d953541e345aba5fbc6770adfe8d620032a0254239c22",
+    "score_clinic_delay_week.py": "e6b234975c9865c2481637a4d867db8e364418b63a10e277d426f55f4ae25721",
+    "score_clinic_formation_worlds.py": "91ae1723c56c57829e5cc1e7388ea62c7d056583c2fb23b8ae947f965607ba20",
+    "archive.py": "18a972b0f4c3179af93bf5e8df0cdc4524097c671946e3a211686d683d957753",
+    "evidence.py": "f1eeec4b80d3737b71678be1c41a16e5ac4c2135d3d8c48fb81b9f6996e97f15",
+    "plots.py": "05ed81d105e7e1eb361ec5ad0ebf63cf88186f5d115a6635412f4480f64201ed",
+    "report.py": "926d97f919e93939488e675e4df071768b61d157760d715d84b9232085370bd2",
+    "statistics.py": "ada8bdcb080d8b5df50cd6d337df8ad3f10ceb1161828991d2d75094bf7437c1",
+    "wire.py": "4447e656a9bb760719718a2bb88bfbabc606e6d53d45287aaaccded7604808eb"
+  }
+}

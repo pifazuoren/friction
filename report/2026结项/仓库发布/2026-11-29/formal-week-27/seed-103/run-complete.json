@@ -1,0 +1,43 @@
+{
+  "design_sha256": "3e1e03e1c9ee30770f4f3d25e2d30f380cb26e4fc2ac4bb97e2b0faa2c8cee80",
+  "source_sha256": "567d421d5e8ad5a0d251fcd61050252d43cb0e3d20b9b48014e663542022c83c",
+  "day3_sha256": "8f89b25c8060126ba82beb8073daa33d886725e9d13ff71c0f337c272e58cb9d",
+  "day3_world_sha256": "9d8af2052bdd00e5841766baff45d1653da5bd6dbcec77ac53e16fb17251cc91",
+  "evidence_mode": "production",
+  "arms": [
+    "baseline_low_friction",
+    "high_friction_low_assist",
+    "low_friction_high_assist"
+  ],
+  "branch_steps": 96,
+  "prefix_person_hours": 1944,
+  "postprefix_person_hours": 7776,
+  "unique_person_hours": 9720,
+  "transport": {
+    "http_attempts": 16540,
+    "http_answered": 16540,
+    "model": "glm-4-flashx",
+    "observed_exchanges": {
+      "new": 16540,
+      "shared": 513
+    },
+    "total_tokens": 37023509
+  },
+  "final_state_sha256": {
+    "baseline_low_friction": "e9794ad1e4cf4887809a29bed2612a0e295fd3531781e89e587b8166c70b5e03",
+    "high_friction_low_assist": "ab04e9cd5a44bd5fe1291f6a20fe80917b3cbf78cee730bb85989383af4cf40c",
+    "low_friction_high_assist": "49a22a15616a4ab40292c577c4c4b04dea748bd1ac955d50cb0725e784b2391d"
+  },
+  "native_experiment_ids": {
+    "baseline_low_friction": [
+      "a8c30553-ec72-4ca8-a876-28e688b2022d"
+    ],
+    "high_friction_low_assist": [
+      "5209e60c-cb69-418c-8454-31873a4dcdbd"
+    ],
+    "low_friction_high_assist": [
+      "a8446910-4798-479f-9294-5da697b5b9d0"
+    ]
+  },
+  "day7_equal_offer_conditions_sha256": "9ea13a59982f9ab0f7c9b6f34ce1259a3516a40b0df02887e1e090d971c0b46e"
+}
